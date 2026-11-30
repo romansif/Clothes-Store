@@ -1,8 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { clearInformationForm } from "@/features/checkout-contact-info";
-import { address_id, closeEditAddress } from "@/features/edit-saved-address";
-import { EDITABLE_ADDRESS } from "@/features/edit-saved-address/model/edit-address.types";
+import { address_id, closeEditAddress, EDITABLE_ADDRESS } from "@/features/edit-saved-address";
 import { informationForm } from "@/entities/checkout-info-form";
 import { handler } from "@/shared/api";
 import { useBaseModals } from "@/shared/ui/notification";
@@ -40,7 +38,6 @@ export const useUpdateAddress = () => {
         body: JSON.stringify(patch),
       });
 
-      clearInformationForm();
       closeEditAddress();
     },
 
@@ -52,7 +49,6 @@ export const useUpdateAddress = () => {
         queryClient.invalidateQueries({ queryKey: ["userAddress"] }),
       ]);
 
-      clearInformationForm();
       closeEditAddress();
     },
 

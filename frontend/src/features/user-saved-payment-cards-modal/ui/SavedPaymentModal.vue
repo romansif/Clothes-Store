@@ -36,7 +36,7 @@
 import { useI18n } from "vue-i18n";
 import { baseDeleteModal } from "@/features/general-delete";
 import { useProfileModals } from "@/shared/lib";
-import { useSavedPaymentsData } from "@/widgets/user-payment-card-list";
+import { useSavedPaymentsData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 import { DeleteModal } from "@/features/general-delete";
 import { PaymentsList } from "@/widgets/user-payment-card-list";

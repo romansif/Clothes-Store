@@ -1,11 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
-
-import { addToCartForm, addToCartFormErrorMessages, addToCartSchema } from "@/entities/product-info";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
-import type { Product } from "@/shared/model";
 import { cartStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
+import { addToCartForm, addToCartFormErrorMessages, addToCartSchema } from "@/entities/product-info";
+import type { Product } from "@/shared/model";
 
 const { increment } = cartStore();
 const { openNotify } = useBaseModals();

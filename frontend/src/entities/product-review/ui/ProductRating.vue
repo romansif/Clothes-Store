@@ -34,8 +34,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { ratingHelper } from "@/entities/product-review";
-import { REVERSE_RATINGS } from "@/entities/product-review";
+import { ratingHelper, REVERSE_RATINGS } from "@/entities/product-review";
 import type { Review } from "@/shared/model";
 
 import star from "@/assets/icons/review/full-star.png";

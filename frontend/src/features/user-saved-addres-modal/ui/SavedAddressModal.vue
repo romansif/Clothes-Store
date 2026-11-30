@@ -36,7 +36,7 @@
 import { useI18n } from "vue-i18n";
 import { baseDeleteModal } from "@/features/general-delete";
 import { useProfileModals } from "@/shared/lib";
-import { useSavedAddressesData } from "@/widgets/user-address-list";
+import { useSavedAddressesData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 import { DeleteModal } from "@/features/general-delete";
 import { AddressesList } from "@/widgets/user-address-list";

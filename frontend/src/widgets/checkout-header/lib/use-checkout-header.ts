@@ -1,7 +1,7 @@
 import { computed } from "vue";
 import type { RouteLocationNormalizedLoaded, Router } from "vue-router";
 
-import { useUnCheckCartItem } from "@/widgets/favorite-cart-header";
+import { useUnCheckCartItem } from "@/widgets/checkout-header";
 
 export const useCheckoutHeader = (route: RouteLocationNormalizedLoaded, router: Router) => {
   const { unCheckCartItem } = useUnCheckCartItem();

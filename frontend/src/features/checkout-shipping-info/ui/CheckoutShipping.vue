@@ -33,9 +33,9 @@
 import { onMounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { refClearErrorsOnChange } from "@/shared/lib";
-import { useSavedAddressData } from "@/widgets/user-address-list";
+import { useSavedAddressData } from "@/shared/lib";
 import { useSelectShipping } from "@/features/checkout-shipping-info";
-import { checkoutSession } from "@/entities/checkout-session";
+import { checkoutSession } from "@/shared/model";
 import { shippingForm, shippingFormErrorMessage } from "@/entities/checkout-shipping";
 import { UiButton } from "@/shared/ui/button";
 import { ShippingAddress } from "@/entities/checkout-shipping";

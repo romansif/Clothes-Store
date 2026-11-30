@@ -1,6 +1,7 @@
 import { reactive, ref } from "vue";
 
 import type { MoreCreateItemFormErrorMessage, ProductForm, ProductFormErrorMessage } from "@/features/product-form";
+import type {ColorItem, Variant} from "@/shared/model";
 
 export const createProductForm = ref<ProductForm>({
   title: "",
@@ -19,9 +20,9 @@ export const createProductForm = ref<ProductForm>({
 });
 
 export const moreCreateItemForm = reactive({
-  colors: [],
-  sizes: [],
-  variants: [],
+  colors: [] as ColorItem[],
+  sizes: [] as string[],
+  variants: [] as Variant[],
 });
 
 export const createProductFormErrorMessages = ref<ProductFormErrorMessage>({

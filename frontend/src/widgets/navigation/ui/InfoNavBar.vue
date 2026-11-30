@@ -1,5 +1,5 @@
 <template>
-  <nav class="flex items-center justify-between p-4 md:p-5 lg:p-6">
+  <nav class="flex items-center justify-between p-4 md:p-5 lg:p-6 font-[Montserrat]">
     <span class="text-4xl font-bold">{{ t("brand.name") }}</span>
     <div class="flex items-center gap-20">
       <ul class="flex gap-10">
@@ -25,7 +25,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
-import { LanguageSwitcher } from "@/widgets/language-switcher";
+import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 
 const route = useRoute();
 

@@ -15,7 +15,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { togglePaymentForm } from "@/features/checkout-payment-dashboard";
-import { CheckoutPaymentList } from "@/widgets/checkout-cards-list";
+import { CheckoutPaymentList } from "@/features/checkout-payment-dashboard";
 
 const { t } = useI18n();
 const { toggleShowPayment } = togglePaymentForm();

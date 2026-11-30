@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { clearPaymentForm } from "@/features/checkout-payment-dashboard";
 import { addPaymentSchema, paymentForm, paymentFormErrorMessage } from "@/entities/checkout-payment-form";
-import { checkoutSession } from "@/entities/checkout-session";
+import { checkoutSession } from "@/shared/model";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";

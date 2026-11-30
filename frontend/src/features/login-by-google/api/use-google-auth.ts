@@ -1,7 +1,6 @@
 import { useRoute, useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
 
-import { clearLoginForm, clearLoginFormMessages } from "@/features/login-auth";
 import { loginForm } from "@/entities/login-form";
 import { handler } from "@/shared/api";
 import { useBaseModals } from "@/shared/ui/notification";
@@ -19,8 +18,6 @@ export const signGoogleAuth = () => {
   } = useMutation({
     mutationKey: ["OAuth"],
     mutationFn: async (response: any) => {
-      clearLoginFormMessages();
-
       const date = new Date();
 
       return await handler("/auth/google", {
@@ -34,7 +31,7 @@ export const signGoogleAuth = () => {
     },
 
     onSuccess: async (data) => {
-      clearLoginForm();
+      loginForm.value.role = ''
 
       localStorage.setItem("userId", data.id);
 

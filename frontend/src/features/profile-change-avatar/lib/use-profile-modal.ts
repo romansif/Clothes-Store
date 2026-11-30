@@ -1,4 +1,4 @@
-import { avatarModal } from "@/features/profile-change-avatar/model/profile-modal.store";
+import { avatarModal } from "@/features/profile-change-avatar";
 import { fileInput } from "@/shared/lib";
 
 export const toggleAvatar = () => {

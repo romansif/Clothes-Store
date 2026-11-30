@@ -1,7 +1,7 @@
 import { computed } from "vue";
 
 import { useCheckoutItems } from "@/features/checkout-order-info";
-import { checkoutSession } from "@/entities/checkout-session";
+import { checkoutSession } from "@/shared/model";
 import type { CartItem } from "@/shared/model";
 
 const COMMISSION_RATE = 0.08;

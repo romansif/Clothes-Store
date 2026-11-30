@@ -1,5 +1,5 @@
-import { reviewForm, reviewFormMessages } from "@/features/add-review";
 import { imageFiles, itemPreview } from "@/shared/lib";
+import { reviewForm, reviewFormMessages } from "@/features/add-review";
 
 export const clearReviewForm = () => {
   reviewForm.value.rating = 0;

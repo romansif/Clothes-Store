@@ -57,11 +57,11 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { filterLabelKey, filterProduct } from "@/widgets/filter-products";
+import { filterLabelKey, filterProduct } from "@/shared/lib";
 import { categoryAndCollectionClass, selectedCategoryAndCollectionClass } from "@/widgets/filter-products";
-import { clearSearchProductForm } from "@/features/search-product";
+import { clearSearchProductForm } from "@/shared/lib";
 import { toggleFilterAside } from "@/widgets/filter-products";
-import { searchProductForm } from "@/features/search-product";
+import { searchProductForm } from "@/shared/model";
 
 import del from "@/assets/icons/delete-close/clean_search.svg";
 import search from "@/assets/icons/nav/search.png";

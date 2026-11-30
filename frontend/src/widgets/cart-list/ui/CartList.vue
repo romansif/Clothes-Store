@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import { useCartData } from "@/widgets/cart-list";
+import { useCartData } from "@/shared/lib";
 import { useToggleFavorite } from "@/shared/api";
 import { useFavoriteData } from "@/shared/lib";
 import { CartProduct } from "@/entities/cart-item";

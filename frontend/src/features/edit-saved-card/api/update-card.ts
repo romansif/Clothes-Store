@@ -1,8 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { clearPaymentForm } from "@/features/checkout-payment-dashboard";
-import { card_id, closeEditCard } from "@/features/edit-saved-card";
-import { EDITABLE_CARD } from "@/features/edit-saved-card/model/edit-card.types";
+import { card_id, closeEditCard, EDITABLE_CARD } from "@/features/edit-saved-card";
 import { paymentForm } from "@/entities/checkout-payment-form";
 import { handler } from "@/shared/api";
 import { useBaseModals } from "@/shared/ui/notification";
@@ -40,7 +38,6 @@ export const useUpdateCard = () => {
         body: JSON.stringify(patch),
       });
 
-      clearPaymentForm();
       closeEditCard();
     },
 
@@ -52,7 +49,6 @@ export const useUpdateCard = () => {
         queryClient.invalidateQueries({ queryKey: ["userPaymentCard"] }),
       ]);
 
-      clearPaymentForm();
       closeEditCard();
     },
 

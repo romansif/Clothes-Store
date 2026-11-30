@@ -1,5 +1,6 @@
 export { default as PaymentDashboard } from "./ui/PaymentDashboard.vue";
 export { default as SavedCheckoutPayment } from "./ui/SavedCheckoutPayment.vue";
+export { default as CheckoutPaymentList } from "./ui/CheckoutPaymentList.vue";
 
 export type * from "./model/create-order.types";
 

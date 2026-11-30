@@ -82,8 +82,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { SIZES } from "@/shared/model";
-import { toggleSizeGuide } from "@/features/add-to-cart";
-import { formatterSizeGuide, shoesSizes, unit } from "@/features/add-to-cart";
+import { formatterSizeGuide, shoesSizes, toggleSizeGuide, unit } from "@/features/add-to-cart";
 import type { Product } from "@/shared/model";
 
 import close from "@/assets/icons/delete-close/delete.svg";

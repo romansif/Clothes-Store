@@ -2,7 +2,7 @@ import { computed } from "vue";
 import type { RouteLocationNormalizedLoaded } from "vue-router";
 import { useQuery, useQueryClient } from "@tanstack/vue-query";
 
-import { getProduct } from "@/features/product-info/api/get-product";
+import { getProduct } from "@/features/product-info";
 import type { Product } from "@/shared/model";
 
 export const useProductData = (route: RouteLocationNormalizedLoaded) => {

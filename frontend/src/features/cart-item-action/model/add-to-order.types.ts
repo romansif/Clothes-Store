@@ -1,9 +1,9 @@
-import type { OrderItem } from "@/entities/order";
-import type { CartItem } from "@/shared/model";
+
+import type { CartItem, OrderProps } from "@/shared/model";
 
 export type AddToOrderPayload = {
   product: CartItem;
-  orderItems: OrderItem[];
+  orderItems: OrderProps[];
 };
 
 export type UpdateCartItemPayload = {

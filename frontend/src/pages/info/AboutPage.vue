@@ -33,9 +33,9 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import { UiButton } from "@/shared/ui/button";
 
 import collection from "@/assets/photos/season-catalogs/collection.png";
-import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();
 

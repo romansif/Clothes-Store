@@ -1,7 +1,13 @@
 import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
+import { handler } from "@/shared/api";
+import type { SoldStats } from "@/shared/model";
 
-import { getSoldStats } from "@/shared/api";
+export const getSoldStats = async () => {
+  return await handler<SoldStats[]>("/orders/stats/products", {
+    method: "GET",
+  });
+};
 
 export const useSoldStatsData = () => {
   const { data: productSold } = useQuery({

@@ -62,9 +62,8 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useOrder } from "@/features/order-item";
+import { useOrder, orderStatusVariants } from "@/features/order-item";
 import { useOrderItemsData } from "@/shared/lib";
-import { orderStatusVariants } from "@/features/order-item";
 import { openReplaceOrder } from "@/features/order-action";
 import { OrderStatus } from "@/entities/order";
 import { OrderItemList } from "@/widgets/order-item-list";

@@ -37,35 +37,35 @@ export const baseDeleteModal = () => {
     try {
       switch (deleteType.value) {
         case "EXIT":
-          await logout();
+          logout();
           break;
 
         case "DELETE_ACCOUNT":
-          await deleteAccount();
+          deleteAccount();
           break;
 
         case "DELETE_PROUCT_ITEM":
-          await deleteProduct(generalId.value);
+          deleteProduct(generalId.value);
           break;
 
         case "DELETE_CART_ITEM":
-          await deleteCartItem(generalId.value);
+          deleteCartItem(generalId.value);
           break;
 
         case "DELETE_FAVORITE_ITEM":
-          await deleteFavoriteItem(generalId.value);
+          deleteFavoriteItem(generalId.value);
           break;
 
         case "DELETE_ORDERS":
-          await deleteOrder(generalId.value);
+          deleteOrder(generalId.value);
           break;
 
         case "DELETE_SAVED_ADDRESS":
-          await deleteAddressItem(generalId.value);
+          deleteAddressItem(generalId.value);
           break;
 
         case "DELETE_SAVED_CARD":
-          await deletePaymentCard(generalId.value);
+          deletePaymentCard(generalId.value);
           break;
       }
       deleteModal.value = false;

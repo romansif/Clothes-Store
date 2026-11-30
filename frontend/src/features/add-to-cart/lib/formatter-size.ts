@@ -1,6 +1,6 @@
 import { computed, ref } from "vue";
 
-import { productSpecific } from "@/features/product-form";
+import { sizeGuide } from "@/features/add-to-cart"
 import type { Product, SizeGuide } from "@/shared/model";
 
 const {
@@ -14,7 +14,7 @@ const {
   SHOES_SIZE_GUIDE,
   WOMAN_SIZES_SHOES,
   WOMAN_SHOES_SIZE_GUIDE,
-} = productSpecific();
+} = sizeGuide();
 
 export const unit = ref<string>("CM");
 

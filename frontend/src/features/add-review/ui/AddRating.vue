@@ -25,9 +25,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { ratingSrc } from "@/features/add-review";
-import { ratingStar } from "@/features/add-review";
-import { reviewForm, reviewFormMessages } from "@/features/add-review";
+import { ratingSrc, ratingStar, reviewForm, reviewFormMessages } from "@/features/add-review";
 
 const props = defineProps<{
   ratings: number[];

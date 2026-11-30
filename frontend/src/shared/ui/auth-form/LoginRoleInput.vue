@@ -8,7 +8,7 @@
 </template>
 
 <script setup lang="ts">
-import { SIGN_IN_ROLE_CLASS, SIGN_IN_ROLE_ERROR_CLASS } from "@/shared/ui/auth-form/auth-form.variants";
+import { SIGN_IN_ROLE_CLASS, SIGN_IN_ROLE_ERROR_CLASS } from "@/shared/ui/auth-form";
 import type { AuthFormProps } from "@/shared/ui/auth-form";
 
 const props = defineProps<AuthFormProps>();

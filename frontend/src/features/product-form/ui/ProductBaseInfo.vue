@@ -209,12 +209,12 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
-import { isCreate } from "@/features/product-form/lib/use-product-form";
 import { IMaskComponent as IMask } from "vue-imask";
-import { productSpecific } from "@/features/product-form";
-import { baseSelectClass, SKU_CLASS, PRODUCT_FORM_ERROR_CLASS } from "@/features/product-form";
+import { baseSelectClass, productSpecific, isCreate,
+  SKU_CLASS, PRODUCT_FORM_ERROR_CLASS,
+  createProductForm, createProductFormErrorMessages
+} from "@/features/product-form";
 import { refClearErrorsOnChange } from "@/shared/lib";
-import { createProductForm, createProductFormErrorMessages } from "@/features/product-form";
 import { UiInput } from "@/shared/ui/input";
 import { UiProductTextarea } from "@/shared/ui/product-textarea";
 import type { Product } from "@/shared/model";

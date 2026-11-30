@@ -19,7 +19,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { toggleInformation } from "@/features/checkout-contact-info";
-import { CheckoutAddressList, CheckoutContactList } from "@/widgets/checkout-info-lists";
+import { CheckoutAddressList, CheckoutContactList } from "@/features/checkout-contact-info"
 
 const { t } = useI18n();
 const { toggleShowContact } = toggleInformation();

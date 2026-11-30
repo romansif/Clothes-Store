@@ -130,7 +130,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { SIZES } from "@/shared/model";
-import { filterLabelKey, filterProduct } from "@/widgets/filter-products";
+import { filterLabelKey, filterProduct } from "@/shared/lib";
 import { useProductsData } from "@/shared/lib";
 import {
   toggleAvailabilityFilter,

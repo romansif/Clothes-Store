@@ -1,0 +1,19 @@
+<template>
+  <TransitionGroup name="list" tag="ul" class="no-scrollbar flex h-92.5 flex-col overflow-y-auto pb-4">
+    <PaymentItem
+      v-for="payment in paymentCards(userPaymentCards)"
+      :key="payment.id"
+      :payment="payment"
+      @click="useSavedCard(payment)"
+    />
+  </TransitionGroup>
+</template>
+
+<script setup lang="ts">
+import { paymentCards } from "@/shared/lib";
+import { useSavedPaymentsData } from "@/shared/lib";
+import { useSavedCard } from "@/features/checkout-payment-dashboard";
+import { PaymentItem } from "@/entities/checkout-payment-item";
+
+const { userPaymentCards } = useSavedPaymentsData();
+</script>

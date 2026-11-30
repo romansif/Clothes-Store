@@ -16,8 +16,7 @@
 </template>
 
 <script setup lang="ts">
-import { useInput } from "@/shared/ui/input/use-input";
-import { INPUT_VARIANT_CLASSES, INPUT_ERROR_CLASS } from "@/shared/ui/input/input.variants";
+import { useInput, INPUT_VARIANT_CLASSES, INPUT_ERROR_CLASS } from "@/shared/ui/input";
 import type { InputProps } from "@/shared/ui/input";
 
 const props = withDefaults(defineProps<InputProps>(), {

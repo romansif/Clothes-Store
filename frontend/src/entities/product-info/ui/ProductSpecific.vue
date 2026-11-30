@@ -43,8 +43,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { productHelper } from "@/shared/lib";
-import { addToCartVariants } from "@/entities/product-info";
-import { addToCartFormErrorMessages } from "@/entities/product-info";
+import { addToCartVariants, addToCartFormErrorMessages } from "@/entities/product-info";
 import type { User } from "@/shared/model";
 import type { ColorItem, Product, Size } from "@/shared/model";
 

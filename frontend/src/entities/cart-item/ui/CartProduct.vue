@@ -25,10 +25,7 @@
 
 <script setup lang="ts">
 import { ProductPreview } from "@/shared/ui/product-card";
-import type { CartItem } from "@/shared/model";
-import type { Product } from "@/shared/model";
-import type { User } from "@/shared/model";
-import type { FavoriteItem } from "@/shared/model";
+import type { CartItem, FavoriteItem, Product, User } from "@/shared/model";
 
 const props = defineProps<{
   user: User | undefined;

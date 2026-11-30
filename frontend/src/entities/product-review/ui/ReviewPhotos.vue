@@ -22,8 +22,8 @@
 </template>
 
 <script setup lang="ts">
-import type { ImageItem } from "@/entities/product-review";
 import { useReviewPhotos } from "@/entities/product-review";
+import type { ImageItem } from "@/shared/model";
 
 const props = defineProps<{
   currentIndex: number;

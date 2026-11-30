@@ -13,8 +13,7 @@
 <script setup lang="ts">
 import { onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { useCartData } from "@/widgets/cart-list";
-import { useUserData } from "@/shared/lib";
+import { useCartData, useUserData } from "@/shared/lib";
 import { useResetCartSelection } from "@/features/cart-item-action";
 import { FavoriteCartHeader } from "@/widgets/favorite-cart-header";
 import { CartList } from "@/widgets/cart-list";

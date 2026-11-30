@@ -1,6 +1,6 @@
 import { ref } from "vue";
 
-import type { ImageItem } from "@/entities/product-review";
+import type { ImageItem } from "@/shared/model";
 
 export const reviewModal = ref<boolean>(false);
 export const reviewImages = ref<ImageItem[]>([]);

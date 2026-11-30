@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { clearInformationForm } from "@/features/checkout-contact-info";
 import { addContactInfoSchema, informationForm, informationFormErrorMessages } from "@/entities/checkout-info-form";
-import { checkoutSession } from "@/entities/checkout-session";
+import { checkoutSession } from "@/shared/model";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";

@@ -59,8 +59,8 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useUserData } from "@/shared/lib";
-import { WeekList } from "@/widgets/week-list";
-import { YearList } from "@/widgets/year-list";
+import { WeekList } from "@/widgets/home";
+import { YearList } from "@/widgets/home";
 import { FilterGender } from "@/widgets/home";
 
 import photo_1 from "@/assets/photos/8.png";

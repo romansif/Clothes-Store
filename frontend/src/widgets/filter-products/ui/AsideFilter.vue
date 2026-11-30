@@ -164,7 +164,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
-import { filterLabelKey, filterProduct } from "@/widgets/filter-products";
+import { filterLabelKey, filterProduct } from "@/shared/lib";
 import { useProductsData } from "@/shared/lib";
 import { filterAside, toggleFilterAside } from "@/widgets/filter-products";
 import {

@@ -1,7 +1,7 @@
 import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
-import { getSellerOrders } from "@/features/order-dashboard/api/get-seller-orders";
+import { getSellerOrders } from "@/features/order-dashboard";
 
 export const useSellerOrderData = () => {
   const {

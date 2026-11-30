@@ -58,16 +58,14 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { computed } from "vue";
-import { isInCart } from "@/features/product-info";
-import { useAddToCart } from "@/features/add-to-cart/api/add-to-cart";
-import { useUpdateCartItem } from "@/features/cart-item-action";
-import { isInStock } from "@/features/add-to-cart";
-import { sizeGuideModel, toggleSizeGuide } from "@/features/add-to-cart";
+import {
+  useAddToCart, isInStock, isInCart,
+  toggleSizeGuide, sizeGuideModel
+} from "@/features/add-to-cart";
+import { useUpdateCartItem } from "@/shared/api";
 import { SizeGuideModal } from "@/features/add-to-cart";
 import { UiButton } from "@/shared/ui/button";
-import type { User } from "@/shared/model";
-import type { Product } from "@/shared/model";
-import type { CartItem } from "@/shared/model";
+import type { CartItem, Product, User } from "@/shared/model";
 
 import plus from "@/assets/icons/cart/plus.svg";
 import minus from "@/assets/icons/cart/minus.svg";

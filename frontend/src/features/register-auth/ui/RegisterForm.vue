@@ -60,12 +60,13 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { showPassword } from "@/features/toggle-password";
+import { togglePassword, showPassword } from "@/features/toggle-password";
 import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/shared/ui/auth-form";
-import { togglePassword } from "@/features/toggle-password";
 import { refClearErrorsOnChange } from "@/shared/lib";
-import { registerForm, registerFormErrorMessages } from "@/features/register-auth";
-import { registerPhoneInputVariants, registerSelectPhoneCode } from "@/features/register-auth";
+import {
+  registerForm, registerFormErrorMessages,
+  registerPhoneInputVariants, registerSelectPhoneCode
+} from "@/features/register-auth";
 import { UiInput } from "@/shared/ui/input";
 import { UiPhoneInput } from "@/shared/ui/phone-input";
 

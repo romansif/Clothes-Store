@@ -13,4 +13,4 @@ export { createProductSchema, moreCreateItemsSchema } from "./model/product-sche
 export { productSpecific } from "./model/product-specific";
 export { clearProductForm } from "./lib/clear-product-form";
 export { productFormHelper } from "./lib/product-form-helper";
-export { MODES, useProductForm } from "./lib/use-product-form";
+export { MODES, useProductForm, isCreate } from "./lib/use-product-form";

@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import { BUTTON_VARIANT_CLASSES } from "@/shared/ui/button/button.variants";
+import { BUTTON_VARIANT_CLASSES } from "@/shared/ui/button";
 import type { ButtonProps } from "@/shared/ui/button";
 
 const props = withDefaults(defineProps<ButtonProps>(), {

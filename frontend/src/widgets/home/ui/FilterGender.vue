@@ -29,7 +29,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { filterProduct } from "@/widgets/filter-products";
+import { filterProduct } from "@/shared/lib";
 import { filterGenderClass, selectedFilterGenderClass } from "@/widgets/home";
 
 const { t } = useI18n();

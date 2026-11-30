@@ -93,8 +93,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useOrder } from "@/features/order-item";
-import { orderStatusVariants } from "@/features/order-item";
+import { useOrder, orderStatusVariants } from "@/features/order-item";
 import { UiButton } from "@/shared/ui/button";
 import { OrderStatus } from "@/entities/order";
 import type { SellerOrderProps } from "@/shared/model";

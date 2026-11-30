@@ -54,7 +54,7 @@ import { useRoute } from "vue-router";
 import { userAvatar } from "@/shared/lib";
 import { routeClass, selectRouteClass } from "@/widgets/navigation";
 import { useMainNavBar } from "@/widgets/navigation";
-import { LanguageSwitcher } from "@/widgets/language-switcher";
+import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 import type { User } from "@/shared/model";
 
 import cart from "@/assets/icons/nav/cart.png";

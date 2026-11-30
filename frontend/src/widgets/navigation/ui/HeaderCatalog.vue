@@ -29,7 +29,7 @@
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 
-import MainSlideBar from "./MainSlideBar.vue";
+import { MainSlideBar } from "@/widgets/navigation";
 
 const route = useRoute();
 

@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import { useUpdateCartItem } from "@/features/cart-item-action";
+import { useUpdateCartItem } from "@/shared/api";
 import type { CartItem } from "@/shared/model";
 
 const props = defineProps<{

@@ -59,8 +59,8 @@
 import { useI18n } from "vue-i18n";
 import { useUserData } from "@/shared/lib";
 import { orderPriceInfo } from "@/features/checkout-order-info";
-import { useSavedAddressData } from "@/widgets/user-address-list";
-import { useSavedPaymentData } from "@/widgets/user-payment-card-list";
+import { useSavedAddressData } from "@/shared/lib";
+import { useSavedPaymentData } from "@/shared/lib";
 import { closeSuccessFull } from "@/features/payment-success";
 import { UiButton } from "@/shared/ui/button";
 

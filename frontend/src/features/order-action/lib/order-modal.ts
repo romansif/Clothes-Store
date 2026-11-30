@@ -1,7 +1,6 @@
 import { ref } from "vue";
 
-import { cancelChoiceForm } from "@/features/order-action";
-import { clearReplaceForm } from "@/features/replace-order-modal";
+import { clearReplaceForm, cancelChoiceForm } from "@/features/order-action";
 import { orderStore } from "@/shared/model";
 
 const { orderId, itemId } = orderStore();

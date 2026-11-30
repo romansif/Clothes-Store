@@ -60,7 +60,7 @@
 
 <script setup>
 import { useI18n } from "vue-i18n";
-import { LanguageSwitcher } from "@/widgets/language-switcher";
+import { LanguageSwitcher } from "@/shared/ui/language-switcher/index.ts";
 import { UiButton } from "@/shared/ui/button/index.ts";
 
 import arrow_link from "@/assets/icons/footer/arrow-up-right.svg";

@@ -1,6 +1,6 @@
 import { useRouter } from "vue-router";
 
-import { checkoutSession, type DeliveryMethod } from "@/entities/checkout-session";
+import { checkoutSession, type DeliveryMethod } from "@/shared/model";
 import { addShippingSchema, shippingForm, shippingFormErrorMessage } from "@/entities/checkout-shipping";
 import { applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";

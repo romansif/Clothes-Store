@@ -1,9 +1,7 @@
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
-
-import type { AddForm } from "@/entities/product-info";
-import type { Product } from "@/shared/model";
 import { SIZES } from "@/shared/model";
+import type { Product } from "@/shared/model";
 
 export const itemPreview = ref<string[]>([]);
 export const activeProductImg = ref<string>("");
@@ -149,7 +147,13 @@ export const productHelper = () => {
     return SIZES.value.filter((size) => product.sizes.includes(size.name));
   };
 
-  const variantsInfo = (form: AddForm, product: Product) => {
+  const variantsInfo = (form: {
+    colors: {
+        hex: string;
+        colorName: string;
+    },
+    sizes: string }, product: Product
+  ) => {
     const variantsList = product?.variants || [];
 
     const totalCount = variantsList.find((v) => v.hex === form.colors.hex && v.size === form.sizes);

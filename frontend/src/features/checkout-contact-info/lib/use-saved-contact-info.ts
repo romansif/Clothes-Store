@@ -1,5 +1,5 @@
 import { isChosenAddress, isChosenContactInfo } from "@/entities/checkout-info-item";
-import { checkoutSession } from "@/entities/checkout-session";
+import { checkoutSession } from "@/shared/model";
 import type { UserContactInfo } from "@/shared/model";
 
 export const useSavedContactInfo = (info: UserContactInfo) => {

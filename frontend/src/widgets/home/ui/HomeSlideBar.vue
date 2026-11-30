@@ -39,11 +39,10 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { computed, onMounted, onUnmounted } from "vue";
-import { filterProduct } from "@/widgets/filter-products";
 import { HOME_SLIDES } from "@/widgets/home";
+import { activeSlide } from "@/shared/model";
 
 const { t } = useI18n();
-const { activeSlide } = filterProduct();
 
 const current = computed(() => HOME_SLIDES[activeSlide.value]);
 

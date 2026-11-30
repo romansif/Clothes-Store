@@ -165,17 +165,13 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { MODES, useProductForm } from "@/features/product-form";
+import { useProductForm, productFormHelper,
+  createProductForm, moreCreateItemForm,
+  createProductFormErrorMessages, moreCreateItemFormErrorMessages, MODES
+} from "@/features/product-form";
 import { SIZES } from "@/shared/model";
-import { productFormHelper } from "@/features/product-form";
 import { reactiveClearErrorsOnChange } from "@/shared/lib";
 import { UiInput } from "@/shared/ui/input";
-import {
-  createProductForm,
-  moreCreateItemForm,
-  createProductFormErrorMessages,
-  moreCreateItemFormErrorMessages,
-} from "@/features/product-form";
 
 const { t } = useI18n();
 const { toggleAllVariants, toggleQuantity, toggleSize, toggleColor, countMode } = productFormHelper();

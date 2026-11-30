@@ -42,16 +42,13 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useUserData } from "@/shared/lib";
-import { addRating } from "@/features/add-review";
+import { useUserData, refClearErrorsOnChange, fileInput, productHelper} from "@/shared/lib";
+import {
+  addRating, useCreateReview, closeReviewModal,
+  reviewForm, reviewFormMessages, AddRating, AddReview, AddPhotos
+} from "@/features/add-review";
 import { reviewsStore } from "@/shared/model";
-import { useCreateReview } from "@/features/add-review/api/add-review";
-import { refClearErrorsOnChange } from "@/shared/lib";
-import { closeReviewModal } from "@/features/add-review";
-import { fileInput, productHelper } from "@/shared/lib";
-import { reviewForm, reviewFormMessages } from "@/features/add-review";
 import { UiButton } from "@/shared/ui/button";
-import { AddRating, AddReview, AddPhotos } from "@/features/add-review";
 import { Loading } from "@/shared/ui/state";
 
 const { t } = useI18n();

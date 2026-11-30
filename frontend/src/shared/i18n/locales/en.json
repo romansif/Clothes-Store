@@ -61,7 +61,8 @@
     "optional": "(optional)",
     "reload": "reloading",
     "loading": "Loading, please wait…",
-    "pageNotFound": "Page not found"
+    "pageNotFound": "PAGE NOT FOUND",
+    "pageNotFoundHint": "The link may be outdated, or the address may have been entered incorrectly. Go back to the home page or browse the catalog."
   },
   "brand": {
     "name": "THE NOIR"

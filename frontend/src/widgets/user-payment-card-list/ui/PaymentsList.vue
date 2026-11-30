@@ -13,7 +13,7 @@
 <script setup lang="ts">
 import { baseDeleteModal } from "@/features/general-delete";
 import { openEditCard } from "@/features/edit-saved-card";
-import { useSavedPaymentsData } from "@/widgets/user-payment-card-list";
+import { useSavedPaymentsData } from "@/shared/lib";
 import { PaymentItem } from "@/entities/user-payment";
 
 const { userPaymentCards } = useSavedPaymentsData();

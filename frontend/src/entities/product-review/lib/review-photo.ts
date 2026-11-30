@@ -1,7 +1,6 @@
 import { computed } from "vue";
-
-import type { ImageItem } from "@/entities/product-review";
 import { ratingHelper } from "@/entities/product-review";
+import type { ImageItem } from "@/shared/model";
 
 const { reviewAngel } = ratingHelper();
 

@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import type { EditUserPayload } from "@/features/change-user-data-form/model/edit-user.types";
-import { updateUserFormErrorMessages } from "@/features/change-user-data-form/model/user-update-form";
+import type { EditUserPayload } from "@/features/change-user-data-form";
+import { updateUserFormErrorMessages } from "@/features/change-user-data-form";
 import { handler } from "@/shared/api";
 import { applyErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";

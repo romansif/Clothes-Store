@@ -1,7 +1,13 @@
 import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
+import { handler } from "@/shared/api";
+import type { FavoriteItem } from "@/shared/model";
 
-import { getFavoriteProducts } from "@/shared/api";
+const getFavoriteProducts = async (userId: string) => {
+  return await handler<FavoriteItem[]>(`/favorites/${userId}`, {
+    method: "GET",
+  });
+};
 
 export const useFavoriteData = () => {
   const userId = localStorage.getItem("userId");

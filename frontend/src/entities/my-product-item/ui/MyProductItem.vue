@@ -102,9 +102,7 @@ import { stackInfo, toggleStackInfo } from "@/entities/my-product-item";
 import { UiButton } from "@/shared/ui/button";
 import { ProductPreview } from "@/shared/ui/product-card";
 import { StackInfoModal } from "@/entities/my-product-item";
-import type { Product } from "@/shared/model";
-import type { User } from "@/shared/model";
-import type { FavoriteItem } from "@/shared/model";
+import type { FavoriteItem, Product, User } from "@/shared/model";
 
 import pencil from "@/assets/icons/my-products/pencil.svg";
 

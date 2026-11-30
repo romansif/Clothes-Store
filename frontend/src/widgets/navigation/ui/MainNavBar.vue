@@ -67,7 +67,7 @@ import { useUserData } from "@/shared/lib";
 import { useMainNavBar } from "@/widgets/navigation";
 import { cartStore } from "@/shared/model";
 import { routeClass, selectRouteClass } from "@/widgets/navigation";
-import { LanguageSwitcher } from "@/widgets/language-switcher";
+import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 
 import cart from "@/assets/icons/nav/cart.png";
 import liked from "@/assets/icons/nav/favorite.jpeg";

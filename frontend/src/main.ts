@@ -6,7 +6,7 @@ import { VueQueryPlugin } from "@tanstack/vue-query";
 
 import App from "@/app/App.vue";
 import router from "@/app/router";
-import { resetCheckoutSession } from "@/entities/checkout-session";
+import { resetCheckoutSession } from "@/shared/model";
 import { queryClient } from "@/shared/api";
 import { setUnauthorizedHandler } from "@/shared/api/http";
 import { i18n } from "@/shared/i18n";

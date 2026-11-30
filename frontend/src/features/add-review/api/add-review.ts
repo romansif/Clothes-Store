@@ -1,11 +1,10 @@
-import { useMutation } from "@tanstack/vue-query";
-
-import { closeReviewModal, reviewForm, reviewFormMessages, reviewFormSchema } from "@/features/add-review";
 import { handler } from "@/shared/api";
+import { useMutation } from "@tanstack/vue-query";
+import { closeReviewModal, reviewForm, reviewFormMessages, reviewFormSchema } from "@/features/add-review";
 import { applyErrors, applyZodErrors, imageFiles } from "@/shared/lib";
 import { reviewsStore } from "@/shared/model";
-import type { User } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
+import type { User } from "@/shared/model";
 
 const { productId } = reviewsStore();
 const { openNotify } = useBaseModals();

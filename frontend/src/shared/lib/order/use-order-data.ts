@@ -1,9 +1,31 @@
 import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
+import { handler } from "@/shared/api";
+import type { OrderPosition, OrderProps } from "@/shared/model";
 
-import { useGetOrder } from "@/shared/api";
+const getAllOrder = () => {
+  return handler<OrderProps[]>("/orders", {
+    method: "GET",
+  });
+};
 
-const { getAllOrder, getOrders, getActiveOrders, getOrderItems } = useGetOrder();
+const getOrders = async (userId: string) => {
+  return await handler<OrderProps[]>(`/orders/${userId}`, {
+    method: "GET",
+  });
+};
+
+const getActiveOrders = async (userId: string) => {
+  return await handler<OrderProps[]>(`/orders/active/${userId}`, {
+    method: "GET",
+  });
+};
+
+const getOrderItems = async (orderId: string) => {
+  return await handler<OrderPosition[]>(`/orders/${orderId}/items`, {
+    method: "GET",
+  });
+};
 
 export const useAllOrdersData = () => {
   const { data: allOrders } = useQuery({

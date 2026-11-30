@@ -1,0 +1,42 @@
+import { computed } from "vue";
+import { useQuery } from "@tanstack/vue-query";
+import { handler } from "@/shared/api";
+import type {CartItem} from "@/shared/model";
+
+const getCartProducts = async (userId: string | null) => {
+  return await handler<CartItem[]>(`/cart/${userId}`, {
+    method: "GET",
+  });
+};
+
+export const useCartData = () => {
+  const userId = localStorage.getItem("userId");
+
+  const {
+    data: cart,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+  } = useQuery({
+    queryKey: computed(() => ["cart", userId]),
+
+    queryFn: () => {
+      if (!userId) {
+        throw new Error("Пользователь не зарегистрирован");
+      }
+
+      return getCartProducts(userId);
+    },
+
+    enabled: computed(() => Boolean(userId)),
+  });
+
+  return {
+    cart: computed(() => cart.value ?? []),
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+  };
+};
