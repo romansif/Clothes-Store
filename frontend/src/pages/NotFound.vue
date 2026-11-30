@@ -1,18 +1,21 @@
 <template>
-  <router-link :to="{ name: 'home' }">
-    <div class="h-screen bg-[#D9D9D9] font-[Montserrat]">
-      <div class="relative">
-        <h1 class="absolute top-6 left-80 z-50 text-[400px] font-black text-[#3A3535]">404</h1>
-        <h2 class="absolute -top-23.75 left-80 text-[400px] font-black text-[#B5A4A4] opacity-50">404</h2>
-        <h2 class="absolute top-37 left-80 text-[400px] font-black text-[#8F5858] opacity-50">404</h2>
-        <span class="absolute top-170 left-105 text-[80px] font-black text-white">{{ t("common.pageNotFound") }}</span>
-      </div>
+  <div class="h-screen bg-black font-[Montserrat] text-white">
+    <InfoNavBar />
+    <div class="flex justify-center my-25">
+      <router-link :to="{ name: 'home' }">
+        <div class="flex flex-col items-center justify-center gap-10">
+          <div class="text-[300px] font-black leading-[0.9] text-[#1f1f1f]" aria-hidden="true">404</div>
+          <h2 class="text-6xl font-bold">{{ t("common.pageNotFound") }}</h2>
+          <p class="text-2xl font-medium text-[#A3A3A3] w-200 text-center">{{ t("common.pageNotFoundHint") }}</p>
+        </div>
+      </router-link>
     </div>
-  </router-link>
+  </div>
 </template>
 
 <script setup>
 import { useI18n } from "vue-i18n";
+import { InfoNavBar } from "@/widgets/navigation";
 
 const { t } = useI18n();
 </script>
