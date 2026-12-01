@@ -1,4 +1,4 @@
-import { useRoute, useRouter } from "vue-router";
+import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
 
 import { clearLoginForm, clearLoginFormMessages } from "@/features/login-auth";
@@ -10,7 +10,6 @@ import { useBaseModals } from "@/shared/ui/notification";
 const { openNotify } = useBaseModals();
 
 export const signIn = () => {
-  const route = useRoute();
   const router = useRouter();
 
   const {
@@ -45,7 +44,7 @@ export const signIn = () => {
       localStorage.setItem("userId", data.id);
 
       await openNotify({ variant: "login", state: "success" });
-      await router.push(String(route.query.redirect) || "/");
+      await router.push({ name: "profile" });
     },
 
     onError: async (err) => {

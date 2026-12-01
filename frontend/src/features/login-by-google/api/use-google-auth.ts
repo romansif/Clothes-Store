@@ -1,4 +1,4 @@
-import { useRoute, useRouter } from "vue-router";
+import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
 
 import { loginForm } from "@/entities/login-form";
@@ -8,7 +8,6 @@ import { useBaseModals } from "@/shared/ui/notification";
 const { openNotify } = useBaseModals();
 
 export const signGoogleAuth = () => {
-  const route = useRoute();
   const router = useRouter();
 
   const {
@@ -36,7 +35,7 @@ export const signGoogleAuth = () => {
       localStorage.setItem("userId", data.id);
 
       await openNotify({ variant: "OAuth", state: "success" });
-      await router.push(String(route.query.redirect) || "/");
+      await router.push({ name: "profile" });
     },
 
     onError: async () => {
