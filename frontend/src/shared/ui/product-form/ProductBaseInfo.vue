@@ -210,11 +210,11 @@
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { IMaskComponent as IMask } from "vue-imask";
-import { baseSelectClass, productSpecific, isCreate,
+import { baseSelectClass, productSpecific,
   SKU_CLASS, PRODUCT_FORM_ERROR_CLASS,
   createProductForm, createProductFormErrorMessages
-} from "@/features/product-form";
-import { refClearErrorsOnChange } from "@/shared/lib";
+} from "@/shared/model";
+import { refClearErrorsOnChange, isCreate } from "@/shared/lib";
 import { UiInput } from "@/shared/ui/input";
 import { UiProductTextarea } from "@/shared/ui/product-textarea";
 import type { Product } from "@/shared/model";

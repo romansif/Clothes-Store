@@ -1,18 +1,15 @@
 import { useRouter } from "vue-router";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import {
-  clearProductForm,
-  createProductForm,
-  createProductFormErrorMessages,
-  createProductSchema,
-  moreCreateItemForm,
-  moreCreateItemFormErrorMessages,
-  moreCreateItemsSchema,
-} from "@/features/product-form";
+import { clearProductForm } from "@/shared/lib";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors, imageFiles } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
+import {
+  createProductForm, createProductFormErrorMessages,
+  createProductSchema, moreCreateItemForm,
+  moreCreateItemFormErrorMessages, moreCreateItemsSchema
+} from "@/shared/model";
 
 const { openNotify } = useBaseModals();
 

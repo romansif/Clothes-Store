@@ -24,11 +24,11 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useCreateProduct } from "@/features/product-create-form";
+import { useCreateProduct } from "@/features/product-form";
 import { fileInput, productHelper } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
-import { ProductBaseInfo } from "@/features/product-form";
-import { CreateImageUpload, CreateVariants } from "@/features/product-create-form";
+import { ProductBaseInfo } from "@/shared/ui/product-form";
+import { CreateImageUpload, CreateVariants } from "@/features/product-form";
 import { Loading } from "@/shared/ui/state";
 
 const { t } = useI18n();

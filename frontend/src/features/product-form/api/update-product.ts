@@ -6,12 +6,13 @@ import type {
   EditColorsPayload,
   EditImagesPayload,
   EditQuantityPayload,
-} from "@/features/product-edit-form/model/edit-product.types";
-import { createProductForm } from "@/features/product-form";
+} from "@/features/product-form";
+
 import { handler } from "@/shared/api";
 import { currentFile } from "@/shared/lib";
-import type { Product } from "@/shared/model";
+import { createProductForm } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
+import type { Product } from "@/shared/model"
 
 const { openNotify } = useBaseModals();
 

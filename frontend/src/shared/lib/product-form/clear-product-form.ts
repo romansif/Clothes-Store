@@ -1,10 +1,11 @@
+
+import { imageFiles } from "@/shared/lib";
 import {
   createProductForm,
   createProductFormErrorMessages,
   moreCreateItemForm,
-  moreCreateItemFormErrorMessages,
-} from "@/features/product-form";
-import { imageFiles } from "@/shared/lib";
+  moreCreateItemFormErrorMessages
+} from "@/shared/model";
 
 export const clearProductForm = () => {
   createProductForm.value.title = "";

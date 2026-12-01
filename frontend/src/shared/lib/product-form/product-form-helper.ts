@@ -1,7 +1,7 @@
 import { ref } from "vue";
 import namer from "color-namer";
 
-import { createProductForm, moreCreateItemForm } from "@/features/product-form";
+import { createProductForm, moreCreateItemForm } from "@/shared/model";
 
 const countMode = ref<string>("SAME");
 
