@@ -72,12 +72,7 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use(cors({
-    origin: process.env.FRONTEND_URL,
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-}));
+app.use(cors({origin: true, credentials: true}));
 
 console.log('CORS allowed origins:', allowedOrigins);
 
