@@ -52,8 +52,8 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { togglePassword, showPassword } from "@/features/toggle-password";
-import { refClearErrorsOnChange } from "@/shared/lib";
+import { showPassword } from "@/shared/model";
+import { refClearErrorsOnChange, togglePassword } from "@/shared/lib";
 import { loginForm, loginFormErrorMessages } from "@/entities/login-form";
 import { useLoginErrorMessage } from "@/features/login-auth";
 import { UiInput } from "@/shared/ui/input";

@@ -613,7 +613,9 @@
     "deleteProduct": "Are you sure you want to delete this product?",
     "deleteCartItem": "Are you sure you want to delete this cart product?",
     "deleteAddress": "Are you sure you want to delete this saved address?",
-    "deleteCard": "Are you sure you want to delete this saved card?"
+    "deleteCard": "Are you sure you want to delete this saved card?",
+    "deleteFavoriteItem": "Are you sure you want to remove this product from favorites?",
+    "deleteOrder": "Are you sure you want to delete this order?"
   },
   "errors": {
     "selectItemsAndAgree": "You must select the items for your order, agree to the Terms and Conditions",

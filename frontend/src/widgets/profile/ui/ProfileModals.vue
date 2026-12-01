@@ -18,24 +18,22 @@
     <ProfileDataModal v-if="confidentialityData" />
   </Transition>
   <Transition name="modal">
-    <DeleteModal v-if="deleteModal" />
+    <DeleteModal v-if="state.open" />
   </Transition>
 </template>
 
 <script setup lang="ts">
-import { baseDeleteModal } from "@/features/general-delete";
-import { useProfileModals } from "@/shared/lib";
-import { avatarModal } from "@/features/profile-change-avatar";
-import { editAddressModal } from "@/features/edit-saved-address";
-import { editCardModal } from "@/features/edit-saved-card";
+import { useConfirmDelete } from "@/shared/ui/base-delete";
+import { useProfileModals, editAddressModal, editCardModal } from "@/shared/lib";
+import { avatarModal } from "@/shared/model";
 import { SavedPaymentModal } from "@/features/user-saved-payment-cards-modal";
 import { ProfileDataModal } from "@/features/profile-data";
 import { SavedAddressModal } from "@/features/user-saved-addres-modal";
-import { DeleteModal } from "@/features/general-delete";
+import { DeleteModal } from "@/shared/ui/base-delete";
 import { ChangeAvatarModal } from "@/features/profile-change-avatar";
 import { EditAddressModal } from "@/features/edit-saved-address";
 import { EditCardModal } from "@/features/edit-saved-card";
 
-const { deleteModal } = baseDeleteModal();
+const { state } = useConfirmDelete();
 const { savedAddresses, savedPaymentCard, confidentialityData } = useProfileModals();
 </script>

@@ -34,11 +34,11 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useUserData, userAvatar, useProfileModals} from "@/shared/lib";
-import { toggleAvatar } from "@/features/profile-change-avatar";
+import { useUserData, userAvatar, useProfileModals, toggleAvatar } from "@/shared/lib";
+
 import { UiButton } from "@/shared/ui/button";
 import { ConfidentialityData } from "@/entities/profile";
-import { UpdateProfileForm } from "@/features/change-user-data-form";
+import { UpdateProfileForm } from "@/features/profile-data";
 
 import profile from "@/assets/icons/nav/default-avatar.png";
 

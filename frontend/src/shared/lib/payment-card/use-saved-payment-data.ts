@@ -1,8 +1,10 @@
-import { computed, toValue } from "vue";
+import { computed, ref, toValue } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 import { handler } from "@/shared/api";
 import { checkoutSession } from "@/shared/model";
 import type { UserPayment } from "@/shared/model";
+
+export const card_id = ref<string>("");
 
 const getPayments = async (userId: string) => {
   return await handler<UserPayment[]>(`/payment/${userId}`, {
@@ -48,8 +50,8 @@ export const useSavedPaymentsData = () => {
   };
 };
 
-export const useSavedPaymentData = (card_id: string) => {
-  const id = computed(() => toValue(card_id) || checkoutSession.addressId || null);
+export const useSavedPaymentData = () => {
+  const id = computed(() => toValue(card_id.value) || checkoutSession.addressId || null);
 
   const {
     data: userPaymentCard,

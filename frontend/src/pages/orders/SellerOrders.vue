@@ -3,5 +3,5 @@
 </template>
 
 <script setup lang="ts">
-import { SellerOrdersDashboard } from "@/features/order-dashboard";
+import { SellerOrdersDashboard } from "@/features/orders";
 </script>

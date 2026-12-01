@@ -1,6 +1,5 @@
 import { ref } from "vue";
-
-import { clearUsersForms } from "@/features/change-user-data-form";
+import { clearUsersForms } from "@/shared/lib";
 
 const savedAddresses = ref<boolean>(false);
 const savedPaymentCard = ref<boolean>(false);

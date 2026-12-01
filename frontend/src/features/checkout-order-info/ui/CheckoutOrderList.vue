@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import { CheckoutOrderItem } from "@/entities/checkout-order-item";
-import { useCheckoutItems } from "@/features/checkout-order-info";
+import { useCheckoutItems } from "@/shared/lib";
 import type { CartItem } from "@/shared/model";
 
 const props = defineProps<{

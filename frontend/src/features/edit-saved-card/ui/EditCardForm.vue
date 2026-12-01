@@ -42,7 +42,7 @@
 import { useI18n } from "vue-i18n";
 import { IMaskComponent as IMask } from "vue-imask";
 import { useSavedPaymentData } from "@/shared/lib";
-import { card_id, useUpdateCard} from "@/features/edit-saved-card";
+import { useUpdateCard} from "@/features/edit-saved-card";
 import { paymentForm, paymentFormErrorMessage } from "@/entities/checkout-payment-form";
 import { UiButton } from "@/shared/ui/button";
 import { UiInput } from "@/shared/ui/input";
@@ -51,5 +51,5 @@ import { cardNumberMask, expiryDateMask } from "@/entities/checkout-payment-form
 
 const { t } = useI18n();
 const { updateCard } = useUpdateCard();
-const { userPaymentCard } = useSavedPaymentData(card_id.value);
+const { userPaymentCard } = useSavedPaymentData();
 </script>

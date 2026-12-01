@@ -3,16 +3,16 @@
     <MyProductList :user="user" />
   </main>
   <Transition name="modal">
-    <DeleteModal v-if="deleteModal" />
+    <DeleteModal v-if="state.open" />
   </Transition>
 </template>
 
 <script setup lang="ts">
 import { useUserData } from "@/shared/lib";
-import { baseDeleteModal } from "@/features/general-delete";
+import { useConfirmDelete } from "@/shared/ui/base-delete";
 import { MyProductList } from "@/widgets/my-product-list";
-import { DeleteModal } from "@/features/general-delete";
+import { DeleteModal } from "@/shared/ui/base-delete";
 
 const { user } = useUserData();
-const { deleteModal } = baseDeleteModal();
+const { state } = useConfirmDelete();
 </script>

@@ -40,9 +40,9 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useCheckoutItems, orderPriceInfo } from "@/features/checkout-order-info";
+import { useCheckoutItems, orderPriceInfo } from "@/shared/lib";
 import { checkoutSession } from "@/shared/model";
-import { CheckoutOrderList } from "@/widgets/checkout-order-list";
+import { CheckoutOrderList } from "@/features/checkout-order-info"
 
 const { t } = useI18n();
 const { checkoutItems } = useCheckoutItems();

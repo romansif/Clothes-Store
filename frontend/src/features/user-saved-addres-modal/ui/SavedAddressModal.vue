@@ -27,23 +27,22 @@
       </div>
     </div>
     <Transition name="modal">
-      <DeleteModal v-if="deleteModal" />
+      <DeleteModal v-if="state.open" />
     </Transition>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { baseDeleteModal } from "@/features/general-delete";
 import { useProfileModals } from "@/shared/lib";
 import { useSavedAddressesData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
-import { DeleteModal } from "@/features/general-delete";
-import { AddressesList } from "@/widgets/user-address-list";
+import { DeleteModal, useConfirmDelete } from "@/shared/ui/base-delete";
+import { AddressesList } from "@/features/user-saved-addres-modal";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
 
 const { t } = useI18n();
-const { deleteModal } = baseDeleteModal();
+const { state } = useConfirmDelete();
 const { toggleSavedAddresses } = useProfileModals();
 const { userAddresses, isLoading, isFetching, isError, refetch } = useSavedAddressesData();
 </script>

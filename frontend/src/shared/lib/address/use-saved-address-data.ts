@@ -1,8 +1,10 @@
-import { computed, toValue } from "vue";
+import { computed, ref, toValue } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 import { handler } from "@/shared/api";
 import { checkoutSession } from "@/shared/model";
 import type { UserContactInfo } from "@/shared/model";
+
+export const address_id = ref<string>("");
 
 const getAddresses = async (userId: string) => {
   return await handler<UserContactInfo[]>(`/address/${userId}`, {
@@ -48,8 +50,8 @@ export const useSavedAddressesData = () => {
   };
 };
 
-export const useSavedAddressData = (address_id: string) => {
-  const id = computed(() => toValue(address_id) || checkoutSession.addressId || null);
+export const useSavedAddressData = () => {
+  const id = computed(() => toValue(address_id.value) || checkoutSession.addressId || null);
 
   const {
     data: userAddress,

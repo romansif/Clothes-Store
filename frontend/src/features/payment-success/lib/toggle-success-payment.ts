@@ -1,4 +1,4 @@
-import { useResetCartSelection } from "@/features/cart-item-action";
+import { useResetCartSelection } from "@/shared/api";
 import { resetCheckoutSession } from "@/shared/model";
 import { queryClient } from "@/shared/api";
 

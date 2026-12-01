@@ -21,7 +21,7 @@
             <UiButton
               variant="profileMenu"
               :name="t('profile.exitAccount')"
-              @click="toggleDeleteChoice(t('confirm.logout'), 'EXIT', '')"
+              @click="askDelete('EXIT', () => logout)"
             />
           </MenuItem>
         </div>
@@ -30,7 +30,7 @@
             <UiButton
               variant="profileMenu"
               :name="t('profile.deleteAccount')"
-              @click="toggleDeleteChoice(t('confirm.deleteAccount'), 'DELETE_ACCOUNT', '')"
+              @click="askDelete('DELETE_ACCOUNT', () => deleteAccount)"
             />
           </MenuItem>
         </div>
@@ -53,15 +53,18 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { baseDeleteModal } from "@/features/general-delete";
+import { useConfirmDelete } from "@/shared/ui/base-delete";
 import { UiButton } from "@/shared/ui/button";
 import { Menu, MenuItems, MenuItem, MenuButton } from "@headlessui/vue";
 import type { User } from "@/shared/model";
+import {useDeleteAccount, useLogout} from "@/features/profile-menu";
 
 const props = defineProps<{
   user: User;
 }>();
 
 const { t } = useI18n();
-const { toggleDeleteChoice } = baseDeleteModal();
+const { logout } = useLogout()
+const { deleteAccount } = useDeleteAccount()
+const { askDelete } = useConfirmDelete();
 </script>

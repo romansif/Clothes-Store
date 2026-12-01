@@ -10,7 +10,7 @@
 
 <script setup lang="ts">
 import { useActiveOrderData } from "@/shared/lib";
-import { OrdersDashboard } from "@/features/order-dashboard";
+import { OrdersDashboard } from "@/features/orders";
 
 const { activeOrders, isLoading, isFetching, isError, refetch } = useActiveOrderData();
 </script>

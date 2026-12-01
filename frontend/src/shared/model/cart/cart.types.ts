@@ -1,5 +1,10 @@
 import type { ColorItem, Product } from "@/shared/model";
 
+export type UpdateCartItemPayload = {
+  type: "add" | "remove";
+  cartItem: CartItem;
+};
+
 interface CartRow {
   id: string;
   userId: string;

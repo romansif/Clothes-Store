@@ -13,7 +13,7 @@
             class="w-5 cursor-pointer transition duration-400 hover:scale-110"
           />
           <img
-            @click="emit('deleteAddress', t('confirm.deleteAddress'), 'DELETE_SAVED_ADDRESS', props.address.id)"
+            @click="emit('deleteAddress', props.address.id)"
             :src="del"
             alt=""
             class="w-6 cursor-pointer transition duration-400 hover:scale-110"
@@ -47,7 +47,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  deleteAddress: [title: string, type: string, id: string];
+  deleteAddress: [id: string];
   updateAddress: [id: string];
 }>();
 

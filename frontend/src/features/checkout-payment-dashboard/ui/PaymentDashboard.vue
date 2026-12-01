@@ -64,13 +64,12 @@ import { UiButton } from "@/shared/ui/button";
 import { PaymentMethodsForm } from "@/entities/checkout-payment-form";
 import { SavedCheckoutPayment } from "@/features/checkout-payment-dashboard";
 import { Loading } from "@/shared/ui/state";
-import { card_id } from "@/features/edit-saved-card";
 
 import arrow from "@/assets/icons/arrows/right-shop.svg";
 
 const { t } = useI18n();
 const { placeOrder, isPending } = usePlaceOrder();
-const { userPaymentCard } = useSavedPaymentData(card_id.value);
+const { userPaymentCard } = useSavedPaymentData();
 const { userPaymentCards } = useSavedPaymentsData();
 const { openCardForm, closeCardForm, toggleShowPayment, isDebitCard } = togglePaymentForm();
 

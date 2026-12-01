@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { closeEditAddress } from "@/features/edit-saved-address";
+import { closeEditAddress } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 import { EditAddressForm } from "@/features/edit-saved-address";
 

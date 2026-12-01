@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 
-import { getCheckoutItems } from "@/features/checkout-order-info";
+import { getCheckoutItems } from "@/shared/lib";
 import { checkoutSession } from "@/shared/model";
 import { routes } from "@/shared/routes";
 

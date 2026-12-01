@@ -35,8 +35,8 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { userAvatar, fileInput } from "@/shared/lib";
-import { openSelectAvatar, toggleAvatar, useChangeAvatar } from "@/features/profile-change-avatar";
+import { userAvatar, openSelectAvatar, toggleAvatar, fileInput } from "@/shared/lib";
+import { useChangeAvatar } from "@/features/profile-change-avatar";
 import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();

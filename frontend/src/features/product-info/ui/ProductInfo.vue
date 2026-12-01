@@ -44,7 +44,7 @@ import { previewHelper } from "@/shared/ui/product-card";
 import { useToggleFavorite } from "@/shared/api";
 import { refClearErrorsOnChange, productHelper } from "@/shared/lib";
 import { ProductPhotos, ProductSpecific, addToCartForm, addToCartFormErrorMessages } from "@/entities/product-info";
-import { ProductToCart } from "@/features/add-to-cart";
+import { ProductToCart } from "@/features/product-info";
 import type { CartItem, FavoriteItem, Product, User } from "@/shared/model";
 
 

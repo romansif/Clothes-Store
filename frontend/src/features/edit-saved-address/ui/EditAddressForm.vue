@@ -86,7 +86,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { address_id, useUpdateAddress } from "@/features/edit-saved-address";
+import { useUpdateAddress } from "@/features/edit-saved-address";
 import { useSavedAddressData } from "@/shared/lib";
 import { informationForm, informationFormErrorMessages } from "@/entities/checkout-info-form";
 import { UiButton } from "@/shared/ui/button";
@@ -94,5 +94,5 @@ import { UiInput } from "@/shared/ui/input";
 
 const { t } = useI18n();
 const { updateAddress } = useUpdateAddress();
-const { userAddress } = useSavedAddressData(address_id.value);
+const { userAddress } = useSavedAddressData();
 </script>

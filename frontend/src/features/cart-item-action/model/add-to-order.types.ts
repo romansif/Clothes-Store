@@ -6,7 +6,3 @@ export type AddToOrderPayload = {
   orderItems: OrderProps[];
 };
 
-export type UpdateCartItemPayload = {
-  type: "add" | "remove";
-  cartItem: CartItem;
-};

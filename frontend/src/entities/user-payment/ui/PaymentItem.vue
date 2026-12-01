@@ -16,7 +16,7 @@
             class="w-5 cursor-pointer transition duration-400 hover:scale-110"
           />
           <img
-            @click="emit('deletePayment', t('confirm.deleteCard'), 'DELETE_SAVED_CARD', props.payment.id)"
+            @click="emit('deletePayment', props.payment.id)"
             :src="del"
             alt=""
             class="w-6 cursor-pointer transition duration-400 hover:scale-110"
@@ -47,7 +47,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  deletePayment: [title: string, type: string, id: string];
+  deletePayment: [id: string];
   updateCard: [id: string];
 }>();
 

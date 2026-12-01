@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { closeEditCard } from "@/features/edit-saved-card";
+import { closeEditCard } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 import { EditCardForm } from "@/features/edit-saved-card";
 

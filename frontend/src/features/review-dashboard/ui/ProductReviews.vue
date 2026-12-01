@@ -37,14 +37,13 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
-import { useFilteredReviewsData } from "@/widgets/review-list";
+import { useFilteredReviewsData } from "@/features/review-dashboard";
 import {
   changeReviewPhoto, toggleReviewPhotos,
   reviewModal, currentIndex, reviewImages
 } from "@/features/review-dashboard";
 import { ProductRating, ReviewPhotos } from "@/entities/product-review";
-import { ReviewList } from "@/widgets/review-list";
-import { ReviewsFilter } from "@/features/product-review-filter";
+import { ReviewList, ReviewsFilter } from "@/features/review-dashboard";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
 
 const route = useRoute();

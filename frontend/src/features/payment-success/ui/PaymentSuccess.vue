@@ -57,10 +57,8 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useUserData } from "@/shared/lib";
-import { orderPriceInfo } from "@/features/checkout-order-info";
-import { useSavedAddressData } from "@/shared/lib";
-import { useSavedPaymentData } from "@/shared/lib";
+import { useUserData, useSavedAddressData, useSavedPaymentData } from "@/shared/lib";
+import { orderPriceInfo } from "@/shared/lib";
 import { closeSuccessFull } from "@/features/payment-success";
 import { UiButton } from "@/shared/ui/button";
 
