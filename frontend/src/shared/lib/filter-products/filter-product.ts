@@ -2,7 +2,7 @@ import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { activeFilter, yearFilter, SIZES } from "@/shared/model";
-import { clearSearchProductForm } from "@/shared/lib";
+import { clearSearchProductForm } from "../product/clear-search";
 import type { Product } from "@/shared/model";
 
 const FILTER_LABEL_KEYS: Record<string, string> = {

@@ -1,5 +1,5 @@
 
-import { imageFiles } from "@/shared/lib";
+import { imageFiles } from "../product/product-helper";
 import {
   createProductForm,
   createProductFormErrorMessages,

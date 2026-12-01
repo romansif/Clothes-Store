@@ -1,5 +1,5 @@
 import { ref } from "vue";
-import { clearUsersForms } from "@/shared/lib";
+import { clearUsersForms } from "./clear-user-update";
 
 const savedAddresses = ref<boolean>(false);
 const savedPaymentCard = ref<boolean>(false);

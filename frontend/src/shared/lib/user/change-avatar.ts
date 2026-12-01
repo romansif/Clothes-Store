@@ -1,5 +1,5 @@
 import { avatarModal } from "@/shared/model";
-import { fileInput } from "@/shared/lib";
+import { fileInput } from "../product/product-helper";
 
 export const toggleAvatar = () => {
   avatarModal.value = !avatarModal.value;

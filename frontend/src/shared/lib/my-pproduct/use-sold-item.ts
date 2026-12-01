@@ -1,6 +1,6 @@
 import { computed, toValue } from "vue";
 
-import { useSoldStatsData } from "@/shared/lib";
+import { useSoldStatsData } from "./use-sold-stats-data";
 
 export const useSoldItem = (product_id: string) => {
   const { productSold } = useSoldStatsData();
