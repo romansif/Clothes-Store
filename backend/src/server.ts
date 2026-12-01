@@ -23,8 +23,8 @@ app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 
 const allowedOrigins = new Set([
-    process.env.FRONTEND_URL,
     process.env.BACKEND_URL,
+    process.env.FRONTEND_URL
 ])
 const corsOptions: cors.CorsOptions = {
     origin: (origin, callback) => {
