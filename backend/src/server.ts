@@ -50,6 +50,8 @@ app.use(cors({
     credentials: true,
 }));
 
+console.log('CORS allowed origins:', allowedOrigins);
+
 app.use(express.json({ limit: '50mb' }));
 app.use(cookieParser());
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
