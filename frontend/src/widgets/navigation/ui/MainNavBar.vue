@@ -54,11 +54,11 @@
         </router-link>
         <router-link
             v-else
-            :to="{ path: `signUp` }"
+            :to="{ name: `signUp` }"
             class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
         >
           <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
-          <span v-if="user" class="font-medium text-[#722f37]">{{ t('nav.login')}}</span>
+          <span class="font-medium text-[#722f37]">{{ t('nav.login') }}</span>
         </router-link>
         <LanguageSwitcher class="w-40" />
       </div>
