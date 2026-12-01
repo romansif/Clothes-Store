@@ -2,7 +2,7 @@ import type { PostgrestError } from '@supabase/supabase-js';
 import { type Row, HttpError, sameId } from './security';
 import { supabase } from './supabase.ts';
 
-type DbResult<T> = { data: T | null; error: PostgrestError | null };
+type DbResult = { data: unknown; error: PostgrestError | null };
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -11,7 +11,9 @@ export const isUuid = (value: unknown): value is string =>
 
 export const isUniqueViolation = (error: PostgrestError | null): boolean => error?.code === '23505';
 
-export const unwrap = <T>({ data, error }: DbResult<T>): T => {
+// Тип результата не выводится из запроса Supabase: без сгенерированных типов базы
+// он получается `never`/`null`. T задаётся явно (unwrap<Row[]>(...)), по умолчанию any.
+export const unwrap = <T = any>({ data, error }: DbResult): T => {
     if (error) {
         console.error('[db]', error.code, error.message);
         throw new HttpError(500, 'Internal server error');
@@ -19,9 +21,9 @@ export const unwrap = <T>({ data, error }: DbResult<T>): T => {
     return data as T;
 };
 
-export const unwrapOrConflict = <T>(result: DbResult<T>, conflict: HttpError): T => {
+export const unwrapOrConflict = <T = any>(result: DbResult, conflict: HttpError): T => {
     if (isUniqueViolation(result.error)) throw conflict;
-    return unwrap(result);
+    return unwrap<T>(result);
 };
 
 export const findOwnedItem = async (
