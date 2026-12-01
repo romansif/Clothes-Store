@@ -16,6 +16,9 @@ import ordersRoutes from "#routes/orders.routes.ts";
 import reviewsRoutes from "#routes/reviews.routes.ts";
 
 const app = express();
+
+app.set('trust proxy', 1);
+
 const PORT = process.env.PORT || 3000;
 
 const allowedOrigins = (process.env.FRONTEND_URL ?? 'http://localhost:5173,http://127.0.0.1:5173')
@@ -26,7 +29,6 @@ const allowedOrigins = (process.env.FRONTEND_URL ?? 'http://localhost:5173,http:
 process.on('uncaughtException', (err) => console.error('UNCAUGHT EXCEPTION:', err));
 process.on('unhandledRejection', (err) => console.error('UNHANDLED REJECTION:', err));
 
-app.set('trust proxy', 1);
 
 app.use((req, res, next) => {
     if (req.method === 'POST') {
@@ -42,7 +44,7 @@ app.use((req, res, next) => {
 app.use(cors({
     origin: (origin, cb) => {
         if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
-        cb(new Error(`CORS: origin ${origin} not allowed`));
+        cb(null, false);
     },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     credentials: true,
