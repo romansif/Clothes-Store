@@ -53,7 +53,7 @@
           <span v-if="user" class="font-medium text-[#722f37]">{{ user.name }}</span>
         </router-link>
         <router-link
-            v-else
+            v-else-if="isProfile"
             :to="{ name: `signUp` }"
             class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
         >
