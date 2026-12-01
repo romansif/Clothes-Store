@@ -21,7 +21,7 @@
             <UiButton
               variant="profileMenu"
               :name="t('profile.exitAccount')"
-              @click="askDelete('EXIT', () => logout)"
+              @click="askDelete('EXIT', () => logout())"
             />
           </MenuItem>
         </div>
@@ -30,7 +30,7 @@
             <UiButton
               variant="profileMenu"
               :name="t('profile.deleteAccount')"
-              @click="askDelete('DELETE_ACCOUNT', () => deleteAccount)"
+              @click="askDelete('DELETE_ACCOUNT', () => deleteAccount())"
             />
           </MenuItem>
         </div>
