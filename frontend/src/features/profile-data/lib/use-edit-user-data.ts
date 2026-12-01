@@ -2,8 +2,6 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import {
   updateUserEmailSchema,
-  updateUserForm,
-  updateUserFormErrorMessages,
   updateUserNameSchema,
   updateUserPasswordSchema,
   updateUserPhoneSchema,
@@ -13,6 +11,7 @@ import {
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors, clearUsersForms } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
+import { updateUserForm, updateUserFormErrorMessages } from "@/shared/model";
 
 const {
   clearUpdateUserFormPhone,

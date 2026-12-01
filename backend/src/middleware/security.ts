@@ -1,10 +1,9 @@
 import fs from 'node:fs';
-import path from 'node:path';
 import crypto from 'node:crypto';
 import jwt from 'jsonwebtoken';
+import { supabase } from '#db/supabase';
 import { type NextFunction, type Request, type Response } from 'express';
 import { ACCESS_SECRET, CARD_FINGERPRINT_KEY } from '#config/auth.config';
-import { UPLOADS_ROOT, UPLOADS_BASE } from '#middleware/upload.config';
 
 export type Row = Record<string, any>;
 
@@ -324,14 +323,8 @@ export const assertImages = (files: UploadedFile[]): void => {
 
 
 export const deleteUploadedFile = (relativePath: unknown): void => {
-    if (typeof relativePath !== 'string' || !relativePath) return;
+    if (typeof relativePath !== 'string' || !relativePath.startsWith('uploads/')) return;
 
-    const absolute = path.resolve(UPLOADS_BASE, relativePath);
-    if (!absolute.startsWith(UPLOADS_ROOT + path.sep)) return;
-
-    try {
-        fs.unlinkSync(absolute);
-    } catch {
-
-    }
+    const key = relativePath.slice('uploads/'.length); // 'products/xxx.png'
+    void supabase.storage.from('uploads').remove([key]).catch(() => {});
 };

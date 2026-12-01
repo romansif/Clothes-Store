@@ -21,8 +21,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useUserData } from "@/shared/lib";
-import { clearProductForm } from "@/features/product-form";
+import { useUserData, clearProductForm } from "@/shared/lib";
 
 const { t } = useI18n();
 const { user } = useUserData();

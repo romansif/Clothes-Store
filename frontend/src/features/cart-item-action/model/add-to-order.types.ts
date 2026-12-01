@@ -1,8 +1,8 @@
 
-import type { CartItem, OrderProps } from "@/shared/model";
+import type {CartItem, NewOrderPosition} from "@/shared/model";
 
 export type AddToOrderPayload = {
   product: CartItem;
-  orderItems: OrderProps[];
+  orderItems: NewOrderPosition[];
 };
 

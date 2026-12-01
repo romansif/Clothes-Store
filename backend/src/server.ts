@@ -1,7 +1,5 @@
 import 'dotenv/config';
-import path from 'path';
 import cors from 'cors';
-import { fileURLToPath } from 'url';
 import cookieParser from 'cookie-parser';
 import express, { type NextFunction, type Request, type Response } from 'express';
 
@@ -17,14 +15,18 @@ import favoritesRoutes from "#routes/favorite.routes.ts";
 import ordersRoutes from "#routes/orders.routes.ts";
 import reviewsRoutes from "#routes/reviews.routes.ts";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+const allowedOrigins = (process.env.FRONTEND_URL ?? 'http://localhost:5173,http://127.0.0.1:5173')
+    .split(',')
+    .map((s) => s.trim().replace(/\/$/, ''))
+    .filter(Boolean);
+
 process.on('uncaughtException', (err) => console.error('UNCAUGHT EXCEPTION:', err));
 process.on('unhandledRejection', (err) => console.error('UNHANDLED REJECTION:', err));
+
+app.set('trust proxy', 1);
 
 app.use((req, res, next) => {
     if (req.method === 'POST') {
@@ -38,7 +40,10 @@ app.use((req, res, next) => {
 });
 
 app.use(cors({
-    origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: (origin, cb) => {
+        if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+        cb(new Error(`CORS: origin ${origin} not allowed`));
+    },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     credentials: true,
 }));
@@ -47,7 +52,12 @@ app.use(express.json({ limit: '50mb' }));
 app.use(cookieParser());
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.get('/uploads/*path', (req, res) => {
+    const key = [req.params.path].flat().join('/');
+    const base = process.env.SUPABASE_URL!.replace(/\/$/, '');
+    res.set('Cache-Control', 'public, max-age=86400');
+    res.redirect(302, `${base}/storage/v1/object/public/uploads/${encodeURI(key)}`);
+});
 
 const apiRoutes = [
     authRoutes,

@@ -1,8 +1,8 @@
 import { ref } from "vue";
 
-import type { OrderPosition } from "@/shared/model";
+import type { NewOrderPosition } from "@/shared/model";
 
-const orderItems = ref<OrderPosition[]>([]);
+const orderItems = ref<NewOrderPosition[]>([]);
 
 const orderId = ref<string>("");
 const itemId = ref<string>("");

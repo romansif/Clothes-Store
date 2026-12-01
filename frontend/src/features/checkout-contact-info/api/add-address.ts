@@ -1,6 +1,5 @@
 import { useRouter } from "vue-router";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
-
 import { clearInformationForm } from "@/features/checkout-contact-info";
 import { addContactInfoSchema, informationForm, informationFormErrorMessages } from "@/entities/checkout-info-form";
 import { checkoutSession } from "@/shared/model";
