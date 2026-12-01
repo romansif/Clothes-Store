@@ -28,23 +28,23 @@ const allowedOrigins = [
 ].filter((origin): origin is string => Boolean(origin))
     .map(origin => origin.trim().replace(/\/$/, ''));
 
-// const corsOptions: cors.CorsOptions = {
-//     origin: (origin, callback) => {
-//         if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ''))) {
-//             return callback(null, true);
-//         }
-//
-//         console.warn('Blocked CORS origin:', origin);
-//         return callback(new Error('Not allowed by CORS'));
-//     },
-//
-//     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-//
-//     allowedHeaders: ['Content-Type', 'Authorization'],
-//
-//     credentials: true,
-//     optionsSuccessStatus: 204,
-// };
+const corsOptions: cors.CorsOptions = {
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ''))) {
+            return callback(null, true);
+        }
+
+        console.warn('Blocked CORS origin:', origin);
+        return callback(new Error('Not allowed by CORS'));
+    },
+
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+
+    allowedHeaders: ['Content-Type', 'Authorization'],
+
+    credentials: true,
+    optionsSuccessStatus: 204,
+};
 
 process.on('uncaughtException', (err) =>
     console.error('UNCAUGHT EXCEPTION:', err)
@@ -72,7 +72,7 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use(cors({origin: true, credentials: true}));
+app.use(cors(corsOptions));
 
 console.log('CORS allowed origins:', allowedOrigins);
 
