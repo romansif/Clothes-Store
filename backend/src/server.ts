@@ -23,30 +23,29 @@ app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 
 const allowedOrigins = new Set([
-    'https://the-noir.onrender.com',
+    process.env.FRONTEND_URL,
     'http://localhost:5173',
-]);
-
-console.log('FRONTEND_URL:', JSON.stringify(process.env.FRONTEND_URL));
-console.log('ALLOWED ORIGINS:', [...allowedOrigins]);
-
+])
 const corsOptions: cors.CorsOptions = {
     origin: (origin, callback) => {
         const normalizedOrigin = origin?.trim().replace(/\/+$/, '');
-
-        console.log('========== CORS DEBUG ==========');
-        console.log('Received origin:', JSON.stringify(origin));
-        console.log('Normalized origin:', JSON.stringify(normalizedOrigin));
-        console.log('Allowed origins:', [...allowedOrigins]);
-        console.log('Is allowed:', !origin || allowedOrigins.has(normalizedOrigin!));
-        console.log('================================');
 
         if (!origin || allowedOrigins.has(normalizedOrigin!)) {
             return callback(null, true);
         }
 
+        console.warn('Blocked CORS origin:', {
+            received: origin,
+            allowed: [...allowedOrigins],
+        });
+
         return callback(new Error('Not allowed by CORS'));
     },
+
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: true,
+    optionsSuccessStatus: 204,
 };
 
 process.on('uncaughtException', (err) =>
