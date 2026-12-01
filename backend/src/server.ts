@@ -22,26 +22,27 @@ app.set('trust proxy', 1);
 
 const PORT = process.env.PORT || 3000;
 
-const allowedOrigins = new Set([
-    process.env.BACKEND_URL,
-    process.env.FRONTEND_URL
-])
+const allowedOrigins = new Set(
+    [
+        'http://localhost:5173',
+        'http://127.0.0.1:5173',
+        ...(process.env.FRONTEND_URL ?? '').split(','),
+    ]
+        .map((origin) => origin.trim().replace(/\/+$/, ''))
+        .filter(Boolean),
+);
+
 const corsOptions: cors.CorsOptions = {
     origin: (origin, callback) => {
-        const normalizedOrigin = origin?.trim().replace(/\/+$/, '');
+        // запросы без Origin (curl, health-check) пропускаем
+        if (!origin) return callback(null, true);
 
-        if (!origin || allowedOrigins.has(normalizedOrigin!)) {
-            return callback(null, true);
-        }
+        const normalized = origin.trim().replace(/\/+$/, '');
+        if (allowedOrigins.has(normalized)) return callback(null, true);
 
-        console.warn('Blocked CORS origin:', {
-            received: origin,
-            allowed: [...allowedOrigins],
-        });
-
-        return callback(new Error('Not allowed by CORS'));
+        console.warn('Blocked CORS origin:', { received: origin, allowed: [...allowedOrigins] });
+        return callback(null, false);
     },
-
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true,
