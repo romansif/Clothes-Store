@@ -21,7 +21,7 @@
             <UiButton
               variant="profileMenu"
               :name="t('profile.exitAccount')"
-              @click="askDelete('EXIT', () => logout())"
+              @click="askDelete('EXIT', logout)"
             />
           </MenuItem>
         </div>
@@ -30,7 +30,7 @@
             <UiButton
               variant="profileMenu"
               :name="t('profile.deleteAccount')"
-              @click="askDelete('DELETE_ACCOUNT', () => deleteAccount())"
+              @click="askDelete('DELETE_ACCOUNT', deleteAccount)"
             />
           </MenuItem>
         </div>
@@ -56,8 +56,8 @@ import { useI18n } from "vue-i18n";
 import { useConfirmDelete } from "@/shared/ui/base-delete";
 import { UiButton } from "@/shared/ui/button";
 import { Menu, MenuItems, MenuItem, MenuButton } from "@headlessui/vue";
+import { useDeleteAccount, useLogout } from "@/features/profile-menu";
 import type { User } from "@/shared/model";
-import {useDeleteAccount, useLogout} from "@/features/profile-menu";
 
 const props = defineProps<{
   user: User;
