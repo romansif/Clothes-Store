@@ -47,7 +47,7 @@ import { ProfileModals } from "@/widgets/profile";
 import { ProfileMenu } from "@/features/profile-menu";
 import type { User } from "@/shared/model";
 
-import profile from "../../../../../backend/src/uploads/avatars/default-avatar.webp";
+import profile from "@/assets/icons/nav/default-avatar.webp";
 
 const props = defineProps<{
   user: User;

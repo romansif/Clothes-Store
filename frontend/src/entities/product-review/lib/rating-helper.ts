@@ -1,4 +1,4 @@
-import star from "@/assets/icons/review/full-star.png";
+import star from "@/assets/icons/review/full-star.webp";
 import half_star from "@/assets/icons/review/half-star.png";
 
 import type { ImageItem, Review } from "@/shared/model";

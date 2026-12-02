@@ -37,7 +37,7 @@ import { useI18n } from "vue-i18n";
 import { ratingHelper, REVERSE_RATINGS } from "@/entities/product-review";
 import type { Review } from "@/shared/model";
 
-import star from "@/assets/icons/review/full-star.png";
+import star from "@/assets/icons/review/full-star.webp";
 
 const props = defineProps<{
   reviews: Review[];
