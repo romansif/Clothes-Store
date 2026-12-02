@@ -1,7 +1,7 @@
-import autumn_catalog from "@/assets/photos/season-catalogs/autumn_catalog.png";
-import spring_catalog from "@/assets/photos/season-catalogs/spring_catalog.png";
-import summer_catalog from "@/assets/photos/season-catalogs/summer_catalog.png";
-import winter_catalog from "@/assets/photos/season-catalogs/winter_catalog.png";
+import autumn_catalog from "@/assets/photos/season-catalogs/autumn_catalog.webp";
+import spring_catalog from "@/assets/photos/season-catalogs/spring_catalog.webp";
+import summer_catalog from "@/assets/photos/season-catalogs/summer_catalog.webp";
+import winter_catalog from "@/assets/photos/season-catalogs/winter_catalog.webp";
 
 import type { Catalog } from "@/shared/model";
 

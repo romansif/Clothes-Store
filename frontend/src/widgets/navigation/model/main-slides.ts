@@ -1,8 +1,8 @@
 import type { Slide } from "@/shared/model";
 
-import month_slide from "@/assets/photos/main-slides/month-slide.png";
-import winter_slide from "@/assets/photos/main-slides/winter_slide.png";
-import archive_slide from "@/assets/photos/home-slides/archive_slide.png";
+import month_slide from "@/assets/photos/main-slides/month-slide.webp";
+import winter_slide from "@/assets/photos/main-slides/winter_slide.webp";
+import archive_slide from "@/assets/photos/home-slides/archive_slide.webp";
 
 export const MAIN_SLIDES: Slide[] = [
     {

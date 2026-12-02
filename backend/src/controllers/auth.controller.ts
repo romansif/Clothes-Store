@@ -148,7 +148,7 @@ const authController = {
             phone,
             email,
             password: await bcrypt.hash(password, 10),
-            avatarUrl: 'uploads/avatars/default-avatar.png',
+            avatarUrl: 'uploads/avatars/default-avatar.webp',
             created_at: new Date().toISOString(),
             refreshTokens: [],
         };

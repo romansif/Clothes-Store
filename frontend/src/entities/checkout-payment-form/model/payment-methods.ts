@@ -1,7 +1,7 @@
-import apple_pay from "@/assets/icons/checkout/payment/method/applepay.png";
-import google_pay from "@/assets/icons/checkout/payment/method/googlepay.png";
-import pay_pal from "@/assets/icons/checkout/payment/method/paypal.png";
-import visa_pay from "@/assets/icons/checkout/payment/method/visa.png";
+import apple_pay from "@/assets/icons/checkout/payment/applepay.png";
+import google_pay from "@/assets/icons/checkout/payment/googlepay.webp";
+import pay_pal from "@/assets/icons/checkout/payment/paypal.webp";
+import visa_pay from "@/assets/icons/checkout/payment/visa.webp";
 
 import type { PaymentMethodDescriptionProps, PaymentMethodProps } from "@/entities/checkout-payment-form";
 

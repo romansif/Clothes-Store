@@ -12,8 +12,8 @@ import { useAddToOrder } from "@/features/cart-item-action";
 import { orderStore } from "@/shared/model";
 import type { CartItem } from "@/shared/model";
 
-import check_square from "@/assets/icons/squares/check-square.png";
-import square from "@/assets/icons/squares/square.png";
+import check_square from "@/assets/icons/squares/check-square.webp";
+import square from "@/assets/icons/squares/square.webp";
 
 const props = defineProps<{
   product: CartItem;

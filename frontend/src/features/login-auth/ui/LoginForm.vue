@@ -60,8 +60,8 @@ import { UiInput } from "@/shared/ui/input";
 import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/shared/ui/auth-form";
 import { LoginRoleInput } from "@/shared/ui/auth-form";
 
-import closed from "@/assets/icons/auth/closed.png";
-import opened from "@/assets/icons/auth/opened.png";
+import closed from "@/assets/icons/password/closed.webp";
+import opened from "@/assets/icons/password/opened.webp";
 
 const { t } = useI18n();
 

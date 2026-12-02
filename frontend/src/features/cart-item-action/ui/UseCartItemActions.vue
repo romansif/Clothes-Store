@@ -23,7 +23,7 @@ import { sizeClass, sizeUrl } from "@/entities/cart-item";
 import { AddToOrder, DeleteCartItemButton, UpdateQuantityItem } from "@/features/cart-item-action";
 import type { CartItem } from "@/shared/model";
 
-import reload from "@/assets/icons/app/reload.svg";
+import reload from "@/assets/icons/loading/reload.svg";
 
 const props = defineProps<{
   product: CartItem;

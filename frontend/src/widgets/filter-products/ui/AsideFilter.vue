@@ -184,9 +184,9 @@ import {
 import { SIZES } from "@/shared/model";
 import { showAvailability, showCategory, showColor, showGender, showPrice } from "@/widgets/filter-products";
 
-import square from "@/assets/icons/squares/square.png";
+import square from "@/assets/icons/squares/square.webp";
 import left_arrow from "@/assets/icons/arrows/arrow-left.svg";
-import checked from "@/assets/icons/squares/check-square.png";
+import checked from "@/assets/icons/squares/check-square.webp";
 import arrow_down from "@/assets/icons/arrows/arrow-down.svg";
 
 const route = useRoute();

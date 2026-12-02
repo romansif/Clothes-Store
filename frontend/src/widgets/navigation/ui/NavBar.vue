@@ -65,9 +65,9 @@ import { useMainNavBar } from "@/widgets/navigation";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 import type { User } from "@/shared/model";
 
-import cart from "@/assets/icons/nav/cart.png";
-import liked from "@/assets/icons/nav/favorite.jpeg";
-import profile from "@/assets/icons/nav/default-avatar.png";
+import cart from "@/assets/icons/nav/cart.webp";
+import liked from "@/assets/icons/nav/favorite.webp";
+import profile from "../../../../../backend/src/uploads/avatars/default-avatar.webp";
 
 const route = useRoute();
 

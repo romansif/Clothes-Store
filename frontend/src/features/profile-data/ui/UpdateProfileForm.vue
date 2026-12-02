@@ -121,8 +121,8 @@ import { UiButton } from "@/shared/ui/button";
 import { UiInput } from "@/shared/ui/input";
 import { UiPhoneInput } from "@/shared/ui/phone-input";
 
-import opened from "@/assets/icons/auth/opened.png";
-import closed from "@/assets/icons/auth/closed.png";
+import opened from "@/assets/icons/password/opened.webp";
+import closed from "@/assets/icons/password/closed.webp";
 
 const { t } = useI18n();
 const { editUserName } = useEditUserName();

@@ -17,7 +17,7 @@
         alt=""
         :class="PRODUCT_CARD_VARIANTS[props.variant].button"
         @click="emit('toggleToFavorite', props.favorite, props.product)"
-      />
+        loading="lazy" />
     </div>
   </template>
 </template>

@@ -23,8 +23,8 @@ import { useCartOrderInfo } from "@/features/cart-order-info";
 import { isAgreeFormError, isAgreeFormErrorMessage } from "@/entities/product-info";
 import { UiButton } from "@/shared/ui/button";
 
-import check_square from "@/assets/icons/squares/check-square.png";
-import square from "@/assets/icons/squares/square.png";
+import check_square from "@/assets/icons/squares/check-square.webp";
+import square from "@/assets/icons/squares/square.webp";
 
 const { t } = useI18n();
 const { toggleAgree, continueToOrder } = useCartOrderInfo();

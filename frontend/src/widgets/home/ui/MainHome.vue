@@ -42,13 +42,13 @@
       <div class="mt-20 flex justify-center lg:mt-20 lg:flex">
         <ul class="no-scrollbar flex flex-col gap-10 overflow-x-auto whitespace-nowrap lg:flex lg:flex-row xl:gap-20">
           <li class="flex w-50 shrink-0 flex-col md:w-75 lg:w-75">
-            <img :src="photo_1" alt="" />
+            <img :src="photo_1" alt="" loading="lazy" />
           </li>
           <li class="mt-0 flex w-50 shrink-0 flex-col md:w-75 lg:mt-20 lg:w-75">
-            <img :src="photo_2" alt="" />
+            <img :src="photo_2" alt="" loading="lazy" />
           </li>
           <li class="flex w-50 shrink-0 flex-col md:w-75 lg:w-75">
-            <img :src="photo_3" alt="" />
+            <img :src="photo_3" alt="" loading="lazy" />
           </li>
         </ul>
       </div>
@@ -63,9 +63,9 @@ import { WeekList } from "@/widgets/home";
 import { YearList } from "@/widgets/home";
 import { FilterGender } from "@/widgets/home";
 
-import photo_1 from "@/assets/photos/8.png";
-import photo_2 from "@/assets/photos/9.png";
-import photo_3 from "@/assets/photos/pants.png";
+import photo_1 from "@/assets/photos/8.webp";
+import photo_2 from "@/assets/photos/9.webp";
+import photo_3 from "@/assets/photos/pants.webp";
 
 const { t } = useI18n();
 const { user } = useUserData();

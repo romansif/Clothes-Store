@@ -13,7 +13,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 
-import spinner from "@/assets/icons/app/spinner.svg";
+import spinner from "@/assets/icons/loading/spinner.svg";
 
 const { t } = useI18n();
 </script>

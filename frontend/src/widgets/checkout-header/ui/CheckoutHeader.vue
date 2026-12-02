@@ -21,7 +21,7 @@ import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 import { useCheckoutHeader } from "@/widgets/checkout-header";
 
-import right_long_arrow from "@/assets/icons/arrows/right-long-arrow.png";
+import right_long_arrow from "@/assets/icons/arrows/right-long-arrow.webp";
 
 const route = useRoute();
 const router = useRouter();

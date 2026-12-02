@@ -70,8 +70,8 @@ import {
 import { UiInput } from "@/shared/ui/input";
 import { UiPhoneInput } from "@/shared/ui/phone-input";
 
-import closed from "@/assets/icons/auth/closed.png";
-import opened from "@/assets/icons/auth/opened.png";
+import closed from "@/assets/icons/password/closed.webp";
+import opened from "@/assets/icons/password/opened.webp";
 
 const { t } = useI18n();
 

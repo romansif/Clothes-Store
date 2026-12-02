@@ -10,7 +10,7 @@ import {
     getUploadedFiles, assertImages, deleteUploadedFile,
 } from '#db/security';
 
-const DEFAULT_AVATAR = 'uploads/avatars/default-avatar.png';
+const DEFAULT_AVATAR = 'uploads/avatars/default-avatar.webp';
 const MIN_PASSWORD_LENGTH = 8;
 const MAX_PASSWORD_LENGTH = 72;
 

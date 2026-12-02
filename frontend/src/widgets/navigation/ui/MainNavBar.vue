@@ -77,10 +77,10 @@ import { cartStore } from "@/shared/model";
 import { routeClass, selectRouteClass } from "@/widgets/navigation";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 
-import cart from "@/assets/icons/nav/cart.png";
-import liked from "@/assets/icons/nav/favorite.jpeg";
-import profile from "@/assets/icons/nav/default-avatar.png";
-import right_long_arrow from "@/assets/icons/arrows/right-long-arrow.png";
+import cart from "@/assets/icons/nav/cart.webp";
+import liked from "@/assets/icons/nav/favorite.webp";
+import profile from "../../../../../backend/src/uploads/avatars/default-avatar.webp";
+import right_long_arrow from "@/assets/icons/arrows/right-long-arrow.webp";
 
 const route = useRoute();
 

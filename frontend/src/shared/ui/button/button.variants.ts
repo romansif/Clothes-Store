@@ -6,12 +6,6 @@ const grow = "hover:scale-105";
 
 const info = "border border-white/30 text-white/70 hover:border-white hover:bg-white hover:text-black";
 
-const navy = {
-  solid: "bg-[#26334d] text-white hover:bg-[#1b2438]",
-  outline: "border border-[#26334d] text-[#26334d] hover:bg-[#26334d] hover:text-white",
-  link: "text-[#26334d] hover:text-[#722f37]",
-};
-
 const wine = {
   solid: "bg-[#722f37] text-white hover:bg-[#5a252c]",
   outline: "border border-[#722f37] text-[#722f37] hover:bg-[#722f37] hover:text-white",
@@ -37,14 +31,14 @@ const status = {
 
 export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   // navy
-  login: `${base} ${navy.solid} w-full px-6 py-3.5 mt-6 font-semibold text-start`,
-  register: `${base} ${navy.solid} w-full px-6 py-3.5 mt-6 font-semibold text-start`,
-  changeRegister: `${base} ${navy.link} ${grow} text-center text-sm`,
-  profileForm: `${base} ${navy.solid} ${grow} w-[230px] px-6 py-3.5 font-semibold text-start`,
-  toggleAvatar: `${base} ${navy.solid} ${grow} px-8 py-3.5 font-semibold text-start`,
-  refresh: `${base} ${navy.solid} px-4 py-2 mt-5`,
-  reload: `${base} ${navy.solid} ${grow} flex gap-2 items-center w-38 px-5 py-2 text-xl`,
-  catalog: `${base} ${navy.outline} ${grow} w-38 py-2 text-xl`,
+  login: `${base} ${ink.solid} w-full px-6 py-3.5 mt-6 font-semibold text-start`,
+  register: `${base} ${ink.solid} w-full px-6 py-3.5 mt-6 font-semibold text-start`,
+  changeRegister: `${base} ${ink.link} ${grow} text-center text-sm`,
+  profileForm: `${base} ${ink.solid} ${grow} w-[230px] px-6 py-3.5 font-semibold text-start`,
+  toggleAvatar: `${base} ${ink.solid} ${grow} px-8 py-3.5 font-semibold text-start`,
+  refresh: `${base} ${ink.solid} px-4 py-2 mt-5`,
+  reload: `${base} ${ink.solid} ${grow} flex gap-2 items-center w-38 px-5 py-2 text-xl`,
+  catalog: `${base} ${ink.outline} ${grow} w-38 py-2 text-xl`,
 
   // wine
   useProduct: `${base} ${wine.solid} ${grow} w-full py-5 font-semibold text-center uppercase tracking-wider text-sm shadow-md`,

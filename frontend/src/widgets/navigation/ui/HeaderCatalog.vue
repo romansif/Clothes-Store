@@ -1,5 +1,5 @@
 <template>
-  <header class="font-raleway flex gap-56">
+  <header class="font-raleway flex justify-between">
     <div class="flex flex-col">
       <div class="flex flex-col">
         <div class="flex flex-col items-center gap-2 xl:items-start">
