@@ -1,6 +1,6 @@
-import archive_slide from "@/assets/photos/home-slides/archive_slide.png";
-import autumn_slide from "@/assets/photos/home-slides/autumn_slide.png";
-import classic_slide from "@/assets/photos/home-slides/classic_slide.png";
+import archive_slide from "@/assets/photos/home-slides/archive_slide.webp";
+import autumn_slide from "@/assets/photos/home-slides/autumn_slide.webp";
+import classic_slide from "@/assets/photos/home-slides/classic_slide.webp";
 
 import type { Slide } from "@/shared/model";
 
