@@ -40,8 +40,9 @@ export const signGoogleAuth = () => {
     },
 
     onError: async (err) => {
+      console.error("OAuth onError:", err);
       if (err.name === "ACCOUNT_NOT_FOUND") {
-        await openNotify({ variant: "OAuthNotFound", state: "error" }); // «Аккаунт не найден. Зарегистрируйтесь»
+        await openNotify({ variant: "OAuthNotFound", state: "error" });
         return;
       }
 
