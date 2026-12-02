@@ -4,7 +4,6 @@
       <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.emailOrPhone") }}</label>
       <UiInput
         v-model="loginForm.email"
-        type="email"
         :placeholder="t('auth.placeholder.name')"
         :error-message="useLoginErrorMessage"
       />
