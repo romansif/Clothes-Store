@@ -211,6 +211,12 @@ const authController = {
         // или выбрать один из двух (Buyer/Seller) с одним email.
         const requestedRole: Role | null = isRole(body.role) ? body.role : null;
 
+        if (requestedRole === 'Seller') {
+            throw new HttpError(403, 'Sellers must register with email and password.');
+        }
+
+        const intent: 'signIn' | 'signUp' = body.intent === 'signUp' ? 'signUp' : 'signIn';
+
         let payload: TokenPayload | undefined;
         try {
             const ticket = await googleClient.verifyIdToken({
@@ -246,18 +252,17 @@ const authController = {
         let user: Row | null = null;
 
         if (requestedRole) {
-            // Роль указана явно: входим в этот аккаунт или создаём его
             user = accounts.find(a => a.role === requestedRole) ?? null;
         } else if (accounts.length === 1) {
-            // Роль не указана, аккаунт один: входим в него, роль берём из БД
             user = accounts[0];
+        } else if (accounts.length === 0 && intent === 'signIn') {
+            throw new HttpError(404, 'No account found for this Google profile. Please sign up first.', {
+                email: 'ACCOUNT_NOT_FOUND',
+            });
         } else {
-            // Аккаунтов нет (нужна роль для регистрации) или их два (нужно выбрать)
             throw new HttpError(
                 400,
-                accounts.length === 0
-                    ? 'Role is required for first sign-in'
-                    : 'Choose which account to sign in to',
+                accounts.length === 0 ? 'Role is required for first sign-in' : 'Choose which account to sign in to',
                 { role: 'ROLE_REQUIRED' },
             );
         }
@@ -265,6 +270,11 @@ const authController = {
         let tokens: { accessToken: string; refreshToken: string };
 
         if (!user) {
+            if (intent !== 'signUp') {
+                throw new HttpError(404, 'No account found for this Google profile. Please sign up first.', {
+                    email: 'ACCOUNT_NOT_FOUND',
+                });
+            }
             user = {
                 id: uuidv4(),
                 email,
