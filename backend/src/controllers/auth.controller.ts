@@ -227,10 +227,80 @@ const authController = {
 
             void sendMail(
                 email,
-                'Код для сброса пароля — THE NOIR',
-                `<p>Ваш код для сброса пароля:</p>
-             <p style="font-size:28px;font-weight:700;letter-spacing:6px">${code}</p>
-             <p>Код действует около 10 минут. Если это были не вы, просто проигнорируйте письмо.</p>`,
+                'Сброс пароля — THE NOIR',
+                `
+  <div style="margin:0;padding:40px 15px;background:#0a0a0a;font-family:Arial,Helvetica,sans-serif;color:#ffffff;">
+    <div style="max-width:520px;margin:0 auto;background:#111111;border:1px solid #252525;border-radius:12px;overflow:hidden;">
+
+      <div style="padding:32px 30px;text-align:center;border-bottom:1px solid #252525;">
+        <h1 style="margin:0;font-size:26px;letter-spacing:7px;font-weight:700;color:#ffffff;">
+          THE NOIR
+        </h1>
+        <p style="margin:10px 0 0;color:#777777;font-size:11px;letter-spacing:3px;text-transform:uppercase;">
+          Timeless style. Modern identity.
+        </p>
+      </div>
+
+      <div style="padding:35px 30px;">
+        <p style="margin:0 0 12px;color:#999999;font-size:12px;letter-spacing:2px;text-transform:uppercase;">
+          Account security
+        </p>
+
+        <h2 style="margin:0 0 18px;font-size:24px;font-weight:600;color:#ffffff;">
+          Восстановление пароля
+        </h2>
+
+        <p style="margin:0 0 25px;color:#b5b5b5;font-size:14px;line-height:1.8;">
+          Мы получили запрос на изменение пароля вашего аккаунта THE NOIR.
+          Используйте код ниже, чтобы подтвердить свою личность и продолжить восстановление доступа.
+        </p>
+
+        <div style="padding:25px 15px;background:#1a1a1a;border:1px solid #333333;border-radius:8px;text-align:center;">
+          <p style="margin:0 0 15px;color:#888888;font-size:11px;letter-spacing:2px;text-transform:uppercase;">
+            Ваш код подтверждения
+          </p>
+
+          <div style="font-size:32px;font-weight:700;letter-spacing:9px;color:#ffffff;">
+            ${code}
+          </div>
+
+          <p style="margin:15px 0 0;color:#888888;font-size:12px;">
+            Код действителен в течение 10 минут
+          </p>
+        </div>
+
+        <div style="margin-top:28px;padding:18px;background:#191414;border-left:3px solid #a65b5b;border-radius:3px;">
+          <p style="margin:0 0 7px;color:#e0a0a0;font-size:13px;font-weight:600;">
+            Важная информация
+          </p>
+          <p style="margin:0;color:#aaaaaa;font-size:12px;line-height:1.7;">
+            Если вы не запрашивали сброс пароля, проигнорируйте это письмо.
+            Ваш текущий пароль останется без изменений.
+            Никому не сообщайте этот код, даже представителям THE NOIR.
+          </p>
+        </div>
+
+        <p style="margin:28px 0 0;color:#888888;font-size:13px;line-height:1.7;">
+          Если у вас возникли вопросы или проблемы с доступом к аккаунту,
+          обратитесь в нашу службу поддержки.
+        </p>
+      </div>
+
+      <div style="padding:22px 30px;border-top:1px solid #252525;text-align:center;">
+        <p style="margin:0 0 8px;color:#777777;font-size:11px;">
+          THE NOIR — Refined essentials. Distinct identity.
+        </p>
+        <p style="margin:0;color:#555555;font-size:10px;">
+          © ${new Date().getFullYear()} THE NOIR. All rights reserved.
+        </p>
+        <p style="margin:12px 0 0;color:#444444;font-size:10px;">
+          Это автоматическое сообщение. Пожалуйста, не отвечайте на него.
+        </p>
+      </div>
+
+    </div>
+  </div>
+  `,
             ).catch((err) => console.error('[mail] send failed:', err));
         }
 
