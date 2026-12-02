@@ -36,11 +36,10 @@ export const signGoogleAuth = () => {
       localStorage.setItem("userId", data.id);
 
       await openNotify({ variant: "OAuth", state: "success" });
-      await router.push({ name: "profile" });
+      await router.push({ path: `/profile/${data.id}` });
     },
 
     onError: async (err) => {
-      console.error("OAuth onError:", err);
       if (err.name === "ACCOUNT_NOT_FOUND") {
         await openNotify({ variant: "OAuthNotFound", state: "error" });
         return;

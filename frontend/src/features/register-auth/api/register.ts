@@ -54,7 +54,7 @@ export const signUp = () => {
       localStorage.setItem("userId", data.id);
 
       await openNotify({ variant: "register", state: "success" });
-      await router.push({ name: "profile" });
+      await router.push({ path: `/profile/${data.id}` });
     },
 
     onError: async (err) => {
