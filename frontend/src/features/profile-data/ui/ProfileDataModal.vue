@@ -16,7 +16,7 @@
           <div class="font-dm-sans flex flex-col gap-10 text-lg font-semibold">
             <button @click="toggleAvatar">
               <img
-                :src="user ? avatar() : profile"
+                :src="user ? avatar() : not_avatar"
                 alt=""
                 class="h-full w-full rounded-4xl bg-white object-cover transition duration-300 group-hover:scale-110"
               />
@@ -40,7 +40,7 @@ import { UiButton } from "@/shared/ui/button";
 import { ConfidentialityData } from "@/entities/profile";
 import { UpdateProfileForm } from "@/features/profile-data";
 
-import profile from "@/assets/icons/nav/default-avatar.png";
+import not_avatar from "@/assets/icons/nav/default-avatar.webp";
 
 const { t } = useI18n();
 const { user } = useUserData();

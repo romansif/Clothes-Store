@@ -5,7 +5,7 @@ export const userAvatar = () => {
 
   const avatar = () => {
     if (!user.value) {
-      return "@/app/assets/photos/default-avatar.png";
+      return "@/assets/icons/nav/default-avatar.webp";
     }
 
     if (user.value.avatarUrl.startsWith("http://") || user.value.avatarUrl.startsWith("https://")) {

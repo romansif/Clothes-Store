@@ -21,7 +21,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 
-import not_avatar from "@/assets/icons/nav/default-avatar.png";
+import not_avatar from "@/assets/icons/nav/default-avatar.webp";
 
 const { t } = useI18n();
 </script>
