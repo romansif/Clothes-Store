@@ -18,7 +18,7 @@
       </li>
     </ul>
     <div class="flex items-center justify-between">
-      <p class="w-180 text-xl font-medium text-[#A3A3A3]">{{ t("info.contacts.socialMedia") }}</p>
+      <p class="w-185 text-xl font-medium text-[#A3A3A3]">{{ t("info.contacts.socialMedia") }}</p>
       <ul class="flex items-center gap-5">
         <li v-for="item in SOCIAL_MEDIA">
           <UiButton :name="t(item.name)" variant="socialMedia" />
