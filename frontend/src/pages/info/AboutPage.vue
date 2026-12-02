@@ -35,7 +35,7 @@
 import { useI18n } from "vue-i18n";
 import { UiButton } from "@/shared/ui/button";
 
-import collection from "@/assets/photos/season-catalogs/collection.png";
+import collection from "@/assets/photos/season-catalogs/collection.webp";
 
 const { t } = useI18n();
 

@@ -32,8 +32,8 @@ import type { User } from "@/shared/model";
 import type { ProductCardVariant } from "@/shared/ui/product-card/index";
 import type { FavoriteItem } from "@/shared/model";
 
-import liked from "@/assets/icons/nav/liked.png";
-import like from "@/assets/icons/nav/like.png";
+import liked from "@/assets/icons/nav/liked.webp";
+import like from "@/assets/icons/nav/like.webp";
 
 const props = defineProps<{
   user: User | undefined;

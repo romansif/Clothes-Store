@@ -48,8 +48,8 @@ import { ProductToCart } from "@/features/product-info";
 import type { CartItem, FavoriteItem, Product, User } from "@/shared/model";
 
 
-import like from "@/assets/icons/nav/like.png";
-import liked from "@/assets/icons/nav/liked.png";
+import like from "@/assets/icons/nav/like.webp";
+import liked from "@/assets/icons/nav/liked.webp";
 
 const props = defineProps<{
   user: User | undefined;

@@ -64,7 +64,7 @@ import { toggleFilterAside } from "@/widgets/filter-products";
 import { searchProductForm } from "@/shared/model";
 
 import del from "@/assets/icons/delete-close/clean_search.svg";
-import search from "@/assets/icons/nav/search.png";
+import search from "@/assets/icons/nav/search.webp";
 import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
 
 const { t } = useI18n();
