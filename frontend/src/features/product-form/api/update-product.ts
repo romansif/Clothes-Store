@@ -67,6 +67,7 @@ export const useEditProductImages = () => {
 
 export const useEditProductInfo = () => {
   const router = useRouter();
+  const userId = localStorage.getItem("userId")
 
   const {
     mutate: editProductInfo,
@@ -96,7 +97,7 @@ export const useEditProductInfo = () => {
     onSuccess: async () => {
       await openNotify({ variant: "edit-product", state: "success" });
 
-      await router.push({ name: "my/products" });
+      await router.push({ path: `my/products/${userId}` });
     },
 
     onError: async (err) => {

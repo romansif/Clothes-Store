@@ -10,12 +10,14 @@ export const closeSuccessFull = async () => {
   sessionStorage.clear();
   localStorage.removeItem("orderItems");
 
-  await resetSelection();
-
   await Promise.all([
+    resetSelection(),
+
     queryClient.invalidateQueries({ queryKey: ["cart"] }),
     queryClient.invalidateQueries({ queryKey: ["products"] }),
     queryClient.invalidateQueries({ queryKey: ["orders"] }),
     queryClient.invalidateQueries({ queryKey: ["activeOrders"] }),
+    queryClient.invalidateQueries({ queryKey: ["payments"] }),
+    queryClient.invalidateQueries({ queryKey: ["userAddresses"] })
   ]);
 };

@@ -75,7 +75,7 @@ export const useCreateProduct = () => {
 
     onSuccess: async () => {
       await openNotify({ variant: "create-product", state: "success" });
-      await router.push({ name: "my/products" });
+      await router.push({ path: `my/products/${userId}` });
 
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["products"] }),

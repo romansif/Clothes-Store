@@ -1,5 +1,5 @@
 import { useRouter } from "vue-router";
-import { useMutation, useQueryClient } from "@tanstack/vue-query";
+import { useMutation } from "@tanstack/vue-query";
 import { clearInformationForm } from "@/features/checkout-contact-info";
 import { addContactInfoSchema, informationForm, informationFormErrorMessages } from "@/entities/checkout-info-form";
 import { checkoutSession } from "@/shared/model";
@@ -29,7 +29,6 @@ export const useConfirmInformation = () => {
 };
 
 export const useCreateInformation = () => {
-  const queryClient = useQueryClient();
   const router = useRouter();
 
   const { mutate: createInformation } = useMutation({
@@ -55,8 +54,6 @@ export const useCreateInformation = () => {
 
       await openNotify({ variant: "information", state: "success" });
       await router.push({ name: "shipping" });
-
-      await queryClient.invalidateQueries({ queryKey: ["userAddresses"] });
     },
 
     onError: (err) => {

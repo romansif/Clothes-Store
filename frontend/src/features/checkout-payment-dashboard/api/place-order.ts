@@ -1,6 +1,6 @@
 import { ref } from "vue";
 import { useRouter } from "vue-router";
-import { useMutation, useQueryClient } from "@tanstack/vue-query";
+import { useMutation } from "@tanstack/vue-query";
 
 import { clearPaymentForm } from "@/features/checkout-payment-dashboard";
 import { addPaymentSchema, paymentForm, paymentFormErrorMessage } from "@/entities/checkout-payment-form";
@@ -14,7 +14,6 @@ const { openNotify } = useBaseModals();
 export const usePlaceOrder = () => {
   const router = useRouter();
 
-  const queryClient = useQueryClient();
   const idempotencyKey = ref(crypto.randomUUID());
 
   const { mutate, isPending, isError } = useMutation({
@@ -73,8 +72,6 @@ export const usePlaceOrder = () => {
 
       await openNotify({ variant: "payment", state: "success" });
       await router.push({ name: "payment-success" });
-
-      await queryClient.invalidateQueries({ queryKey: ["payments"] });
     },
 
     onError: async (err) => {
