@@ -3,6 +3,8 @@ import type { InputVariant } from "@/shared/ui/input";
 export const INPUT_VARIANT_CLASSES: Record<InputVariant, string> = {
   auth: `bg-[#D9D9D9]/40 w-full outline-none px-4 py-5 rounded-sm font-dm-sans
         transition duration-400 hover:bg-gray-50 focus:bg-gray-50`,
+  forgotPassword: `bg-[#1f1f1f] w-full outline-none px-4 py-5 rounded-sm font-dm-sans text-[#A3A3A3]
+        transition duration-400 hover:bg-[#262626] focus:bg-[#262626] placeholder:text-[#A3A3A3]`,
   createProduct: `border border-gray-300 rounded-sm outline-none px-6 py-5 
         text-sm bg-white transition duration-400 font-dm-sans`,
   confidentialityData: `h-16 w-full border border-gray-300 rounded-xl outline-none px-4 py-4 text-sm bg-[#D9D9D9]/40

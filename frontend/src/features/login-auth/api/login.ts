@@ -2,7 +2,7 @@ import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
 
 import { clearLoginForm, clearLoginFormMessages } from "@/features/login-auth";
-import { loginForm, loginFormErrorMessages, loginSchema } from "@/entities/login-form";
+import { loginForm, loginFormErrorMessages, loginSchema } from "@/entities/login";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";

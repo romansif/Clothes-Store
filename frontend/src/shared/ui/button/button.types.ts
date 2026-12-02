@@ -28,7 +28,8 @@ export type ButtonVariant =
   | "sellerItemDetails"
   | "editAddress&Card"
   | "nearField"
-  | "socialMedia";
+  | "socialMedia"
+  | "sendCode";
 
 export interface ButtonProps {
   name: string;

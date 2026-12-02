@@ -15,11 +15,15 @@ import {
     type Row, HttpError, handle, clientKey, rateLimit, assertNotLimited, recordHit, clearHits,
     cleanText, isPlainObject, normalizeEmail, stripUserSecrets,
 } from '#db/security';
+import {createResetCode, tooMany, verifyResetCode} from "../services/reset-code.service";
+import {sendMail} from "../services/mail.service";
 
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 const ROLES = ['Buyer', 'Seller'] as const;
+
 type Role = typeof ROLES[number];
+
 const isRole = (value: unknown): value is Role =>
     typeof value === 'string' && (ROLES as readonly string[]).includes(value);
 
@@ -68,10 +72,15 @@ const saveSessions = async (user: Row): Promise<void> => {
 const findUserByEmailRole = async (email: string, role: Role): Promise<Row | null> =>
     unwrap(await supabase.from('users').select('*').eq('email', email).eq('role', role).maybeSingle());
 
-// Все аккаунты с этим email (максимум по одному на роль)
 const findUsersByEmail = async (email: string): Promise<Row[]> =>
     unwrap(await supabase.from('users').select('*').eq('email', email)) ?? [];
 
+const findUsersByEmailName = async (email: string, name: string): Promise<Row | null> => {
+    const rows = unwrap(
+        await supabase.from('users').select('*').eq('email', email).eq('name', name).limit(1),
+    ) as Row[] | null;
+    return rows?.[0] ?? null;
+};
 const setSessionCookies = (res: Response, tokens: { accessToken: string; refreshToken: string }) => {
     res.cookie('accessToken', tokens.accessToken, accessCookieOptions);
     res.cookie('refreshToken', tokens.refreshToken, refreshCookieOptions);
@@ -197,6 +206,90 @@ const authController = {
         res.json({ ...stripUserSecrets(user), accessToken: tokens.accessToken });
     }),
 
+    sendCode: handle('Failed to send a code', async (req, res) => {
+        const body = isPlainObject(req.body) ? req.body : {};
+        const name = typeof body.name === 'string' ? body.name.trim() : '';
+        const email = normalizeEmail(body.email);
+
+        if (!email || !name) {
+            throw new HttpError(400, 'Name and email are required.');
+        }
+
+        if (tooMany(`send:${email}`, 3, 15 * 60 * 1000)) {
+            throw new HttpError(429, 'Too many requests. Try again later.');
+        }
+
+        const user = await findUsersByEmailName(email, name);
+
+        if (user) {
+            const code = createResetCode(user);
+
+            void sendMail(
+                email,
+                'Код для сброса пароля — THE NOIR',
+                `<p>Ваш код для сброса пароля:</p>
+             <p style="font-size:28px;font-weight:700;letter-spacing:6px">${code}</p>
+             <p>Код действует около 10 минут. Если это были не вы, просто проигнорируйте письмо.</p>`,
+            ).catch((err) => console.error('[mail] send failed:', err));
+        }
+
+        // всегда один и тот же ответ, чтобы нельзя было узнать, какие email зарегистрированы
+        res.json({ ok: true });
+    }),
+
+    verifyCode: handle('Failed to verify code', async (req, res) => {
+        const body = isPlainObject(req.body) ? req.body : {};
+        const name = typeof body.name === 'string' ? body.name.trim() : '';
+        const email = normalizeEmail(body.email);
+        const code = typeof body.code === 'string' ? body.code.trim() : '';
+
+        if (!email || !name || !code) {
+            throw new HttpError(400, 'Name, email and code are required.');
+        }
+        if (tooMany(`reset:${email}`, 10, 15 * 60 * 1000)) {
+            throw new HttpError(429, 'Too many attempts. Request a new code later.');
+        }
+
+        const user = await findUsersByEmailName(email, name);
+
+        if (!user || !verifyResetCode(user, code)) {
+            throw new HttpError(400, 'Invalid or expired code.');
+        }
+
+        res.json({ ok: true });
+    }),
+
+    resetPassword: handle('Failed to reset password', async (req, res) => {
+        const body = isPlainObject(req.body) ? req.body : {};
+        const name = typeof body.name === 'string' ? body.name.trim() : '';
+        const email = normalizeEmail(body.email);
+        const code = typeof body.code === 'string' ? body.code.trim() : '';
+        const newPassword = typeof body.newPassword === 'string' ? body.newPassword : '';
+
+        if (!email || !name || !code) {
+            throw new HttpError(400, 'Name, email and code are required.');
+        }
+        if (newPassword.length < MIN_PASSWORD_LENGTH || newPassword.length > MAX_PASSWORD_LENGTH) {
+            throw new HttpError(400, `Password must be ${MIN_PASSWORD_LENGTH}-${MAX_PASSWORD_LENGTH} characters.`);
+        }
+        if (tooMany(`reset:${email}`, 10, 15 * 60 * 1000)) {
+            throw new HttpError(429, 'Too many attempts. Request a new code later.');
+        }
+
+        const user = await findUsersByEmailName(email, name);
+
+        if (!user || !verifyResetCode(user, code)) {
+            throw new HttpError(400, 'Invalid or expired code.');
+        }
+
+        const password = await bcrypt.hash(newPassword, 10);
+
+
+        unwrap(await supabase.from('users').update({ password, refreshTokens: [] }).eq('id', user.id));
+
+        res.json({ ok: true });
+    }),
+
     google: handle('Failed to login with Google', async (req, res) => {
         rateLimit(`google:${clientKey(req)}`, 30, 15 * 60 * 1000);
 
@@ -207,8 +300,6 @@ const authController = {
             throw new HttpError(400, 'Google credential is required');
         }
 
-        // Роль необязательна: нужна только чтобы создать новый аккаунт
-        // или выбрать один из двух (Buyer/Seller) с одним email.
         const requestedRole: Role | null = isRole(body.role) ? body.role : null;
 
         if (requestedRole === 'Seller') {

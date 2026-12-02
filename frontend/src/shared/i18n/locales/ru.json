@@ -14,7 +14,7 @@
       "socialMedia": "Предпочитаете без звонков? Оставьте заявку через «Бесконтактную связь», и мы напишем вам в мессенджер или на почту",
       "telegram": "Telegram",
       "whatsApp": "WhatsApp",
-      "instagram": "Instagram"
+      "Instagram": "Instagram"
     },
     "about": {
       "aboutHint": "THE NOIR: магазин одежды в чёрно-белой гамме. Мы собираем вещи, которые легко сочетать между собой и носить дольше одного сезона",
@@ -92,6 +92,17 @@
       "name": "имя",
       "surname": "фамилия",
       "email": "example{'@'}gmail.com"
+    },
+    "forgotPasswordForm": {
+      "forgot": "ЗАБЫЛИ",
+      "password": "ПАРОЛЬ?",
+      "name": "ИМЯ",
+      "namePh": "имя",
+      "emailOrPhone": "ЭЛ. ПОЧТА ИЛИ ТЕЛЕФОН",
+      "emailOrPhonePh": "введите email или телефон",
+      "sendCode": "ОТПРАВИТЬ КОД",
+      "backToLogin": "ВЕРНУТЬСЯ КО ВХОДУ",
+      "forgotPasswordHint": "Укажите почту или телефон, с которыми вы регистрировались. Мы отправим ссылку для восстановления доступа"
     }
   },
   "nav": {

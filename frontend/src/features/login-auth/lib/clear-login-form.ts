@@ -1,4 +1,9 @@
-import { loginForm, loginFormErrorMessages } from "@/entities/login-form";
+import {
+  sendCodeForm, sendCodeFormErrorMessages,
+  loginForm, loginFormErrorMessages,
+  verifyCodeForm, verifyCodeFormErrorMessage,
+  resetPasswordForm, resetPasswordFormErrorMessage
+} from "@/entities/login";
 
 export const clearLoginForm = () => {
   loginForm.value.email = "";
@@ -18,3 +23,23 @@ export const clearLoginFormMessages = () => {
   loginFormErrorMessages.value.phone = "";
   loginFormErrorMessages.value.role = "";
 };
+
+
+export const clearForgotPasswordForm = () => {
+  sendCodeForm.value.name = "";
+  sendCodeForm.value.emailOrPhone = "";
+  verifyCodeForm.value.otpCode = ""
+  resetPasswordForm.value.password = "";
+
+  sendCodeFormErrorMessages.value.name = "";
+  sendCodeFormErrorMessages.value.emailOrPhone = "";
+  verifyCodeFormErrorMessage.value.otpCode = ""
+  resetPasswordFormErrorMessage.value.password = "";
+}
+
+export const clearForgotPasswordFormMessages = () => {
+  sendCodeFormErrorMessages.value.name = "";
+  sendCodeFormErrorMessages.value.emailOrPhone = "";
+  verifyCodeFormErrorMessage.value.otpCode = ""
+  resetPasswordFormErrorMessage.value.password = "";
+}

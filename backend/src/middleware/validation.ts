@@ -62,14 +62,14 @@ export const validation = {
             .isIn(['Buyer', 'Seller']).withMessage('You need to select a role to determine how you want to login'),
     ],
 
-    loginSendSmsValidation: [
-        phoneRule('phone'),
-    ],
+    sendCodeValidation: [
+        requiredText('name', 'Name is required', MAX.name),
 
-    loginVerifySmsValidation: [
-        body('validCode').isString().withMessage('The code required to login').bail()
-            .trim().notEmpty().withMessage('The code required to login').bail()
-            .isLength({ max: 12 }).withMessage('The code required to login'),
+        body('email').isString().withMessage('Email and Password is required').bail()
+            .trim().notEmpty().withMessage('Email and Password is required').bail()
+            .isLength({ max: MAX.email }).withMessage('Invalid email')
+            .isEmail().withMessage('Invalid email'),
+
     ],
 
     updateUserNameValidation: [

@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-white">
-    <div class="fixed top-0 right-0 z-40 p-3">
+    <div class="fixed top-0 right-0 p-3">
       <LanguageSwitcher />
     </div>
     <main class="font-raleway fixed inset-0 flex items-center justify-center">
@@ -11,8 +11,8 @@
           </div>
         </div>
         <div class="mt-10 flex w-62 flex-col text-3xl font-bold transition duration-400 hover:scale-110">
-          <span>{{ t("auth.welcomeTo") }}</span>
-          <span class="text-[#A3A3A3]">{{ t("brand.name") }}</span>
+          <h1>{{ t("auth.welcomeTo") }}</h1>
+          <h2 class="text-[#A3A3A3]">{{ t("brand.name") }}</h2>
         </div>
         <router-view />
       </div>

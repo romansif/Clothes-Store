@@ -12,7 +12,10 @@
     <div class="flex flex-col gap-3">
       <div class="flex">
         <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.password") }}</label>
-        <label class="ml-auto text-xs text-gray-400">{{ t("auth.forgotPassword") }}</label>
+        <button class="ml-auto text-xs text-[#A3A3A3] cursor-pointer transition duration-400 hover:text-gray-700"
+                @click.prevent="openForgotPassword()">
+          {{ t("auth.forgotPassword") }}
+        </button>
       </div>
       <div class="relative">
         <UiInput
@@ -54,8 +57,8 @@
 import { useI18n } from "vue-i18n";
 import { showPassword } from "@/shared/model";
 import { refClearErrorsOnChange, togglePassword } from "@/shared/lib";
-import { loginForm, loginFormErrorMessages } from "@/entities/login-form";
-import { useLoginErrorMessage } from "@/features/login-auth";
+import { loginForm, loginFormErrorMessages } from "@/entities/login";
+import {openForgotPassword, useLoginErrorMessage} from "@/features/login-auth";
 import { UiInput } from "@/shared/ui/input";
 import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/shared/ui/auth-form";
 import { LoginRoleInput } from "@/shared/ui/auth-form";

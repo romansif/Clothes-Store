@@ -17,6 +17,7 @@ const gold = {
 };
 
 const ink = {
+  base: "bg-white text-black border border-white",
   solid: "bg-black text-white border border-black hover:bg-white hover:text-black",
   outline: "border border-[#A3A3A3] text-black hover:bg-black hover:text-white",
   soft: "border border-[#D9D9D9] hover:bg-white hover:border-[#722f37] hover:text-[#722f37]",
@@ -71,4 +72,5 @@ export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
 
   // особая:
   closeNotify: `absolute top-3 right-3 flex h-7 w-7 cursor-pointer items-center justify-center text-white/60 transition-colors hover:text-white`,
+  sendCode: `${base} ${ink.base} w-full p-4 font-medium text-start`
 };

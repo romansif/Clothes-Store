@@ -1,6 +1,6 @@
 import { ref } from "vue";
 
-import type { LoginForm, LoginFormErrorMessage } from "@/entities/login-form";
+import type { LoginForm, LoginFormErrorMessage } from "@/entities/login";
 
 export const loginForm = ref<LoginForm>({
   email: "",

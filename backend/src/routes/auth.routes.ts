@@ -10,9 +10,11 @@ router.post('/auth/signIn', validation.loginValidation, validation.handleValidat
 
 router.post('/auth/google', validation.handleValidationErrors, authController.google);
 
-router.post('/auth/send/code', validation.loginSendSmsValidation, validation.handleValidationErrors, authController.sendSmsCode);
+router.post('/auth/password/send-code', validation.sendCodeValidation, validation.handleValidationErrors, authController.sendCode);
 
-router.post('/auth/verify/code', validation.loginVerifySmsValidation, validation.handleValidationErrors, authController.verifySmsCode);
+router.post('/auth/password/verify-code', authController.verifyCode);
+
+router.post('/auth/password/reset', authController.resetPassword);
 
 router.post('/auth/logout', authController.logout);
 

@@ -14,7 +14,7 @@
       "socialMedia": "Prefer no phone calls? Submit a request via “Contactless Contact”, and we’ll message you on your messenger or by email",
       "telegram": "Telegram",
       "whatsApp": "WhatsApp",
-      "instagram": "Instagram"
+      "Instagram": "Instagram"
     },
     "about": {
       "aboutHint": "THE NOIR: a clothing store in black and white. We curate pieces that are easy to mix and match and last longer than one season",
@@ -92,6 +92,17 @@
       "name": "name",
       "surname": "surname",
       "email": "example{'@'}gmail.com"
+    },
+    "forgotPasswordForm": {
+      "forgot": "FORGOT",
+      "password": "PASSWORD?",
+      "name": "NAME",
+      "namePh": "name",
+      "emailOrPhone": "EMAIL OR PHONE",
+      "emailOrPhonePh": "enter email or phone",
+      "sendCode": "SEND CODE",
+      "backToLogin": "BACK TO LOGIN",
+      "forgotPasswordHint": "Enter the email or phone number you registered with. We'll send you a link to restore access"
     }
   },
   "nav": {
