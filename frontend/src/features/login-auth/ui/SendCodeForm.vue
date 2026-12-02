@@ -1,5 +1,5 @@
 <template>
-  <form action="" class="flex flex-col gap-5">
+  <form action="" class="flex flex-col gap-5" @submit.prevent="sendCode()">
     <div class="flex flex-col gap-2.5">
       <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">
         {{ t('auth.forgotPasswordForm.name')}}
@@ -21,7 +21,7 @@
     <div class="relative cursor-pointer duration-400 hover:scale-105">
       <UiButton :name="t('auth.forgotPasswordForm.sendCode')"
                 variant="sendCode"
-                @click="sendCode()" />
+                type="submit" />
       <img :src="maki_arrow" alt="" class="absolute top-4.5 left-58 w-6.25 sm:left-120" />
     </div>
   </form>
@@ -29,7 +29,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useSendCode } from "@/features/login-auth/api/forgot-password";
+import { useSendCode } from "@/features/login-auth";
 import { sendCodeForm, sendCodeFormErrorMessages } from "@/entities/login";
 import { UiInput } from "@/shared/ui/input";
 import { UiButton } from "@/shared/ui/button";

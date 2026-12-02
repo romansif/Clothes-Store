@@ -1,0 +1,36 @@
+<template>
+  <form action="" class="flex flex-col gap-5" @submit.prevent="resetPassword()">
+    <div class="flex flex-col gap-2.5">
+      <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">
+        {{ t('auth.forgotPasswordForm.password')}}
+      </label>
+      <UiInput v-model="resetPasswordForm.password"
+               variant="forgotPassword"
+               :placeholder="t('auth.forgotPasswordForm.passwordPh')"
+               :error-message="resetPasswordFormErrorMessage.password" />
+    </div>
+    <div class="relative cursor-pointer duration-400 hover:scale-105">
+      <UiButton :name="t('auth.forgotPasswordForm.resetPassword')"
+                variant="sendCode"
+                type="submit" />
+      <img :src="maki_arrow" alt="" class="absolute top-4.5 left-58 w-6.25 sm:left-120" />
+    </div>
+  </form>
+</template>
+
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useResetPassword } from "@/features/login-auth";
+import {
+  resetPasswordForm,
+  resetPasswordFormErrorMessage,
+} from "@/entities/login";
+import { UiInput } from "@/shared/ui/input";
+import { UiButton } from "@/shared/ui/button";
+
+import maki_arrow from "@/assets/icons/arrows/right-short-arrow.svg";
+
+const { t } = useI18n()
+const { resetPassword } = useResetPassword()
+</script>
+

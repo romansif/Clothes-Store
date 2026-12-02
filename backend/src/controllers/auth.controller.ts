@@ -265,7 +265,7 @@ const authController = {
         const name = typeof body.name === 'string' ? body.name.trim() : '';
         const email = normalizeEmail(body.email);
         const code = typeof body.code === 'string' ? body.code.trim() : '';
-        const newPassword = typeof body.newPassword === 'string' ? body.newPassword : '';
+        const newPassword = typeof body.password === 'string' ? body.password : '';
 
         if (!email || !name || !code) {
             throw new HttpError(400, 'Name, email and code are required.');

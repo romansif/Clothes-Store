@@ -95,14 +95,18 @@
     },
     "forgotPasswordForm": {
       "forgot": "FORGOT",
-      "password": "PASSWORD?",
+      "password?": "PASSWORD?",
       "name": "NAME",
       "namePh": "name",
       "emailOrPhone": "EMAIL OR PHONE",
-      "emailOrPhonePh": "enter email or phone",
+      "emailOrPhonePh": "enter your email or phone",
+      "code": "Enter the code that was sent to the email you provided",
+      "password": "PASSWORD",
+      "passwordPh": "enter a new password",
       "sendCode": "SEND CODE",
+      "resetPassword": "RESET PASSWORD",
       "backToLogin": "BACK TO LOGIN",
-      "forgotPasswordHint": "Enter the email or phone number you registered with. We'll send you a link to restore access"
+      "forgotPasswordHint": "Enter the email or phone you registered with. We'll send a link to restore your access"
     }
   },
   "nav": {

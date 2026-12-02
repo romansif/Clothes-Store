@@ -12,6 +12,7 @@ import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 import { forgotPassword } from "@/features/login-auth";
 import { handler } from "@/shared/api";
+import {forgotPasswordStep} from "@/features/login-auth/model/login-auth.refs";
 
 const { openNotify } = useBaseModals()
 
@@ -40,6 +41,11 @@ export const useSendCode = () => {
                     email: sendCodeForm.value.emailOrPhone
                 })
             })
+
+        },
+
+        onSuccess: () => {
+            forgotPasswordStep.value = "verifyCode"
         },
 
         onError: async (err) => {
@@ -74,6 +80,10 @@ export const useVerifyCode = () => {
                     code: verifyCodeForm.value.otpCode
                 })
             })
+        },
+
+        onSuccess: () => {
+            forgotPasswordStep.value = "resetPassword"
         },
 
         onError: async (err) => {
@@ -111,7 +121,8 @@ export const useResetPassword = () => {
                 body: JSON.stringify({
                     name: sendCodeForm.value.name,
                     email: sendCodeForm.value.emailOrPhone,
-                    password: resetPasswordForm.value.password
+                    password: resetPasswordForm.value.password,
+                    code: verifyCodeForm.value.otpCode
                 })
             })
         },
@@ -122,6 +133,8 @@ export const useResetPassword = () => {
             await openNotify({ variant: "login", state: "success" });
 
             forgotPassword.value = false
+
+            forgotPasswordStep.value = ""
         },
 
         onError: async (err) => {
