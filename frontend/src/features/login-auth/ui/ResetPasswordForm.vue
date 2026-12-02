@@ -20,17 +20,17 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import { refClearErrorsOnChange } from "@/shared/lib";
 import { useResetPassword } from "@/features/login-auth";
-import {
-  resetPasswordForm,
-  resetPasswordFormErrorMessage,
-} from "@/entities/login";
+import { resetPasswordForm, resetPasswordFormErrorMessage } from "@/entities/login";
 import { UiInput } from "@/shared/ui/input";
 import { UiButton } from "@/shared/ui/button";
 
 import maki_arrow from "@/assets/icons/arrows/right-short-arrow.svg";
 
-const { t } = useI18n()
-const { resetPassword } = useResetPassword()
+const { t } = useI18n();
+const { resetPassword } = useResetPassword();
+
+refClearErrorsOnChange(resetPasswordForm, resetPasswordFormErrorMessage);
 </script>
 
