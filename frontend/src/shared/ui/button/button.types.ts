@@ -29,7 +29,9 @@ export type ButtonVariant =
   | "editAddress&Card"
   | "nearField"
   | "socialMedia"
-  | "sendCode";
+  | "sendCode"
+  | "forgotPassword"
+  | "backToSignIn";
 
 export interface ButtonProps {
   name: string;

@@ -8,4 +8,4 @@ export const showSignSection = ref<SignSection>({
 
 export const forgotPassword = ref<boolean>(false)
 
-export const forgotPasswordStep = ref<string>("verifyCode")
+export const forgotPasswordStep = ref<string>("sendCode")

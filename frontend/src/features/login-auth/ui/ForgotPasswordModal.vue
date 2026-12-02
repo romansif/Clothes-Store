@@ -16,9 +16,9 @@
         <ResetPasswordForm v-else-if="forgotPasswordStep === 'resetPassword'" />
       </Transition>
       <div class="flex justify-center">
-        <button class="text-[#7f8696] text-sm cursor-pointer border-b-2 border-[#7f8696] w-fit transition duration-400 hover:scale-110">
-          {{ t("auth.forgotPasswordForm.backToLogin") }}
-        </button>
+        <UiButton :name="t('auth.forgotPasswordForm.backToLogin')"
+                  variant="backToSignIn"
+                  @click="clearForgotPasswordForm()" />
       </div>
     </div>
   </div>
@@ -26,8 +26,10 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import { clearForgotPasswordForm } from "@/features/login-auth"
 import { SendCodeForm, VerifyCodeForm, ResetPasswordForm } from "@/features/login-auth"
 import { forgotPasswordStep } from "@/features/login-auth/model/login-auth.refs";
+import {UiButton} from "@/shared/ui/button";
 
 const { t } = useI18n()
 </script>

@@ -40,7 +40,9 @@ export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   refresh: `${base} ${ink.solid} px-4 py-2 mt-5`,
   reload: `${base} ${ink.solid} ${grow} flex gap-2 items-center w-38 px-5 py-2 text-xl`,
   catalog: `${base} ${ink.outline} ${grow} w-38 py-2 text-xl`,
-
+  sendCode: `${base} ${ink.base} w-full p-4 font-medium text-start`,
+  forgotPassword: `ml-auto text-xs text-[#A3A3A3] cursor-pointer transition duration-400 hover:text-gray-700`,
+  backToSignIn: `${base} ${grow} text-[#7f8696] text-sm border-b-2 border-[#7f8696] w-fit`,
   // wine
   useProduct: `${base} ${wine.solid} ${grow} w-full py-5 font-semibold text-center uppercase tracking-wider text-sm shadow-md`,
   addToCart: `${base} ${wine.solid} ${grow} w-full font-semibold text-sm py-5 font-[Montserrat] lg:block`,
@@ -72,5 +74,4 @@ export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
 
   // особая:
   closeNotify: `absolute top-3 right-3 flex h-7 w-7 cursor-pointer items-center justify-center text-white/60 transition-colors hover:text-white`,
-  sendCode: `${base} ${ink.base} w-full p-4 font-medium text-start`
 };
