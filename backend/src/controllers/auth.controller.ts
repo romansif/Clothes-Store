@@ -215,11 +215,12 @@ const authController = {
             throw new HttpError(400, 'Name and email are required.');
         }
 
-        if (tooMany(`send:${email}`, 3, 15 * 60 * 1000)) {
+        if (tooMany(`send:${email}`, 20, 15 * 60 * 1000)) {
             throw new HttpError(429, 'Too many requests. Try again later.');
         }
 
         const user = await findUsersByEmailName(email, name);
+        console.log('[reset] user found:', !!user, email);
 
         if (user) {
             const code = createResetCode(user);
