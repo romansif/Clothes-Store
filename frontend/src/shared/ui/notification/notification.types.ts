@@ -3,6 +3,7 @@ export type NotificationState = "success" | "error";
 export type NotificationVariants =
   | "login"
   | "OAuth"
+  | "OAuthNotFound"
   | "register"
   | "logout"
   | "delete-user"

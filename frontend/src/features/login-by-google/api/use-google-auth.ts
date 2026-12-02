@@ -22,9 +22,10 @@ export const signGoogleAuth = () => {
       return await handler("/auth/google", {
         method: "POST",
         body: JSON.stringify({
-          role: loginForm.value.role || "Buyer",
           credential: response.credential,
+          intent: "signIn" as const,
           created_at: date,
+          ...(loginForm.value.role ? { role: loginForm.value.role } : {}),
         }),
       });
     },
@@ -38,7 +39,12 @@ export const signGoogleAuth = () => {
       await router.push({ name: "profile" });
     },
 
-    onError: async () => {
+    onError: async (err) => {
+      if (err.name === "ACCOUNT_NOT_FOUND") {
+        await openNotify({ variant: "OAuthNotFound", state: "error" }); // «Аккаунт не найден. Зарегистрируйтесь»
+        return;
+      }
+
       await openNotify({ variant: "OAuth", state: "error" });
     },
   });

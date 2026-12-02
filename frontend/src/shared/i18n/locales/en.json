@@ -762,11 +762,15 @@
     "error": {
       "login": {
         "title": "You were unable to sign in",
-        "text": "Please check your email and password and try again"
+        "text": "Please check your email, password and try again"
       },
       "OAuth": {
         "title": "You were unable to login with google",
         "text": "Please try again or sign in with your email"
+      },
+      "OAuthNotFound": {
+        "title": "Account not found. Please register",
+        "text": "Check your email and password, then try again"
       },
       "register": {
         "title": "You were unable to sign up",

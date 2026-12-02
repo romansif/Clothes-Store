@@ -3,6 +3,7 @@ import type { NotificationMessage, NotificationVariants } from "@/shared/ui/noti
 export const notifyMessages: Record<NotificationVariants, NotificationMessage> = {
   login: { title: "notify.success.login.title", text: "notify.success.login.text" },
   OAuth: { title: "notify.success.OAuth.title", text: "notify.success.OAuth.text" },
+  OAuthNotFound: { title: "notify.success.OAuth.title", text: "notify.success.OAuth.text" },
   register: { title: "notify.success.register.title", text: "notify.success.register.text" },
   logout: { title: "notify.success.logout.title", text: "notify.success.logout.text" },
   "delete-user": { title: "notify.success.deleteUser.title", text: "notify.success.deleteUser.text" },
@@ -31,6 +32,7 @@ export const notifyMessages: Record<NotificationVariants, NotificationMessage> =
 export const notifyErrorMessages: Record<NotificationVariants, NotificationMessage> = {
   login: { title: "notify.error.login.title", text: "notify.error.login.text" },
   OAuth: { title: "notify.error.OAuth.title", text: "notify.error.OAuth.text" },
+  OAuthNotFound: { title: "notify.error.OAuthNotFound.title", text: "notify.error.OAuthNotFound.text" },
   register: { title: "notify.error.register.title", text: "notify.error.register.text" },
   logout: { title: "notify.error.logout.title", text: "notify.error.logout.text" },
   "delete-user": { title: "notify.error.deleteUser.title", text: "notify.error.deleteUser.text" },
