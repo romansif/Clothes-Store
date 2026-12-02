@@ -29,6 +29,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import { refClearErrorsOnChange } from "@/shared/lib";
 import { useSendCode } from "@/features/login-auth";
 import { sendCodeForm, sendCodeFormErrorMessages } from "@/entities/login";
 import { UiInput } from "@/shared/ui/input";
@@ -38,5 +39,7 @@ import maki_arrow from "@/assets/icons/arrows/right-short-arrow.svg";
 
 const { t } = useI18n()
 const { sendCode } = useSendCode()
+
+refClearErrorsOnChange(sendCodeForm, sendCodeFormErrorMessages);
 </script>
 
