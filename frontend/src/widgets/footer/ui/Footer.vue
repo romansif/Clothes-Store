@@ -39,7 +39,9 @@
             >
               XIV
             </span>
-            <UiButton :name="t('footer.nfc')" variant="nearField" />
+            <UiButton :name="t('footer.nfc')"
+                      variant="nearField"
+                      @click="openNfc()" />
           </div>
           <span
             class="cursor-default text-[88px] font-black text-transparent transition-all duration-500 [-webkit-text-stroke:2px_rgba(255,255,255,0.3)] hover:translate-x-4 hover:text-white lg:text-[110px]"
@@ -60,8 +62,9 @@
 
 <script setup>
 import { useI18n } from "vue-i18n";
-import { LanguageSwitcher } from "@/shared/ui/language-switcher/index.ts";
-import { UiButton } from "@/shared/ui/button/index.ts";
+import { LanguageSwitcher } from "@/shared/ui/language-switcher";
+import { UiButton } from "@/shared/ui/button";
+import { openNfc } from "@/shared/ui/nfc-modal/index.ts";
 
 import arrow_link from "@/assets/icons/footer/arrow-up-right.svg";
 

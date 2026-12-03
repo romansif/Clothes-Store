@@ -1,4 +1,24 @@
 {
+  "common": {
+    "exit": "Exit",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "change": "Change",
+    "all": "All",
+    "pcs": "{count} pcs.",
+    "optional": "(optional)",
+    "reload": "reloading",
+    "loading": "Loading, please wait…",
+    "pageNotFound": "PAGE NOT FOUND",
+    "pageNotFoundHint": "The link may be outdated, or the address may have been entered incorrectly. Go back to the home page or browse the catalog."
+  },
+  "brand": {
+    "name": "THE NOIR"
+  },
+  "roles": {
+    "buyer": "Buyer",
+    "seller": "Seller"
+  },
   "info": {
     "privacyPolicy": "Privacy Policy",
     "contacts": {
@@ -51,26 +71,6 @@
       "exactPrice": "NEED THE EXACT PRICE?"
     }
   },
-  "common": {
-    "exit": "Exit",
-    "cancel": "Cancel",
-    "confirm": "Confirm",
-    "change": "Change",
-    "all": "All",
-    "pcs": "{count} pcs.",
-    "optional": "(optional)",
-    "reload": "reloading",
-    "loading": "Loading, please wait…",
-    "pageNotFound": "PAGE NOT FOUND",
-    "pageNotFoundHint": "The link may be outdated, or the address may have been entered incorrectly. Go back to the home page or browse the catalog."
-  },
-  "brand": {
-    "name": "THE NOIR"
-  },
-  "roles": {
-    "buyer": "Buyer",
-    "seller": "Seller"
-  },
   "auth": {
     "welcomeTo": "WELCOME TO",
     "signIn": "SIGN IN",
@@ -97,7 +97,7 @@
       "forgot": "FORGOT",
       "password?": "PASSWORD?",
       "name": "NAME",
-      "namePh": "name",
+      "namePh": "enter your name",
       "emailOrPhone": "EMAIL OR PHONE",
       "emailOrPhonePh": "enter your email or phone",
       "code": "Enter the code that was sent to the email you provided",
@@ -621,6 +621,17 @@
     "nfc": "Near-field communication",
     "ru": "RU",
     "en": "EN"
+  },
+  "nfc": {
+    "title": "CONTACTLESS CONTACT",
+    "titleHint": "Leave your contact details and we'll get in touch with you in your chosen messenger. We won't call",
+    "name": "NAME",
+    "namePh": "enter your name",
+    "email": "EMAIL",
+    "emailPh": "enter your email",
+    "message": "MESSAGE",
+    "messagePh": "write your question",
+    "sendMessage": "Send"
   },
   "confirm": {
     "logout": "Are you sure you want to log out of this account?",

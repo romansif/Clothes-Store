@@ -3,25 +3,32 @@
     <textarea
       v-model="model"
       :placeholder="props.placeholder"
-      :class="[TEXTAREA_CLASS.default, props.errorMessage ? TEXTAREA_CLASS.error : '']"
+      :maxlength="props.maxLength"
+      :aria-invalid="!!props.errorMessage"
+      :class="[TEXTAREA_CLASS.base, props.errorMessage ? TEXTAREA_CLASS.error : TEXTAREA_CLASS.normal]"
       v-bind="$attrs"
-      :maxlength="400"
     />
-    <div class="flex">
-      <span v-if="props.errorMessage" class="text-xs text-red-600">
+    <div class="flex items-start gap-3">
+      <span v-if="props.errorMessage" role="alert" class="text-xs text-red-600">
         {{ props.errorMessage }}
       </span>
-      <span class="ml-auto text-xs font-medium text-[#A3A3A3]">{{ length }} / 400</span>
+      <span class="ml-auto shrink-0 text-xs font-medium text-[#A3A3A3]">{{ length }} / {{ props.maxLength }}</span>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { TEXTAREA_CLASS } from "@/shared/ui/product-textarea/product-textarea.variants";
-import type { ProductTextareaProps } from "@/shared/ui/product-textarea";
+import { TEXTAREA_CLASS } from "./product-textarea.variants";
+import type { ProductTextareaProps } from "./product-textarea.types";
 
-const props = defineProps<ProductTextareaProps>();
+defineOptions({ inheritAttrs: false });
+
+const props = withDefaults(defineProps<ProductTextareaProps>(), {
+  placeholder: "",
+  errorMessage: "",
+  maxLength: 400,
+});
 
 const model = defineModel<string>({
   default: "",

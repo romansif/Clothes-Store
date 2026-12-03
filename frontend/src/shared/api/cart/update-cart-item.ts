@@ -6,10 +6,10 @@ import { handler } from "@/shared/api";
 import { useProductsData } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { openNotify } = useBaseModals();
 
 export const useUpdateCartItem = () => {
   const queryClient = useQueryClient();
+  const { openNotify } = useBaseModals();
   const { deleteCartItem } = useDeleteCartItem();
   const { products } = useProductsData();
 

@@ -4,43 +4,47 @@ import type { ZodError } from "zod";
 
 import { ApiError } from "@/shared/api/http";
 
-export const applyErrors = (err: unknown, formErrorMessages: Ref<Record<string, string>>) => {
+export const applyErrors = <T extends object>(err: unknown, formErrorMessages: Ref<T>) => {
   if (!(err instanceof ApiError)) return;
 
   const errors = err.response?.errors;
   if (!errors) return;
 
-  Object.keys(formErrorMessages.value).forEach((field) => {
+  const messages = formErrorMessages.value as Record<string, string>;
+
+  Object.keys(messages).forEach((field) => {
     const errorEntry = Object.entries(errors).find(
-      ([key]) => key === field || key.startsWith(`${field}[`) || key.startsWith(`${field}.`),
+        ([key]) => key === field || key.startsWith(`${field}[`) || key.startsWith(`${field}.`),
     );
 
-    formErrorMessages.value[field] = errorEntry?.[1] || "";
+    messages[field] = errorEntry?.[1] || "";
   });
 };
 
-export const applyZodErrors = (errors: ZodError, formErrorMessages: Ref<Record<string, string>>) => {
+export const applyZodErrors = <T extends object>(errors: ZodError, formErrorMessages: Ref<T>) => {
+  const messages = formErrorMessages.value as Record<string, string>;
+
   errors.issues.forEach((issue) => {
     const field = issue.path[0];
 
     if (typeof field !== "string") return;
 
-    if (!formErrorMessages.value[field]) {
-      formErrorMessages.value[field] = issue.message;
+    if (!messages[field]) {
+      messages[field] = issue.message;
     }
   });
 };
 
-export const refClearErrorsOnChange = <T extends Record<string, unknown>>(
-  form: Ref<T>,
-  formErrorMessages: Ref<Partial<Record<keyof T, string>>>,
+export const refClearErrorsOnChange = <T extends object>(
+    form: Ref<T>,
+    formErrorMessages: Ref<Partial<Record<keyof T, string>>>,
 ) => {
   (Object.keys(form.value) as Array<keyof T>).forEach((field) => {
     watch(
-      () => form.value[field],
-      () => {
-        formErrorMessages.value[field] = "";
-      },
+        () => form.value[field],
+        () => {
+          formErrorMessages.value[field] = "";
+        },
     );
   });
 };

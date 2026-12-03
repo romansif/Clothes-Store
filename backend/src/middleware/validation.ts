@@ -9,6 +9,7 @@ const MAX = {
     title: 200,
     text: 5000,
     password: 72,
+    message: 100
 };
 
 const PHONE_CHARS = /^[+\d\s\-().]+$/;
@@ -70,6 +71,24 @@ export const validation = {
             .isLength({ max: MAX.email }).withMessage('Invalid email')
             .isEmail().withMessage('Invalid email'),
 
+    ],
+
+    resetPasswordValidation: [
+        body('password')
+            .isLength({ min: 8, max: MAX.password }).withMessage('The password must be at least 8 characters long')
+            .matches(STRONG_PASSWORD)
+            .withMessage('Include a letter, number, and special character ($!%*#?&)'),
+    ],
+
+    sendMailValidation: [
+        requiredText('name', 'Name is required', MAX.name),
+
+        requiredText('message', 'Message is required', MAX.message),
+
+        body('email').isString().withMessage('Email is required').bail()
+            .trim().notEmpty().withMessage('Email is required').bail()
+            .isLength({ max: MAX.email }).withMessage('Invalid email')
+            .isEmail().withMessage('Invalid email'),
     ],
 
     updateUserNameValidation: [

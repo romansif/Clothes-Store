@@ -32,3 +32,4 @@ export { userAvatar } from "./user/profile-avatar";
 export { useUserData } from "./user/use-user-data";
 export { openSelectAvatar, toggleAvatar } from "./user/change-avatar"
 export { clearUsersForms } from "./user/clear-user-update"
+export { cn } from "./cn"

@@ -10,6 +10,9 @@
     </Transition>
   </div>
   <Footer />
+  <Transition name="modal">
+    <NfcModal v-if="nfcModal" />
+  </Transition>
 </template>
 
 <script setup lang="ts">
@@ -19,6 +22,8 @@ import { HomeSlider, MainHome } from "@/widgets/home";
 import { AsideFilter } from "@/widgets/filter-products";
 import { NavBar } from "@/widgets/navigation";
 import { Footer } from "@/widgets/footer";
+import { NfcModal } from "@/shared/ui/nfc-modal";
+import { nfcModal } from "@/shared/ui/nfc-modal/toggle-nfc";
 
 const { user } = useUserData();
 </script>

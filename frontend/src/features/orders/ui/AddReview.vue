@@ -7,6 +7,7 @@
     <div class="flex flex-col gap-4 font-semibold">
       <UiProductTextarea
         v-model="reviewForm.comment"
+        class="border bg-white py-4 text-sm sm:px-6 sm:py-5"
         :placeholder="t('reviews.reviewPh')"
         :error-message="reviewFormMessages.comment"
       />

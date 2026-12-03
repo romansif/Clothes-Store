@@ -1,8 +1,13 @@
-export const sendMail = async (to: string, subject: string, html: string): Promise<void> => {
+export const sendMail = async (
+    to: string,
+    subject: string,
+    html: string,
+    replyTo?: { email: string; name?: string },
+): Promise<void> => {
     const apiKey = process.env.BREVO_API_KEY;
 
     if (!apiKey) {
-        console.warn('[mail] BREVO_API_KEY not set. Mail not sent:', { to, subject, html });
+        console.warn('[mail] BREVO_API_KEY not set. Mail not sent:', { to, subject });
         return;
     }
 
@@ -12,9 +17,10 @@ export const sendMail = async (to: string, subject: string, html: string): Promi
         body: JSON.stringify({
             sender: {
                 email: process.env.MAIL_FROM_EMAIL,
-                name: process.env.MAIL_FROM_NAME || 'THE NOIR'
+                name: process.env.MAIL_FROM_NAME || 'THE NOIR',
             },
             to: [{ email: to }],
+            ...(replyTo ? { replyTo } : {}),
             subject,
             htmlContent: html,
         }),

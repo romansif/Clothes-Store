@@ -6,9 +6,14 @@
     </div>
   </div>
   <Footer />
+  <Transition name="modal">
+    <NfcModal v-if="nfcModal" />
+  </Transition>
 </template>
 
 <script setup lang="ts">
 import { MainNavBar } from "@/widgets/navigation";
 import { Footer } from "@/widgets/footer";
+import { NfcModal } from "@/shared/ui/nfc-modal";
+import { nfcModal } from "@/shared/ui/nfc-modal/toggle-nfc";
 </script>

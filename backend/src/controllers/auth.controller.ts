@@ -301,7 +301,8 @@ const authController = {
     </div>
   </div>
   `,
-            ).catch((err) => console.error('[mail] send failed:', err));
+            ).then(() => console.log('[mail] accepted by Brevo:', email))
+                .catch((err) => console.error('[mail] send failed:', err));
         }
 
         // всегда один и тот же ответ, чтобы нельзя было узнать, какие email зарегистрированы

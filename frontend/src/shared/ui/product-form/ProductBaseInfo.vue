@@ -199,6 +199,7 @@
       </label>
       <UiProductTextarea
         v-model="createProductForm.description"
+        class="border bg-white py-4 text-sm sm:px-6 sm:py-5"
         :placeholder="t('productForm.descriptionPh')"
         :error-message="createProductFormErrorMessages.description"
       />

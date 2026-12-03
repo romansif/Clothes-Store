@@ -11,6 +11,7 @@
     >
       <ProductCard
         v-for="product in yearProducts"
+        :key="product.id"
         :user="props.user"
         :product="product"
         :array="yearProducts"

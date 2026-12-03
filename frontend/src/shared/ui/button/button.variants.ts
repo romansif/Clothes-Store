@@ -1,22 +1,21 @@
-import type { ButtonVariant } from "@/shared/ui/button";
+import type { ButtonSize, ButtonTone, ButtonVariant } from "./button.types";
 
-const base = "rounded-full transition duration-400 transform cursor-pointer";
-const baseSquare = "rounded-xl transition duration-400 transform cursor-pointer";
-const grow = "hover:scale-105";
+export const base = "transition duration-400 transform cursor-pointer";
+export const baseSquare = "rounded-xl transition duration-400 transform cursor-pointer";
 
-const info = "border border-white/30 text-white/70 hover:border-white hover:bg-white hover:text-black";
+export const info = "border border-white/30 text-white/70 hover:border-white hover:bg-white hover:text-black";
 
-const wine = {
+export const wine = {
   solid: "bg-[#722f37] text-white hover:bg-[#5a252c]",
   outline: "border border-[#722f37] text-[#722f37] hover:bg-[#722f37] hover:text-white",
 };
 
-const gold = {
+export const gold = {
   solid: "bg-[#8c6a3f] text-white hover:bg-[#735432]",
   soft: "bg-[#f7f1e8] text-[#8c6a3f] hover:bg-[#efe3d0]",
 };
 
-const ink = {
+export const ink = {
   base: "bg-white text-black border border-white",
   solid: "bg-black text-white border border-black hover:bg-white hover:text-black",
   outline: "border border-[#A3A3A3] text-black hover:bg-black hover:text-white",
@@ -25,53 +24,74 @@ const ink = {
   disabled: "bg-[#A3A3A3] text-white disabled:cursor-not-allowed",
 };
 
-const status = {
+export const status = {
   danger: "bg-[#a8433b] text-white hover:bg-[#8c342e]",
   success: "bg-[#3e6b55] text-white hover:bg-[#315544]",
 };
 
+// ───────────── НОВОЕ ─────────────
+export const BUTTON_BASE = `${base} rounded-full font-semibold disabled:cursor-not-allowed disabled:opacity-60`;
+
+export const BUTTON_TONE_CLASSES: Record<ButtonTone, string> = {
+  ink: ink.solid,
+  white: ink.base,
+  inkOutline: ink.outline,
+  soft: ink.soft,
+  link: ink.link,
+  wine: wine.solid,
+  wineOutline: wine.outline,
+  gold: gold.solid,
+  info,
+  danger: status.danger,
+  success: status.success,
+  plain: "",
+};
+
+export const BUTTON_SIZE_CLASSES: Record<ButtonSize, string> = {
+  none: "",
+  sm: "px-5 py-2 text-xs",
+  md: "px-6 py-3.5 text-sm",
+  lg: "px-8 py-5 text-base",
+};
+
+// ───────────── УСТАРЕВШЕЕ (удалить после переноса кнопок) ─────────────
 export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  // navy
-  login: `${base} ${ink.solid} w-full px-6 py-3.5 mt-6 font-semibold text-start`,
-  register: `${base} ${ink.solid} w-full px-6 py-3.5 mt-6 font-semibold text-start`,
-  changeRegister: `${base} ${ink.link} ${grow} text-center text-sm`,
-  profileForm: `${base} ${ink.solid} ${grow} w-[230px] px-6 py-3.5 font-semibold text-start`,
-  toggleAvatar: `${base} ${ink.solid} ${grow} px-8 py-3.5 font-semibold text-start`,
-  refresh: `${base} ${ink.solid} px-4 py-2 mt-5`,
-  reload: `${base} ${ink.solid} ${grow} flex gap-2 items-center w-38 px-5 py-2 text-xl`,
-  catalog: `${base} ${ink.outline} ${grow} w-38 py-2 text-xl`,
-  sendCode: `${base} ${ink.base} w-full p-4 font-medium text-start`,
-  forgotPassword: `ml-auto text-xs text-[#A3A3A3] cursor-pointer transition duration-400 hover:text-gray-700`,
-  backToSignIn: `${base} ${grow} text-[#7f8696] text-sm border-b-2 border-[#7f8696] w-fit`,
-  // wine
-  useProduct: `${base} ${wine.solid} ${grow} w-full py-5 font-semibold text-center uppercase tracking-wider text-sm shadow-md`,
-  addToCart: `${base} ${wine.solid} ${grow} w-full font-semibold text-sm py-5 font-[Montserrat] lg:block`,
-  addToOrder: `${base} ${wine.solid} ${grow} w-full font-semibold py-4 mt-8`,
-  checkOut: `${base} ${wine.solid} w-full font-semibold text-start px-3 py-2 text-sm sm:w-[300px] sm:ml-auto md:w-[365px] lg:w-[195px] xl:w-[246px]`,
-  useOrder: `${base} ${wine.solid} ${grow} w-fit h-fit px-15 py-5 font-medium text-sm text-start`,
-  replaceAndReview: `${base} ${wine.solid} ${grow} text-center py-4 px-6 font-semibold`,
-  viewMyOrders: `${base} ${wine.solid} ${grow} w-87 py-3 font-medium`,
-  useItemOrder: `${base} ${wine.outline} ${grow} h-fit w-35 py-3 font-medium text-sm text-center`,
-  paymentSuccess: `${base} ${wine.outline} ${grow} w-87 py-3 font-medium`,
-  "editAddress&Card": `${base} ${wine.solid} ${grow} w-56 py-4 ml-auto`,
+  login: `${base} ${ink.solid} rounded-full w-full px-6 py-3.5 mt-6 font-semibold text-start`,
+  register: `${base} ${ink.solid} rounded-full w-full px-6 py-3.5 mt-6 font-semibold text-start`,
+  changeRegister: `${base} ${ink.link} rounded-full text-center text-sm`,
+  profileForm: `${base} ${ink.solid} rounded-full w-[230px] px-6 py-3.5 font-semibold text-start`,
+  toggleAvatar: `${base} ${ink.solid} rounded-full px-8 py-3.5 font-semibold text-start`,
+  refresh: `${base} ${ink.solid} rounded-full px-4 py-2 mt-5`,
+  reload: `${base} ${ink.solid} rounded-full flex gap-2 items-center w-38 px-5 py-2 text-xl`,
+  catalog: `${base} ${ink.outline} rounded-full w-38 py-2 text-xl`,
+  sendCode: `${base} ${ink.base} rounded-full w-full p-4 font-medium text-start`,
 
-  // gold
-  exitClose: `${base} ${gold.solid} ${grow} w-fit h-fit ml-auto px-10 py-2 font-medium text-xs text-start`,
-  stackInfo: `${base} ${gold.solid} w-fit h-fit ml-auto px-20 py-4 font-medium text-start`,
+  useProduct: `${base} ${wine.solid} rounded-full w-full py-5 font-semibold text-center uppercase tracking-wider text-sm shadow-md`,
+  addToCart: `${base} ${wine.solid} rounded-full w-full font-semibold text-sm py-5 lg:block`,
+  addToOrder: `${base} ${wine.solid} rounded-full w-full font-semibold py-4 mt-8`,
+  checkOut: `${base} ${wine.solid} rounded-full w-full font-semibold text-start px-3 py-2 text-sm sm:w-[300px] sm:ml-auto md:w-[365px] lg:w-[195px] xl:w-[246px]`,
+  useOrder: `${base} ${wine.solid} rounded-full w-fit h-fit px-15 py-5 font-medium text-sm text-start`,
+  replaceAndReview: `${base} ${wine.solid} rounded-full text-center py-4 px-6 font-semibold`,
+  viewMyOrders: `${base} ${wine.solid} rounded-full w-87 py-3 font-medium`,
+  useItemOrder: `${base} ${wine.outline} rounded-full h-fit w-35 py-3 font-medium text-sm text-center`,
+  paymentSuccess: `${base} ${wine.outline} rounded-full w-87 py-3 font-medium`,
+  "editAddress&Card": `${base} ${wine.solid} rounded-full w-56 py-4 ml-auto`,
 
-  // ink
-  acceptStatus: `${baseSquare} ${ink.solid} w-full py-2.5 text-lg`,
-  sellerItemDetails: `${baseSquare} ${ink.outline} w-38 py-2.5 text-lg`,
-  loadReviews: `${base} ${ink.soft} ${grow} w-150 p-2.5 font-semibold`,
-  profileMenu: `${base} ${ink.link} ${grow} block px-4 py-2 text-sm`,
-  outOfStack: `${base} ${ink.disabled} w-full py-4 font-semibold`,
-  nearField: `${base} ${info} px-8 py-4 font-semibold`,
-  socialMedia: `${base} ${info} px-6 py-3 font-medium`,
+  exitClose: `${base} ${gold.solid} rounded-full w-fit h-fit ml-auto px-10 py-2 font-medium text-xs text-start`,
+  stackInfo: `${base} ${gold.solid} rounded-full w-fit h-fit ml-auto px-20 py-4 font-medium text-start`,
 
-  // status
-  cancel: `${base} ${status.danger} ${grow} text-center w-28 py-3.5 font-medium text-xs`,
-  confirm: `${base} ${status.success} ${grow} text-center w-28 py-3.5 font-medium text-xs`,
+  acceptStatus: `${baseSquare} ${ink.solid} rounded-full w-full py-2.5 text-lg`,
+  sellerItemDetails: `${baseSquare} ${ink.outline} rounded-full w-38 py-2.5 text-lg`,
+  loadReviews: `${base} ${ink.soft} rounded-full w-150 p-2.5 font-semibold`,
+  profileMenu: `${base} ${ink.link} rounded-full block px-4 py-2 text-sm`,
+  outOfStack: `${base} ${ink.disabled} rounded-full w-full py-4 font-semibold`,
+  nearField: `${base} ${info} rounded-full px-8 py-4 font-semibold`,
+  socialMedia: `${base} ${info} rounded-full px-6 py-3 font-medium`,
 
-  // особая:
-  closeNotify: `absolute top-3 right-3 flex h-7 w-7 cursor-pointer items-center justify-center text-white/60 transition-colors hover:text-white`,
+  cancel: `${base} ${status.danger} rounded-full text-center w-28 py-3.5 font-medium text-xs`,
+  confirm: `${base} ${status.success} rounded-full text-center w-28 py-3.5 font-medium text-xs`,
+
+  closeNotify: `absolute top-3 right-3 flex h-7 w-7 cursor-pointer items-center justify-center text-white/60`,
+  forgotPassword: `${base} ml-auto text-xs text-[#A3A3A3] hover:text-gray-700`,
+  backToSignIn: `${base} text-[#7f8696] text-sm border-b-2 border-[#7f8696] w-fit`,
 };

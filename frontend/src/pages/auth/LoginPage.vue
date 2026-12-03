@@ -2,10 +2,7 @@
   <Loading v-if="isPending" />
   <form action="" class="mt-10" @submit.prevent="login()">
     <LoginForm v-if="!showSignSection.signIn" />
-    <div class="relative cursor-pointer duration-400 hover:scale-105">
-      <UiButton type="submit" variant="login" :name="t('auth.signIn')" />
-      <img :src="maki_arrow" alt="" class="absolute top-9.5 left-58 w-6.25 sm:left-83" />
-    </div>
+    <UiButton type="submit" variant="login" :name="t('auth.signIn')" />
   </form>
   <div class="mt-4 flex items-center justify-center gap-2">
     <span class="w-full border border-[#A3A3A3]"></span>
@@ -27,8 +24,6 @@ import { GoogleAuth } from "@/features/login-by-google";
 import { UiButton } from "@/shared/ui/button";
 import { LoginForm, ForgotPasswordModal } from "@/features/login-auth";
 import { Loading } from "@/shared/ui/state";
-
-import maki_arrow from "@/assets/icons/arrows/right-short-arrow.svg";
 
 const { t } = useI18n();
 const { login, isPending } = signIn();

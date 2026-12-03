@@ -10,6 +10,7 @@
     >
       <ProductCard
         v-for="product in filteredProducts"
+        :key="product.id"
         :user="props.user"
         :product="product"
         :array="filteredProducts"

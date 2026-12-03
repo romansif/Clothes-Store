@@ -11,6 +11,7 @@
     >
       <ProductCard
         v-for="product in weekProducts"
+        :key="product.id"
         :user="props.user"
         :product="product"
         :array="weekProducts"
