@@ -12,7 +12,7 @@ import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 import { forgotPassword } from "@/features/login-auth";
 import { handler } from "@/shared/api";
-import {forgotPasswordStep} from "@/features/login-auth/model/login-auth.refs";
+import { forgotPasswordStep } from "@/features/login-auth/model/login-auth.refs";
 
 const { openNotify } = useBaseModals()
 
@@ -44,12 +44,16 @@ export const useSendCode = () => {
 
         },
 
-        onSuccess: () => {
+        onSuccess: async () => {
             forgotPasswordStep.value = "verifyCode"
+
+            await openNotify({ variant: "send-code", state: "success" })
         },
 
         onError: async (err) => {
             applyErrors(err, sendCodeFormErrorMessages);
+
+            await openNotify({ variant: "send-code", state: "error" })
         },
     })
 
@@ -82,12 +86,16 @@ export const useVerifyCode = () => {
             })
         },
 
-        onSuccess: () => {
+        onSuccess: async () => {
             forgotPasswordStep.value = "resetPassword"
+
+            await openNotify({ variant: "verify-code", state: "success" })
         },
 
         onError: async (err) => {
             applyErrors(err, verifyCodeFormErrorMessage);
+
+            await openNotify({ variant: "verify-code", state: "error" })
         },
     })
 
@@ -130,17 +138,16 @@ export const useResetPassword = () => {
         onSuccess: async () => {
             clearForgotPasswordForm()
 
-            await openNotify({ variant: "login", state: "success" });
+            await openNotify({ variant: "reset-password", state: "success" });
 
             forgotPassword.value = false
-
-            forgotPasswordStep.value = ""
+            forgotPasswordStep.value = "sendCode"
         },
 
         onError: async (err) => {
-            await openNotify({ variant: "login", state: "error" });
-
             applyErrors(err, resetPasswordFormErrorMessage);
+
+            await openNotify({ variant: "reset-password", state: "error" });
         },
     })
 

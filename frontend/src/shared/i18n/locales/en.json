@@ -783,6 +783,18 @@
       "updateOrderStatus": {
         "title": "Status updated",
         "text": "The order moved to the next stage"
+      },
+      "sendCode": {
+        "title": "Code sent successfully",
+        "text": "The code was sent to {email}"
+      },
+      "verifyCode": {
+        "title": "Code verified successfully",
+        "text": "You can now change your password"
+      },
+      "resetPassword": {
+        "title": "Password changed successfully",
+        "text": "Sign in again with your new password"
       }
     },
     "error": {
@@ -877,6 +889,22 @@
       "updateOrderStatus": {
         "title": "Error",
         "text": "Couldn't update the status. Please try again"
+      },
+      "sendCode": {
+        "title": "Failed to send the code",
+        "text": "Please try again or check your details"
+      },
+      "verifyCode": {
+        "title": "Failed to verify the code",
+        "text": "Please try again or check your code"
+      },
+      "resetPassword": {
+        "title": "Failed to change the password",
+        "text": "Please try again or check your details"
+      },
+      "sendMail": {
+        "title": "Failed to send the message to the seller",
+        "text": "Something went wrong. Please try again later or check your details"
       }
     }
   },

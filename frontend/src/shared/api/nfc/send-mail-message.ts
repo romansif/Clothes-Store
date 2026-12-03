@@ -38,13 +38,13 @@ export const useSendMailMessage = () => {
         onSuccess: async () => {
             closeNfc()
 
-            await openNotify({ variant: "login", state: "success" });
+            await openNotify({ variant: "send-mail", state: "success" });
         },
 
         onError: async (err) => {
             applyErrors(err, nfcFormErrorMessages);
 
-            await openNotify({ variant: "login", state: "error" });
+            await openNotify({ variant: "send-mail", state: "error" });
         }
     })
 

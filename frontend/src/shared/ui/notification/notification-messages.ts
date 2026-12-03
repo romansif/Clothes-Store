@@ -19,14 +19,15 @@ export const notifyMessages: Record<NotificationVariants, NotificationMessage> =
   payment: { title: "notify.success.payment.title", text: "notify.success.payment.text" },
   "add-review": { title: "notify.success.addReview.title", text: "notify.success.addReview.text" },
   "replace-order": { title: "notify.success.replaceOrder.title", text: "notify.success.replaceOrder.text" },
-  "update-order-status": {
-    title: "notify.success.updateOrderStatus.title",
-    text: "notify.success.updateOrderStatus.text",
-  },
+  "update-order-status": { title: "notify.success.updateOrderStatus.title", text: "notify.success.updateOrderStatus.text" },
   "edit-address": { title: "notify.success.editAddress.title", text: "notify.success.editAddress.text" },
   "delete-address": { title: "notify.success.deleteAddress.title", text: "notify.success.deleteAddress.text" },
   "edit-payment": { title: "notify.success.editPayment.title", text: "notify.success.editPayment.text" },
   "delete-payment": { title: "notify.success.deletePayment.title", text: "notify.success.deletePayment.text" },
+  "send-code": { title: "notify.success.sendCode.title", text: "notify.success.sendCode.text" },
+  "verify-code": { title: "notify.success.verifyCode.title", text: "notify.success.verifyCode.text" },
+  "reset-password": { title: "notify.success.resetPassword.title", text: "notify.success.resetPassword.text" },
+  "send-mail": { title: "notify.success.sendMail.title", text: "notify.success.sendMail.text" }
 };
 
 export const notifyErrorMessages: Record<NotificationVariants, NotificationMessage> = {
@@ -53,4 +54,8 @@ export const notifyErrorMessages: Record<NotificationVariants, NotificationMessa
   "delete-address": { title: "notify.error.deleteAddress.title", text: "notify.error.deleteAddress.text" },
   "edit-payment": { title: "notify.error.editPayment.title", text: "notify.error.editPayment.text" },
   "delete-payment": { title: "notify.error.deletePayment.title", text: "notify.error.deletePayment.text" },
+  "send-code": { title: "notify.error.sendCode.title", text: "notify.error.sendCode.text" },
+  "verify-code": { title: "notify.error.verifyCode.title", text: "notify.error.verifyCode.text" },
+  "reset-password": { title: "notify.error.resetPassword.title", text: "notify.error.resetPassword.text" },
+  "send-mail": { title: "notify.error.sendMail.title", text: "notify.error.sendMail.text" }
 };

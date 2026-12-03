@@ -23,7 +23,11 @@ export type NotificationVariants =
   | "edit-address"
   | "delete-address"
   | "edit-payment"
-  | "delete-payment";
+  | "delete-payment"
+  | "send-code"
+  | "verify-code"
+  | "reset-password"
+  | "send-mail";
 
 export interface NotificationMessage {
   title: string;
