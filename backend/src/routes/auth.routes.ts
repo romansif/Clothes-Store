@@ -12,9 +12,9 @@ router.post('/auth/google', validation.handleValidationErrors, authController.go
 
 router.post('/auth/password/send-code', validation.sendCodeValidation, validation.handleValidationErrors, authController.sendCode);
 
-router.post('/auth/password/verify-code', validation.resetPasswordValidation, validation.handleValidationErrors, authController.verifyCode);
+router.post('/auth/password/verify-code', authController.verifyCode);
 
-router.post('/auth/password/reset', authController.resetPassword);
+router.post('/auth/password/reset', validation.resetPasswordValidation, validation.handleValidationErrors, authController.resetPassword);
 
 router.post('/auth/logout', authController.logout);
 
