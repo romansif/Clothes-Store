@@ -1,6 +1,6 @@
 <template>
-  <li :key="props.product.id" class="flex gap-5">
-    <div class="flex flex-col">
+  <li :key="props.product.id" class="flex gap-3 sm:gap-5">
+    <div class="flex min-w-0 flex-1 flex-col md:flex-none">
       <ProductPreview
         :user="props.user"
         :product="props.product"

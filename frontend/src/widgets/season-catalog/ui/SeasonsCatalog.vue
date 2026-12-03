@@ -3,7 +3,7 @@
     v-for="season in SEASONS_CATALOG"
     :key="season.id"
     @click="router.push({ name: `${season.route}` })"
-    class="font-montserrat h-100 w-92 cursor-pointer rounded-2xl text-white transition duration-500 hover:scale-108"
+    class="font-montserrat h-100 w-full cursor-pointer rounded-2xl text-white transition duration-500 hover:scale-108"
     :style="{ backgroundImage: `url(${season.url})` }"
   >
     <div style="filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1))" class="flex flex-col gap-25 px-8 py-12">

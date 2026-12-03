@@ -1,7 +1,7 @@
 <template>
   <main class="font-raleway mt-45 pb-45 md:mt-65 lg:mt-95 xl:mt-25">
     <div class="flex flex-col">
-      <div class="flex flex-col text-5xl font-extrabold">
+      <div class="flex flex-col text-3xl font-extrabold sm:text-5xl">
         <span>{{ t("home.new") }}</span>
         <span>{{ t("home.thisWeek") }}</span>
       </div>
@@ -18,7 +18,7 @@
       </div>
     </div>
     <div class="mt-10 flex flex-col lg:mt-25">
-      <div class="mb-8 flex flex-col text-5xl font-extrabold">
+      <div class="mb-8 flex flex-col text-3xl font-extrabold sm:text-5xl">
         <span>XIV</span>
         <span>{{ t("home.collections") }}</span>
         <span class="font-dm-sans">25-26</span>
@@ -31,10 +31,10 @@
     <div class="mt-25 flex flex-col">
       <div class="flex justify-center">
         <div class="flex flex-col items-center">
-          <h1 class="w-75 text-center text-5xl md:w-full">
+          <h1 class="w-full max-w-75 text-center text-3xl sm:text-5xl md:max-w-full">
             {{ t("home.approachTitle") }}
           </h1>
-          <i class="mt-13 w-75 text-center font-extralight text-[#A3A3A3] md:w-135">
+          <i class="mt-13 w-full max-w-75 text-center font-extralight text-[#A3A3A3] md:max-w-135">
             {{ t("home.approachText") }}
           </i>
         </div>

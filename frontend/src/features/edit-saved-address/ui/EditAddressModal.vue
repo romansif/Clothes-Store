@@ -1,10 +1,10 @@
 <template>
   <div>
     <div
-      class="font-raleway fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
+      class="font-raleway fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(0,0,0,0.5)]"
       @click="closeEditAddress"
     >
-      <div @click.stop class="flex h-fit w-200 flex-col rounded-xl bg-white p-5">
+      <div @click.stop class="flex h-fit max-h-[90vh] w-full max-w-200 flex-col overflow-y-auto rounded-xl bg-white p-5">
         <UiButton :name="t('common.exit')" variant="exitClose" @click="closeEditAddress" />
         <div class="flex flex-col gap-2 border-b py-4">
           <h1 class="text-2xl font-bold">{{ t("profile.modal.editAddress") }}</h1>

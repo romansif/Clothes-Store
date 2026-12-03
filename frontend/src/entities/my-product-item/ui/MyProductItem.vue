@@ -1,5 +1,5 @@
 <template>
-  <li class="flex w-full items-center gap-10 rounded-xl bg-white p-4">
+  <li class="flex w-full flex-col gap-5 rounded-xl bg-white p-4 md:flex-row md:items-center md:gap-10">
     <ProductPreview
       :user="props.user"
       :product="props.product"
@@ -10,7 +10,7 @@
     />
     <div class="flex flex-1 flex-col gap-5">
       <div class="flex justify-between">
-        <h1 class="text-3xl font-bold">{{ props.product.title }}</h1>
+        <h1 class="text-xl font-bold sm:text-3xl">{{ props.product.title }}</h1>
         <div class="flex items-center gap-5">
           <router-link :to="{ name: 'edit/product', params: { id: getProductId(props.product) } }">
             <img :src="pencil" alt="" class="w-7 cursor-pointer transition duration-400 hover:scale-120" />
@@ -21,7 +21,7 @@
       <span class="font-dm-sans text-sm font-medium text-[#A3A3A3] uppercase">
         {{ t("myProduct.sku", { sku: props.product.sku }) }}
       </span>
-      <div class="flex items-center gap-2.5 text-sm font-medium">
+      <div class="flex flex-wrap items-center gap-2.5 text-sm font-medium">
         <span class="rounded-full bg-gray-100 px-3 py-1.5 text-center">
           {{ props.product.category }}
         </span>

@@ -22,7 +22,7 @@
       <UiButton :name="t('auth.forgotPasswordForm.sendCode')"
                 variant="sendCode"
                 type="submit" />
-      <img :src="maki_arrow" alt="" class="absolute top-4.5 left-58 w-6.25 sm:left-120" />
+      <img :src="maki_arrow" alt="" class="pointer-events-none absolute top-4.5 right-6 w-6.25" />
     </div>
   </form>
 </template>

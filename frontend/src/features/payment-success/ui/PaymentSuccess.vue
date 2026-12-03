@@ -3,10 +3,10 @@
   <h1 class="text-5xl font-semibold">
     {{ t("paymentSuccess.title") }}
   </h1>
-  <span class="w-110 text-center font-medium text-[#555]">
+  <span class="max-w-110 text-center font-medium text-[#555]">
     {{ t("paymentSuccess.thanks") }}
   </span>
-  <div class="flex w-180 flex-col gap-5 border-2 bg-white p-7">
+  <div class="flex w-full max-w-180 flex-col gap-5 border-2 bg-white p-4 sm:p-7">
     <div class="flex flex-col gap-7 border-b-2 border-[#ccc] pb-7">
       <div class="flex items-center">
         <h3 class="text-xl font-semibold">{{ t("paymentSuccess.orderSummary") }}</h3>

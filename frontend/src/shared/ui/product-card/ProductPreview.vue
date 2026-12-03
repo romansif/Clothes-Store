@@ -1,6 +1,6 @@
 <template>
   <template v-if="product">
-    <div class="relative">
+    <div class="relative overflow-hidden">
       <router-link :to="{ name: 'product/info', params: { id: getProductId(props.product) } }">
         <img
           :src="productPreview(props.product.id, array)"

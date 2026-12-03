@@ -1,11 +1,11 @@
 <template>
   <Loading v-if="isPending" />
   <div
-    class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
+    class="font-montserrat fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(0,0,0,0.5)]"
     @click="closeReviewModal()"
   >
     <form
-      class="flex h-fit w-180 flex-col gap-2 rounded-xl bg-white p-5"
+      class="flex h-fit max-h-[90vh] w-full max-w-180 flex-col gap-2 overflow-y-auto rounded-xl bg-white p-5"
       @click.stop
       @submit.prevent="createReview(user)"
     >

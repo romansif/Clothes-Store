@@ -1,9 +1,9 @@
 <template>
   <div
-    class="font-raleway fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
+    class="font-raleway fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(0,0,0,0.5)]"
     @click="toggleSizeGuide"
   >
-    <div @click.stop class="flex w-175 flex-col gap-2 rounded-xl bg-white p-5">
+    <div @click.stop class="flex max-h-[90vh] w-full max-w-175 flex-col gap-2 overflow-y-auto rounded-xl bg-white p-5">
       <div class="flex items-center">
         <h1 class="text-2xl font-medium">{{ t("sizeGuide.title") }}</h1>
         <img :src="close" alt="" class="ml-auto w-6.5 cursor-pointer" @click="toggleSizeGuide" />

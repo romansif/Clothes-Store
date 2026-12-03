@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col">
-    <div class="flex gap-10">
+    <div class="flex flex-col gap-6 md:flex-row md:gap-10">
       <form class="flex w-full flex-col gap-3" @submit.prevent="editUserName()">
         <label>{{ t("profile.form.name") }}</label>
         <UiInput
@@ -27,7 +27,7 @@
       </form>
     </div>
   </div>
-  <div class="flex gap-10">
+  <div class="flex flex-col gap-6 md:flex-row md:gap-10">
     <form class="flex w-full flex-col gap-3" @submit.prevent="editUserEmail()">
       <label>{{ t("profile.form.email") }}</label>
       <UiInput
@@ -58,7 +58,7 @@
   </div>
   <div class="flex flex-col">
     <form class="flex flex-col" @submit.prevent="editUserPassword()">
-      <div class="flex gap-10">
+      <div class="flex flex-col gap-6 md:flex-row md:gap-10">
         <div class="flex w-full flex-col gap-3">
           <label>{{ t("profile.form.oldPassword") }}</label>
           <div class="relative">
@@ -75,7 +75,7 @@
               @click.prevent="toggleOldPassword"
               :src="showOldPassword ? opened : closed"
               alt=""
-              :class="['absolute top-1/4 left-108 w-7.5', updateUserFormErrorMessages.oldPassword ? 'top-1/6' : '']"
+              :class="['absolute top-1/4 right-3 w-7.5', updateUserFormErrorMessages.oldPassword ? 'top-1/6' : '']"
             />
           </div>
         </div>
@@ -95,7 +95,7 @@
               @click.prevent="toggleNewPassword"
               :src="showNewPassword ? opened : closed"
               alt=""
-              :class="['absolute top-1/4 left-108 w-7.5', updateUserFormErrorMessages.newPassword ? 'top-1/6' : '']"
+              :class="['absolute top-1/4 right-3 w-7.5', updateUserFormErrorMessages.newPassword ? 'top-1/6' : '']"
             />
           </div>
         </div>

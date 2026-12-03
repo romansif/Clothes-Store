@@ -1,5 +1,5 @@
 <template>
-  <li :key="product.id" class="flex w-fit flex-col">
+  <li :key="product.id" :class="['flex flex-col', props.variant === 'week' || props.variant === 'year' ? 'w-fit' : 'w-full min-w-0']">
     <ProductPreview
       :user="props.user"
       :product="props.product"
@@ -8,10 +8,10 @@
       :variant="props.variant"
       @toggle-to-favorite="emit('toggleToFavorite', props.favorite, props.product)"
     />
-    <span class="mt-2 text-lg whitespace-normal text-[#A3A3A3]">
+    <span class="mt-2 text-sm whitespace-normal text-[#A3A3A3] sm:text-lg">
       {{ props.product.material }} {{ props.product.category }}
     </span>
-    <div class="flex items-center justify-between text-lg font-medium">
+    <div class="flex items-center justify-between gap-2 text-sm font-medium sm:text-lg">
       <span class="whitespace-normal">
         {{ props.product.title }}
       </span>

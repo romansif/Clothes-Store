@@ -1,9 +1,9 @@
 <template>
   <div
-    class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
+    class="font-montserrat fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(0,0,0,0.5)]"
     @click="closeReplaceOrder"
   >
-    <div @click.stop class="flex h-fit w-175 flex-col gap-2 rounded-xl bg-white p-5">
+    <div @click.stop class="flex h-fit max-h-[90vh] w-full max-w-175 flex-col gap-2 overflow-y-auto rounded-xl bg-white p-5">
       <UiButton :name="t('common.exit')" variant="exitClose" @click="closeReplaceOrder" />
       <div class="flex flex-col gap-4 border-b pb-4">
         <h1 class="text-2xl font-bold">{{ t("profile.modal.replacement") }}</h1>

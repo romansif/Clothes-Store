@@ -1,7 +1,7 @@
 <template>
 <div @click="closeNfc"
-     class="font-raleway fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
-  <div @click.stop class="flex flex-col gap-10 w-150 rounded-xl bg-[#111111] shadow-xl p-8">
+     class="font-raleway fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(0,0,0,0.5)]">
+  <div @click.stop class="flex max-h-[90vh] w-full max-w-150 flex-col gap-6 overflow-y-auto rounded-xl bg-[#111111] p-5 shadow-xl sm:gap-10 sm:p-8">
     <div class="flex flex-col gap-2.5">
       <h1 class="text-white text-3xl font-bold">{{ t("nfc.title") }}</h1>
       <span class="text-[#b4bacb]">{{ t("nfc.titleHint") }}</span>
@@ -30,7 +30,7 @@
                            :max-length="100"
         />
       </div>
-      <div class="flex items-center gap-2.5">
+      <div class="flex flex-wrap items-center gap-2.5">
         <UiButton :name="t('nfc.sendMessage')"
                   tone="white"
                   size="lg"

@@ -1,6 +1,6 @@
 <template>
   <aside class="fixed inset-0 z-50">
-    <div class="font-raleway flex h-screen flex-col bg-white px-6 py-6 sm:w-76.25 md:w-82.5">
+    <div class="font-raleway flex h-dvh w-full max-w-82.5 flex-col overflow-y-auto bg-white px-6 py-6 sm:w-76.25 md:w-82.5">
       <div class="flex items-center gap-5" @click="toggleFilterAside">
         <span class="cursor-pointer text-xl font-bold">{{ t("filters.title") }}</span>
         <img :src="left_arrow" alt="" class="arrow w-5" :class="{ rotated: filterAside }" />

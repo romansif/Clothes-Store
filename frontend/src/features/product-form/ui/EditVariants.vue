@@ -1,5 +1,5 @@
 <template>
-  <div class="mt-6 flex flex-col justify-center gap-8 rounded bg-white p-6.5 shadow-xl">
+  <div class="mt-6 flex flex-col justify-center gap-8 rounded bg-white p-4 shadow-xl sm:p-6.5">
     <div class="flex w-full flex-col gap-3">
       <div class="flex items-center justify-between">
         <label class="flex gap-1 text-xs font-semibold tracking-wider">
@@ -26,21 +26,21 @@
           </button>
         </div>
       </div>
-      <div v-if="countMode === 'SAME'" class="flex items-center">
+      <div v-if="countMode === 'SAME'" class="flex flex-col gap-3 sm:flex-row sm:items-center">
         <UiInput
           v-model="createProductForm.quantity"
           @input="toggleAllVariants"
           :placeholder="t('productForm.quantityPh')"
-          class="w-75"
+          class="w-full sm:w-75"
           variant="createProduct"
           :error-message="createProductFormErrorMessages.quantity ? createProductFormErrorMessages.quantity : ''"
         />
-        <span class="ml-auto w-85 text-sm font-medium text-[#A3A3A3]">
+        <span class="max-w-85 text-sm font-medium text-[#A3A3A3] sm:ml-auto">
           {{ t("productForm.sameHint") }}
         </span>
       </div>
-      <div v-else class="pt-3">
-        <table class="w-full border-collapse text-left">
+      <div v-else class="overflow-x-auto pt-3">
+        <table class="w-full min-w-120 border-collapse text-left">
           <thead class="border-b-2">
             <tr>
               <th class="pb-4 font-medium">{{ t("productForm.colors") }}</th>
@@ -165,9 +165,9 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+const { indicatorStyle } = useProductForm();
 const { editProductColors } = useEditProductColors();
 const { editProductQuantity } = useEditProductQuantity();
 const { toggleAllVariants, countMode } = productFormHelper();
-const { indicatorStyle } = useProductForm(countMode);
 const { pureInfoColors, pureColorsName, pureSizesName, isAvailableSizes, uniqueSizes, uniqueColors } = productHelper();
 </script>

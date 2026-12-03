@@ -1,12 +1,12 @@
 <template>
-  <div class="font-raleway fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
-    <main class="flex h-full w-full flex-col bg-white p-5">
+  <div class="font-raleway fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(0,0,0,0.5)]">
+    <main class="flex h-full w-full flex-col bg-white p-4 sm:p-5">
       <router-link :to="{ name: 'profile' }" class="ml-auto">
         <UiButton :name="t('common.exit')" variant="exitClose" />
       </router-link>
       <header class="mb-4 flex flex-col border-b py-4">
         <h1 class="text-2xl font-bold">{{ t("profile.modal.allOrders") }}</h1>
-        <div class="flex items-center">
+        <div class="flex flex-wrap items-center gap-2">
           <span class="text-sm text-[#A3A3A3]">
             {{ t("profile.modal.ordersHint") }}
           </span>

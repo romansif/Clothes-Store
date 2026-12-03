@@ -1,6 +1,6 @@
 <template>
   <li class="flex flex-col overflow-hidden rounded-2xl border border-gray-300">
-    <div class="flex border-b border-gray-300 bg-[#F0F0F0] p-5">
+    <div class="flex flex-col gap-4 border-b border-gray-300 bg-[#F0F0F0] p-4 sm:p-5 md:flex-row">
       <div class="flex flex-col gap-2.5">
         <div class="flex flex-col gap-2.5">
           <h4 class="text-lg text-[#A3A3A3]">{{ t("orders.order") }}</h4>
@@ -13,7 +13,7 @@
         </div>
         <OrderStatus :item="props.order" />
       </div>
-      <div class="ml-auto flex items-center gap-2.5">
+      <div class="flex flex-wrap items-center gap-2.5 md:ml-auto">
         <div class="flex items-center gap-2.5 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm">
           <span class="text-[#A3A3A3]">{{ t("orders.delivery") }}</span>
           <span class="font-dm-sans font-bold text-black">{{ props.order.delivery }}</span>
@@ -27,7 +27,7 @@
       </div>
     </div>
     <OrderItemList :order="props.order" />
-    <div v-if="props.order.status !== 'Cancelled'" class="flex items-center bg-gray-100 p-4">
+    <div v-if="props.order.status !== 'Cancelled'" class="flex flex-wrap items-center gap-y-2 bg-gray-100 p-4">
       <div class="flex flex-col gap-2.5 px-5 py-2.5">
         <span class="text-[#A3A3A3]">{{ t("orders.orderItems") }}</span>
         <span class="font-dm-sans font-bold text-black">$ {{ orderItemsPrice(orderItems) }}</span>
@@ -44,7 +44,7 @@
         <span class="text-[#A3A3A3]">{{ t("orders.delivery") }}</span>
         <span class="font-dm-sans font-bold text-black">$ 0</span>
       </div>
-      <div class="ml-auto flex items-center gap-5">
+      <div class="flex flex-wrap items-center gap-5 md:ml-auto">
         <div class="flex gap-2.5 px-5 py-2.5">
           <span class="text-lg text-[#A3A3A3]">{{ t("orders.total") }}</span>
           <span class="font-dm-sans text-xl font-bold text-black">$ {{ props.order.orderTotal }}</span>

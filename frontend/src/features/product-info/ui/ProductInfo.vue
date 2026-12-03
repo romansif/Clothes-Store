@@ -1,7 +1,7 @@
 <template>
   <template v-if="props.user && props.product">
     <ProductPhotos :product="props.product" />
-    <div class="mt-20 flex w-125 flex-col px-4">
+    <div class="flex w-full max-w-125 flex-col px-0 sm:px-4 lg:mt-20">
       <div class="flex flex-col gap-2">
         <div class="flex">
           <div class="mt-1 flex flex-col gap-1 font-medium">

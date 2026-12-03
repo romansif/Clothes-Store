@@ -1,7 +1,7 @@
 <template>
   <div>
     <div
-      class="font-raleway fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
+      class="font-raleway fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(0,0,0,0.5)]"
       @click="toggleConfidentialityData"
     >
       <div @click.stop class="flex h-full w-full flex-col bg-white p-5">

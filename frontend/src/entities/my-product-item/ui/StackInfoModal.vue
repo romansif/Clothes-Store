@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="product"
-    class="font-raleway fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
+    class="font-raleway fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(0,0,0,0.5)]"
     @click="toggleStackInfo"
   >
     <div @click.stop class="flex flex-col gap-4 rounded-xl bg-white p-5">

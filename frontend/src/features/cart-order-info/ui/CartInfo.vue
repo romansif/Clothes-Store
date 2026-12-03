@@ -1,5 +1,5 @@
 <template>
-  <div class="flex w-100 flex-col gap-4 font-medium">
+  <div class="flex w-full max-w-100 flex-col gap-4 font-medium">
     <div class="flex flex-col gap-2 sm:pb-3">
       <span class="text-lg xl:text-xl">{{ t("cart.orderSummary") }}</span>
       <div class="mt-2 flex flex-col gap-1 sm:gap-2 xl:mt-4">

@@ -13,19 +13,19 @@
           <h1 class="text-4xl font-extrabold">{{ t("nav.shopAll") }}</h1>
         </div>
       </div>
-      <div class="relative mt-15 flex">
+      <div class="relative mt-10 flex w-full sm:mt-15 xl:w-auto">
         <img :src="search" alt="" class="absolute top-1/2 left-4 -translate-y-1/2" />
         <input
           v-model="searchProductForm.search"
           type="text"
           :placeholder="t('nav.searchPlaceholder')"
-          class="font-dm-sans h-12.5 border-b-2 border-[#D9D9D9] px-13 transition duration-400 outline-none sm:placeholder:px-114 md:placeholder:px-134 lg:placeholder:px-195 xl:w-92.5 xl:placeholder:px-62"
+          class="font-dm-sans h-12.5 w-full border-b-2 border-[#D9D9D9] px-13 transition duration-400 outline-none xl:w-92.5 xl:placeholder:px-62"
         />
         <img
           v-if="searchProductForm.search"
           :src="del"
           alt=""
-          class="absolute top-1/4 left-85 w-6.25 cursor-pointer"
+          class="absolute top-1/4 right-3 w-6.25 cursor-pointer"
           @click="clearSearchProductForm"
         />
       </div>

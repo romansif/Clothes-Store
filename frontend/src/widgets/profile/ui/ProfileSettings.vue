@@ -1,16 +1,16 @@
 <template>
   <div
     v-if="props.user"
-    class="flex w-87.5 flex-col rounded-xl bg-white shadow-2xl sm:w-150 md:w-175 lg:w-237.5 xl:w-175"
+    class="flex w-full max-w-87.5 flex-col rounded-xl bg-white shadow-2xl sm:max-w-150 md:max-w-175 lg:max-w-237.5 xl:max-w-175"
   >
-    <div class="flex p-5">
-      <div class="flex items-center gap-10">
+    <div class="flex flex-wrap gap-3 p-4 sm:p-5">
+      <div class="flex items-center gap-4 sm:gap-10">
         <img
           :src="props.user ? avatar() : profile"
           alt=""
-          class="h-25 w-25 rounded-full bg-white object-cover transition duration-300 group-hover:scale-110"
+          class="h-16 w-16 rounded-full sm:h-25 sm:w-25 bg-white object-cover transition duration-300 group-hover:scale-110"
         />
-        <div class="flex flex-col gap-4 text-xl font-semibold">
+        <div class="flex min-w-0 flex-col gap-4 text-base font-semibold sm:text-xl">
           <div class="font-dm-sans flex gap-2">
             <span>{{ t("profile.name") }}</span>
             <span>

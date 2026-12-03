@@ -1,5 +1,5 @@
 <template>
-  <div class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[#F0F0F0]">
+  <div class="font-montserrat fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#F0F0F0]">
     <div class="flex flex-col items-center gap-8">
       <h1 class="text-6xl font-semibold tracking-widest text-[#414141] md:text-7xl">
         {{ t("brand.name") }}

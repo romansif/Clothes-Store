@@ -1,5 +1,5 @@
 <template>
-  <div class="flex gap-5 border-b border-gray-300 py-3 text-lg">
+  <div class="no-scrollbar flex gap-4 overflow-x-auto border-b border-gray-300 py-3 text-base whitespace-nowrap sm:gap-5 sm:text-lg">
     <button
       :class="[filterGenderClass, selectedGender === 'ALL' ? selectedFilterGenderClass : 'text-[#A3A3A3]']"
       @click="selectGender('ALL', 'ALL')"

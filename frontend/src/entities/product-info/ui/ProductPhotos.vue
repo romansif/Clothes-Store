@@ -1,10 +1,10 @@
 <template>
-  <div class="flex gap-18 lg:gap-20">
-    <div class="flex w-97 flex-col items-center gap-3">
-      <img :src="productInfoPreview(props.product)" alt="" class="w-97" />
+  <div class="flex flex-col-reverse gap-4 sm:flex-row sm:gap-10 lg:gap-20">
+    <div class="flex w-full flex-col items-center gap-3 sm:w-97">
+      <img :src="productInfoPreview(props.product)" alt="" class="w-full max-w-97" />
     </div>
-    <div class="flex flex-col justify-between">
-      <div v-for="(img, index) in angelCards(props.product)" :key="index" class="h-22 w-18">
+    <div class="flex flex-row justify-start gap-3 overflow-x-auto sm:flex-col sm:justify-between sm:gap-0">
+      <div v-for="(img, index) in angelCards(props.product)" :key="index" class="h-22 w-18 shrink-0">
         <img
           :src="img"
           alt=""

@@ -1,34 +1,40 @@
 import type { ProductCardVariant } from "@/shared/ui/product-card/index";
 
+// "Нет в наличии": по центру карточки, масштабируется, не вылезает за картинку
+const STACK =
+  "pointer-events-none absolute top-1/2 left-1/2 w-[140%] -translate-x-1/2 -translate-y-1/2 -rotate-50 text-center text-2xl font-semibold sm:text-5xl lg:text-6xl";
+// Кнопка «избранное» всегда в правом верхнем углу картинки
+const BUTTON = "absolute top-1 right-1 w-7 cursor-pointer sm:w-8";
+
 export const PRODUCT_CARD_VARIANTS = {
   "main&favorite&Cart": {
-    size: "w-83.75 h-45 sm:h-78.5 xl:h-100",
-    stack: "absolute top-41 -left-12 text-7xl font-semibold -rotate-50 w-110",
-    button: "absolute top-0.5 left-75.5 w-8 cursor-pointer",
+    size: "w-full max-w-83.75 h-45 sm:h-78.5 xl:h-100",
+    stack: STACK,
+    button: BUTTON,
   },
 
   myProduct: {
-    size: "w-90 h-78.5 md:h-[314px] xl:h-110",
-    stack: "absolute top-41 -left-12 text-7xl font-semibold -rotate-50 w-110",
-    button: "absolute top-0.5 left-75.5 w-8 cursor-pointer",
+    size: "w-full max-w-90 h-60 sm:h-78.5 md:h-[314px] xl:h-110",
+    stack: STACK,
+    button: BUTTON,
   },
 
   season: {
-    size: "w-83.75 h-45 sm:h-78.5 xl:h-95",
-    stack: "absolute top-35 -left-6 text-6xl font-semibold -rotate-50 w-110",
-    button: "absolute top-0.5 left-75.5 w-8 cursor-pointer",
+    size: "w-full max-w-83.75 h-45 sm:h-78.5 xl:h-95",
+    stack: STACK,
+    button: BUTTON,
   },
 
   week: {
-    size: "w-full h-50 md:h-60 lg:h-85",
-    stack: "absolute top-28 -left-13 text-6xl font-semibold -rotate-52 w-110",
-    button: "absolute top-0.5 left-63 w-8 cursor-pointer",
+    size: "w-44 sm:w-56 lg:w-full h-50 md:h-60 lg:h-85",
+    stack: STACK,
+    button: BUTTON,
   },
 
   year: {
-    size: "w-full h-50 md:h-70 lg:h-105",
-    stack: "absolute top-45 -left-10 text-7xl font-semibold -rotate-50 w-110",
-    button: "absolute top-0.5 left-79.5 w-8 cursor-pointer",
+    size: "w-44 sm:w-56 lg:w-full h-50 md:h-70 lg:h-105",
+    stack: STACK,
+    button: BUTTON,
   },
 } satisfies Record<
   ProductCardVariant,

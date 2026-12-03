@@ -1,11 +1,13 @@
-import { computed, toValue, type MaybeRefOrGetter } from "vue";
+import { computed, toValue } from "vue";
+import { productFormHelper } from "@/shared/lib";
 import type { RouteLocationNormalizedLoaded } from "vue-router";
-
 import type { ProductVariants } from "@/shared/model";
 
 export const MODES: { code: ProductVariants }[] = [{ code: "SAME" }, { code: "DIFFERENT" }];
 
-export const useProductForm = (countMode: MaybeRefOrGetter<string>) => {
+export const useProductForm = () => {
+  const { countMode } = productFormHelper();
+
   const GAP = "0.5rem";
 
   const activeIndex = computed(() =>

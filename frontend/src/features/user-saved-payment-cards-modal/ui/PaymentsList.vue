@@ -1,5 +1,5 @@
 <template>
-  <TransitionGroup name="list" tag="ul" class="no-scrollbar grid h-92.5 grid-cols-2 overflow-y-auto pb-4">
+  <TransitionGroup name="list" tag="ul" class="no-scrollbar grid h-92.5 grid-cols-1 overflow-y-auto sm:grid-cols-2 pb-4">
     <PaymentItem
       v-for="payment in userPaymentCards"
       :key="payment.id"

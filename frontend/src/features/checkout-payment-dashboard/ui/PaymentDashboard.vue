@@ -30,7 +30,7 @@
             <img
               :src="arrow"
               alt=""
-              class="absolute top-1/2 left-75 h-13 -translate-y-1/2 sm:left-60 md:left-75 lg:left-34 xl:left-46"
+              class="pointer-events-none absolute top-1/2 right-3 h-13 -translate-y-1/2"
             />
           </div>
         </form>
@@ -46,7 +46,7 @@
       <img
         :src="arrow"
         alt=""
-        class="absolute top-1/2 left-75 h-13 -translate-y-1/2 sm:left-60 md:left-75 lg:left-34 xl:left-46"
+        class="pointer-events-none absolute top-1/2 right-3 h-13 -translate-y-1/2"
       />
     </div>
   </div>

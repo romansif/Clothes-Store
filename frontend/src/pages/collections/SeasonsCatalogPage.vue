@@ -1,7 +1,7 @@
 <template>
   <main class="flex flex-col gap-6">
     <HeaderCatalog />
-    <div class="flex gap-10">
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4 xl:gap-10">
       <SeasonsCatalog />
     </div>
   </main>

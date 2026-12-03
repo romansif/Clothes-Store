@@ -1,14 +1,14 @@
 <template>
   <li class="border-b border-gray-300">
-    <div class="flex gap-5 px-4 py-8">
+    <div class="flex flex-col gap-4 px-4 py-6 sm:flex-row sm:gap-5 sm:py-8">
       <img
         v-if="item.images"
         :src="orderPreview(item).value"
         alt=""
-        class="h-60 w-50 shrink-0 rounded transition duration-400 hover:scale-110"
+        class="h-60 w-full max-w-50 shrink-0 rounded object-cover transition duration-400 hover:scale-110 sm:w-50"
       />
       <div class="flex min-w-0 flex-1 flex-col gap-5">
-        <div class="flex flex-1 justify-between gap-10">
+        <div class="flex flex-1 flex-col justify-between gap-4 md:flex-row md:gap-10">
           <div class="flex min-w-0 flex-col gap-2.5">
             <div class="flex flex-col gap-2.5">
               <div class="flex items-center gap-2">

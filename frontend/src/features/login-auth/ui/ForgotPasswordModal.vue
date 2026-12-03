@@ -1,6 +1,6 @@
 <template>
-  <div class="font-raleway fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
-    <div class="flex flex-col gap-10 w-150 rounded-xl bg-[#111111] shadow-xl p-8">
+  <div class="font-raleway fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgba(0,0,0,0.5)]">
+    <div class="flex max-h-[90vh] w-full max-w-150 flex-col gap-6 overflow-y-auto rounded-xl bg-[#111111] p-5 shadow-xl sm:gap-10 sm:p-8">
       <div class="flex flex-col gap-2.5">
         <div class="flex flex-col text-3xl font-bold">
           <h1 class="text-white">{{ t("auth.forgotPasswordForm.forgot") }}</h1>
