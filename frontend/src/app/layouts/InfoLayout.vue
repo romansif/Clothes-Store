@@ -15,5 +15,5 @@
 import { InfoNavBar } from "@/widgets/navigation";
 import { InfoFooter } from "@/widgets/footer";
 import { NfcModal } from "@/shared/ui/nfc-modal";
-import { nfcModal } from "@/shared/ui/nfc-modal/toggle-nfc";
+import { nfcModal } from "@/shared/ui/nfc-modal";
 </script>

@@ -53,7 +53,7 @@ import { closeNfc, nfcForm, nfcFormErrorMessages } from "@/shared/ui/nfc-modal";
 import { UiButton } from "@/shared/ui/button";
 import { UiInput } from "@/shared/ui/input";
 import { UiProductTextarea } from "@/shared/ui/product-textarea";
-import { useSendMailMessage } from "@/shared/api/nfc/send-mail-message";
+import { useSendMailMessage } from "@/shared/api";
 import { refClearErrorsOnChange } from "@/shared/lib";
 
 
