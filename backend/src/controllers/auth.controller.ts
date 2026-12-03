@@ -374,10 +374,6 @@ const authController = {
 
         const requestedRole: Role | null = isRole(body.role) ? body.role : null;
 
-        if (requestedRole === 'Seller') {
-            throw new HttpError(403, 'Sellers must register with email and password.');
-        }
-
         const intent: 'signIn' | 'signUp' = body.intent === 'signUp' ? 'signUp' : 'signIn';
 
         let payload: TokenPayload | undefined;
@@ -438,6 +434,9 @@ const authController = {
                     email: 'ACCOUNT_NOT_FOUND',
                 });
             }
+            if (requestedRole !== 'Buyer') {
+                throw new HttpError(403, 'Sellers must register with email and password.');
+            }
             user = {
                 id: uuidv4(),
                 email,
@@ -471,14 +470,6 @@ const authController = {
         setSessionCookies(res, tokens);
         res.json({ ...stripUserSecrets(user), accessToken: tokens.accessToken });
     }),
-
-    sendSmsCode: async (_req: Request, res: Response) => {
-        res.status(501).json({ message: 'SMS sending is not supported in local file mode' });
-    },
-
-    verifySmsCode: async (_req: Request, res: Response) => {
-        res.status(501).json({ message: 'SMS verification is not supported in local file mode' });
-    },
 
     logout: handle('Failed to logout', async (req, res) => {
         const refreshToken = readRefreshCookie(req);
