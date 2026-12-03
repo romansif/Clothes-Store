@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-white">
-    <div class="fixed top-0 right-0 p-3">
+    <div class="fixed top-0 right-0 z-10 p-3">
       <LanguageSwitcher />
     </div>
     <main class="font-raleway fixed inset-0 flex items-center justify-center">
