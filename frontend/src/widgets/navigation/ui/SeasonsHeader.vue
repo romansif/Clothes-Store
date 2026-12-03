@@ -13,11 +13,11 @@
                 {{ t(season.name) }}
               </span>
             </div>
-            <h1 class="text-4xl font-extrabold">
+            <h1 class="text-3xl font-extrabold sm:text-4xl">
               {{ t(season.slogan) }}
             </h1>
           </div>
-          <span class="mt-15 w-108 text-xl text-[#A3A3A3]">
+          <span class="mt-6 max-w-108 text-base text-[#A3A3A3] sm:mt-15 sm:text-xl">
             {{ t(season.text) }}
           </span>
         </div>

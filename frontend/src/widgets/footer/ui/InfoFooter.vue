@@ -1,5 +1,5 @@
 <template>
-  <footer class="flex items-center justify-between border-t border-white/30 p-10 text-[#A3A3A3] md:px-11 lg:px-12">
+  <footer class="flex flex-col items-start justify-between gap-3 border-t border-white/30 p-6 sm:flex-row sm:items-center sm:p-10 text-[#A3A3A3] md:px-11 lg:px-12">
     <div class="flex items-center gap-2.5">
       <img :src="policy" alt="" />
       <span>{{ t("brand.name") }}</span>

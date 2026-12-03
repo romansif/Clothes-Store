@@ -1,10 +1,10 @@
 <template>
-  <div class="font-montserrat relative w-230 overflow-hidden rounded-2xl">
+  <div class="font-montserrat relative w-full overflow-hidden rounded-2xl xl:w-230">
     <Transition name="slide" mode="out-in">
       <div :key="current.id" class="flex h-55 justify-between bg-black">
         <div
           style="filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1))"
-          class="flex w-100 flex-col justify-center gap-3 px-15"
+          class="flex w-full flex-col justify-center gap-3 px-5 sm:w-100 sm:px-10 lg:px-15"
         >
           <h2 class="text-2xl font-semibold text-gray-50">
             {{ t(current.title) }}
@@ -13,7 +13,7 @@
             {{ t(current.text) }}
           </p>
         </div>
-        <img :src="current.url" alt="" class="w-130 rounded-r-2xl opacity-90" />
+        <img :src="current.url" alt="" class="hidden w-1/2 rounded-r-2xl object-cover opacity-90 sm:block lg:w-130" />
       </div>
     </Transition>
   </div>

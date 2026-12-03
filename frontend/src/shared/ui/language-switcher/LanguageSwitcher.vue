@@ -12,7 +12,7 @@
       :key="lang.code"
       type="button"
       :class="[
-        `relative z-10 cursor-pointer rounded-full border-2 border-transparent px-4 py-2.5 transition-colors duration-300`,
+        `relative z-10 cursor-pointer rounded-full border-2 border-transparent px-3 py-2 sm:px-4 sm:py-2.5 transition-colors duration-300`,
         locale === lang.code ? 'text-white' : 'text-black',
       ]"
       @click="setLocale(lang.code)"

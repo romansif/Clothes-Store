@@ -22,7 +22,7 @@
         </router-link>
         <router-link :to="{ name: 'shop' }">
           <div class="flex md:hidden">
-            <img :src="right_long_arrow" alt="" class="w-18 rotate-180 transition duration-400 hover:scale-110" />
+            <img :src="right_long_arrow" alt="" class="w-12 rotate-180 sm:w-18 transition duration-400 hover:scale-110" />
           </div>
         </router-link>
       </div>
@@ -43,14 +43,14 @@
           {{ t("nav.new") }}
         </router-link>
       </div>
-      <div class="flex items-center gap-3 justify-self-end md:gap-5 lg:gap-10">
+      <div class="flex items-center gap-2 justify-self-end sm:gap-3 md:gap-5 lg:gap-10">
         <router-link
           v-if="isProfile && user"
           :to="{ path: `/profile/${user.id}` }"
           class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
         >
           <img :src="avatar()" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
-          <span v-if="user" class="font-medium text-[#722f37]">{{ user.name }}</span>
+          <span v-if="user" class="hidden max-w-32 truncate font-medium text-[#722f37] sm:inline md:max-w-none">{{ user.name }}</span>
         </router-link>
         <router-link
             v-else-if="isProfile"
@@ -58,9 +58,9 @@
             class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
         >
           <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
-          <span class="font-medium text-[#722f37]">{{ t('nav.login') }}</span>
+          <span class="hidden font-medium text-[#722f37] sm:inline">{{ t('nav.login') }}</span>
         </router-link>
-        <LanguageSwitcher class="w-40" />
+        <LanguageSwitcher class="w-32 sm:w-40" />
       </div>
     </div>
   </nav>

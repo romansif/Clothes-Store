@@ -33,14 +33,14 @@
           {{ t("nav.new") }}
         </router-link>
       </div>
-      <div class="flex items-center gap-3 justify-self-end md:gap-5 lg:gap-10">
+      <div class="flex items-center gap-2 justify-self-end sm:gap-3 md:gap-5 lg:gap-10">
         <router-link
           v-if="props.user"
           :to="{ path: `/profile/${props.user.id}` }"
           class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
         >
           <img :src=" avatar()" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
-          <span v-if="props.user" class="font-medium text-[#722f37]">{{ props.user.name }}</span>
+          <span v-if="props.user" class="hidden max-w-32 truncate font-medium text-[#722f37] sm:inline md:max-w-none">{{ props.user.name }}</span>
         </router-link>
         <router-link
             v-else
@@ -48,9 +48,9 @@
             class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
         >
           <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
-          <span class="font-medium text-[#722f37]">{{ t('nav.login') }}</span>
+          <span class="hidden font-medium text-[#722f37] sm:inline">{{ t('nav.login') }}</span>
         </router-link>
-        <LanguageSwitcher class="w-40" />
+        <LanguageSwitcher class="w-32 sm:w-40" />
       </div>
     </div>
   </nav>
