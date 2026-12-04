@@ -348,14 +348,18 @@
     },
     "timeline": {
       "created": "Created: {date}, {time}",
+      "congregate": "Congregate: {date}, {time}",
+      "sent": "Sent: {date}, {time}",
       "processed": "Processed: {date}, {time}",
       "delivered": "Delivered: {date}, {time}",
       "cancelled": "Cancelled: {date}, {time}"
     },
     "status": {
-      "Delivered": "Delivered",
-      "En Route": "En route",
       "Convene": "Convene",
+      "Congregate": "Congregate",
+      "Sent": "Sent",
+      "En Route": "En route",
+      "Delivered": "Delivered",
       "Cancelled": "Cancelled"
     },
     "reason": {

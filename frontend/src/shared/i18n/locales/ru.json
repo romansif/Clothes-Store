@@ -348,14 +348,18 @@
     },
     "timeline": {
       "created": "Оформлен: {date}, {time}",
+      "congregate": "Сборка: {date}, {time}",
+      "sent": "Отправлен: {date}, {time}",
       "processed": "В пути: {date}, {time}",
       "delivered": "Доставлен: {date}, {time}",
       "cancelled": "Отменён: {date}, {time}"
     },
     "status": {
-      "Delivered": "Доставлен",
-      "En Route": "В пути",
       "Convene": "Оформлен",
+      "Congregate": "В сборке",
+      "Sent": "Отправлен",
+      "En Route": "В пути",
+      "Delivered": "Доставлен",
       "Cancelled": "Отменён"
     },
     "reason": {
