@@ -5,7 +5,7 @@
 
 <script setup lang="ts">
 import { onMounted } from "vue";
-import { signGoogleAuth } from "@/features/login-by-google";
+import { signGoogleAuth } from "@/features/login-auth";
 import { Loading } from "@/shared/ui/state";
 
 const { OAuth, isPending } = signGoogleAuth();

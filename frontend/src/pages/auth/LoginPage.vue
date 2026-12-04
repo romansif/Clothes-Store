@@ -20,9 +20,8 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { signIn, showSignSection, forgotPassword } from "@/features/login-auth";
-import { GoogleAuth } from "@/features/login-by-google";
 import { UiButton } from "@/shared/ui/button";
-import { LoginForm, ForgotPasswordModal } from "@/features/login-auth";
+import { GoogleAuth, LoginForm, ForgotPasswordModal } from "@/features/login-auth";
 import { Loading } from "@/shared/ui/state";
 
 const { t } = useI18n();

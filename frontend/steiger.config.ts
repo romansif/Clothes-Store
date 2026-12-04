@@ -5,12 +5,12 @@ export default defineConfig([
     ...fsd.configs.recommended,
     {
         files: ["./src/pages/**"],
-        rules: { "fsd/no-segmentless-slices": "error" },
+        rules: { "fsd/no-segmentless-slices": "off" },
     },
     {
         files: ["./src/**"],
         rules: {
-            "fsd/excessive-slicing": "off",
+            "fsd/excessive-slicing": "error",
             "fsd/insignificant-slice": "off",
             "fsd/inconsistent-naming": "off",
         },

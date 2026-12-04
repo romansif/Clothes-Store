@@ -11,8 +11,8 @@
 <script setup lang="ts">
 import { useUserData } from "@/shared/lib";
 import { ProductList } from "@/widgets/product-list";
-import { HeaderFilter } from "@/widgets/filter-products";
-import { FilterProducts } from "@/widgets/filter-products";
+import { HeaderFilter } from "@/widgets/filter-product";
+import { FilterProducts } from "@/widgets/filter-product";
 
 const { user } = useUserData();
 </script>

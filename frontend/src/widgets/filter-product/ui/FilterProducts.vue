@@ -137,9 +137,9 @@ import {
   toggleColorFilter,
   toggleGenderFilter,
   togglePriceFilter,
-} from "@/widgets/filter-products/lib/show-filter";
-import { filterSizeClass, filterClass, selectedFilterAndSizeClass } from "@/widgets/filter-products";
-import { showAvailability, showColor, showGender, showPrice } from "@/widgets/filter-products";
+} from "@/widgets/filter-product/lib/show-filter";
+import { filterSizeClass, filterClass, selectedFilterAndSizeClass } from "@/widgets/filter-product";
+import { showAvailability, showColor, showGender, showPrice } from "@/widgets/filter-product";
 
 import square from "@/assets/icons/squares/square.webp";
 import checked from "@/assets/icons/squares/check-square.webp";

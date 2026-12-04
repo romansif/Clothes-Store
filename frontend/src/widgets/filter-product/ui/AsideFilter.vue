@@ -166,23 +166,23 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { filterLabelKey, filterProduct } from "@/shared/lib";
 import { useProductsData } from "@/shared/lib";
-import { filterAside, toggleFilterAside } from "@/widgets/filter-products";
+import { filterAside, toggleFilterAside } from "@/widgets/filter-product";
 import {
   toggleAvailabilityFilter,
   toggleCategoryFilter,
   toggleColorFilter,
   toggleGenderFilter,
   togglePriceFilter,
-} from "@/widgets/filter-products";
+} from "@/widgets/filter-product";
 import {
   sidebarCategoryClass,
   selectedCategoryAndCollectionClass,
   filterSizeClass,
   selectedFilterAndSizeClass,
   filterClass,
-} from "@/widgets/filter-products";
+} from "@/widgets/filter-product";
 import { SIZES } from "@/shared/model";
-import { showAvailability, showCategory, showColor, showGender, showPrice } from "@/widgets/filter-products";
+import { showAvailability, showCategory, showColor, showGender, showPrice } from "@/widgets/filter-product";
 
 import square from "@/assets/icons/squares/square.webp";
 import left_arrow from "@/assets/icons/arrows/arrow-left.svg";

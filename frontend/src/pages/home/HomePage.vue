@@ -17,9 +17,9 @@
 
 <script setup lang="ts">
 import { useUserData } from "@/shared/lib";
-import { filterAside } from "@/widgets/filter-products";
+import { filterAside } from "@/widgets/filter-product";
 import { HomeSlider, MainHome } from "@/widgets/home";
-import { AsideFilter } from "@/widgets/filter-products";
+import { AsideFilter } from "@/widgets/filter-product";
 import { NavBar } from "@/widgets/navigation";
 import { Footer } from "@/widgets/footer";
 import { NfcModal } from "@/shared/ui/nfc-modal";

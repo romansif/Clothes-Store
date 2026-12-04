@@ -19,7 +19,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { watch } from "vue";
-import { useCartOrderInfo } from "@/features/cart-order-info";
+import { useCartOrderInfo } from "@/features/cart-item-action";
 import { isAgreeFormError, isAgreeFormErrorMessage } from "@/entities/product-info";
 import { UiButton } from "@/shared/ui/button";
 
