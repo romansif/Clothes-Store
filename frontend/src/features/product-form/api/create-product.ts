@@ -36,7 +36,7 @@ export const useCreateProduct = () => {
         applyZodErrors(result2.error, moreCreateItemFormErrorMessages);
       }
       if (!result1.success || !result2.success) {
-        throw new Error("Ошибка валидации создания товара", result1.error);
+        throw new Error("Ошибка валидации создания товара", { cause: result1.error });
       }
 
       const formData = new FormData();

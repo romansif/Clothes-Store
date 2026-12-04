@@ -32,7 +32,7 @@ export const useUnCheckCartItem = () => {
     },
 
     onError: (err) => {
-      throw new Error(`Ошибка при изменения статуса товаров корзины`, err);
+      throw new Error(`Ошибка при изменения статуса товаров корзины`, { cause: err });
     },
   });
 

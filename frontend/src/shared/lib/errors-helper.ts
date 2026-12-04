@@ -2,7 +2,7 @@ import { watch } from "vue";
 import type { Ref } from "vue";
 import type { ZodError } from "zod";
 
-import { ApiError } from "@/shared/api/http";
+import { ApiError } from "@/shared/api";
 
 export const applyErrors = <T extends object>(err: unknown, formErrorMessages: Ref<T>) => {
   if (!(err instanceof ApiError)) return;

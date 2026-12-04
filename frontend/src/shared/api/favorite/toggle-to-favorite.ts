@@ -51,7 +51,7 @@ export const useToggleFavorite = () => {
     },
 
     onError: (err) => {
-      throw new Error("Ошибка при изменении состояния избранного", err);
+      throw new Error("Ошибка при изменении состояния избранного", { cause: err });
     },
   });
 

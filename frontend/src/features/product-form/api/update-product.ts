@@ -103,7 +103,7 @@ export const useEditProductInfo = () => {
     onError: async (err) => {
       await openNotify({ variant: "edit-product", state: "error" });
 
-      throw new Error(`Ошибка при изменении информации о товаре`, err);
+      throw new Error(`Ошибка при изменении информации о товаре`, { cause: err });
     },
   });
 
@@ -146,7 +146,7 @@ export const useEditProductQuantity = () => {
     onError: async (err) => {
       await openNotify({ variant: "edit-product", state: "error" });
 
-      throw new Error(`Failed to edit the variants product cover:`, err);
+      throw new Error(`Failed to edit the variants product cover:`, { cause: err });
     },
   });
 
@@ -197,7 +197,7 @@ export const useEditProductColors = () => {
     onError: async (err) => {
       await openNotify({ variant: "edit-product", state: "error" });
 
-      throw new Error(`Failed to edit the colors product cover:`, err);
+      throw new Error(`Failed to edit the colors product cover:`, { cause: err });
     },
   });
 

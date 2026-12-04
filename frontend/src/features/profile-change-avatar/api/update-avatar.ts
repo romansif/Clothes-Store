@@ -31,7 +31,7 @@ export const useChangeAvatar = () => {
     },
 
     onError: (err) => {
-      throw new Error("Ошибка при изменении аватара пользователя", err);
+      throw new Error("Ошибка при изменении аватара пользователя", { cause: err });
     },
   });
 

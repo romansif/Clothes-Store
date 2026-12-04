@@ -1,4 +1,4 @@
-export { handler } from "./http";
+export { handler, ApiError, setUnauthorizedHandler } from "./http";
 export { useGetReviews } from "./review/get-reviews";
 export { useToggleFavorite } from "./favorite/toggle-to-favorite";
 export { useDeleteFavoriteProduct } from "./favorite/delete-favorite-item"

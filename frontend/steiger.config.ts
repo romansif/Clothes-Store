@@ -5,7 +5,7 @@ export default defineConfig([
     ...fsd.configs.recommended,
     {
         files: ["./src/pages/**"],
-        rules: { "fsd/no-segmentless-slices": "off" },
+        rules: { "fsd/no-segmentless-slices": "error" },
     },
     {
         files: ["./src/**"],

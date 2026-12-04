@@ -22,7 +22,7 @@ export const useDeleteFavoriteProduct = () => {
     },
 
     onError: (err) => {
-      throw new Error(`Ошибка при удалении товара из избранного`, err);
+      throw new Error(`Ошибка при удалении товара из избранного`, { cause: err });
     },
   });
 

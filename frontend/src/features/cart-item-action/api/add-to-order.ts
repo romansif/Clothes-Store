@@ -25,7 +25,7 @@ export const useAddToOrder = () => {
     },
 
     onError: (err) => {
-      throw new Error(`Ошибка при добавлении товара к заказу`, err);
+      throw new Error(`Ошибка при добавлении товара к заказу`, { cause: err });
     },
   });
 
