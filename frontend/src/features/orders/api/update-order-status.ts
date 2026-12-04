@@ -9,7 +9,7 @@ const { openNotify } = useBaseModals();
 const NEXT_STATUS: Record<string, string> = {
   Convene: "Congregate",
   Congregate: "Sent",
-  "Sent": "En route",
+  "Sent": "En Route",
   "En Route": "Delivered",
 };
 
