@@ -22,7 +22,8 @@
       "#lib/*": ["./src/lib/*"],
       "#middleware/*": ["./src/middleware/*"],
       "#routes/*": ["./src/routes/*"],
-      "#uploads/*": ["./src/uploads/*"]
+      "#uploads/*": ["./src/uploads/*"],
+      "#services/*": ["./src/services/*"]
     }
   },
   "include": ["src/**/*"]

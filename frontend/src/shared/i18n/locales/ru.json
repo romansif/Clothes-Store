@@ -340,7 +340,9 @@
     "commission": "Комиссия",
     "causeReplace": "Причина отмены:",
     "setStatus": {
-      "acceptToEnRoute": "Отметить отправленным",
+      "acceptToCongregate": "Отметить в сборке",
+      "acceptToSent": "Отметить отправленным",
+      "acceptToEnRoute": "Отметить в пути",
       "acceptToDelivered": "Отметить доставленным",
       "delivered": "Доставлено"
     },

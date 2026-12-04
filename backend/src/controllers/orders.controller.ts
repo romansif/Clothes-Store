@@ -3,13 +3,14 @@ import { unwrap, isUuid } from '#db/query.ts';
 import {
     HttpError, handle, param, requireUser, requireSelf, pickKeys, isPlainObject, cleanText, type Row,
 } from '#db/security';
+import { notifyOrderCreated, notifyOrderStatus } from "#services/order-mail.service";
 
 const FINISHED_STATUSES = ['Delivered', 'Cancelled'];
 const FINISHED_FILTER = `(${FINISHED_STATUSES.join(',')})`;
 
 const CANCELLED = 'Cancelled';
 // Порядок должен совпадать с order_status_rank в SQL
-const STATUS_FLOW = ['Convene', 'En Route', 'Delivered'];
+const STATUS_FLOW = ['Convene', 'Congregate', 'Sent', 'En Route', 'Delivered'];
 const ALL_STATUSES: string[] = [...STATUS_FLOW, CANCELLED];
 
 const ORDER_INPUT = ['contactId', 'addressId', 'paymentId', 'delivery', 'idempotencyKey'] as const;
@@ -267,6 +268,9 @@ export const ordersController = {
             throw error;
         }
 
+        const created = data as Row | null;
+        if (typeof created?.id === 'string') notifyOrderCreated(created.id);
+
         res.status(201).json({ message: 'Order created', data });
     }),
 
@@ -290,6 +294,8 @@ export const ordersController = {
             assertAdmin(user);
             await rpc('set_order_status', { p_order_id: id, p_status: status });
         }
+
+        notifyOrderStatus(id, status);
 
         res.json(await loadOrder(user, id));
     }),
@@ -323,6 +329,8 @@ export const ordersController = {
                 p_seller_id: isAdmin(user) ? null : user.id,
             });
         }
+
+        notifyOrderStatus(orderId, status, itemId);
 
         // Админу и покупателю-владельцу — заказ целиком: у него могли измениться статус и сумма.
         // Продавцу чужого заказа — урезанный вид без данных покупателя.

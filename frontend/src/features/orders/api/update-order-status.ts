@@ -7,7 +7,9 @@ import { useBaseModals } from "@/shared/ui/notification";
 const { openNotify } = useBaseModals();
 
 const NEXT_STATUS: Record<string, string> = {
-  Convene: "En Route",
+  Convene: "Congregate",
+  Congregate: "Sent",
+  "Sent": "En rout",
   "En Route": "Delivered",
 };
 

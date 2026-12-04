@@ -3,6 +3,12 @@
     <span v-if="props.item.status === 'Convene'" :class="ORDER_STATUS_CLASS">
       {{ t("orders.timeline.created", { date: props.item.date_created_at, time: props.item.time_created_at }) }}
     </span>
+    <span v-if="props.item.status === 'Congregate'" :class="ORDER_STATUS_CLASS">
+      {{ t("orders.timeline.created", { date: props.item.date_created_at, time: props.item.time_created_at }) }}
+    </span>
+    <span v-if="props.item.status === 'Sent'" :class="ORDER_STATUS_CLASS">
+      {{ t("orders.timeline.created", { date: props.item.date_created_at, time: props.item.time_created_at }) }}
+    </span>
     <span v-if="props.item.status === 'En route'" :class="ORDER_STATUS_CLASS">
       {{ t("orders.timeline.processed", { date: props.item.date_processed_at, time: props.item.time_processed_at }) }}
     </span>

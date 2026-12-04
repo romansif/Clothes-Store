@@ -43,6 +43,10 @@ export const useOrder = () => {
     let message = "";
 
     if (item.status === "Convene") {
+      message = t("orders.setStatus.acceptToCongregate");
+    } else if (item.status === "Congregate") {
+      message = t("orders.setStatus.acceptToSent");
+    } else if (item.status === "Sent") {
       message = t("orders.setStatus.acceptToEnRoute");
     } else if (item.status === "En Route") {
       message = t("orders.setStatus.acceptToDelivered");

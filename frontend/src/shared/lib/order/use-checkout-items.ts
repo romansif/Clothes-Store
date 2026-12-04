@@ -1,6 +1,6 @@
 import { computed } from "vue";
 
-import { useCartData } from "../cart/use-cart-data";
+import { useCartData } from "@/shared/lib";
 import { queryClient } from "@/shared/api";
 import type { CartItem } from "@/shared/model";
 

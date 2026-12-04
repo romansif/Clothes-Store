@@ -1,6 +1,6 @@
 import { computed } from "vue";
 
-import { useCheckoutItems } from "./use-checkout-items";
+import { useCheckoutItems } from "@/shared/lib";
 import { checkoutSession } from "@/shared/model";
 import type { CartItem } from "@/shared/model";
 

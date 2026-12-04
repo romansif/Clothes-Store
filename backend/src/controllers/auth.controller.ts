@@ -15,8 +15,8 @@ import {
     type Row, HttpError, handle, clientKey, rateLimit, assertNotLimited, recordHit, clearHits,
     cleanText, isPlainObject, normalizeEmail, stripUserSecrets,
 } from '#db/security';
-import {createResetCode, tooMany, verifyResetCode} from "../services/reset-code.service";
-import {sendMail} from "../services/mail.service";
+import { createResetCode, tooMany, verifyResetCode } from "#services/reset-code.service";
+import { sendMail } from "#services/mail.service";
 
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
