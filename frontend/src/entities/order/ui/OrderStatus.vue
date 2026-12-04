@@ -4,16 +4,16 @@
       {{ t("orders.timeline.created", { date: props.item.date_created_at, time: props.item.time_created_at }) }}
     </span>
     <span v-if="props.item.status === 'Congregate'" :class="ORDER_STATUS_CLASS">
-      {{ t("orders.timeline.created", { date: props.item.date_created_at, time: props.item.time_created_at }) }}
+      {{ t("orders.timeline.created", { date: props.item.date_congregate_at, time: props.item.time_congregate_at }) }}
     </span>
     <span v-if="props.item.status === 'Sent'" :class="ORDER_STATUS_CLASS">
-      {{ t("orders.timeline.created", { date: props.item.date_created_at, time: props.item.time_created_at }) }}
+      {{ t("orders.timeline.created", { date: props.item.date_sent_at, time: props.item.time_sent_at }) }}
     </span>
     <span v-if="props.item.status === 'En route'" :class="ORDER_STATUS_CLASS">
       {{ t("orders.timeline.processed", { date: props.item.date_processed_at, time: props.item.time_processed_at }) }}
     </span>
     <span v-if="props.item.status === 'Delivered'" :class="ORDER_STATUS_CLASS">
-      {{ t("orders.timeline.delivered", { date: props.item.date_created_at, time: props.item.time_created_at }) }}
+      {{ t("orders.timeline.delivered", { date: props.item.time_delivered_at, time: props.item.time_delivered_at }) }}
     </span>
     <span v-if="props.item.status === 'Cancelled'" :class="ORDER_STATUS_CLASS">
       {{ t("orders.timeline.cancelled", { date: props.item.date_cancelled_at, time: props.item.time_cancelled_at }) }}

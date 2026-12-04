@@ -340,7 +340,9 @@
     "commission": "Commission",
     "causeReplace": "Cause replace:",
     "setStatus": {
-      "acceptToEnRoute": "Mark as sent",
+      "acceptToCongregate": "Mark as congregate",
+      "acceptToSent": "Mark as sent",
+      "acceptToEnRoute": "Mark as en route",
       "acceptToDelivered": "Mark as delivered",
       "delivered": "Delivered"
     },

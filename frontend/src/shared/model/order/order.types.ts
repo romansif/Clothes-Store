@@ -26,6 +26,15 @@ export interface OrderPosition {
   date_cancelled_at: string;
   time_cancelled_at: string;
   cause_replace: string;
+  congregate_at: string;
+  date_congregate_at: string;
+  time_congregate_at: string;
+  sent_at: string;
+  date_sent_at: string;
+  time_sent_at: string;
+  delivered_at: string;
+  date_delivered_at: string;
+  time_delivered_at: string;
   size: string;
   color: ColorItem;
   category: string;
@@ -50,6 +59,15 @@ export interface OrderProps {
   created_at: string;
   date_processed_at: string;
   time_processed_at: string;
+  congregate_at: string;
+  date_congregate_at: string;
+  time_congregate_at: string;
+  sent_at: string;
+  date_sent_at: string;
+  time_sent_at: string;
+  delivered_at: string;
+  date_delivered_at: string;
+  time_delivered_at: string;
   addressId: string;
   contactId: string;
   paymentId: string;
@@ -83,6 +101,15 @@ export interface SellerOrderProps {
   cancelled_at: string | null;
   date_cancelled_at: string | null;
   time_cancelled_at: string | null;
+  congregate_at: string;
+  date_congregate_at: string;
+  time_congregate_at: string;
+  sent_at: string;
+  date_sent_at: string;
+  time_sent_at: string;
+  delivered_at: string;
+  date_delivered_at: string;
+  time_delivered_at: string;
   cause_replace: string | null;
   order: SellerOrderInfo;
 }
@@ -94,4 +121,16 @@ export interface SellerOrderInfo {
   created_at: string;
   date_created_at: string;
   time_created_at: string;
+  congregate_at: string;
+  date_congregate_at: string;
+  time_congregate_at: string;
+  processed_at: string | null;
+  date_processed_at: string | null;
+  time_processed_at: string | null;
+  sent_at: string;
+  date_sent_at: string;
+  time_sent_at: string;
+  delivered_at: string;
+  date_delivered_at: string;
+  time_delivered_at: string;
 }
