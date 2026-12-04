@@ -701,7 +701,9 @@
     "variantSizeRequired": "Укажите размер варианта",
     "countNumber": "Количество должно быть числом",
     "countPositive": "Количество должно быть положительным числом",
-    "variantsRequired": "Укажите варианты"
+    "variantsRequired": "Укажите варианты",
+    "messageRequired": "Напишите сообщение",
+    "newPasswordRequired": "Укажите новый пароль"
   },
   "notify": {
     "success": {

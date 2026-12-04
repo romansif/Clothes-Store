@@ -701,7 +701,9 @@
     "variantSizeRequired": "Variant size is required",
     "countNumber": "Count must be a number",
     "countPositive": "Count must be a positive number",
-    "variantsRequired": "Variants are required"
+    "variantsRequired": "Variants are required",
+    "messageRequired": "Message is required",
+    "newPasswordRequired": "New password is required"
   },
   "notify": {
     "success": {
