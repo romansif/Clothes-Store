@@ -1,5 +1,5 @@
 import type { PostgrestError } from '@supabase/supabase-js';
-import { type Row, HttpError, sameId } from './security';
+import { type Row, HttpError, sameId } from '#middleware/security';
 import { supabase } from './supabase.ts';
 
 type DbResult = { data: unknown; error: PostgrestError | null };

@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import type { Row } from "#db/security";
+import type { Row } from "#middleware/security";
 
 const SECRET = process.env.RESET_CODE_SECRET ?? '';
 
