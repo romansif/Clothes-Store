@@ -1,7 +1,7 @@
 import { ref } from "vue";
 
-import { address_id } from "./use-saved-address-data";
-import { useProfileModals } from "../user/profile-modal";
+import { address_id } from "@/shared/lib";
+import { useProfileModals } from "@/shared/lib";
 
 export const editAddressModal = ref<boolean>(false);
 

@@ -26,18 +26,24 @@
     </ul>
     <div class="flex items-center justify-between pb-15">
       <h2 class="text-4xl font-extrabold">{{ t("info.about.remainQuestion") }}</h2>
-      <UiButton :name="t('footer.nfc')" variant="nearField" />
+      <UiButton v-if="user?.role !== 'Seller'"
+                :name="t('footer.nfc')"
+                variant="nearField"
+                @click="openNfc()" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import { openNfc } from "@/shared/ui/nfc-modal";
+import { useUserData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 
 import collection from "@/assets/photos/season-catalogs/collection.webp";
 
 const { t } = useI18n();
+const { user } = useUserData()
 
 const CHERISH = [
   { name: "info.about.quality", text: "info.about.qualityText" },

@@ -39,7 +39,8 @@
             >
               XIV
             </span>
-            <UiButton :name="t('footer.nfc')"
+            <UiButton v-if="user.role !== 'Seller'"
+                      :name="t('footer.nfc')"
                       variant="nearField"
                       @click="openNfc()" />
           </div>
@@ -62,13 +63,15 @@
 
 <script setup>
 import { useI18n } from "vue-i18n";
+import { useUserData } from "@/shared/lib";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 import { UiButton } from "@/shared/ui/button";
-import { openNfc } from "@/shared/ui/nfc-modal/index.ts";
+import { openNfc } from "@/shared/ui/nfc-modal";
 
 import arrow_link from "@/assets/icons/footer/arrow-up-right.svg";
 
 const { t } = useI18n();
+const { user } = useUserData()
 
 const LINKS = [
   { link: "prices", name: "footer.about" },
