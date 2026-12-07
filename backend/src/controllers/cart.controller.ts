@@ -3,7 +3,7 @@ import { unwrap, unwrapOrConflict, isUuid, findOwnedItem } from '#db/query.ts';
 import { withProducts } from '#db/relations.ts';
 import {
     type Row, HttpError, handle, param, requireUser, requireSelf, pickKeys, cleanText, isPlainObject,
-} from '#db/security';
+} from '#middleware/security';
 
 
 const CART_FIELDS = ['productId', 'quantity', 'color', 'size', 'checked'] as const;

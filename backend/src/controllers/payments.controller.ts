@@ -4,7 +4,7 @@ import {
     type Row, HttpError, handle, param, sameId, requireUser, requireSelf,
     pickKeys, isPlainObject, cardFingerprint, isValidCardNumber,
     maskCard, toPublicPayment, cleanText,
-} from '#db/security';
+} from '#middleware/security';
 import type { Request } from "express";
 
 const PAYMENT_TABLE = 'payments';

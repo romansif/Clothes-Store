@@ -16,14 +16,13 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "#db/*": ["./src/db/*"],
       "#config/*": ["./src/config/*"],
       "#controllers/*": ["./src/controllers/*"],
-      "#lib/*": ["./src/lib/*"],
+      "#db/*": ["./src/db/*"],
       "#middleware/*": ["./src/middleware/*"],
       "#routes/*": ["./src/routes/*"],
+      "#services/*": ["./src/services/*"],
       "#uploads/*": ["./src/uploads/*"],
-      "#services/*": ["./src/services/*"]
     }
   },
   "include": ["src/**/*"]

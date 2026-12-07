@@ -2,7 +2,7 @@ import { supabase } from '#db/supabase.ts';
 import { unwrap, unwrapOrConflict, isUuid, deleteOwned } from '#db/query.ts';
 import {
     type Row, HttpError, handle, param, requireUser, requireSelf, pickKeys, cleanText, normalizeEmail, isPlainObject,
-} from '#db/security';
+} from '#middleware/security';
 import { type Request } from 'express';
 
 const ADDRESS_TABLE = 'addresses';

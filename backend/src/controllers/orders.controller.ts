@@ -2,7 +2,7 @@ import { supabase } from '#db/supabase.ts';
 import { unwrap, isUuid } from '#db/query.ts';
 import {
     HttpError, handle, param, requireUser, requireSelf, pickKeys, isPlainObject, cleanText, type Row,
-} from '#db/security';
+} from '#middleware/security';
 import { notifyOrderCreated, notifyOrderStatus } from "#services/order-mail.service";
 
 const FINISHED_STATUSES = ['Delivered', 'Cancelled'];

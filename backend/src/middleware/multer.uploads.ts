@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import multer, { type FileFilterCallback } from 'multer';
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import { supabase } from '#db/supabase';
-import { isImageFile, getUploadedFiles, HttpError } from '#db/security';
+import { isImageFile, getUploadedFiles, HttpError } from '#middleware/security';
 
 const BUCKET = 'uploads';
 

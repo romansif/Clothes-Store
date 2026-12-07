@@ -1,6 +1,6 @@
 import { supabase } from '#db/supabase.ts';
 import { unwrap, isUuid } from '#db/query.ts';
-import { type Row } from '#db/security';
+import { type Row } from '#middleware/security';
 import { sendMail } from './mail.service';
 
 // Письма отправляем только на смену статуса вперёд (Convene — это «оформлен», он идёт отдельным письмом)

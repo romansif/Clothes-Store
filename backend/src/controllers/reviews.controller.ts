@@ -5,7 +5,7 @@ import { withAuthors } from '#db/relations.ts';
 import {
     type Row, HttpError, handle, param, requireUser, cleanText, parseJsonField,
     getUploadedFiles, assertImages, removeUploadedFiles,
-} from '#db/security';
+} from '#middleware/security';
 
 const MAX_REVIEW_IMAGES = 4;
 const MAX_COMMENT_LENGTH = 2000;

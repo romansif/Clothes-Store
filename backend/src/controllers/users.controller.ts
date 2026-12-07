@@ -8,7 +8,7 @@ import {
     pickKeys, cleanText, normalizeEmail, rateLimit,
     stripUserSecrets, toPublicProfile, toPublicPayment,
     getUploadedFiles, assertImages, deleteUploadedFile,
-} from '#db/security';
+} from '#middleware/security';
 
 const DEFAULT_AVATAR = 'uploads/avatars/default-avatar.webp';
 const MIN_PASSWORD_LENGTH = 8;

@@ -5,7 +5,7 @@ import { unwrap, isUuid, updateOwned, deleteOwned } from '#db/query.ts';
 import {
     type Row, HttpError, handle, param, requireUser, cleanText, parseJsonField,
     pickKeys, getUploadedFiles, assertImages, removeUploadedFiles, deleteUploadedFile,
-} from '#db/security';
+} from '#middleware/security';
 
 const MAX_PRODUCT_IMAGES = 5;
 const MAX_SEARCH_LENGTH = 100;

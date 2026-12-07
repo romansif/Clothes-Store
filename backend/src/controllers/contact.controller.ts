@@ -1,4 +1,4 @@
-import { HttpError, handle, clientKey, rateLimit, cleanText, isPlainObject, normalizeEmail } from '#db/security';
+import { HttpError, handle, clientKey, rateLimit, cleanText, isPlainObject, normalizeEmail } from '#middleware/security';
 import { sendMail } from '#services/mail.service';
 
 // сообщение попадает в HTML письма, поэтому экранируем всё, что ввёл пользователь

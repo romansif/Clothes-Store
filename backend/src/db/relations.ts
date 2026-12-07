@@ -1,6 +1,6 @@
 import { supabase } from '#db/supabase.ts';
 import { unwrap } from '#db/query.ts';
-import { type Row } from '#db/security';
+import { type Row } from '#middleware/security';
 
 const CHUNK_SIZE = 100;
 

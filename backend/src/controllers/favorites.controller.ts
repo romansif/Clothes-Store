@@ -1,7 +1,7 @@
 import { supabase } from '#db/supabase.ts';
 import { unwrap, unwrapOrConflict, isUuid, findOwnedItem } from '#db/query.ts';
 import { withProducts } from '#db/relations.ts';
-import { type Row, HttpError, handle, param, requireUser, requireSelf, pickKeys } from '#db/security';
+import { type Row, HttpError, handle, param, requireUser, requireSelf, pickKeys } from '#middleware/security';
 
 const FAVORITE_FIELDS = ['productId'] as const;
 
