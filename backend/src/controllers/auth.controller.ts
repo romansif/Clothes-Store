@@ -415,15 +415,14 @@ const authController = {
         } else if (accounts.length > 1) {
             throw new HttpError(400, 'Choose which account to sign in to', { role: 'ROLE_REQUIRED' });
         }
-        // accounts.length === 0 и роль не передана: user остаётся null, ниже создаём Buyer
 
         let tokens: { accessToken: string; refreshToken: string };
 
         if (!user) {
             const newRole: Role = requestedRole ?? 'Buyer';
-            if (newRole !== 'Buyer') {
-                throw new HttpError(403, 'Sellers must register with email and password.');
-            }
+            // if (newRole !== 'Buyer') {
+            //     throw new HttpError(403, 'Sellers must register with email and password.');
+            // }
             user = {
                 id: uuidv4(),
                 email,
