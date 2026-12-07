@@ -420,9 +420,9 @@ const authController = {
 
         if (!user) {
             const newRole: Role = requestedRole ?? 'Buyer';
-            // if (newRole !== 'Buyer') {
-            //     throw new HttpError(403, 'Sellers must register with email and password.');
-            // }
+            if (newRole !== 'Buyer') {
+                throw new HttpError(403, 'Sellers must register with email and password.');
+            }
             user = {
                 id: uuidv4(),
                 email,
