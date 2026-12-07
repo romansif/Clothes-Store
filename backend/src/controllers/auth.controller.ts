@@ -374,8 +374,6 @@ const authController = {
 
         const requestedRole: Role | null = isRole(body.role) ? body.role : null;
 
-        const intent: 'signIn' | 'signUp' = body.intent === 'signUp' ? 'signUp' : 'signIn';
-
         let payload: TokenPayload | undefined;
         try {
             const ticket = await googleClient.verifyIdToken({
@@ -414,33 +412,22 @@ const authController = {
             user = accounts.find(a => a.role === requestedRole) ?? null;
         } else if (accounts.length === 1) {
             user = accounts[0];
-        } else if (accounts.length === 0 && intent === 'signIn') {
-            throw new HttpError(404, 'No account found for this Google profile. Please sign up first.', {
-                email: 'ACCOUNT_NOT_FOUND',
-            });
-        } else {
-            throw new HttpError(
-                400,
-                accounts.length === 0 ? 'Role is required for first sign-in' : 'Choose which account to sign in to',
-                { role: 'ROLE_REQUIRED' },
-            );
+        } else if (accounts.length > 1) {
+            throw new HttpError(400, 'Choose which account to sign in to', { role: 'ROLE_REQUIRED' });
         }
+        // accounts.length === 0 и роль не передана: user остаётся null, ниже создаём Buyer
 
         let tokens: { accessToken: string; refreshToken: string };
 
         if (!user) {
-            if (intent !== 'signUp') {
-                throw new HttpError(404, 'No account found for this Google profile. Please sign up first.', {
-                    email: 'ACCOUNT_NOT_FOUND',
-                });
-            }
-            if (requestedRole !== 'Buyer') {
+            const newRole: Role = requestedRole ?? 'Buyer';
+            if (newRole !== 'Buyer') {
                 throw new HttpError(403, 'Sellers must register with email and password.');
             }
             user = {
                 id: uuidv4(),
                 email,
-                role: requestedRole,
+                role: newRole,
                 name: given_name || name || email.split('@')[0],
                 surName: family_name || '',
                 avatarUrl: picture || '',
