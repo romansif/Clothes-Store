@@ -804,6 +804,10 @@
       "resetPassword": {
         "title": "Password changed successfully",
         "text": "Sign in again with your new password"
+      },
+      "sendMail": {
+        "title": "Email sent to the seller",
+        "text": "Your message has been delivered. The seller will reply to you shortly"
       }
     },
     "error": {

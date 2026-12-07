@@ -50,6 +50,6 @@ const INFO = [
 const SOCIAL_MEDIA = [
   { name: "info.contacts.telegram" },
   { name: "info.contacts.whatsApp" },
-  { name: "info.contacts.instagram" },
+  { name: "info.contacts.Instagram" },
 ];
 </script>
