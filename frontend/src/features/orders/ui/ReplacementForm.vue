@@ -26,7 +26,7 @@
       :value="'I found a better product'"
     />
     <span v-if="cancelChoiceMessage.cancelChoice" class="px-4 text-xs text-red-600">
-      {{ cancelChoiceMessage.cancelChoice }}
+      {{ t(cancelChoiceMessage.cancelChoice) }}
     </span>
     <div class="ml-auto flex">
       <UiButton type="submit" :name="t('orders.confirmCancel')" variant="replaceAndReview" />

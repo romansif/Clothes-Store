@@ -7,7 +7,7 @@
           v-model="updateUserForm.name"
           :placeholder="t('profile.form.newNamePh')"
           variant="confidentialityData"
-          :error-message="updateUserFormErrorMessages.name"
+          :error-message="t(updateUserFormErrorMessages.name)"
         />
         <div class="flex">
           <UiButton type="submit" :name="t('profile.form.saveName')" variant="profileForm" />
@@ -19,7 +19,7 @@
           v-model="updateUserForm.surName"
           :placeholder="t('profile.form.newSurnamePh')"
           variant="confidentialityData"
-          :error-message="updateUserFormErrorMessages.surName"
+          :error-message="t(updateUserFormErrorMessages.surName)"
         />
         <div class="flex">
           <UiButton type="submit" :name="t('profile.form.saveSurname')" variant="profileForm" />
@@ -34,7 +34,7 @@
         v-model="updateUserForm.email"
         :placeholder="t('profile.form.newEmailPh')"
         variant="confidentialityData"
-        :error-message="updateUserFormErrorMessages.email"
+        :error-message="t(updateUserFormErrorMessages.email)"
       />
       <div class="flex">
         <UiButton type="submit" :name="t('profile.form.saveEmail')" variant="profileForm" />
@@ -49,7 +49,7 @@
           PROFILE_FORM_PHONE_INPUT_CLASS.default,
           updateUserFormErrorMessages.phone ? PROFILE_FORM_PHONE_INPUT_CLASS.error : '',
         ]"
-        :error-message="updateUserFormErrorMessages.phone"
+        :error-message="t(updateUserFormErrorMessages.phone)"
       />
       <div class="mt-3 flex">
         <UiButton type="submit" :name="t('profile.form.savePhone')" variant="profileForm" />
@@ -68,7 +68,7 @@
                 :type="showOldPassword ? 'text' : 'password'"
                 :placeholder="t('profile.form.oldPasswordPh')"
                 variant="confidentialityData"
-                :error-message="updateUserFormErrorMessages.oldPassword"
+                :error-message="t(updateUserFormErrorMessages.oldPassword)"
               />
             </div>
             <img
@@ -88,7 +88,7 @@
                 :type="showNewPassword ? 'text' : 'password'"
                 :placeholder="t('profile.form.newPasswordPh')"
                 variant="confidentialityData"
-                :error-message="updateUserFormErrorMessages.newPassword"
+                :error-message="t(updateUserFormErrorMessages.newPassword)"
               />
             </div>
             <img

@@ -1,21 +1,21 @@
 import { z } from "zod";
 
 export const addContactInfoSchema = z.object({
-  email: z.string().trim().min(1, "Email is required"),
+  email: z.string().trim().min(1, "validation.emailRequired"),
 
-  phone: z.string().trim().min(1, "Phone is required"),
+  phone: z.string().trim().min(1, "validation.phoneRequired"),
 
-  firstName: z.string().trim().min(1, "First name is required"),
+  firstName: z.string().trim().min(1, "validation.firstNameRequired"),
 
-  lastName: z.string().trim().min(1, "Last name is required"),
+  lastName: z.string().trim().min(1, "validation.lastNameRequired"),
 
-  country: z.string().trim().min(1, "Country is required"),
+  country: z.string().trim().min(1, "validation.countryRequired"),
 
-  stateRegion: z.string().trim().min(1, "State or region is required"),
+  stateRegion: z.string().trim().min(1, "validation.stateRequired"),
 
-  address: z.string().trim().min(1, "Address is required"),
+  address: z.string().trim().min(1, "validation.addressRequired"),
 
-  city: z.string().trim().min(1, "City is required"),
+  city: z.string().trim().min(1, "validation.cityRequired"),
 
-  postalCode: z.string().trim().min(1, "Postal code is required"),
+  postalCode: z.string().trim().min(1, "validation.postalCodeRequired"),
 });

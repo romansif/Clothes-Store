@@ -6,7 +6,6 @@
         v-model="paymentForm.cardName"
         :placeholder="'Card Name is optional'"
         variant="payment"
-        :error-message="''"
       />
     </div>
     <div class="flex w-full flex-col gap-2">
@@ -18,7 +17,7 @@
         :mask="cardNumberMask.mask"
       />
       <span v-if="paymentFormErrorMessage.cardNumber" class="text-xs text-red-600">
-        {{ paymentFormErrorMessage.cardNumber }}
+        {{ t(paymentFormErrorMessage.cardNumber) }}
       </span>
     </div>
   </div>
@@ -32,7 +31,7 @@
         :mask="expiryDateMask.mask"
       />
       <span v-if="paymentFormErrorMessage.expiryDate" class="text-xs text-red-600">
-        {{ paymentFormErrorMessage.expiryDate }}
+        {{ t(paymentFormErrorMessage.expiryDate) }}
       </span>
     </div>
     <div class="flex flex-col gap-2">
@@ -44,7 +43,7 @@
         :mask="cardCvvMask.mask"
       />
       <span v-if="paymentFormErrorMessage.cardCvv" class="text-xs text-red-600">
-        {{ paymentFormErrorMessage.cardCvv }}
+        {{ t(paymentFormErrorMessage.cardCvv) }}
       </span>
     </div>
   </div>

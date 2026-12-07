@@ -9,11 +9,12 @@
     @select="onSelect"
   />
   <span v-if="paymentFormErrorMessage.paymentMethod" class="text-xs text-red-600">
-    {{ paymentFormErrorMessage.paymentMethod }}
+    {{ t(paymentFormErrorMessage.paymentMethod) }}
   </span>
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { computed } from "vue";
 import {
   PaymentCardForm, PaymentMethod, paymentForm,
@@ -38,4 +39,6 @@ const onSelect = (method: PaymentMethods) => {
   if (method === "card") emit("openCardForm", method);
   else emit("closeCardForm", method);
 };
+
+const { t } = useI18n()
 </script>

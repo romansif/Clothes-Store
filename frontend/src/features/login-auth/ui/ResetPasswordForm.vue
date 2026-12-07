@@ -7,7 +7,7 @@
       <UiInput v-model="resetPasswordForm.password"
                variant="forgotPassword"
                :placeholder="t('auth.forgotPasswordForm.passwordPh')"
-               :error-message="resetPasswordFormErrorMessage.password" />
+               :error-message="t(resetPasswordFormErrorMessage.password)" />
     </div>
     <div class="relative cursor-pointer duration-400 hover:scale-105">
       <UiButton :name="t('auth.forgotPasswordForm.resetPassword')"

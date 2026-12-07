@@ -680,6 +680,7 @@
     "cardNumberRequired": "Enter the card number",
     "expiryRequired": "Enter the card's expiration date",
     "cvvRequired": "Enter the card CVV",
+    "paymentMethodInvalid": "Select payment method",
     "colorRequired": "Color is required",
     "sizeRequired": "Size is required",
     "sizesRequired": "Sizes are required",

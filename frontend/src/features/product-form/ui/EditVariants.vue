@@ -112,7 +112,7 @@
         />
       </div>
       <span v-if="moreCreateItemFormErrorMessages.sizes" class="text-xs text-red-600">
-        {{ moreCreateItemFormErrorMessages.sizes }}
+        {{ t(moreCreateItemFormErrorMessages.sizes) }}
       </span>
     </div>
     <div class="flex w-full flex-col gap-3">
@@ -142,7 +142,7 @@
         </label>
       </div>
       <span v-if="moreCreateItemFormErrorMessages.colors" class="text-xs text-red-600">
-        {{ moreCreateItemFormErrorMessages.colors }}
+        {{ t(moreCreateItemFormErrorMessages.colors) }}
       </span>
     </div>
   </div>

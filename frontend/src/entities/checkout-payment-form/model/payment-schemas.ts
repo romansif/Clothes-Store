@@ -1,25 +1,28 @@
 import { z } from "zod";
 
 export const addPaymentSchema = z.discriminatedUnion("paymentMethod", [
-  z.object({
-    paymentMethod: z.literal("card"),
+    z.object({
+      paymentMethod: z.literal("card"),
 
-    cardNumber: z.string().trim().min(1, "Enter the card number"),
+      cardNumber: z.string().trim().min(1, "validation.cardNumberRequired"),
 
-    expiryDate: z.string().trim().min(1, "Enter the card's expiration date"),
+      expiryDate: z.string().trim().min(1, "validation.expiryRequired"),
 
-    cardCvv: z.string().trim().min(3, "Enter the card CVV").max(4, "Enter the card CVV"),
-  }),
+      cardCvv: z.string().trim().min(3, "validation.cvvRequired")
+          .max(4, "validation.cvvRequired"),
+    }),
 
-  z.object({
-    paymentMethod: z.literal("apple"),
-  }),
+    z.object({
+      paymentMethod: z.literal("apple", { message: "validation.paymentMethodInvalid" }),
+    }),
 
-  z.object({
-    paymentMethod: z.literal("google"),
-  }),
+    z.object({
+      paymentMethod: z.literal("google", { message: "validation.paymentMethodInvalid" }),
+    }),
 
-  z.object({
-    paymentMethod: z.literal("paypal"),
-  }),
-]);
+    z.object({
+      paymentMethod: z.literal("paypal", { message: "validation.paymentMethodInvalid" }),
+    }),
+  ],
+    { message: "validation.paymentMethodRequired" },
+);

@@ -9,7 +9,7 @@
         v-model="reviewForm.comment"
         class="border bg-white py-4 text-sm sm:px-6 sm:py-5"
         :placeholder="t('reviews.reviewPh')"
-        :error-message="reviewFormMessages.comment"
+        :error-message="t(reviewFormMessages.comment)"
       />
     </div>
   </label>

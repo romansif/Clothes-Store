@@ -7,7 +7,7 @@
       <UiInput v-model="sendCodeForm.name"
                variant="forgotPassword"
                :placeholder="t('auth.forgotPasswordForm.namePh')"
-               :error-message="sendCodeFormErrorMessages.name" />
+               :error-message="t(sendCodeFormErrorMessages.name)" />
     </div>
     <div class="flex flex-col gap-2.5">
       <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">
@@ -16,7 +16,7 @@
       <UiInput v-model="sendCodeForm.emailOrPhone"
                variant="forgotPassword"
                :placeholder="t('auth.forgotPasswordForm.emailOrPhonePh')"
-               :error-message="sendCodeFormErrorMessages.emailOrPhone" />
+               :error-message="t(sendCodeFormErrorMessages.emailOrPhone)" />
     </div>
     <div class="relative cursor-pointer duration-400 hover:scale-105">
       <UiButton :name="t('auth.forgotPasswordForm.sendCode')"

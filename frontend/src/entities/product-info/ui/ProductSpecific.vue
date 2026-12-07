@@ -27,13 +27,13 @@
       </div>
       <div class="flex items-center gap-1">
         <span v-if="addToCartFormErrorMessages.colors" class="text-xs text-red-600">
-          {{ addToCartFormErrorMessages.colors }}
+          {{ t(addToCartFormErrorMessages.colors) }}
         </span>
         <span v-if="addToCartFormErrorMessages.colors && addToCartFormErrorMessages.sizes" class="text-xs text-red-600"
           >/</span
         >
         <span v-if="addToCartFormErrorMessages.sizes" class="text-xs text-red-600">
-          {{ addToCartFormErrorMessages.sizes }}
+          {{ t(addToCartFormErrorMessages.sizes) }}
         </span>
       </div>
     </div>

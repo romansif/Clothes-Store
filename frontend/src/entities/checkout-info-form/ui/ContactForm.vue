@@ -4,18 +4,18 @@
       <CheckoutInput
         v-model="informationForm.firstName"
         :placeholder="t('checkout.contact.firstName')"
-        :error-message="informationFormErrorMessages.firstName"
+        :error-message="t(informationFormErrorMessages.firstName)"
       />
       <CheckoutInput
         v-model="informationForm.lastName"
         :placeholder="t('checkout.contact.lastName')"
-        :error-message="informationFormErrorMessages.lastName"
+        :error-message="t(informationFormErrorMessages.lastName)"
       />
     </div>
     <CheckoutInput
       v-model="informationForm.email"
       :placeholder="t('checkout.contact.email')"
-      :error-message="informationFormErrorMessages.email"
+      :error-message="t(informationFormErrorMessages.email)"
     />
     <UiPhoneInput
       v-model="informationForm.phone"
@@ -24,7 +24,7 @@
         INFORMATION_PHONE_CLASS.default,
         informationFormErrorMessages.phone ? INFORMATION_PHONE_CLASS.error : '',
       ]"
-      :error-message="informationFormErrorMessages.phone"
+      :error-message="t(informationFormErrorMessages.phone)"
     />
   </div>
 </template>

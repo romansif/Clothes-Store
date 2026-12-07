@@ -18,7 +18,7 @@
       <span class="text-sm text-[#A3A3A3]">{{ t("reviews.tapToRate") }}</span>
     </div>
     <span v-if="reviewFormMessages.rating" class="mt-4 text-xs font-semibold text-red-600">{{
-      reviewFormMessages.rating
+      t(reviewFormMessages.rating)
     }}</span>
   </div>
 </template>

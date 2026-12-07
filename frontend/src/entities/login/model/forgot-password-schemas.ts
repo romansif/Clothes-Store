@@ -1,11 +1,11 @@
 import { z } from "zod";
 
 export const sendCodeSchema = z.object({
-    name: z.string().trim().min(1, "Name is required"),
+    name: z.string().trim().min(1, "validation.nameRequired"),
 
-    emailOrPhone: z.string().trim().min(1, "Email is required"),
+    emailOrPhone: z.string().trim().min(1, "validation.emailRequired"),
 })
 
 export const resetPasswordSchema = z.object({
-    password: z.string().trim().min(1, "New password is required"),
+    password: z.string().trim().min(1, "validation.newPasswordRequired"),
 })

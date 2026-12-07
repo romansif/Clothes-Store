@@ -19,7 +19,7 @@
           :placeholder="t('productForm.titlePh')"
           variant="createProduct"
           :max-length="50"
-          :error-message="createProductFormErrorMessages.title"
+          :error-message="t(createProductFormErrorMessages.title)"
         />
       </div>
     </div>
@@ -67,7 +67,7 @@
           </span>
         </div>
         <span v-if="createProductFormErrorMessages.collections" class="text-xs text-red-600">
-          {{ createProductFormErrorMessages.collections }}
+          {{ t(createProductFormErrorMessages.collections) }}
         </span>
       </div>
       <div class="flex w-full flex-col gap-3">
@@ -92,7 +92,7 @@
           </option>
         </select>
         <span v-if="createProductFormErrorMessages.category" class="text-xs text-red-600">
-          {{ createProductFormErrorMessages.category }}
+          {{ t(createProductFormErrorMessages.category) }}
         </span>
       </div>
     </div>
@@ -119,7 +119,7 @@
           </option>
         </select>
         <span v-if="createProductFormErrorMessages.material" class="text-xs text-red-600">
-          {{ createProductFormErrorMessages.material }}
+          {{ t(createProductFormErrorMessages.material) }}
         </span>
       </div>
       <div class="flex w-full flex-col gap-3">
@@ -145,7 +145,7 @@
             </option>
           </select>
           <span v-if="createProductFormErrorMessages.gender" class="text-xs text-red-600">
-            {{ createProductFormErrorMessages.gender }}
+            {{ t(createProductFormErrorMessages.gender) }}
           </span>
         </div>
       </div>
@@ -167,7 +167,7 @@
           :class="[SKU_CLASS, createProductFormErrorMessages.sku ? PRODUCT_FORM_ERROR_CLASS : '']"
         />
         <span v-if="createProductFormErrorMessages.sku" class="text-xs text-red-600">
-          {{ createProductFormErrorMessages.sku }}
+          {{ t(createProductFormErrorMessages.sku) }}
         </span>
       </div>
       <div class="flex w-full flex-col gap-3">
@@ -184,7 +184,7 @@
           type="number"
           placeholder="$00.00"
           variant="createProduct"
-          :error-message="createProductFormErrorMessages.price"
+          :error-message="t(createProductFormErrorMessages.price)"
         />
       </div>
     </div>
@@ -201,7 +201,7 @@
         v-model="createProductForm.description"
         class="border bg-white py-4 text-sm sm:px-6 sm:py-5"
         :placeholder="t('productForm.descriptionPh')"
-        :error-message="createProductFormErrorMessages.description"
+        :error-message="t(createProductFormErrorMessages.description)"
       />
     </div>
   </div>

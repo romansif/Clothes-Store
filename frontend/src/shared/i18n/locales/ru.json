@@ -680,6 +680,7 @@
     "cardNumberRequired": "Введите номер карты",
     "expiryRequired": "Введите срок действия карты",
     "cvvRequired": "Введите CVV карты",
+    "paymentMethodInvalid": "Выберите способ оплаты",
     "colorRequired": "Выберите цвет",
     "sizeRequired": "Выберите размер",
     "sizesRequired": "Выберите размеры",
