@@ -13,7 +13,7 @@
       {{ t("orders.timeline.processed", { date: props.item.date_processed_at, time: props.item.time_processed_at }) }}
     </span>
     <span v-if="props.item.status === 'Delivered'" :class="ORDER_STATUS_CLASS">
-      {{ t("orders.timeline.delivered", { date: props.item.time_delivered_at, time: props.item.time_delivered_at }) }}
+      {{ t("orders.timeline.delivered", { date: props.item.date_delivered_at, time: props.item.time_delivered_at }) }}
     </span>
     <span v-if="props.item.status === 'Cancelled'" :class="ORDER_STATUS_CLASS">
       {{ t("orders.timeline.cancelled", { date: props.item.date_cancelled_at, time: props.item.time_cancelled_at }) }}
