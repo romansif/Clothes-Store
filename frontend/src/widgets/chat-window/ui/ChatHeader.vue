@@ -7,7 +7,7 @@
           <span class="text-lg">{{ conversation.interlocutor.companyName || conversation.interlocutor.name }}</span>
           <span class="text-[#A3A3A3]">{{ t("conversation.replyTime") }}</span>
         </div>
-        <button class="ml-auto rounded-xl border border-[#A3A3A3] px-5 py-2.5">
+        <button class="ml-auto rounded-xl border border-[#A3A3A3] px-5 py-2.5 cursor-pointer">
           {{ t("conversation.sellerProfile") }}
         </button>
       </div>
@@ -36,8 +36,8 @@ import { useI18n } from "vue-i18n";
 import { useChatConversation } from "@/widgets/chat-window";
 
 const { t } = useI18n()
-const { avatar } = userAvatar()
-const { productInfoPreview } = productHelper()
 const { conversation } = useChatConversation()
+const { productInfoPreview } = productHelper()
+const { avatar } = userAvatar(conversation?.value?.interlocutor.avatarUrl)
 </script>
 

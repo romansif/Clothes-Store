@@ -38,6 +38,8 @@ export const useSendMessage = () => {
                 queryClient.invalidateQueries({ queryKey: ["conversations"] }),
             ]);
 
+            sendMessageForm.value.body = ""
+
             reset()
         },
 
