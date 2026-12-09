@@ -1,21 +1,18 @@
 import { useUserData } from "@/shared/lib";
+import { type MaybeRefOrGetter, toValue } from "vue";
 
-export const userAvatar = () => {
+export const userAvatar = (source?: MaybeRefOrGetter<string | null | undefined>) => {
   const { user } = useUserData();
 
   const avatar = () => {
-    if (!user.value) {
-      return "@/assets/icons/nav/default-avatar.webp";
-    }
+    const avatarUrl = source === undefined ? user.value?.avatarUrl : toValue(source);
 
-    if (user.value.avatarUrl.startsWith("http://") || user.value.avatarUrl.startsWith("https://")) {
-      return user.value.avatarUrl;
-    }
+    if (!avatarUrl) return "@/assets/icons/user/default-avatar.webp";
 
-    return `${import.meta.env.ViTE_BASE_URL}/${user.value.avatarUrl}`;
+    if (avatarUrl.startsWith("http://") || avatarUrl.startsWith("https://")) return avatarUrl;
+
+    return `${import.meta.env.VITE_SERVER_URL}/${avatarUrl}`;
   };
 
-  return {
-    avatar,
-  };
+  return { avatar };
 };

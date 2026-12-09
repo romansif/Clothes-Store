@@ -4,6 +4,7 @@ import {
     type Row, HttpError, handle, param, requireUser, rateLimit, isPlainObject,
     getUploadedFiles, assertImages, removeUploadedFiles,
 } from '#middleware/security';
+import {formatOrderDate, formatOrderTime} from "#db/dates";
 
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_MESSAGE_IMAGES = 5;
@@ -239,12 +240,16 @@ export const conversationController = {
                 throw new HttpError(400, 'Message is empty', { body: 'Message is empty' });
             }
 
+            const now = new Date();
+
             const message = unwrap(
                 await supabase.from('messages').insert({
                     conversationId: conversation.id,
                     senderId: user.id,
                     body: text,
                     images: files.map((file) => `${MESSAGE_IMAGES_DIR}${file.filename}`),
+                    date_last_message_at: formatOrderDate(now),
+                    time_last_message_at: formatOrderTime(now),
                 }).select().single(),
             );
 
@@ -252,7 +257,9 @@ export const conversationController = {
                 await supabase.from('conversations').update({
                     lastMessageBody: text,
                     lastSenderId: user.id,
-                    lastMessageAt: message.created_at,
+                    lastMessageAt: message.time_last_message_at,
+                    date_last_message_at: formatOrderDate(now),
+                    time_last_message_at: formatOrderTime(now),
                 }).eq('id', conversation.id),
             );
 

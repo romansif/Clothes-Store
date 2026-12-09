@@ -1,14 +1,30 @@
 <template>
-  <form class="flex shrink-0 flex-col gap-3 border-t border-[#A3A3A3] bg-white p-5">
+  <form class="flex shrink-0 flex-col gap-3 border-t border-[#A3A3A3] bg-white p-5"
+        @submit.prevent="sendMessage(conversationId)">
+    <AttachedPreviews :previews="previews" @remove="remove" />
     <div class="flex items-center gap-5">
-      <button class="flex items-center border border-[#A3A3A3] rounded-xl px-1.5 py-0.5 cursor-pointer">
-        <img :src="paperclip" alt="" class="w-10 h-10">
+      <button type="button"
+              class="flex cursor-pointer items-center rounded-xl border border-[#A3A3A3] px-1.5 py-0.5 disabled:opacity-40"
+              @click="openImageFiles"
+      >
+        <img :src="paperclip" alt="" class="h-10 w-10" />
       </button>
-      <input type="text"
-             :placeholder="t('conversation.sendMessage')"
-             class="bg-[#FAF9F7] border border-[#A3A3A3] px-5 py-2.5 w-full rounded-xl outline-none">
-      <button class="border bg-black text-white px-5 py-2.5 rounded-xl cursor-pointer">
-        {{ t("conversation.send" )}}
+      <input
+          :ref="
+            (el) => {
+              fileInput = el as HTMLInputElement;
+            }
+          "
+          type="file" accept="image/*" multiple class="hidden" @change="onSelected" />
+      <input v-model="sendMessageForm.body"
+             type="text"
+             :placeholder="t('conversation.messagePh')"
+             class="w-full rounded-xl border border-[#A3A3A3] bg-[#FAF9F7] px-5 py-2.5 outline-none" />
+      <button type="submit"
+                class="cursor-pointer rounded-xl border bg-black px-5 py-2.5
+              text-white disabled:opacity-40"
+                @submit.prevent="sendMessage(conversationId)">
+        {{ t("conversation.send") }}
       </button>
     </div>
   </form>
@@ -16,9 +32,15 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import { useConversationId } from "@/entities/conversation";
+import { useAttachments, useSendMessage, sendMessageForm } from "@/features/send-message";
+import { AttachedPreviews } from "@/features/send-message";
 
-import paperclip from "@/assets/icons/my-products/paperclip.svg"
+import paperclip from "@/assets/icons/my-products/paperclip.svg";
 
-const { t } = useI18n()
+const conversationId = useConversationId()
+
+const { t } = useI18n();
+const { sendMessage } = useSendMessage();
+const { previews, fileInput, openImageFiles, onSelected, remove } = useAttachments();
 </script>
-

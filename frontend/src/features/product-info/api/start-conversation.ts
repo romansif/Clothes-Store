@@ -15,7 +15,7 @@ export const useStartConversation = () => {
         mutationKey: ["startConversation"],
 
         mutationFn: async (id: string) => {
-            return await handler("/conversation", {
+            return await handler("/conversations", {
                 method: "POST",
                 body: JSON.stringify({
                     productId: id
@@ -24,7 +24,7 @@ export const useStartConversation = () => {
         },
 
         onSuccess: async () => {
-            await router.push(`/conversation/${conversation.value}`);
+            await router.push(`/conversations/${conversation.value}`);
         },
 
         onError: async () => {

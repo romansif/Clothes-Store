@@ -4,4 +4,5 @@ export { default as AttachedPreviews } from "./ui/AttachedPreviews.vue"
 export type * from "./model/send-message-form.types"
 
 export { sendMessageForm } from "./model/send-message-form"
-export {} from "./api/use-send-message"
+export { useAttachments } from "./lib/use-attachments"
+export { useSendMessage, fileInput, files, previews } from "./api/send-message"

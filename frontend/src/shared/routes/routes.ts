@@ -185,9 +185,9 @@ export const routes: RouteRecordRaw[] = [
     component: () => import("@/pages/checkout/PaymentSuccessPage.vue"),
   },
   {
-    path: "/conversation/:id?",
+    path: "/conversations/:id?",
     meta: { requiresAuth: true },
-    name: "conversation",
+    name: "conversations",
     component: () => import("@/pages/conversation/ConversationPage.vue"),
   }
 ];

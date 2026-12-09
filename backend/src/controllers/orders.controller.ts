@@ -4,6 +4,7 @@ import {
     HttpError, handle, param, requireUser, requireSelf, pickKeys, isPlainObject, cleanText, type Row,
 } from '#middleware/security';
 import { notifyOrderCreated, notifyOrderStatus } from "#services/order-mail.service";
+import { formatOrderDate, formatOrderTime } from "#db/dates";
 
 const FINISHED_STATUSES = ['Delivered', 'Cancelled'];
 const FINISHED_FILTER = `(${FINISHED_STATUSES.join(',')})`;
@@ -22,12 +23,6 @@ const ORDER_ERRORS: Record<string, number> = { OR001: 404, OR002: 409, OR003: 40
 const ORDER_SELECT = '*, orderItems:order_items(*)';
 
 const MAX_CAUSE_LENGTH = 500;
-const TIME_ZONE = 'Asia/Tashkent';
-
-const formatOrderDate = (date: Date): string => date.toLocaleDateString('en-US', { timeZone: TIME_ZONE });
-
-const formatOrderTime = (date: Date): string =>
-    date.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: TIME_ZONE });
 
 type AuthUser = ReturnType<typeof requireUser>;
 type Req = Parameters<typeof requireUser>[0];

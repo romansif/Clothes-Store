@@ -1,8 +1,16 @@
+export interface MessageProps {
+    id: string;
+    conversationId: string;
+    senderId: string;
+    body: string;
+    images: string[];
+    created_at: string;
+    date_created_at: string;
+    time_created_at: string;
+    readAt: string | null;
+}
+
 export interface MessageType {
-    id: string
-    conversationId: string
-    senderId: string
-    body: string
-    created_at: string
-    readAt: string
+    hasMore: boolean;
+    messages: MessageProps[];
 }

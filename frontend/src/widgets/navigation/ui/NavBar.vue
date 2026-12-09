@@ -32,7 +32,7 @@
         <router-link :to="{ name: 'shop/new-collections' }" :class="isNewCollections ? selectRouteClass : routeClass">
           {{ t("nav.new") }}
         </router-link>
-        <router-link :to="{ path: `/conversation/${conversation}` }" :class="isConversation ? selectRouteClass : routeClass">
+        <router-link :to="{ name: `conversations` }" :class="isConversation ? selectRouteClass : routeClass">
           {{ t("nav.conversation") }}
         </router-link>
       </div>
@@ -64,17 +64,15 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { userAvatar } from "@/shared/lib";
 import { useMainNavBar } from "@/widgets/navigation";
-import { useConversationId } from "@/entities/conversation";
 import { routeClass, selectRouteClass } from "@/widgets/navigation";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 import type { User } from "@/shared/model";
 
 import cart from "@/assets/icons/nav/cart.webp";
 import liked from "@/assets/icons/nav/favorite.webp";
-import profile from "../../../../../backend/src/uploads/avatars/default-avatar.webp";
+import profile from "@/assets/icons/user/default-avatar.webp";
 
 const route = useRoute();
-const conversation = useConversationId()
 
 const { t } = useI18n();
 const { avatar } = userAvatar();

@@ -1,18 +1,20 @@
 <template xmlns="http://www.w3.org/1999/html">
   <div class="mt-4 flex flex-col gap-6">
-    <button
-      @click="toggleSizeGuide"
-      class="w-43 cursor-pointer text-left text-[#A3A3A3] transition duration-400 hover:scale-110"
-    >
-      {{ t("product.whatsMySize") }}
-    </button>
-    <button
-        type="button"
-        class="w-43 cursor-pointer text-left text-[#A3A3A3] transition duration-400 hover:scale-110 disabled:opacity-50"
-        @click="startConversation(props.product.id)"
-    >
-      {{ t("conversation.sendMessage") }}
-    </button>
+    <div class="flex flex-col gap-3">
+      <button
+        @click="toggleSizeGuide"
+        class="w-43 cursor-pointer text-left text-[#A3A3A3]"
+      >
+        {{ t("product.whatsMySize") }}
+      </button>
+      <button
+          type="button"
+          class="w-43 cursor-pointer text-left text-[#A3A3A3]"
+          @click="startConversation(props.product.id)"
+      >
+        {{ t("conversation.sendMessage") }}
+      </button>
+    </div>
     <router-link
       v-if="!props.user.id"
       :to="{ name: 'signIn' }"

@@ -1,13 +1,14 @@
 import { useQuery } from "@tanstack/vue-query";
 import { computed } from "vue";
+
 import { getMessages } from "@/widgets/chat-window";
 import { useConversationId } from "@/entities/conversation";
 
 export const useMessageData = () => {
-    const conversationId = useConversationId()
+    const conversationId = useConversationId();
 
     const {
-        data: messages,
+        data,
         isLoading,
         isFetching,
         isError,
@@ -17,7 +18,7 @@ export const useMessageData = () => {
 
         queryFn: () => {
             if (!conversationId.value) {
-                throw new Error("Пользователь не зарегистрирован");
+                throw new Error("Не выбран диалог");
             }
 
             return getMessages(conversationId.value);
@@ -27,10 +28,11 @@ export const useMessageData = () => {
     });
 
     return {
-        messages: computed(() => messages.value ?? []),
+        messages: computed(() => data.value?.messages ?? []),
+        hasMore: computed(() => data.value?.hasMore ?? false),
         isLoading,
         isFetching,
         isError,
         refetch,
     };
-}
+};

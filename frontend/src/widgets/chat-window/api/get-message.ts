@@ -3,7 +3,7 @@ import type { MessageType } from "@/entities/message";
 import type { ConversationType } from "@/entities/conversation";
 
 export const getMessages = async (id: string) => {
-    return await handler<MessageType[]>(`/conversations/${id}/messages`, {
+    return await handler<MessageType>(`/conversations/${id}/messages`, {
         method: "GET",
     });
 }

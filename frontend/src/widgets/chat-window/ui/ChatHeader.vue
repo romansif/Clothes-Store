@@ -13,7 +13,7 @@
       </div>
     </div>
     <div class="flex items-center gap-5 w-full bg-[#FAF9F7] p-5">
-      <img :src="avatar()" alt="" class="h-20 w-20 rounded-xl">
+      <img :src="conversation.product.images[0].url" alt="" class="h-20 w-20 rounded-xl">
       <div class="flex w-full items-center gap-5 font-semibold">
         <div class="flex flex-col gap-2.5">
           <span class="text-lg">{{ conversation.product.title }}</span>
@@ -21,7 +21,7 @@
         </div>
         <div class="flex items-center gap-5 ml-auto px-5 py-2.5">
           <span class="text-xl font-medium">$ {{ conversation.product.price }}</span>
-          <router-link :to="{ path: '/product/:id'}" class="border-b border-black text-sm">
+          <router-link :to="{ path: `/shop/product/info/${conversation.product.id}`}" class="border-b border-black text-sm">
             {{ t("conversation.openItem") }}
           </router-link>
         </div>
