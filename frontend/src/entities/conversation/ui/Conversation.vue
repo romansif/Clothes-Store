@@ -7,9 +7,9 @@
           <div class="flex items-center">
             <div class="flex flex-col gap-2.5">
               <span class="text-lg">{{ props.conversation.interlocutor.companyName || props.conversation.interlocutor.name }}</span>
-              <span class="text-sm text-[#A3A3A3]">{{ props.conversation.product.title }}</span>
+              <span class="text-[#A3A3A3]">{{ props.conversation.product.title }}</span>
             </div>
-            <span class="ml-auto text-[#A3A3A3]">{{ props.conversation.lastMessageAt }}</span>
+            <span class="ml-auto text-[#A3A3A3]">{{ props.conversation.time_last_message_at }}</span>
           </div>
           <span class="text-[#A3A3A3]">{{ props.conversation.lastMessageBody }}</span>
         </div>

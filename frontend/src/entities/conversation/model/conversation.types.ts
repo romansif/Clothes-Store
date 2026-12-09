@@ -19,6 +19,8 @@ export interface ConversationType {
     lastSenderId: string
     lastMessageAt: string
     created_at: string
+    date_last_message_at: string
+    time_last_message_at: string
     interlocutor: ConversationParty
     product: Product
     unreadCount?: number
