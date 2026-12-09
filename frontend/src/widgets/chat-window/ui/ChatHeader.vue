@@ -13,7 +13,7 @@
       </div>
     </div>
     <div class="flex items-center gap-5 w-full bg-[#FAF9F7] p-5">
-      <img :src="conversation.product.images[0].url" alt="" class="h-20 w-20 rounded-xl">
+      <img :src="productInfoPreview(conversation.product)" alt="" class="h-25 w-20 rounded-xl">
       <div class="flex w-full items-center gap-5 font-semibold">
         <div class="flex flex-col gap-2.5">
           <span class="text-lg">{{ conversation.product.title }}</span>
@@ -31,12 +31,13 @@
 </template>
 
 <script setup lang="ts">
-import { userAvatar } from "@/shared/lib";
+import { productHelper, userAvatar } from "@/shared/lib";
 import { useI18n } from "vue-i18n";
 import { useChatConversation } from "@/widgets/chat-window";
 
 const { t } = useI18n()
 const { avatar } = userAvatar()
+const { productInfoPreview } = productHelper()
 const { conversation } = useChatConversation()
 </script>
 
