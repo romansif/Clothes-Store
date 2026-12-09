@@ -1,17 +1,14 @@
 <template xmlns="http://www.w3.org/1999/html">
   <div class="mt-4 flex flex-col gap-6">
     <div class="flex flex-col gap-3">
-      <button
-        @click="toggleSizeGuide"
-        class="w-43 cursor-pointer text-left text-[#A3A3A3]"
-      >
+      <button @click="toggleSizeGuide"
+              class="w-43 cursor-pointer text-left text-[#A3A3A3]">
         {{ t("product.whatsMySize") }}
       </button>
-      <button
-          type="button"
-          class="w-43 cursor-pointer text-left text-[#A3A3A3]"
-          @click="startConversation(props.product.id)"
-      >
+      <button v-if="user.role !== 'Seller'"
+              type="button"
+              class="w-43 cursor-pointer text-left text-[#A3A3A3]"
+              @click="startConversation(props.product.id)">
         {{ t("conversation.sendMessage") }}
       </button>
     </div>
