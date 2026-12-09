@@ -69,9 +69,9 @@ import { useI18n } from "vue-i18n";
 import { computed } from "vue";
 import {
   useAddToCart, isInStock, isInCart,
-  toggleSizeGuide, sizeGuideModel, useStartConversation
+  toggleSizeGuide, sizeGuideModel
 } from "@/features/product-info";
-import { useUpdateCartItem } from "@/shared/api";
+import { useStartConversation, useUpdateCartItem } from "@/shared/api";
 import { SizeGuideModal } from "@/features/product-info";
 import { UiButton } from "@/shared/ui/button";
 import type { CartItem, Product, User } from "@/shared/model";

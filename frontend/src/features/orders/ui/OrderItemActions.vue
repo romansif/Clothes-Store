@@ -12,6 +12,10 @@
       variant="useItemOrder"
       @click="openReplaceItem(props.item.orderId, props.item.id)"
     />
+    <UiButton :name="t('conversation.sendMessage')"
+              variant="useItemOrder"
+              @click="startConversation(props.item.productId)"
+    />
   </div>
 </template>
 
@@ -20,6 +24,7 @@ import { useI18n } from "vue-i18n";
 import { useOrder } from "@/features/orders";
 import { openReviewModal, useReviewButton } from "@/features/orders";
 import { openReplaceItem } from "@/features/orders";
+import { useStartConversation } from "@/shared/api";
 import { UiButton } from "@/shared/ui/button";
 import type { OrderPosition, OrderProps } from "@/shared/model";
 
@@ -30,5 +35,6 @@ const props = defineProps<{
 
 const { t } = useI18n();
 const { hasReplace } = useOrder();
+const { startConversation } = useStartConversation()
 const { hasReviewed } = useReviewButton(() => props.item.productId);
 </script>
