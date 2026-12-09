@@ -248,8 +248,8 @@ export const conversationController = {
                     senderId: user.id,
                     body: text,
                     images: files.map((file) => `${MESSAGE_IMAGES_DIR}${file.filename}`),
-                    date_last_message_at: formatOrderDate(now),
-                    time_last_message_at: formatOrderTime(now),
+                    date_created_at: formatOrderDate(now),
+                    time_created_at: formatOrderTime(now),
                 }).select().single(),
             );
 
