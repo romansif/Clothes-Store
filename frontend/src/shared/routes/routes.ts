@@ -184,4 +184,10 @@ export const routes: RouteRecordRaw[] = [
     name: "payment-success",
     component: () => import("@/pages/checkout/PaymentSuccessPage.vue"),
   },
+  {
+    path: "/conversation/:id?",
+    meta: { requiresAuth: true },
+    name: "conversation",
+    component: () => import("@/pages/conversation/ConversationPage.vue"),
+  }
 ];

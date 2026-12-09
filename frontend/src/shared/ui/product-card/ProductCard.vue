@@ -15,7 +15,7 @@
       <span class="whitespace-normal">
         {{ props.product.title }}
       </span>
-      <span class="font-dm-sans"> $ {{ props.product.price }} </span>
+      <span class="font-montserrat"> $ {{ props.product.price }} </span>
     </div>
   </li>
 </template>

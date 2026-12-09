@@ -1,5 +1,5 @@
 <template>
-  <main class="font-raleway mt-45 pb-45 md:mt-65 lg:mt-95 xl:mt-25">
+  <main class="font-montserrat mt-45 pb-45 md:mt-65 lg:mt-95 xl:mt-25">
     <div class="flex flex-col">
       <div class="flex flex-col text-5xl font-extrabold">
         <span>{{ t("home.new") }}</span>
@@ -21,7 +21,7 @@
       <div class="mb-8 flex flex-col text-5xl font-extrabold">
         <span>XIV</span>
         <span>{{ t("home.collections") }}</span>
-        <span class="font-dm-sans">25-26</span>
+        <span class="font-montserrat">25-26</span>
       </div>
       <FilterGender />
       <div class="flex flex-col">

@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-[#F0F0F0]">
     <MainNavBar />
-    <div class="font-raleway p-4 md:p-5 lg:p-6">
+    <div class="font-montserrat p-4 md:p-5 lg:p-6">
       <router-view />
     </div>
   </div>

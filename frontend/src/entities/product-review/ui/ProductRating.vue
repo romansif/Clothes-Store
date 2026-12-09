@@ -1,5 +1,5 @@
 <template>
-  <div class="font-dm-sans flex gap-15">
+  <div class="font-montserrat flex gap-15">
     <div class="flex flex-col">
       <div class="flex items-baseline gap-2.5">
         <span class="text-[115px] leading-none font-semibold">{{ averageRating(props.reviews) }}</span>

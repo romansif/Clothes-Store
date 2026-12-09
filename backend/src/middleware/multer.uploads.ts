@@ -77,3 +77,4 @@ const createUpload = (folder: string, prefix: string) => {
 export const productUpload = createUpload('products', 'product');
 export const reviewUpload = createUpload('reviews', 'review');
 export const avatarUpload = createUpload('avatars', 'avatar');
+export const messageUpload = createUpload('messages', 'message');

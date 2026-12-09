@@ -4,7 +4,7 @@
       <router-link :to="{ name: 'cart' }">
         <div class="flex items-center gap-2">
           <span :class="[isCart ? 'text-black' : 'text-[#A3A3A3]']">{{ t("cart.shoppingBag") }}</span>
-          <span class="font-dm-sans">({{ cartCount }})</span>
+          <span class="font-montserrat">({{ cartCount }})</span>
         </div>
       </router-link>
       <div class="flex items-center gap-2">
@@ -12,7 +12,7 @@
         <router-link :to="{ name: 'favorite' }">
           <div class="flex items-center gap-2">
             <span :class="[isFavorite ? 'text-black' : 'text-[#A3A3A3]']">{{ t("cart.favorites") }}</span>
-            <span class="font-dm-sans">({{ favoritesCount }})</span>
+            <span class="font-montserrat">({{ favoritesCount }})</span>
           </div>
         </router-link>
       </div>

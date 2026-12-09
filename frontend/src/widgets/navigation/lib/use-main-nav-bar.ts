@@ -3,6 +3,7 @@ import type { RouteLocationNormalizedLoaded } from "vue-router";
 
 export const useMainNavBar = (route: RouteLocationNormalizedLoaded) => {
   const isHome = computed(() => route.name === "home");
+  const isConversation = computed(() => route.name === "conversation");
   const isCart = computed(() => route.name !== "cart" && route.name !== "favorite");
   const isFavorite = computed(() => route.name !== "favorite" && route.name !== "cart");
   const isProducts = computed(() => route.name === "shop");
@@ -12,6 +13,7 @@ export const useMainNavBar = (route: RouteLocationNormalizedLoaded) => {
 
   return {
     isHome,
+    isConversation,
     isCart,
     isFavorite,
     isProducts,

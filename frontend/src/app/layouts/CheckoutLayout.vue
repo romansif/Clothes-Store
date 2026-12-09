@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-[#F0F0F0]">
-    <div class="font-raleway p-4 md:p-5 lg:p-6">
+    <div class="font-montserrat p-4 md:p-5 lg:p-6">
       <CheckoutHeader />
       <main :class="checkoutClass">
         <router-view />

@@ -17,7 +17,7 @@
         <form
           @submit.prevent="placeOrder({ useSaved: false })"
           action=""
-          class="font-dm-sans flex w-full flex-col gap-4"
+          class="font-montserrat flex w-full flex-col gap-4"
         >
           <PaymentMethodsForm
             :user-payment="userPaymentCard"

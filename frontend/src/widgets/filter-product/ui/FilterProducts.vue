@@ -1,5 +1,5 @@
 <template>
-  <aside class="font-raleway hidden xl:flex xl:flex-col">
+  <aside class="font-montserrat hidden xl:flex xl:flex-col">
     <span class="text-xl font-bold">{{ t("filters.title") }}</span>
     <div class="mt-6 flex flex-col">
       <span class="font-medium">{{ t("filters.size") }}</span>
@@ -33,7 +33,7 @@
               <div class="flex gap-1">
                 <span>{{ t(filterLabelKey(stackName)) }}</span>
                 <span>
-                  (<span class="font-dm-sans font-medium text-blue-700"> {{ getStackCount(products, stackName) }} </span
+                  (<span class="font-montserrat font-medium text-blue-700"> {{ getStackCount(products, stackName) }} </span
                   >)
                 </span>
               </div>
@@ -61,7 +61,7 @@
               <div class="flex gap-1">
                 <span>{{ t(filterLabelKey(genderName)) }}</span>
                 <span>
-                  (<span class="font-dm-sans font-medium text-blue-700">
+                  (<span class="font-montserrat font-medium text-blue-700">
                     {{ products.filter((p) => p.gender === genderName).length }} </span
                   >)
                 </span>
@@ -102,7 +102,7 @@
         <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: showPrice }" />
       </div>
       <div class="filter-body" :class="{ open: showPrice }">
-        <div class="filter-inner font-dm-sans">
+        <div class="filter-inner font-montserrat">
           <div class="flex flex-col gap-2">
             <div v-for="(isActive, priceName) in prices" :key="priceName" class="flex gap-3">
               <img
@@ -114,7 +114,7 @@
               <div class="flex gap-1">
                 <span>{{ priceLabel(priceName) }}</span>
                 <span>
-                  (<span class="font-dm-sans font-medium text-blue-700"> {{ getStackCount(products, priceName) }} </span
+                  (<span class="font-montserrat font-medium text-blue-700"> {{ getStackCount(products, priceName) }} </span
                   >)
                 </span>
               </div>

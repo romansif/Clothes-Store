@@ -8,7 +8,7 @@
           <span v-if="review.user.surName">{{ props.review.user.surName[0] }}.</span>
         </div>
         <div class="flex w-full items-center justify-between">
-          <span class="font-dm-sans text-[#A3A3A3]">
+          <span class="font-montserrat text-[#A3A3A3]">
             {{ props.review.created_at }}
           </span>
           <div class="flex items-center gap-2.5">

@@ -3,7 +3,7 @@ import type { PageVariant } from "@/shared/ui/state";
 export const stateSectionClass = "flex justify-center item-center w-full";
 
 export const stateBoxClass = `flex flex-col justify-center items-center gap-8 py-12 
-    font-raleway bg-white border w-full`;
+    font-montserrat bg-white border w-full`;
 
 export const stateBoxVariantClass: Record<PageVariant, string> = {
   product: "",

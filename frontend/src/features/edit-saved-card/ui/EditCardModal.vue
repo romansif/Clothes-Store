@@ -1,7 +1,7 @@
 <template>
   <div>
     <div
-      class="font-raleway fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
+      class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
       @click="closeEditCard"
     >
       <div @click.stop class="flex h-fit w-100 flex-col rounded-xl bg-white p-5">

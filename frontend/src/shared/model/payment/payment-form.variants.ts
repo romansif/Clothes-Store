@@ -6,7 +6,7 @@ export const paymentMethodClass = (form: string, method: string, error: string) 
 ];
 
 export const baseCardInputClass = `border border-gray-300 rounded-xl w-full sm:min-w-75 md:min-w-91.25 lg:min-w-48.75 xl:min-w-61.25
-    font-dm-sans outline-none px-4 py-4 text-xs transition duration-400 bg-gray-50 hover:bg-white`;
+    font-montserrat outline-none px-4 py-4 text-xs transition duration-400 bg-gray-50 hover:bg-white`;
 
 export const cardNumberClass = `${baseCardInputClass} placeholder:text-sm`;
 

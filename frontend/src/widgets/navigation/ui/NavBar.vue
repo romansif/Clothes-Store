@@ -1,5 +1,5 @@
 <template>
-  <nav class="font-raleway bg-white p-4 md:p-5 lg:p-6">
+  <nav class="font-montserrat bg-white p-4 md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
       <div class="flex items-center gap-5 justify-self-start lg:gap-10">
         <router-link v-if="props.user?.role === 'Buyer'" :to="{ path: `/shop/my-favorite/${props.user.id}` }">
@@ -32,6 +32,9 @@
         <router-link :to="{ name: 'shop/new-collections' }" :class="isNewCollections ? selectRouteClass : routeClass">
           {{ t("nav.new") }}
         </router-link>
+        <router-link :to="{ path: `/conversation/${conversation}` }" :class="isConversation ? selectRouteClass : routeClass">
+          {{ t("nav.conversation") }}
+        </router-link>
       </div>
       <div class="flex items-center gap-3 justify-self-end md:gap-5 lg:gap-10">
         <router-link
@@ -60,8 +63,9 @@
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { userAvatar } from "@/shared/lib";
-import { routeClass, selectRouteClass } from "@/widgets/navigation";
 import { useMainNavBar } from "@/widgets/navigation";
+import { useConversationId } from "@/entities/conversation";
+import { routeClass, selectRouteClass } from "@/widgets/navigation";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 import type { User } from "@/shared/model";
 
@@ -70,10 +74,11 @@ import liked from "@/assets/icons/nav/favorite.webp";
 import profile from "../../../../../backend/src/uploads/avatars/default-avatar.webp";
 
 const route = useRoute();
+const conversation = useConversationId()
 
 const { t } = useI18n();
 const { avatar } = userAvatar();
-const { isHome, isProducts, isNewCollections, isSeasonCollections } = useMainNavBar(route);
+const { isHome, isConversation, isProducts, isNewCollections, isSeasonCollections } = useMainNavBar(route);
 
 const props = defineProps<{
   user: User | undefined;

@@ -1,5 +1,5 @@
 <template>
-  <header class="font-raleway flex justify-between">
+  <header class="font-montserrat flex justify-between">
     <template v-for="season in SEASONS_CATALOG" :key="t(season.id)">
       <div v-if="route.name === season.route" class="flex flex-col">
         <div class="flex flex-col">

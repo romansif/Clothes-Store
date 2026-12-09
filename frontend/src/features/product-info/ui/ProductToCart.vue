@@ -6,10 +6,17 @@
     >
       {{ t("product.whatsMySize") }}
     </button>
+    <button
+        type="button"
+        class="w-43 cursor-pointer text-left text-[#A3A3A3] transition duration-400 hover:scale-110 disabled:opacity-50"
+        @click="startConversation(props.product.id)"
+    >
+      {{ t("conversation.sendMessage") }}
+    </button>
     <router-link
       v-if="!props.user.id"
       :to="{ name: 'signIn' }"
-      class="font-raleway hidden w-full bg-black py-4 text-center text-sm font-semibold text-white lg:block"
+      class="font-montserrat hidden w-full bg-black py-4 text-center text-sm font-semibold text-white lg:block"
     >
       {{ t("product.addToCart") }}
     </router-link>
@@ -34,7 +41,7 @@
         >
           <img :src="plus" alt="" class="w-20" />
         </button>
-        <span class="font-dm-sans text-white">{{ cartItem?.quantity }}</span>
+        <span class="font-montserrat text-white">{{ cartItem?.quantity }}</span>
         <button
           class="rounded-full bg-zinc-600 px-2 py-1.5 text-white transition duration-300 hover:bg-zinc-700"
           @click="cartItem && updateCartItemQuantity({ type: 'remove', cartItem })"
@@ -60,7 +67,7 @@ import { useI18n } from "vue-i18n";
 import { computed } from "vue";
 import {
   useAddToCart, isInStock, isInCart,
-  toggleSizeGuide, sizeGuideModel
+  toggleSizeGuide, sizeGuideModel, useStartConversation
 } from "@/features/product-info";
 import { useUpdateCartItem } from "@/shared/api";
 import { SizeGuideModal } from "@/features/product-info";
@@ -80,5 +87,6 @@ const cartItem = computed(() => isInCart(props.cart, props.product));
 
 const { t } = useI18n();
 const { addToCart } = useAddToCart();
+const { startConversation } = useStartConversation()
 const { updateCartItemQuantity } = useUpdateCartItem();
 </script>

@@ -1,5 +1,5 @@
 <template>
-  <nav class="font-raleway bg-white p-4 md:p-5 lg:p-6">
+  <nav class="font-montserrat bg-white p-4 md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
       <div class="flex items-center gap-5 justify-self-start lg:gap-10">
         <router-link v-if="user?.role === 'Buyer' && isFavorite" :to="{ path: `/shop/my-favorite/${user.id}` }">
@@ -15,7 +15,7 @@
             <div class="relative">
               <img :src="cart" alt="" class="h-11.5 w-11.5 rounded-full" />
               <div v-if="unreadCount > 0 && isCart" class="absolute bottom-7 left-7 rounded-full bg-black px-3 py-0.5">
-                <span class="font-dm-sans text-white">{{ unreadCount }}</span>
+                <span class="font-montserrat text-white">{{ unreadCount }}</span>
               </div>
             </div>
           </div>
@@ -41,6 +41,9 @@
         </router-link>
         <router-link :to="{ name: 'shop/new-collections' }" :class="isNewCollections ? selectRouteClass : routeClass">
           {{ t("nav.new") }}
+        </router-link>
+        <router-link :to="{ path: `/conversation/${conversation}` }" :class="isConversation ? selectRouteClass : routeClass">
+          {{ t("nav.conversation") }}
         </router-link>
       </div>
       <div class="flex items-center gap-3 justify-self-end md:gap-5 lg:gap-10">
@@ -74,6 +77,7 @@ import { userAvatar } from "@/shared/lib";
 import { useUserData } from "@/shared/lib";
 import { useMainNavBar } from "@/widgets/navigation";
 import { cartStore } from "@/shared/model";
+import { useConversationId } from "@/entities/conversation";
 import { routeClass, selectRouteClass } from "@/widgets/navigation";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 
@@ -83,13 +87,13 @@ import profile from "../../../../../backend/src/uploads/avatars/default-avatar.w
 import right_long_arrow from "@/assets/icons/arrows/right-long-arrow.webp";
 
 const route = useRoute();
+const conversation = useConversationId()
 
 const { t } = useI18n();
 const { user } = useUserData();
 const { avatar } = userAvatar();
 const { unreadCount, reset } = cartStore();
-const { isHome, isCart, isFavorite, isProducts, isNewCollections, isSeasonCollections, isProfile } =
-  useMainNavBar(route);
+const { isHome, isConversation, isCart, isFavorite, isProducts, isNewCollections, isSeasonCollections, isProfile } = useMainNavBar(route);
 
 onMounted(reset);
 </script>

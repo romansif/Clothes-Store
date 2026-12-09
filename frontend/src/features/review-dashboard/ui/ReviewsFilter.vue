@@ -1,5 +1,5 @@
 <template>
-  <div class="font-dm-sans flex gap-30">
+  <div class="font-montserrat flex gap-30">
     <div v-for="(isActive, filter) in reviewsType" :class="[REVIEW_FILTER_BLOCK, isActive ? 'font-semibold' : '']">
       <span
         :class="[REVIEW_FILTER_NAME_CLASS, isActive ? SELECTED_FILTER_NAME_CLASS : '']"

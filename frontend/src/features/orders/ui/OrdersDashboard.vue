@@ -1,5 +1,5 @@
 <template>
-  <div class="font-raleway fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
+  <div class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
     <main class="flex h-full w-full flex-col bg-white p-5">
       <router-link :to="{ name: 'profile' }" class="ml-auto">
         <UiButton :name="t('common.exit')" variant="exitClose" />
@@ -14,7 +14,7 @@
             <span class="text-[#A3A3A3]">
               {{ t("orders.ordersItem") }}
             </span>
-            <span class="font-dm-sans font-bold text-black">{{ props.orders.length }}</span>
+            <span class="font-montserrat font-bold text-black">{{ props.orders.length }}</span>
           </div>
         </div>
       </header>

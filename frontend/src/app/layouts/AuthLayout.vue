@@ -3,7 +3,7 @@
     <div class="fixed top-0 right-0 z-10 p-3">
       <LanguageSwitcher />
     </div>
-    <main class="font-raleway fixed inset-0 flex items-center justify-center">
+    <main class="font-montserrat fixed inset-0 flex items-center justify-center">
       <div :class="['rounded-lg px-4 py-8', isLogin ? 'w-105' : 'w-87.5 sm:w-140']">
         <div class="flex items-center justify-center">
           <div class="w-58.75 sm:w-68.75">
