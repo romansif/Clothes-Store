@@ -14,3 +14,4 @@ export { formatterSizeGuide, shoesSizes, unit } from "./lib/formatter-size";
 
 export { getProduct } from "./api/get-product"
 export { useAddToCart } from "./api/add-to-cart"
+export { useStartConversation } from "./api/start-conversation"

@@ -18,7 +18,7 @@
           <slot />
         </div>
       </div>
-      <span class="font-dm-sans text-sm font-medium text-[#A3A3A3] uppercase">
+      <span class="font-montserrat text-sm font-medium text-[#A3A3A3] uppercase">
         {{ t("myProduct.sku", { sku: props.product.sku }) }}
       </span>
       <div class="flex items-center gap-2.5 text-sm font-medium">
@@ -43,17 +43,17 @@
         <div class="flex flex-col gap-2.5 border-r-2 border-gray-300 px-5">
           <h4 class="text-[#A3A3A3]">{{ t("myProduct.sold") }}</h4>
           <div class="flex items-end gap-1">
-            <span class="font-dm-sans text-3xl font-bold">{{ soldItemQuantity }}</span>
+            <span class="font-montserrat text-3xl font-bold">{{ soldItemQuantity }}</span>
             <span class="text-sm text-[#A3A3A3]">{{ t("common.pcs") }}</span>
           </div>
         </div>
         <div class="flex flex-col gap-2.5 border-r-2 border-gray-300 px-5">
           <h4 class="text-[#A3A3A3]">{{ t("myProduct.revenue") }}</h4>
-          <span class="font-dm-sans text-3xl font-bold text-[#8C6A3F]">$ {{ soldItemTotalPrice }}</span>
+          <span class="font-montserrat text-3xl font-bold text-[#8C6A3F]">$ {{ soldItemTotalPrice }}</span>
         </div>
         <div class="flex flex-col gap-2.5 px-5">
           <h4 class="text-[#A3A3A3]">{{ t("myProduct.inOrders") }}</h4>
-          <span class="font-dm-sans text-3xl font-bold">{{ inOrdersItemQuantity }}</span>
+          <span class="font-montserrat text-3xl font-bold">{{ inOrdersItemQuantity }}</span>
         </div>
       </div>
       <div class="flex items-center gap-10 font-medium">
@@ -79,7 +79,7 @@
       </div>
       <div class="flex border-t-2 border-gray-300 pt-2.5">
         <div class="flex items-end gap-1">
-          <span class="font-dm-sans font-bold text-gray-900 sm:text-4xl">$ {{ props.product.price }}</span>
+          <span class="font-montserrat font-bold text-gray-900 sm:text-4xl">$ {{ props.product.price }}</span>
           <span class="text-sm font-medium text-[#A3A3A3]">{{ t("myProduct.perItem") }}</span>
         </div>
         <UiButton name="Stack Info" variant="stackInfo" @click="toggleStackInfo" />

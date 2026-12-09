@@ -6,7 +6,7 @@
     >
       +
     </button>
-    <span class="font-dm-sans border-b text-center text-sm">
+    <span class="font-montserrat border-b text-center text-sm">
       {{ props.product.quantity }}
     </span>
     <button

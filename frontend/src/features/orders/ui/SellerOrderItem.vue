@@ -3,7 +3,7 @@
     <div class="flex items-center justify-between">
       <div class="flex flex-col gap-2.5">
         <h4 class="text-lg text-[#A3A3A3]">{{ t("orders.order") }}</h4>
-        <span class="font-dm-sans text-lg font-semibold">№ {{ props.sellerItem.id.slice(0, 8) }}</span>
+        <span class="font-montserrat text-lg font-semibold">№ {{ props.sellerItem.id.slice(0, 8) }}</span>
       </div>
       <span :class="orderStatusVariants(props.sellerItem.status)">
         {{ t(`orders.status.${props.sellerItem.status}`) }}
@@ -23,7 +23,7 @@
               :style="{ background: sellerItem.color.hex }"
             ></span>
           </div>
-          <span class="font-dm-sans rounded-2xl border border-[#A3A3A3] px-3.5 py-1.5">x{{ sellerItem.quantity }}</span>
+          <span class="font-montserrat rounded-2xl border border-[#A3A3A3] px-3.5 py-1.5">x{{ sellerItem.quantity }}</span>
         </div>
       </div>
     </div>
@@ -45,7 +45,7 @@
         <h2>{{ sellerItem.order.delivery }}</h2>
       </div>
     </div>
-    <div class="font-dm-sans flex justify-between rounded-2xl bg-[#F0F0F0] px-5 py-3">
+    <div class="font-montserrat flex justify-between rounded-2xl bg-[#F0F0F0] px-5 py-3">
       <div class="flex flex-col items-center gap-2.5">
         <span class="text-[#A3A3A3]">{{ t("orders.price") }}</span>
         <span class="text-lg font-medium">$ {{ sellerItem.price }}</span>

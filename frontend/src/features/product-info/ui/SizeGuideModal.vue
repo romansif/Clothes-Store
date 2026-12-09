@@ -1,6 +1,6 @@
 <template>
   <div
-    class="font-raleway fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
+    class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
     @click="toggleSizeGuide"
   >
     <div @click.stop class="flex w-175 flex-col gap-2 rounded-xl bg-white p-5">
@@ -41,7 +41,7 @@
               <th
                 v-for="size in SIZES"
                 :key="size.name"
-                class="font-dm-sans px-4 py-4 text-center tracking-wider uppercase"
+                class="font-montserrat px-4 py-4 text-center tracking-wider uppercase"
               >
                 {{ size.name }}
               </th>
@@ -51,7 +51,7 @@
               <th
                 v-for="size in shoesSizes(product).value"
                 :key="size.name"
-                class="font-dm-sans px-4 py-4 text-center tracking-wider uppercase"
+                class="font-montserrat px-4 py-4 text-center tracking-wider uppercase"
               >
                 {{ size.name }}
               </th>
@@ -62,7 +62,7 @@
               <th class="px-4 py-4 text-left font-normal">
                 {{ t(row.name) }}
               </th>
-              <td v-for="(value, i) in row.values" :key="i" class="font-dm-sans px-4 py-4 text-center text-neutral-600">
+              <td v-for="(value, i) in row.values" :key="i" class="font-montserrat px-4 py-4 text-center text-neutral-600">
                 {{ value }}
               </td>
             </tr>

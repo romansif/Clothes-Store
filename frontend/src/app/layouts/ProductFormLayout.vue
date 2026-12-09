@@ -1,5 +1,5 @@
 <template>
-  <div class="font-dm-sans fixed inset-0">
+  <div class="font-montserrat fixed inset-0">
     <div class="no-scrollbar h-full overflow-hidden overflow-y-auto bg-[#F0F0F0] p-4 shadow-md">
       <div class="flex">
         <router-link

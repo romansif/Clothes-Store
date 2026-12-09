@@ -11,7 +11,7 @@
           class="h-25 w-25 rounded-full bg-white object-cover transition duration-300 group-hover:scale-110"
         />
         <div class="flex flex-col gap-4 text-xl font-semibold">
-          <div class="font-dm-sans flex gap-2">
+          <div class="font-montserrat flex gap-2">
             <span>{{ t("profile.name") }}</span>
             <span>
               {{ props.user.name }}
@@ -20,7 +20,7 @@
           <div v-if="!props.user.surName" class="flex gap-2">
             <span class="text-sm font-medium opacity-50">{{ t("profile.surnameNotProvided") }}</span>
           </div>
-          <div v-else class="font-dm-sans flex gap-2">
+          <div v-else class="font-montserrat flex gap-2">
             <span>{{ t("profile.surname") }}</span>
             <span>
               {{ props.user.surName }}

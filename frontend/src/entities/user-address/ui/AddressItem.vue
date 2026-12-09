@@ -1,5 +1,5 @@
 <template>
-  <li class="font-dm-sans mt-5 flex h-fit flex-col rounded-xl border border-gray-200 p-2 shadow-lg">
+  <li class="font-montserrat mt-5 flex h-fit flex-col rounded-xl border border-gray-200 p-2 shadow-lg">
     <div class="flex flex-col gap-5">
       <div class="flex justify-between">
         <span class="text-sm font-semibold">

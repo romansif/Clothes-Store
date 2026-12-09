@@ -111,6 +111,7 @@
   },
   "nav": {
     "home": "Home",
+    "conversation": "Messages",
     "products": "Products",
     "shop": "Shop",
     "shopAll": "SHOP ALL",
@@ -402,7 +403,9 @@
     "inOrders": "In orders",
     "perItem": "per item",
     "colors": "Colors:",
-    "sizes": "Sizes:"
+    "sizes": "Sizes:",
+    "stockQuantity": "Quantity of each item",
+    "totalStockQuantity": "TOTAL QUANTITY ITEM"
   },
   "product": {
     "whatsMySize": "What's my size?",
@@ -416,8 +419,6 @@
     "colors": "Colors",
     "sizes": "Sizes",
     "stockInfo": "Stock Info",
-    "stockQuantity": "Quantity of each item",
-    "totalStockQuantity": "Total quantity item",
     "createTitle": "CREATE PRODUCT",
     "editTitle": "EDIT PRODUCT"
   },
@@ -638,6 +639,30 @@
     "message": "MESSAGE",
     "messagePh": "write your question",
     "sendMessage": "Send"
+  },
+  "conversation": {
+    "sendMessage": "Message the seller",
+    "messages": "Messages",
+    "conversationHint": "Questions for sellers and conversations about orders",
+    "send": "Send",
+    "messagePh": "Write a message to the seller",
+    "more": "More",
+    "photo": "Photo",
+    "openItem": "Open item",
+    "seller": "Seller",
+    "searchPh": "Search sellers and items",
+    "filterAll": "All",
+    "filterUnread": "Unread",
+    "filterOrders": "By orders",
+    "sellerProfile": "Seller profile",
+    "replyTime": "Seller · usually replies within an hour",
+    "showEarlier": "Show earlier",
+    "read": "read",
+    "attachPhoto": "Attach photo",
+    "removePhoto": "Remove photo",
+    "photosCount": "{count} of {max} photos",
+    "photoHint": "JPG, PNG, WebP up to 5 MB",
+    "orderCreated": "Order № {id} placed"
   },
   "confirm": {
     "logout": "Are you sure you want to log out of this account?",

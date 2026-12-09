@@ -1,7 +1,7 @@
 <template>
   <div class="mt-8 flex flex-col">
     <div
-      class="font-dm-sans flex flex-col gap-1 rounded-xl border border-gray-400 bg-gray-50 px-3 py-6 transition duration-400 hover:bg-white"
+      class="font-montserrat flex flex-col gap-1 rounded-xl border border-gray-400 bg-gray-50 px-3 py-6 transition duration-400 hover:bg-white"
     >
       <div class="flex justify-between">
         <span class="font-semibold">{{ t("checkout.shipTo") }}</span>

@@ -19,7 +19,7 @@
         <span class="text-lg font-semibold text-[#A3A3A3]">
           {{ t(item.name) }}
         </span>
-        <h2 class="font-dm-sans text-xl">
+        <h2 class="font-montserrat text-xl">
           {{ t(item.text) }}
         </h2>
       </li>

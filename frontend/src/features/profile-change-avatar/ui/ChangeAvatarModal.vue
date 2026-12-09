@@ -1,6 +1,6 @@
 <template>
   <div
-    class="font-raleway fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
+    class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
     @click="toggleAvatar"
   >
     <div @click.stop class="w-112.5 rounded-2xl bg-white shadow-xl">

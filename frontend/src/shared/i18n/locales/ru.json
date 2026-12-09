@@ -111,6 +111,7 @@
   },
   "nav": {
     "home": "Главная",
+    "conversation": "Сообщения",
     "products": "Товары",
     "shop": "Магазин",
     "shopAll": "ВСЕ ТОВАРЫ",
@@ -402,7 +403,9 @@
     "inOrders": "В заказах",
     "perItem": "за 1 шт.",
     "colors": "Цвета:",
-    "sizes": "Размеры:"
+    "sizes": "Размеры:",
+    "stockQuantity": "Количество каждого товара",
+    "totalStockQuantity": "ОБЩЕЕ КОЛИЧЕСТВО ТОВАРА"
   },
   "product": {
     "whatsMySize": "Какой у меня размер?",
@@ -416,8 +419,6 @@
     "colors": "Цвета",
     "sizes": "Размеры",
     "stockInfo": "Остатки",
-    "stockQuantity": "Количество каждого товара",
-    "totalStockQuantity": "Общее количество товара",
     "createTitle": "СОЗДАТЬ ТОВАР",
     "editTitle": "РЕДАКТИРОВАТЬ ТОВАР"
   },
@@ -638,6 +639,30 @@
     "message": "СООБЩЕНИЕ",
     "messagePh": "напишите свой вопрос",
     "sendMessage": "Отправить"
+  },
+  "conversation": {
+    "sendMessage": "Написать продавцу",
+    "messages": "Сообщения",
+    "conversationHint": "Вопросы продавцам и разговоры по заказам",
+    "send": "Отправить",
+    "messagePh": "Напишите сообщение продавцу",
+    "more": "Еще",
+    "photo": "Фото",
+    "openItem": "Открыть товар",
+    "seller": "Продавец",
+    "searchPh": "Поиск по продавцам и товарам",
+    "filterAll": "Все",
+    "filterUnread": "Непрочитанные",
+    "filterOrders": "По заказам",
+    "sellerProfile": "Профиль продавца",
+    "replyTime": "Продавец · обычно отвечает в течение часа",
+    "showEarlier": "Показать ранее",
+    "read": "прочитано",
+    "attachPhoto": "Прикрепить фото",
+    "removePhoto": "Убрать фото",
+    "photosCount": "{count} из {max} фото",
+    "photoHint": "JPG, PNG, WebP до 5 МБ",
+    "orderCreated": "Заказ № {id} оформлен"
   },
   "confirm": {
     "logout": "Вы уверены, что хотите выйти из этого аккаунта?",

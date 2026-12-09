@@ -1,0 +1,29 @@
+<template>
+  <div class="flex flex-col gap-5 border-b border-[#A3A3A3] p-5">
+    <div class="relative">
+      <input type="text"
+             :placeholder="t('conversation.searchPh')"
+             class="bg-[#FAF9F7] border border-[#A3A3A3] pl-13 px-7 py-2.5 w-full rounded-xl outline-none">
+      <img :src="search" alt="" class="absolute top-1/2 left-5 -translate-y-1/2">
+    </div>
+    <ul class="flex justify-between items-center">
+      <li v-for="filter in FILTER" class="px-5 py-2.5 text-center border border-[#A3A3A3] w-fit rounded-full cursor-pointer">
+        {{ t(filter.name) }}
+      </li>
+    </ul>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+
+import search from "@/assets/icons/nav/search.webp";
+
+const { t } = useI18n()
+
+const FILTER = [
+  {name: "conversation.filterAll", value: 'ALL'},
+  {name: "conversation.filterUnread", value: "Unread"},
+  {name: "conversation.filterOrders", value: "Orders"}
+]
+</script>

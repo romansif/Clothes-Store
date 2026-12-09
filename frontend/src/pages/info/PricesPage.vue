@@ -11,7 +11,7 @@
           <h3 class="text-2xl font-bold">
             {{ t(item.name) }}
           </h3>
-          <span class="font-dm-sans text-2xl text-[#A3A3A3]">
+          <span class="font-montserrat text-2xl text-[#A3A3A3]">
             {{ t(item.price) }}
           </span>
         </li>
@@ -27,7 +27,7 @@
           <span class="text-xl font-semibold text-[#A3A3A3]">
             {{ t(item.name) }}
           </span>
-          <h2 class="font-dm-sans text-4xl">
+          <h2 class="font-montserrat text-4xl">
             {{ t(item.price) }}
           </h2>
           <span class="text-xl font-medium text-[#A3A3A3]">

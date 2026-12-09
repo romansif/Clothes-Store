@@ -17,6 +17,7 @@ import cartRoutes from '#routes/cart.routes.ts';
 import favoritesRoutes from '#routes/favorite.routes.ts';
 import ordersRoutes from '#routes/orders.routes.ts';
 import reviewsRoutes from '#routes/reviews.routes.ts';
+import conversationRoutes from "#routes/conversation.routes";
 
 const app = express();
 
@@ -164,6 +165,7 @@ const apiRoutes = [
     favoritesRoutes,
     ordersRoutes,
     reviewsRoutes,
+    conversationRoutes
 ];
 
 app.use('/api', apiRoutes);

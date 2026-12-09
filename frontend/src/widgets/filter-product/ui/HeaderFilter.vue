@@ -1,5 +1,5 @@
 <template>
-  <header class="font-raleway flex flex-col xl:flex-row xl:gap-30">
+  <header class="font-montserrat flex flex-col xl:flex-row xl:gap-30">
     <div class="flex flex-col">
       <div class="flex flex-col">
         <div class="flex flex-col items-center gap-2 xl:items-start">
@@ -19,7 +19,7 @@
           v-model="searchProductForm.search"
           type="text"
           :placeholder="t('nav.searchPlaceholder')"
-          class="font-dm-sans h-12.5 border-b-2 border-[#D9D9D9] px-13 transition duration-400 outline-none sm:placeholder:px-114 md:placeholder:px-134 lg:placeholder:px-195 xl:w-92.5 xl:placeholder:px-62"
+          class="font-montserrat h-12.5 border-b-2 border-[#D9D9D9] px-13 transition duration-400 outline-none sm:placeholder:px-114 md:placeholder:px-134 lg:placeholder:px-195 xl:w-92.5 xl:placeholder:px-62"
         />
         <img
           v-if="searchProductForm.search"

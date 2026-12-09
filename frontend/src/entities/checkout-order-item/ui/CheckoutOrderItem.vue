@@ -10,11 +10,11 @@
             <span class="">{{ props.product?.title }}</span>
             <span>{{ props.product?.category }}</span>
           </div>
-          <span class="font-dm-sans">$ {{ linePrice }}</span>
+          <span class="font-montserrat">$ {{ linePrice }}</span>
         </div>
         <span class="text-gray-400">{{ item?.color?.colorName }} / {{ item?.size }}</span>
         <span class="mt-8">
-          (<span class="font-dm-sans font-medium text-blue-700">{{ item.quantity }}</span
+          (<span class="font-montserrat font-medium text-blue-700">{{ item.quantity }}</span
           >)
         </span>
       </div>

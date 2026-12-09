@@ -10,26 +10,26 @@
     <div class="flex flex-col gap-7 border-b-2 border-[#ccc] pb-7">
       <div class="flex items-center">
         <h3 class="text-xl font-semibold">{{ t("paymentSuccess.orderSummary") }}</h3>
-        <span class="font-dm-sans ml-auto text-[#555]">$ {{ price }}</span>
+        <span class="font-montserrat ml-auto text-[#555]">$ {{ price }}</span>
       </div>
       <div v-if="userPaymentCard" class="flex items-center text-[#555]">
         <span> {{ t("paymentSuccess.date") }}</span>
-        <span class="font-dm-sans ml-auto">
+        <span class="font-montserrat ml-auto">
           {{ userPaymentCard.created_at }}
         </span>
       </div>
       <div v-if="userPaymentCard" class="flex items-center text-[#555]">
         <span> {{ t("paymentSuccess.paymentMethod") }}</span>
-        <span v-if="userPaymentCard.paymentMethod === 'card'" class="font-dm-sans ml-auto">
+        <span v-if="userPaymentCard.paymentMethod === 'card'" class="font-montserrat ml-auto">
           {{ userPaymentCard.paymentMethod }}
         </span>
-        <span v-else class="font-dm-sans ml-auto"
+        <span v-else class="font-montserrat ml-auto"
           >{{ t("paymentSuccess.pay") }} {{ userPaymentCard.paymentMethod }}</span
         >
       </div>
       <div v-if="userAddress" class="flex items-center text-[#555]">
         <span> {{ t("paymentSuccess.deliveryAddress") }}</span>
-        <span class="font-dm-sans ml-auto">
+        <span class="font-montserrat ml-auto">
           {{ userAddress.address }}
         </span>
       </div>
@@ -37,11 +37,11 @@
     <div class="flex flex-col gap-3.5">
       <div class="flex items-center gap-3.5 text-sm text-[#555]">
         <span> {{ t("paymentSuccess.commission") }}</span>
-        <span class="font-dm-sans"> $ {{ commissionPrice }} </span>
+        <span class="font-montserrat"> $ {{ commissionPrice }} </span>
       </div>
       <div class="flex items-center">
         <h2 class="text-xl font-semibold">{{ t("paymentSuccess.totalPaid") }}</h2>
-        <span class="font-dm-sans ml-auto"> $ {{ totalPrice }} </span>
+        <span class="font-montserrat ml-auto"> $ {{ totalPrice }} </span>
       </div>
     </div>
   </div>

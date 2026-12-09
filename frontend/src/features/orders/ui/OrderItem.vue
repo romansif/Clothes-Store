@@ -12,7 +12,7 @@
           <div class="flex min-w-0 flex-col gap-2.5">
             <div class="flex flex-col gap-2.5">
               <div class="flex items-center gap-2">
-                <span class="font-dm-sans text-lg font-semibold">{{ props.item.id.slice(0, 8) }}</span>
+                <span class="font-montserrat text-lg font-semibold">{{ props.item.id.slice(0, 8) }}</span>
                 <div class="group relative">
                   <img @click="copyText(props.order.id)" :src="copy_btn" alt="" class="w-5 cursor-pointer" />
                   <span
@@ -52,7 +52,7 @@
             <OrderStatus v-if="props.item.status !== 'Cancelled'" :item="props.item" />
             <div
               :class="[
-                'font-dm-sans ml-auto flex shrink-0 items-center gap-2.5',
+                'font-montserrat ml-auto flex shrink-0 items-center gap-2.5',
                 props.item.status === 'Cancelled' ? 'text-sm text-[#A3A3A3] line-through' : 'text-black',
               ]"
             >

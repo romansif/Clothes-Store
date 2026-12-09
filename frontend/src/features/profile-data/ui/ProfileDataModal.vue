@@ -1,7 +1,7 @@
 <template>
   <div>
     <div
-      class="font-raleway fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
+      class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
       @click="toggleConfidentialityData"
     >
       <div @click.stop class="flex h-full w-full flex-col bg-white p-5">
@@ -13,7 +13,7 @@
           <span class="text-sm text-[#A3A3A3]">{{ t("profile.modal.confidentialityHint") }}</span>
         </div>
         <div class="grid gap-10 py-10 lg:grid-cols-[3fr_7fr]">
-          <div class="font-dm-sans flex flex-col gap-10 text-lg font-semibold">
+          <div class="font-montserrat flex flex-col gap-10 text-lg font-semibold">
             <button @click="toggleAvatar">
               <img
                 :src="user ? avatar() : not_avatar"

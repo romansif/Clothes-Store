@@ -1,6 +1,6 @@
 <template>
   <aside class="fixed inset-0 z-50">
-    <div class="font-raleway flex h-screen flex-col bg-white px-6 py-6 sm:w-76.25 md:w-82.5">
+    <div class="font-montserrat flex h-screen flex-col bg-white px-6 py-6 sm:w-76.25 md:w-82.5">
       <div class="flex items-center gap-5" @click="toggleFilterAside">
         <span class="cursor-pointer text-xl font-bold">{{ t("filters.title") }}</span>
         <img :src="left_arrow" alt="" class="arrow w-5" :class="{ rotated: filterAside }" />
@@ -37,7 +37,7 @@
                 <div class="flex gap-1">
                   <span>{{ t(filterLabelKey(stackName)) }}</span>
                   <span>
-                    (<span class="font-dm-sans font-medium text-blue-700">
+                    (<span class="font-montserrat font-medium text-blue-700">
                       {{ products.filter((p) => p.variants.every((v) => v.count !== 0)).length }} </span
                     >)
                   </span>
@@ -66,7 +66,7 @@
                 <div class="flex gap-1">
                   <span>{{ t(filterLabelKey(genderName)) }}</span>
                   <span>
-                    (<span class="font-dm-sans font-medium text-blue-700">
+                    (<span class="font-montserrat font-medium text-blue-700">
                       {{ products.filter((p) => p.gender === genderName).length }} </span
                     >)
                   </span>
@@ -134,7 +134,7 @@
           <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: showPrice }" />
         </div>
         <div class="filter-body" :class="{ open: showPrice }">
-          <div class="filter-inner font-dm-sans">
+          <div class="filter-inner font-montserrat">
             <div class="flex flex-col gap-2">
               <div v-for="(isActive, priceName) in prices" :key="priceName" class="flex gap-3">
                 <img
@@ -146,7 +146,7 @@
                 <div class="flex gap-1">
                   <span>{{ priceLabel(priceName) }}</span>
                   <span>
-                    (<span class="font-dm-sans font-medium text-blue-700">
+                    (<span class="font-montserrat font-medium text-blue-700">
                       {{ getStackCount(products, priceName) }} </span
                     >)
                   </span>

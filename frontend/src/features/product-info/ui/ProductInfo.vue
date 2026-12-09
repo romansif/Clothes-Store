@@ -1,7 +1,7 @@
 <template>
-  <template v-if="props.user && props.product">
+  <div v-if="props.user && props.product" class="flex items-center justify-between mt-12 w-full">
     <ProductPhotos :product="props.product" />
-    <div class="mt-20 flex w-125 flex-col px-4">
+    <div class="flex w-125 flex-col px-4">
       <div class="flex flex-col gap-2">
         <div class="flex">
           <div class="mt-1 flex flex-col gap-1 font-medium">
@@ -18,9 +18,9 @@
             />
           </div>
         </div>
-        <div class="font-dm-sans mt-1 flex text-sm font-medium text-[#A3A3A3]">
+        <div class="font-montserrat mt-1 flex text-sm font-medium text-[#A3A3A3]">
           <span>{{ variantsInfo(addToCartForm, props.product) }}</span>
-          <span class="font-dm-sans ml-auto text-black"> $ {{ props.product.price }} </span>
+          <span class="font-montserrat ml-auto text-black"> $ {{ props.product.price }} </span>
         </div>
       </div>
       <p
@@ -32,7 +32,7 @@
       <ProductSpecific :user="props.user" :product="props.product" @add-color="addColor" @add-size="addSize" />
       <ProductToCart :user="props.user" :product="props.product" :cart="props.cart" />
     </div>
-  </template>
+  </div>
 </template>
 
 <script setup lang="ts">
