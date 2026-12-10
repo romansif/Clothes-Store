@@ -33,4 +33,5 @@ export { useUserData } from "./user/use-user-data";
 export { openSelectAvatar, toggleAvatar } from "./user/change-avatar";
 export { clearUsersForms } from "./user/clear-user-update";
 export { useConversationId } from "./conversation/use-conversation";
+export { useChatConversation } from "./conversation/use-chat-conversation";
 export { cn } from "./cn";

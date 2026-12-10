@@ -5,6 +5,7 @@ import {
     getUploadedFiles, assertImages, removeUploadedFiles,
 } from '#middleware/security';
 import {formatOrderDate, formatOrderTime} from "#db/dates";
+import {sendMail} from "#services/mail.service";
 
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_MESSAGE_IMAGES = 5;
@@ -13,7 +14,7 @@ const PAGE_MAX = 50;
 const MESSAGE_IMAGES_DIR = 'uploads/messages/';
 const UNIQUE_VIOLATION = '23505';
 
-const PUBLIC_USER_FIELDS = 'id, name, surName, companyName, avatarUrl, role';
+const PUBLIC_USER_FIELDS = 'id, name, surName, companyName, avatarUrl, role, email';
 
 type AuthUser = ReturnType<typeof requireUser>;
 
@@ -83,6 +84,100 @@ const unreadCounts = async (conversationIds: string[], userId: string): Promise<
         counts.set(message.conversationId, (counts.get(message.conversationId) ?? 0) + 1);
     }
     return counts;
+};
+
+const escapeHtml = (value: unknown): string =>
+    String(value ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+
+const notifyNewMessage = async (conversation: Row, sender: AuthUser, text: string): Promise<void> => {
+    const unreadFromSender = unwrap(
+        await supabase.from('messages').select('id')
+            .eq('conversationId', conversation.id)
+            .eq('senderId', sender.id)
+            .is('readAt', null),
+    ) as Row[];
+    if (unreadFromSender.length > 1) return; // уже предупреждали
+
+    const recipientId = conversation.buyerId === sender.id ? conversation.sellerId : conversation.buyerId;
+
+    const users = unwrap(
+        await supabase.from('users').select('id, name, email').in('id', [recipientId, sender.id]),
+    ) as Row[];
+    const recipient = users.find((u) => u.id === recipientId);
+    const from = users.find((u) => u.id === sender.id);
+    if (!recipient || typeof recipient.email !== 'string' || !recipient.email) return;
+
+    const base = (process.env.FRONTEND_URL ?? '').split(',')[0]?.trim().replace(/\/+$/, '');
+    const link = `${base}/conversation/${conversation.id}`;
+
+    await sendMail(
+        recipient.email,
+        `Новое сообщение от ${from?.name ?? 'пользователя'} — THE NOIR`,
+        `
+    <div style="margin:0;padding:40px 15px;background:#f4f4f2;font-family:Arial,sans-serif">
+      <div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden">
+
+        <!-- Header -->
+        <div style="padding:28px 32px;background:#111111;text-align:center">
+          <h1 style="margin:0;color:#ffffff;font-size:25px;letter-spacing:7px;font-weight:500">
+            THE NOIR
+          </h1>
+          <p style="margin:10px 0 0;color:#999999;font-size:10px;letter-spacing:3px">
+            PRIVATE MESSAGES
+          </p>
+        </div>
+
+        <!-- Content -->
+        <div style="padding:36px 32px">
+          <p style="margin:0 0 10px;color:#999999;font-size:11px;letter-spacing:2px;text-transform:uppercase">
+            У вас новое сообщение
+          </p>
+
+          <h2 style="margin:0 0 24px;color:#111111;font-size:24px;font-weight:500">
+            Кто-то хочет с вами связаться.
+          </h2>
+
+          <div style="margin-bottom:24px;padding:20px;background:#f6f6f4;border-radius:8px">
+            <p style="margin:0 0 12px;color:#777777;font-size:13px">
+              Отправитель
+            </p>
+            <p style="margin:0 0 18px;color:#111111;font-size:16px;font-weight:600">
+              ${escapeHtml(from?.name ?? 'Пользователь')}
+            </p>
+
+            <div style="height:1px;background:#e5e5e2;margin-bottom:18px"></div>
+
+            <p style="margin:0;color:#333333;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere">
+              ${escapeHtml(text || 'Фото или товар')}
+            </p>
+          </div>
+
+          <div style="text-align:center;margin:30px 0">
+            <a href="${escapeHtml(link)}"
+               style="display:inline-block;padding:15px 32px;background:#111111;color:#ffffff;text-decoration:none;font-size:12px;letter-spacing:2px;border-radius:4px">
+              ОТКРЫТЬ ДИАЛОГ
+            </a>
+          </div>
+
+          <p style="margin:0;color:#999999;font-size:12px;line-height:1.6;text-align:center">
+            Вы получили это письмо, потому что вам отправили сообщение на THE NOIR.
+          </p>
+        </div>
+
+        <!-- Footer -->
+        <div style="padding:20px 32px;background:#f6f6f4;text-align:center">
+          <p style="margin:0;color:#999999;font-size:10px;letter-spacing:2px">
+            THE NOIR © ${new Date().getFullYear()}
+          </p>
+        </div>
+
+      </div>
+    </div>
+    `,
+    );
 };
 
 export const conversationController = {
@@ -262,6 +357,9 @@ export const conversationController = {
                     time_last_message_at: formatOrderTime(now),
                 }).eq('id', conversation.id),
             );
+
+            void notifyNewMessage(conversation, user, text)
+                .catch((err) => console.error('[chat-mail] failed:', err));
 
             res.status(201).json(message);
         } catch (error) {

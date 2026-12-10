@@ -1,18 +1,17 @@
 import { ref } from "vue";
-import { useMutation, useQueryClient } from "@tanstack/vue-query";
-
-import { sendMessageForm, useAttachments } from "@/features/send-message";
-import { useConversationId } from "@/shared/lib";
 import { handler } from "@/shared/api";
+import { useConversationId } from "@/shared/lib";
+import { useMutation, useQueryClient } from "@tanstack/vue-query";
+import { sendMessageForm, useAttachments } from "@/features/send-message";
 
-export const files = ref<File[]>([]);
 export const previews = ref<string[]>([]);
+export const files = ref<File[]>([]);
 export const fileInput = ref<HTMLInputElement | null>(null);
 
 export const useSendMessage = () => {
   const queryClient = useQueryClient();
-  const { reset } = useAttachments();
   const conversationId = useConversationId();
+  const { reset } = useAttachments();
 
   const {
     mutate: sendMessage,
@@ -53,3 +52,5 @@ export const useSendMessage = () => {
     isError,
   };
 };
+
+

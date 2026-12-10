@@ -5,7 +5,7 @@ import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { clearNfcFormMessages, closeNfc, nfcForm, nfcFormErrorMessages, nfcSchema } from "@/shared/ui/nfc-modal";
 import { useBaseModals } from "@/shared/ui/notification";
 
-export const useSendMailMessage = () => {
+export const useNfcMailMessage = () => {
   const { openNotify } = useBaseModals();
 
   const {

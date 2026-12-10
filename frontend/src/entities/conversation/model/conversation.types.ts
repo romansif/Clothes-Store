@@ -7,6 +7,7 @@ export interface ConversationParty {
   companyName: string | null;
   avatarUrl: string;
   role: "Buyer" | "Seller";
+  email: string;
 }
 
 export interface ConversationType {

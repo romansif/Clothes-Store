@@ -34,9 +34,8 @@
 </template>
 
 <script setup lang="ts">
-import { productHelper, userAvatar } from "@/shared/lib";
+import { productHelper, userAvatar, useChatConversation } from "@/shared/lib";
 import { useI18n } from "vue-i18n";
-import { useChatConversation } from "@/widgets/chat-window";
 
 const { t } = useI18n();
 const { conversation } = useChatConversation();
