@@ -1,4 +1,4 @@
-🖤 THE NOIR — Online Clothing Store
+## 🖤 THE NOIR — Online Clothing Store
 
 A full-stack online clothing store built with Vue 3, TypeScript and an Express + Supabase backend. Two roles (Buyer and Seller), a filterable catalog, cart, favorites, checkout, orders with step-by-step statuses and replacement requests, reviews, private buyer–seller chat, password reset by email code, and a bilingual interface (Russian / English).
 
