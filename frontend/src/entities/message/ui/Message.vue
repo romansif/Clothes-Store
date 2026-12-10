@@ -5,8 +5,9 @@
         v-if="props.message.images.length"
         :class="['flex flex-wrap gap-2.5', isMine ? 'justify-end' : 'justify-start']"
       >
-        <li v-for="image in props.message.images" :key="image">
-          <img :src="messageImages(image)" alt="" class="h-35 w-30 rounded-xl object-cover" />
+        <li v-for="(image, index) in props.message.images" :key="image">
+          <img :src="messageImages(image)" alt="" class="h-35 w-30 rounded-xl object-cover cursor-pointer"
+               @click="emit('toggleMessagePhotos', props.message.images, index)"/>
         </li>
       </ul>
       <span v-if="props.message.body.length" :class="[messageBody, variant]">
@@ -29,6 +30,10 @@ import type { MessageProps } from "@/entities/message";
 
 const props = defineProps<{
   message: MessageProps;
+}>();
+
+const emit = defineEmits<{
+  toggleMessagePhotos: [array: string[] | undefined, index: number];
 }>();
 
 const { t } = useI18n();
