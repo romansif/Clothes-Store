@@ -15,7 +15,9 @@
           </div>
           <h1 class="text-2xl text-white font-medium">{{ t("myProduct.stockQuantity") }}</h1>
         </div>
-        <img :src="close" alt="" class="ml-auto w-6.5 cursor-pointer" @click="toggleStackInfo" />
+        <button  @click="toggleStackInfo">
+          <img :src="close" alt="" class="ml-auto w-6.5 cursor-pointer" />
+        </button>
       </div>
       <div class="border border-white/30" />
       <ul class="flex flex-col gap-5">

@@ -662,7 +662,8 @@
     "removePhoto": "Убрать фото",
     "photosCount": "{count} из {max} фото",
     "photoHint": "JPG, PNG, WebP до 5 МБ",
-    "orderCreated": "Заказ № {id} оформлен"
+    "orderCreated": "Заказ № {id} оформлен",
+    "chooseConversation": "Выберите, кому хотели бы написать"
   },
   "confirm": {
     "logout": "Вы уверены, что хотите выйти из этого аккаунта?",

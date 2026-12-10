@@ -6,7 +6,9 @@
     <div @click.stop class="flex w-175 flex-col gap-2 rounded-xl bg-white p-5">
       <div class="flex items-center">
         <h1 class="text-2xl font-medium">{{ t("sizeGuide.title") }}</h1>
-        <img :src="close" alt="" class="ml-auto w-6.5 cursor-pointer" @click="toggleSizeGuide" />
+        <button @click="toggleSizeGuide">
+          <img :src="close" alt="" class="ml-auto w-6.5 cursor-pointer" />
+        </button>
       </div>
       <div class="mt-2.5 flex flex-col gap-2">
         <p class="text-sm leading-7">

@@ -1,5 +1,7 @@
 <template>
-  <img :src="right_long_arrow" alt="" class="rotate-180" @click="goBack" />
+  <button @click="goBack">
+    <img :src="right_long_arrow" alt="" class="rotate-180" />
+  </button>
   <header class="mt-16 flex flex-col">
     <h1 class="text-xl font-extrabold md:text-2xl xl:text-4xl">{{ t("checkout.title") }}</h1>
     <div class="mt-8 flex gap-14 text-xs font-medium md:text-sm xl:text-lg">

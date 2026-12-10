@@ -2,7 +2,7 @@ import { ref } from "vue";
 import { handler } from "@/shared/api";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 import { sendMessageForm, useAttachments } from "@/features/send-message";
-import {useConversationId} from "@/entities/conversation";
+import { useConversationId } from "@/entities/conversation";
 
 export const files = ref<File[]>([]);
 export const previews = ref<string[]>([]);

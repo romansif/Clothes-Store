@@ -662,7 +662,8 @@
     "removePhoto": "Remove photo",
     "photosCount": "{count} of {max} photos",
     "photoHint": "JPG, PNG, WebP up to 5 MB",
-    "orderCreated": "Order № {id} placed"
+    "orderCreated": "Order № {id} placed",
+    "chooseConversation": "Choose, who you'd like to message"
   },
   "confirm": {
     "logout": "Are you sure you want to log out of this account?",

@@ -14,7 +14,9 @@
               <div class="flex items-center gap-2">
                 <span class="font-montserrat text-lg font-semibold">{{ props.item.id.slice(0, 8) }}</span>
                 <div class="group relative">
-                  <img @click="copyText(props.order.id)" :src="copy_btn" alt="" class="w-5 cursor-pointer" />
+                  <button @click="copyText(props.order.id)">
+                    <img :src="copy_btn" alt="" class="w-5 cursor-pointer" />
+                  </button>
                   <span
                     class="absolute max-w-200 min-w-38 rounded-xl bg-[rgba(0,0,0,0.8)] px-2 py-1 text-xs text-white opacity-0 transition duration-600 group-hover:opacity-100"
                   >

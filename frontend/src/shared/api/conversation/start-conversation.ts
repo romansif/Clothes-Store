@@ -5,7 +5,7 @@ import { useConversationId } from "@/entities/conversation";
 
 export const useStartConversation = () => {
     const router = useRouter()
-    const conversation = useConversationId()
+    const conversation = useConversation()
 
     const {
         mutate: startConversation,

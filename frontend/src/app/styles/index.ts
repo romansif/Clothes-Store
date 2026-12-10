@@ -7,3 +7,4 @@ import "./slide.css";
 import "./sidebar.css";
 import "./list-moution.css";
 import "./filter.css";
+import "./scroll-message.css";
