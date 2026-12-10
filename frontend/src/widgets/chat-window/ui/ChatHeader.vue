@@ -12,7 +12,7 @@
         </button>
       </div>
     </div>
-    <div class="flex w-full items-center gap-5 bg-[#FAF9F7] px-5 py-2.5">
+    <div v-if="conversation?.sellerId !== user?.id" class="flex w-full items-center gap-5 bg-[#FAF9F7] px-5 py-2.5">
       <img :src="productInfoPreview(conversation.product)" alt="" class="h-25 w-20 rounded-xl" />
       <div class="flex w-full items-center gap-5 font-semibold">
         <div class="flex flex-col gap-2.5">
@@ -34,10 +34,11 @@
 </template>
 
 <script setup lang="ts">
-import { productHelper, userAvatar, useChatConversation } from "@/shared/lib";
 import { useI18n } from "vue-i18n";
+import { productHelper, userAvatar, useChatConversation, useUserData } from "@/shared/lib";
 
 const { t } = useI18n();
+const { user } = useUserData()
 const { conversation } = useChatConversation();
 const { productInfoPreview } = productHelper();
 const { avatar } = userAvatar(conversation?.value?.interlocutor.avatarUrl);
