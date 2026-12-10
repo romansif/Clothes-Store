@@ -20,3 +20,7 @@ export const scrollToBottom = async () => {
   const el = getEl();
   el?.scrollTo({ top: el.scrollHeight });
 };
+
+export const setList = (el: unknown) => {
+  list.value = el as { $el: HTMLElement } | null;
+};

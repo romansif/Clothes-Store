@@ -4,7 +4,7 @@
       name="list"
       tag="ul"
       class="flex min-h-0 flex-1 flex-col gap-10 overflow-y-auto scroll-smooth py-5 md:px-5"
-      ref="list"
+      :ref="setList"
       @scroll.passive="onScroll()"
     >
       <Message v-for="message in messages" :key="message.id" :message="message" />
@@ -24,7 +24,7 @@
 
 <script setup lang="ts">
 import { nextTick, onMounted } from "vue";
-import { onScroll, scrollToBottom, useMessageData, getEl, showJump, list } from "@/widgets/chat-window";
+import { onScroll, scrollToBottom, useMessageData, getEl, setList, showJump } from "@/widgets/chat-window";
 import { Message } from "@/entities/message";
 
 import down from "@/assets/icons/arrows/arrow-down.svg";

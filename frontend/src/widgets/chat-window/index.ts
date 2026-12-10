@@ -5,4 +5,4 @@ export { default as ChatWindow } from "./ui/ChatWindow.vue";
 export { useMessageData } from "./lib/use-message-data";
 export { useChatConversation } from "./lib/use-chat-conversation";
 export { getMessages, getConversation } from "./api/get-message";
-export { scrollToBottom, onScroll, getEl, list, showJump } from "./lib/use-message-list";
+export { scrollToBottom, onScroll, getEl, setList, showJump } from "./lib/use-message-list";
