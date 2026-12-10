@@ -13,9 +13,10 @@
             </div>
             <span class="ml-auto text-[#A3A3A3]">{{ props.conversation.time_last_message_at }}</span>
           </div>
-          <span :class="['font-medium', isReadOrYour ? 'text-[#A3A3A3]' : 'text-black']">
-            <span v-if="isYour">{{ t("conversation.you") }}</span> {{ props.conversation.lastMessageBody }}
-          </span>
+          <div :class="['flex items-center gap-1', isReadOrYour ? 'text-[#A3A3A3]' : 'text-black']">
+            <span v-if="isYour">{{ t("conversation.you") }}</span>
+            <span>{{ isMessageOrPhotos }}</span>
+          </div>
         </div>
       </div>
     </router-link>
@@ -45,4 +46,7 @@ const isReadOrYour = computed(
 );
 
 const isYour = computed(() => props.conversation?.lastSenderId === user.value?.id);
+
+const isMessageOrPhotos = computed(() =>
+    props.conversation.lastMessageBody.length ? props.conversation.lastMessageBody : t("conversation.photo"))
 </script>

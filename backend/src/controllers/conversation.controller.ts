@@ -259,9 +259,14 @@ export const conversationController = {
             linkedOrderId = orderId;
         }
 
+        const reply = async (conversation: Row, status: number) => {
+            const [row] = await withParties([conversation], user.id);
+            res.status(status).json(row);
+        };
+
         const existing = await findConversation(user.id, product.userId, productId);
         if (existing) {
-            res.json(existing);
+            await reply(existing, 200);
             return;
         }
 
@@ -269,17 +274,16 @@ export const conversationController = {
             .insert({ buyerId: user.id, sellerId: product.userId, productId, orderId: linkedOrderId })
             .select().single();
 
-        // Два быстрых нажатия: сработал unique index, отдаём уже созданный диалог
         if (error?.code === UNIQUE_VIOLATION) {
             const again = await findConversation(user.id, product.userId, productId);
             if (again) {
-                res.json(again);
+                await reply(again, 200);
                 return;
             }
         }
         if (error) throw error;
 
-        res.status(201).json(data);
+        await reply(data, 201);
     }),
 
     // GET /conversations/:id/messages?before=<ISO>&limit=30 — от старых к новым
@@ -348,7 +352,7 @@ export const conversationController = {
                 await supabase.from('conversations').update({
                     lastMessageBody: text,
                     lastSenderId: user.id,
-                    lastMessageAt: message.time_last_message_at,
+                    lastMessageAt: message.created_at,
                     date_last_message_at: formatOrderDate(now),
                     time_last_message_at: formatOrderTime(now),
                 }).eq('id', conversation.id),

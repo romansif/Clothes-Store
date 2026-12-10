@@ -4,7 +4,7 @@
     @submit.prevent="sendMessage(conversationId)"
   >
     <AttachedPreviews :previews="previews" @remove="remove" />
-    <div class="flex items-center gap-5">
+    <div class="flex items-end gap-5">
       <button
         type="button"
         class="flex cursor-pointer items-center rounded-xl border border-[#A3A3A3] px-1.5 py-0.5 disabled:opacity-40"
@@ -24,11 +24,12 @@
         class="hidden"
         @change="onSelected"
       />
-      <input
+      <textarea
         v-model="sendMessageForm.body"
         type="text"
         :placeholder="t('conversation.messagePh')"
-        class="w-full rounded-xl border border-[#A3A3A3] bg-[#FAF9F7] px-5 py-2.5 outline-none"
+        class="field-sizing-content min-h-11 max-h-30 w-full resize-none rounded-xl
+        border border-[#A3A3A3] bg-[#FAF9F7] px-5 py-2.5 outline-none no-scrollbar"
       />
       <button
         type="submit"
