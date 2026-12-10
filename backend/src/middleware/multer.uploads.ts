@@ -60,7 +60,6 @@ const createUpload = (folder: string, prefix: string) => {
         fileFilter,
         limits: {
             fileSize: 5 * 1024 * 1024,
-            files: 5,
             fields: 50,
             fieldSize: 1024 * 1024,
             parts: 60,
