@@ -1,5 +1,5 @@
 <template>
-  <div :class="['flex items-center justify-center', isBuyer ? 'mt-10' : 'mt-25']">
+  <div class="flex items-center justify-center mt-10">
     <main class="flex flex-col gap-35 lg:mt-0 lg:w-300">
       <div class="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
         <Loader v-if="isLoading" variant="product" />
@@ -12,7 +12,6 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { useProductData } from "@/features/product-info";
 import { useCartData, useFavoriteData, useUserData } from "@/shared/lib";
@@ -26,9 +25,4 @@ const { cart } = useCartData();
 const { user } = useUserData();
 const { favorite } = useFavoriteData();
 const { product, isLoading, isFetching, isError, refetch } = useProductData(route);
-
-const isBuyer = computed(() => {
-  if (!user.value) return;
-  return user.value.role === "Buyer";
-});
 </script>

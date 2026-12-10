@@ -4,11 +4,10 @@ import {
     type Row, HttpError, handle, param, requireUser, rateLimit, isPlainObject,
     getUploadedFiles, assertImages, removeUploadedFiles,
 } from '#middleware/security';
-import {formatOrderDate, formatOrderTime} from "#db/dates";
-import {sendMail} from "#services/mail.service";
+import { formatOrderDate, formatOrderTime } from "#db/dates";
+import { sendMail } from "#services/mail.service";
 
 const MAX_MESSAGE_LENGTH = 2000;
-const MAX_MESSAGE_IMAGES = 5;
 const PAGE_DEFAULT = 30;
 const PAGE_MAX = 50;
 const MESSAGE_IMAGES_DIR = 'uploads/messages/';
@@ -318,9 +317,6 @@ export const conversationController = {
 
             const conversation = await loadConversation(user, param(req, 'id'));
 
-            if (files.length > MAX_MESSAGE_IMAGES) {
-                throw new HttpError(400, `At most ${MAX_MESSAGE_IMAGES} photos per message.`);
-            }
             assertImages(files);
 
             const input = isPlainObject(req.body) ? req.body : {};
