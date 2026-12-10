@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
+import { EDITABLE_ADDRESS } from "@/features/edit-saved-address";
 import { informationForm } from "@/entities/checkout-info-form";
 import { handler } from "@/shared/api";
+import { address_id, closeEditAddress } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
-import { closeEditAddress, address_id } from "@/shared/lib";
-import { EDITABLE_ADDRESS } from "@/features/edit-saved-address";
 
 const { openNotify } = useBaseModals();
 

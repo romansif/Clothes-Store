@@ -18,9 +18,9 @@ import { useDeletePayment } from "@/features/user-saved-payment-cards-modal";
 
 const { userPaymentCards } = useSavedPaymentsData();
 const { askDelete } = useConfirmDelete();
-const { deletePaymentCard } = useDeletePayment()
+const { deletePaymentCard } = useDeletePayment();
 
 const onDelete = (payment_id: string) => {
-  askDelete('DELETE_SAVED_CARD', () => deletePaymentCard(payment_id))
-}
+  askDelete("DELETE_SAVED_CARD", () => deletePaymentCard(payment_id));
+};
 </script>

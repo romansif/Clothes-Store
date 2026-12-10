@@ -1,10 +1,10 @@
 import { computed, toValue, type MaybeRefOrGetter } from "vue";
 import { keepPreviousData, useQuery } from "@tanstack/vue-query";
-import { searchProductForm } from "@/shared/model";
 import { refDebounced } from "@vueuse/core";
-import { activeFilter } from "@/shared/model";
+
 import { handler } from "@/shared/api";
-import type { Product } from "@/shared/model"
+import { activeFilter, searchProductForm } from "@/shared/model";
+import type { Product } from "@/shared/model";
 
 export const search = computed(() => searchProductForm.value.search);
 export const debouncedSearch = refDebounced(search, 700);

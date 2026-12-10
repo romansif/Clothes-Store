@@ -33,4 +33,3 @@ export const HOME_SLIDES: Slide[] = [
     url: archive_slide,
   },
 ];
-

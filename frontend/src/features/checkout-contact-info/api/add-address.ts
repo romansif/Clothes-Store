@@ -1,10 +1,11 @@
 import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
+
 import { clearInformationForm } from "@/features/checkout-contact-info";
 import { addContactInfoSchema, informationForm, informationFormErrorMessages } from "@/entities/checkout-info-form";
-import { checkoutSession } from "@/shared/model";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
+import { checkoutSession } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();

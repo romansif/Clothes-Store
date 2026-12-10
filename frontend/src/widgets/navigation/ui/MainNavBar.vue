@@ -56,12 +56,12 @@
           <span v-if="user" class="font-medium text-[#722f37]">{{ user.name }}</span>
         </router-link>
         <router-link
-            v-else-if="isProfile"
-            :to="{ name: `signUp` }"
-            class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
+          v-else-if="isProfile"
+          :to="{ name: `signUp` }"
+          class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
         >
           <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
-          <span class="font-medium text-[#722f37]">{{ t('nav.login') }}</span>
+          <span class="font-medium text-[#722f37]">{{ t("nav.login") }}</span>
         </router-link>
         <LanguageSwitcher class="w-40" />
       </div>
@@ -91,7 +91,8 @@ const { t } = useI18n();
 const { user } = useUserData();
 const { avatar } = userAvatar();
 const { unreadCount, reset } = cartStore();
-const { isHome, isConversation, isCart, isFavorite, isProducts, isNewCollections, isSeasonCollections, isProfile } = useMainNavBar(route);
+const { isHome, isConversation, isCart, isFavorite, isProducts, isNewCollections, isSeasonCollections, isProfile } =
+  useMainNavBar(route);
 
 onMounted(reset);
 </script>

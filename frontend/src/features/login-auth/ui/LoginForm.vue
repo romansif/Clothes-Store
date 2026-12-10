@@ -11,9 +11,12 @@
     <div class="flex flex-col gap-3">
       <div class="flex" @click.stop>
         <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.password") }}</label>
-        <UiButton type="button" :name="t('auth.forgotPassword')"
-                  variant="forgotPassword"
-                  @click.prevent="openForgotPassword()" />
+        <UiButton
+          type="button"
+          :name="t('auth.forgotPassword')"
+          variant="forgotPassword"
+          @click.prevent="openForgotPassword()"
+        />
       </div>
       <div class="relative">
         <UiInput
@@ -63,7 +66,7 @@ import { LoginRoleInput } from "@/shared/ui/auth-form";
 
 import closed from "@/assets/icons/password/closed.webp";
 import opened from "@/assets/icons/password/opened.webp";
-import {UiButton} from "@/shared/ui/button";
+import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();
 

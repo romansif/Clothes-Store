@@ -1,11 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import type { UpdateCartItemPayload } from "@/shared/model";
-import { useDeleteCartItem } from "@/shared/api";
-import { handler } from "@/shared/api";
+import { handler, useDeleteCartItem } from "@/shared/api";
 import { useProductsData } from "@/shared/lib";
+import type { UpdateCartItemPayload } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
-
 
 export const useUpdateCartItem = () => {
   const queryClient = useQueryClient();

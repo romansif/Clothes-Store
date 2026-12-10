@@ -1,5 +1,5 @@
-import { reviewsStore } from "@/shared/model";
 import { reviewForm } from "@/features/orders";
+import { reviewsStore } from "@/shared/model";
 
 const { ratingDirection } = reviewsStore();
 

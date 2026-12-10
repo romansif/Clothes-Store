@@ -27,7 +27,6 @@ import { activeSlide } from "@/shared/model";
 
 const { t } = useI18n();
 
-
 const current = computed(() => MAIN_SLIDES[activeSlide.value]);
 
 let interval: ReturnType<typeof setInterval>;

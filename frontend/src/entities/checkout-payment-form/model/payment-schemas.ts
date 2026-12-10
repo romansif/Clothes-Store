@@ -1,6 +1,8 @@
 import { z } from "zod";
 
-export const addPaymentSchema = z.discriminatedUnion("paymentMethod", [
+export const addPaymentSchema = z.discriminatedUnion(
+  "paymentMethod",
+  [
     z.object({
       paymentMethod: z.literal("card"),
 
@@ -8,8 +10,7 @@ export const addPaymentSchema = z.discriminatedUnion("paymentMethod", [
 
       expiryDate: z.string().trim().min(1, "validation.expiryRequired"),
 
-      cardCvv: z.string().trim().min(3, "validation.cvvRequired")
-          .max(4, "validation.cvvRequired"),
+      cardCvv: z.string().trim().min(3, "validation.cvvRequired").max(4, "validation.cvvRequired"),
     }),
 
     z.object({
@@ -24,5 +25,5 @@ export const addPaymentSchema = z.discriminatedUnion("paymentMethod", [
       paymentMethod: z.literal("paypal", { message: "validation.paymentMethodInvalid" }),
     }),
   ],
-    { message: "validation.paymentMethodRequired" },
+  { message: "validation.paymentMethodRequired" },
 );

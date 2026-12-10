@@ -1,8 +1,8 @@
 import { ref } from "vue";
 
+import { clearReviewForm } from "@/features/orders";
 import { queryClient } from "@/shared/api";
 import { reviewsStore } from "@/shared/model";
-import { clearReviewForm } from "@/features/orders";
 
 const { productId } = reviewsStore();
 

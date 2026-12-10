@@ -2,11 +2,7 @@
   <div class="flex gap-2">
     <div class="flex w-full flex-col gap-2">
       <label class="text-sm">{{ t("checkout.card.cardName") }}</label>
-      <CheckoutInput
-        v-model="paymentForm.cardName"
-        :placeholder="'Card Name is optional'"
-        variant="payment"
-      />
+      <CheckoutInput v-model="paymentForm.cardName" :placeholder="'Card Name is optional'" variant="payment" />
     </div>
     <div class="flex w-full flex-col gap-2">
       <label class="text-sm">{{ t("checkout.card.cardNumber") }}</label>
@@ -53,8 +49,11 @@
 import { useI18n } from "vue-i18n";
 import { IMaskComponent as IMask } from "vue-imask";
 import {
-  cardNumberMask, expiryDateMask, cardCvvMask,
-  paymentForm, paymentFormErrorMessage
+  cardNumberMask,
+  expiryDateMask,
+  cardCvvMask,
+  paymentForm,
+  paymentFormErrorMessage,
 } from "@/entities/checkout-payment-form";
 import { cardNumberClass, expiryDateClass, cardCvvClass, paymentCardErrorClass } from "@/shared/model";
 import { CheckoutInput } from "@/shared/ui/checkout-input";

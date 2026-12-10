@@ -1,35 +1,36 @@
-import { useQuery } from "@tanstack/vue-query";
 import { computed } from "vue";
-import { useConversationId } from "@/entities/conversation";
+import { useQuery } from "@tanstack/vue-query";
+
 import { getConversation } from "@/widgets/chat-window";
+import { useConversationId } from "@/shared/lib";
 
 export const useChatConversation = () => {
-    const conversationId = useConversationId();
+  const conversationId = useConversationId();
 
-    const {
-        data: conversation,
-        isLoading,
-        isFetching,
-        isError,
-        refetch,
-    } = useQuery({
-        queryKey: computed(() => ["conversation", conversationId.value]),
+  const {
+    data: conversation,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+  } = useQuery({
+    queryKey: computed(() => ["conversation", conversationId.value]),
 
-        queryFn: () => {
-            if(!conversationId.value) {
-                throw new Error("Пользователь не зарегистрирован");
-            }
-            return getConversation(conversationId.value)
-        },
+    queryFn: () => {
+      if (!conversationId.value) {
+        throw new Error("Пользователь не зарегистрирован");
+      }
+      return getConversation(conversationId.value);
+    },
 
-        enabled: computed(() => Boolean(conversationId.value)),
-    });
+    enabled: computed(() => Boolean(conversationId.value)),
+  });
 
-    return {
-        conversation,
-        isLoading,
-        isFetching,
-        isError,
-        refetch,
-    };
+  return {
+    conversation,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+  };
 };

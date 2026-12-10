@@ -2,17 +2,12 @@ import { useRouter } from "vue-router";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 import namer from "color-namer";
 
-import type {
-  EditColorsPayload,
-  EditImagesPayload,
-  EditQuantityPayload,
-} from "@/features/product-form";
-
+import type { EditColorsPayload, EditImagesPayload, EditQuantityPayload } from "@/features/product-form";
 import { handler } from "@/shared/api";
 import { currentFile } from "@/shared/lib";
 import { createProductForm } from "@/shared/model";
+import type { Product } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
-import type { Product } from "@/shared/model"
 
 const { openNotify } = useBaseModals();
 
@@ -67,7 +62,7 @@ export const useEditProductImages = () => {
 
 export const useEditProductInfo = () => {
   const router = useRouter();
-  const userId = localStorage.getItem("userId")
+  const userId = localStorage.getItem("userId");
 
   const {
     mutate: editProductInfo,

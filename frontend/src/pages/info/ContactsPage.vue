@@ -4,10 +4,7 @@
       <h1 class="text-6xl font-extrabold">{{ t("footer.contacts") }}</h1>
       <div class="flex items-center justify-between">
         <p class="w-180 text-xl font-medium text-[#A3A3A3]">{{ t("info.contacts.contactsHint") }}</p>
-        <UiButton v-if="user?.role !== 'Seller'"
-                  :name="t('footer.nfc')"
-                  variant="nearField"
-                  @click="openNfc()" />
+        <UiButton v-if="user?.role !== 'Seller'" :name="t('footer.nfc')" variant="nearField" @click="openNfc()" />
       </div>
     </div>
     <ul class="flex items-center gap-10 border-b border-white/30 pb-15">
@@ -38,7 +35,7 @@ import { useUserData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();
-const { user } = useUserData()
+const { user } = useUserData();
 
 const INFO = [
   { name: "info.contacts.address", text: "info.contacts.companyAddress" },

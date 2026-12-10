@@ -1,14 +1,15 @@
 <template xmlns="http://www.w3.org/1999/html">
   <div class="mt-4 flex flex-col gap-6">
     <div class="flex flex-col gap-3">
-      <button @click="toggleSizeGuide"
-              class="w-43 cursor-pointer text-left text-[#A3A3A3]">
+      <button @click="toggleSizeGuide" class="w-43 cursor-pointer text-left text-[#A3A3A3]">
         {{ t("product.whatsMySize") }}
       </button>
-      <button v-if="user.role !== 'Seller'"
-              type="button"
-              class="w-43 cursor-pointer text-left text-[#A3A3A3]"
-              @click="startConversation(props.product.id)">
+      <button
+        v-if="user.role !== 'Seller'"
+        type="button"
+        class="w-43 cursor-pointer text-left text-[#A3A3A3]"
+        @click="startConversation(props.product.id)"
+      >
         {{ t("conversation.sendMessage") }}
       </button>
     </div>
@@ -64,10 +65,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { computed } from "vue";
-import {
-  useAddToCart, isInStock, isInCart,
-  toggleSizeGuide, sizeGuideModel
-} from "@/features/product-info";
+import { useAddToCart, isInStock, isInCart, toggleSizeGuide, sizeGuideModel } from "@/features/product-info";
 import { useStartConversation, useUpdateCartItem } from "@/shared/api";
 import { SizeGuideModal } from "@/features/product-info";
 import { UiButton } from "@/shared/ui/button";
@@ -86,6 +84,6 @@ const cartItem = computed(() => isInCart(props.cart, props.product));
 
 const { t } = useI18n();
 const { addToCart } = useAddToCart();
-const { startConversation } = useStartConversation()
+const { startConversation } = useStartConversation();
 const { updateCartItemQuantity } = useUpdateCartItem();
 </script>

@@ -1,3 +1,3 @@
 export interface SendMessageFormType {
-    body: string;
+  body: string;
 }

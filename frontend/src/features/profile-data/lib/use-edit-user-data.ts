@@ -10,8 +10,8 @@ import {
 } from "@/features/profile-data";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors, clearUsersForms } from "@/shared/lib";
-import { useBaseModals } from "@/shared/ui/notification";
 import { updateUserForm, updateUserFormErrorMessages } from "@/shared/model";
+import { useBaseModals } from "@/shared/ui/notification";
 
 const {
   clearUpdateUserFormPhone,

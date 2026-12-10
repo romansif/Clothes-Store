@@ -64,7 +64,11 @@
               <th class="px-4 py-4 text-left font-normal">
                 {{ t(row.name) }}
               </th>
-              <td v-for="(value, i) in row.values" :key="i" class="font-montserrat px-4 py-4 text-center text-neutral-600">
+              <td
+                v-for="(value, i) in row.values"
+                :key="i"
+                class="font-montserrat px-4 py-4 text-center text-neutral-600"
+              >
                 {{ value }}
               </td>
             </tr>

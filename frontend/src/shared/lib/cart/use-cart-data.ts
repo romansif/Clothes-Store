@@ -1,7 +1,8 @@
 import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
+
 import { handler } from "@/shared/api";
-import type {CartItem} from "@/shared/model";
+import type { CartItem } from "@/shared/model";
 
 const getCartProducts = async (userId: string | null) => {
   return await handler<CartItem[]>(`/cart/${userId}`, {

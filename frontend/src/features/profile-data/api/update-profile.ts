@@ -1,9 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
+
+import type { EditUserPayload } from "@/features/profile-data";
 import { handler } from "@/shared/api";
 import { applyErrors } from "@/shared/lib";
-import { useBaseModals } from "@/shared/ui/notification";
 import { updateUserFormErrorMessages } from "@/shared/model";
-import type { EditUserPayload } from "@/features/profile-data"
+import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 

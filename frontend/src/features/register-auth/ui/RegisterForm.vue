@@ -64,8 +64,10 @@ import { showPassword } from "@/shared/model";
 import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/shared/ui/auth-form";
 import { refClearErrorsOnChange, togglePassword } from "@/shared/lib";
 import {
-  registerForm, registerFormErrorMessages,
-  registerPhoneInputVariants, registerSelectPhoneCode
+  registerForm,
+  registerFormErrorMessages,
+  registerPhoneInputVariants,
+  registerSelectPhoneCode,
 } from "@/features/register-auth";
 import { UiInput } from "@/shared/ui/input";
 import { UiPhoneInput } from "@/shared/ui/phone-input";

@@ -1,6 +1,5 @@
-import { useResetCartSelection } from "@/shared/api";
+import { queryClient, useResetCartSelection } from "@/shared/api";
 import { resetCheckoutSession } from "@/shared/model";
-import { queryClient } from "@/shared/api";
 
 export const closeSuccessFull = async () => {
   const { resetSelection } = useResetCartSelection();
@@ -18,6 +17,6 @@ export const closeSuccessFull = async () => {
     queryClient.invalidateQueries({ queryKey: ["orders"] }),
     queryClient.invalidateQueries({ queryKey: ["activeOrders"] }),
     queryClient.invalidateQueries({ queryKey: ["payments"] }),
-    queryClient.invalidateQueries({ queryKey: ["userAddresses"] })
+    queryClient.invalidateQueries({ queryKey: ["userAddresses"] }),
   ]);
 };

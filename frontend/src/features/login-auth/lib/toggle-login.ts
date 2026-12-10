@@ -1,5 +1,4 @@
-import {clearForgotPasswordForm, clearLoginForm} from "@/features/login-auth";
-import { showSignSection, forgotPassword } from "@/features/login-auth";
+import { clearForgotPasswordForm, clearLoginForm, forgotPassword, showSignSection } from "@/features/login-auth";
 
 export const toggleSignIn = () => {
   showSignSection.value.signIn = !showSignSection.value.signIn;
@@ -8,11 +7,11 @@ export const toggleSignIn = () => {
 };
 
 export const openForgotPassword = () => {
-  forgotPassword.value = true
-}
+  forgotPassword.value = true;
+};
 
 export const closeForgotPassword = () => {
-  clearForgotPasswordForm()
+  clearForgotPasswordForm();
 
-  forgotPassword.value = false
-}
+  forgotPassword.value = false;
+};

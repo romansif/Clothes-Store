@@ -1,5 +1,6 @@
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
+
 import { SIZES } from "@/shared/model";
 import type { Product } from "@/shared/model";
 
@@ -147,12 +148,15 @@ export const productHelper = () => {
     return SIZES.value.filter((size) => product.sizes.includes(size.name));
   };
 
-  const variantsInfo = (form: {
-    colors: {
+  const variantsInfo = (
+    form: {
+      colors: {
         hex: string;
         colorName: string;
+      };
+      sizes: string;
     },
-    sizes: string }, product: Product
+    product: Product,
   ) => {
     const variantsList = product?.variants || [];
 

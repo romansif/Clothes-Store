@@ -1,7 +1,7 @@
 import { computed } from "vue";
 
-import { useCartData } from "@/shared/lib";
 import { queryClient } from "@/shared/api";
+import { useCartData } from "@/shared/lib";
 import type { CartItem } from "@/shared/model";
 
 export const useCheckoutItems = () => {

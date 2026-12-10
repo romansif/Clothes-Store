@@ -42,10 +42,16 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useUserData, refClearErrorsOnChange, fileInput, productHelper} from "@/shared/lib";
+import { useUserData, refClearErrorsOnChange, fileInput, productHelper } from "@/shared/lib";
 import {
-  addRating, useCreateReview, closeReviewModal,
-  reviewForm, reviewFormMessages, AddRating, AddReview, AddPhotos
+  addRating,
+  useCreateReview,
+  closeReviewModal,
+  reviewForm,
+  reviewFormMessages,
+  AddRating,
+  AddReview,
+  AddPhotos,
 } from "@/features/orders";
 import { reviewsStore } from "@/shared/model";
 import { UiButton } from "@/shared/ui/button";

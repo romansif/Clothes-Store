@@ -1,8 +1,10 @@
 <template>
   <li :class="[messageLi, side]">
     <div :class="['flex flex-col gap-1.5', side]">
-      <ul v-if="props.message.images.length"
-          :class="['flex flex-wrap gap-2.5', isMine ? 'justify-end' : 'justify-start']">
+      <ul
+        v-if="props.message.images.length"
+        :class="['flex flex-wrap gap-2.5', isMine ? 'justify-end' : 'justify-start']"
+      >
         <li v-for="image in props.message.images" :key="image">
           <img :src="messageImages(image)" alt="" class="h-35 w-30 rounded-xl object-cover" />
         </li>
@@ -29,6 +31,6 @@ const props = defineProps<{
   message: MessageProps;
 }>();
 
-const { t } = useI18n()
-const { isMine, variant, side, messageImages } = useMessage(props.message)
+const { t } = useI18n();
+const { isMine, variant, side, messageImages } = useMessage(props.message);
 </script>

@@ -1,6 +1,6 @@
 import { ref } from "vue";
-import type { UserForm, UserFormErrorMessages } from "@/shared/model";
 
+import type { UserForm, UserFormErrorMessages } from "@/shared/model";
 
 export const updateUserForm = ref<UserForm>({
   name: "",

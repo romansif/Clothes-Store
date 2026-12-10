@@ -3,5 +3,3 @@ export const TEXTAREA_CLASS = {
   normal: "border-gray-200 focus:border-black",
   error: "border-red-500 focus:border-red-500",
 } as const;
-
-

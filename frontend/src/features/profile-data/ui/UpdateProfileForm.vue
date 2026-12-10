@@ -111,10 +111,14 @@
 import { useI18n } from "vue-i18n";
 import { refClearErrorsOnChange } from "@/shared/lib";
 import {
-  useEditUserName, useEditUserSurName,
-  useEditUserEmail, useEditUserPhone,
-  useEditUserPassword, useTogglePassword,
-  PROFILE_FORM_PHONE_INPUT_CLASS, PROFILE_FORM_SELECT_PHONE_CODE_CLASS
+  useEditUserName,
+  useEditUserSurName,
+  useEditUserEmail,
+  useEditUserPhone,
+  useEditUserPassword,
+  useTogglePassword,
+  PROFILE_FORM_PHONE_INPUT_CLASS,
+  PROFILE_FORM_SELECT_PHONE_CODE_CLASS,
 } from "@/features/profile-data";
 import { updateUserForm, updateUserFormErrorMessages } from "@/shared/model";
 import { UiButton } from "@/shared/ui/button";

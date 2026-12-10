@@ -1,8 +1,8 @@
 import { useRouter } from "vue-router";
 
-import { checkoutSession, type DeliveryMethod } from "@/shared/model";
 import { addShippingSchema, shippingForm, shippingFormErrorMessage } from "@/entities/checkout-shipping";
 import { applyZodErrors } from "@/shared/lib";
+import { checkoutSession, type DeliveryMethod } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();

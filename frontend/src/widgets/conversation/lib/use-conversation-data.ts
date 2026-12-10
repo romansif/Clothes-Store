@@ -1,25 +1,26 @@
-import { useQuery } from "@tanstack/vue-query";
 import { computed } from "vue";
+import { useQuery } from "@tanstack/vue-query";
+
 import { getConversations } from "@/widgets/conversation";
 
 export const useConversationsData = () => {
-    const {
-        data: conversations,
-        isLoading,
-        isFetching,
-        isError,
-        refetch,
-    } = useQuery({
-        queryKey: ["conversations"],
+  const {
+    data: conversations,
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+  } = useQuery({
+    queryKey: ["conversations"],
 
-        queryFn: () => getConversations(),
-    });
+    queryFn: () => getConversations(),
+  });
 
-    return {
-        conversations: computed(() => conversations.value ?? []),
-        isLoading,
-        isFetching,
-        isError,
-        refetch,
-    };
-}
+  return {
+    conversations: computed(() => conversations.value ?? []),
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+  };
+};

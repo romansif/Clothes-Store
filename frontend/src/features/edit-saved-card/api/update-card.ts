@@ -3,8 +3,8 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 import { EDITABLE_CARD } from "@/features/edit-saved-card";
 import { paymentForm } from "@/entities/checkout-payment-form";
 import { handler } from "@/shared/api";
-import { useBaseModals } from "@/shared/ui/notification";
 import { card_id, closeEditCard } from "@/shared/lib";
+import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 

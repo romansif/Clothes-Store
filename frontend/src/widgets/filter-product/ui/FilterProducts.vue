@@ -33,7 +33,8 @@
               <div class="flex gap-1">
                 <span>{{ t(filterLabelKey(stackName)) }}</span>
                 <span>
-                  (<span class="font-montserrat font-medium text-blue-700"> {{ getStackCount(products, stackName) }} </span
+                  (<span class="font-montserrat font-medium text-blue-700">
+                    {{ getStackCount(products, stackName) }} </span
                   >)
                 </span>
               </div>
@@ -114,7 +115,8 @@
               <div class="flex gap-1">
                 <span>{{ priceLabel(priceName) }}</span>
                 <span>
-                  (<span class="font-montserrat font-medium text-blue-700"> {{ getStackCount(products, priceName) }} </span
+                  (<span class="font-montserrat font-medium text-blue-700">
+                    {{ getStackCount(products, priceName) }} </span
                   >)
                 </span>
               </div>

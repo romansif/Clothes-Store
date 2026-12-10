@@ -18,6 +18,6 @@ const props = defineProps<{
   product: Product;
 }>();
 
-const { deleteProduct } = useDeleteProduct()
+const { deleteProduct } = useDeleteProduct();
 const { askDelete } = useConfirmDelete();
 </script>

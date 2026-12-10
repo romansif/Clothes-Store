@@ -189,5 +189,5 @@ export const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true },
     name: "conversations",
     component: () => import("@/pages/conversation/ConversationPage.vue"),
-  }
+  },
 ];

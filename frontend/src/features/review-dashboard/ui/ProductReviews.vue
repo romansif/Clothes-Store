@@ -39,8 +39,11 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { useFilteredReviewsData } from "@/features/review-dashboard";
 import {
-  changeReviewPhoto, toggleReviewPhotos,
-  reviewModal, currentIndex, reviewImages
+  changeReviewPhoto,
+  toggleReviewPhotos,
+  reviewModal,
+  currentIndex,
+  reviewImages,
 } from "@/features/review-dashboard";
 import { ProductRating, ReviewPhotos } from "@/entities/product-review";
 import { ReviewList, ReviewsFilter } from "@/features/review-dashboard";

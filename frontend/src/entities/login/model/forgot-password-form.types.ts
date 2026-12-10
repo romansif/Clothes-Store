@@ -1,25 +1,25 @@
 export interface SendCodeForm {
-    name: string;
-    emailOrPhone: string;
+  name: string;
+  emailOrPhone: string;
 }
 
 export interface SendCodeFormErrorMessages {
-    name: string;
-    emailOrPhone: string;
+  name: string;
+  emailOrPhone: string;
 }
 
 export interface VerifyCodeForm {
-    otpCode: string
+  otpCode: string;
 }
 
 export interface VerifyCodeFormErrorMessage {
-    otpCode: string
+  otpCode: string;
 }
 
 export interface ResetPasswordForm {
-    password: "",
+  password: "";
 }
 
 export interface ResetPasswordFormErrorMessage {
-    password: "",
+  password: "";
 }

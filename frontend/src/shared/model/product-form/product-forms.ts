@@ -5,7 +5,7 @@ import type {
   MoreCreateItemFormErrorMessage,
   ProductForm,
   ProductFormErrorMessage,
-  Variant
+  Variant,
 } from "@/shared/model";
 
 export const createProductForm = ref<ProductForm>({

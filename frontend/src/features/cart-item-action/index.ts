@@ -5,7 +5,6 @@ export { default as UseCartItemActions } from "./ui/UseCartItemActions.vue";
 export { default as CartInfo } from "../cart-item-action/ui/CartInfo.vue";
 export { default as ContinueToOrder } from "./ui/ContinueToOrder.vue";
 
-
 export type * from "./model/add-to-order.types";
 
 export { saveOrderItems } from "./lib/save-order-items";

@@ -1,13 +1,18 @@
 <template>
   <div class="flex flex-col gap-5 border-b border-[#A3A3A3] p-5">
     <div class="relative">
-      <input type="text"
-             :placeholder="t('conversation.searchPh')"
-             class="bg-[#FAF9F7] border border-[#A3A3A3] pl-13 px-7 py-2.5 w-full rounded-xl outline-none">
-      <img :src="search" alt="" class="absolute top-1/2 left-5 -translate-y-1/2">
+      <input
+        type="text"
+        :placeholder="t('conversation.searchPh')"
+        class="w-full rounded-xl border border-[#A3A3A3] bg-[#FAF9F7] px-7 py-2.5 pl-13 outline-none"
+      />
+      <img :src="search" alt="" class="absolute top-1/2 left-5 -translate-y-1/2" />
     </div>
-    <ul class="flex justify-between items-center">
-      <li v-for="filter in FILTER" class="px-5 py-2.5 text-center border border-[#A3A3A3] w-fit rounded-full cursor-pointer">
+    <ul class="flex items-center justify-between">
+      <li
+        v-for="filter in FILTER"
+        class="w-fit cursor-pointer rounded-full border border-[#A3A3A3] px-5 py-2.5 text-center"
+      >
         {{ t(filter.name) }}
       </li>
     </ul>
@@ -19,11 +24,11 @@ import { useI18n } from "vue-i18n";
 
 import search from "@/assets/icons/nav/search.webp";
 
-const { t } = useI18n()
+const { t } = useI18n();
 
 const FILTER = [
-  {name: "conversation.filterAll", value: 'ALL'},
-  {name: "conversation.filterUnread", value: "Unread"},
-  {name: "conversation.filterOrders", value: "Orders"}
-]
+  { name: "conversation.filterAll", value: "ALL" },
+  { name: "conversation.filterUnread", value: "Unread" },
+  { name: "conversation.filterOrders", value: "Orders" },
+];
 </script>

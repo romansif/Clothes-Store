@@ -1,4 +1,5 @@
 import { computed } from "vue";
+
 import { ratingHelper } from "@/entities/product-review";
 import type { ImageItem } from "@/shared/model";
 

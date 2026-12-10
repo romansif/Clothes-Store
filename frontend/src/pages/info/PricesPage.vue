@@ -38,10 +38,7 @@
     </div>
     <div class="flex items-center justify-between pb-15">
       <h2 class="text-4xl font-extrabold">{{ t("info.aboutPrices.exactPrice") }}</h2>
-      <UiButton v-if="user?.role !== 'Seller'"
-                :name="t('footer.nfc')"
-                variant="nearField"
-                @click="openNfc()" />
+      <UiButton v-if="user?.role !== 'Seller'" :name="t('footer.nfc')" variant="nearField" @click="openNfc()" />
     </div>
   </div>
 </template>
@@ -53,7 +50,7 @@ import { useUserData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();
-const { user } = useUserData()
+const { user } = useUserData();
 
 const CATALOG = [
   { name: "info.aboutPrices.outerWear", price: "info.aboutPrices.outerWearPrice" },

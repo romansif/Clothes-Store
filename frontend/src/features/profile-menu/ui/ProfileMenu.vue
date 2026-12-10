@@ -18,11 +18,7 @@
       >
         <div class="py-1">
           <MenuItem>
-            <UiButton
-              variant="profileMenu"
-              :name="t('profile.exitAccount')"
-              @click="askDelete('EXIT', logout)"
-            />
+            <UiButton variant="profileMenu" :name="t('profile.exitAccount')" @click="askDelete('EXIT', logout)" />
           </MenuItem>
         </div>
         <div class="py-1">
@@ -64,7 +60,7 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const { logout } = useLogout()
-const { deleteAccount } = useDeleteAccount()
+const { logout } = useLogout();
+const { deleteAccount } = useDeleteAccount();
 const { askDelete } = useConfirmDelete();
 </script>

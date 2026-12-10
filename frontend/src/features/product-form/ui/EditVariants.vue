@@ -151,12 +151,8 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { MODES, productFormHelper, productHelper, useProductForm } from "@/shared/lib";
-import {
-  createProductForm,
-  createProductFormErrorMessages,
-  moreCreateItemFormErrorMessages,
-} from "@/shared/model";
-import type { Product } from "@/shared/model"
+import { createProductForm, createProductFormErrorMessages, moreCreateItemFormErrorMessages } from "@/shared/model";
+import type { Product } from "@/shared/model";
 import { useEditProductColors, useEditProductQuantity } from "@/features/product-form";
 import { UiInput } from "@/shared/ui/input";
 

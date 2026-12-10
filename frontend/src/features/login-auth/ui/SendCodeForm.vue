@@ -2,26 +2,28 @@
   <form action="" class="flex flex-col gap-5" @submit.prevent="sendCode()">
     <div class="flex flex-col gap-2.5">
       <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">
-        {{ t('auth.forgotPasswordForm.name')}}
+        {{ t("auth.forgotPasswordForm.name") }}
       </label>
-      <UiInput v-model="sendCodeForm.name"
-               variant="forgotPassword"
-               :placeholder="t('auth.forgotPasswordForm.namePh')"
-               :error-message="t(sendCodeFormErrorMessages.name)" />
+      <UiInput
+        v-model="sendCodeForm.name"
+        variant="forgotPassword"
+        :placeholder="t('auth.forgotPasswordForm.namePh')"
+        :error-message="t(sendCodeFormErrorMessages.name)"
+      />
     </div>
     <div class="flex flex-col gap-2.5">
       <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">
-        {{ t('auth.forgotPasswordForm.emailOrPhone')}}
+        {{ t("auth.forgotPasswordForm.emailOrPhone") }}
       </label>
-      <UiInput v-model="sendCodeForm.emailOrPhone"
-               variant="forgotPassword"
-               :placeholder="t('auth.forgotPasswordForm.emailOrPhonePh')"
-               :error-message="t(sendCodeFormErrorMessages.emailOrPhone)" />
+      <UiInput
+        v-model="sendCodeForm.emailOrPhone"
+        variant="forgotPassword"
+        :placeholder="t('auth.forgotPasswordForm.emailOrPhonePh')"
+        :error-message="t(sendCodeFormErrorMessages.emailOrPhone)"
+      />
     </div>
     <div class="relative cursor-pointer duration-400 hover:scale-105">
-      <UiButton :name="t('auth.forgotPasswordForm.sendCode')"
-                variant="sendCode"
-                type="submit" />
+      <UiButton :name="t('auth.forgotPasswordForm.sendCode')" variant="sendCode" type="submit" />
       <img :src="maki_arrow" alt="" class="absolute top-4.5 left-58 w-6.25 sm:left-120" />
     </div>
   </form>
@@ -37,9 +39,8 @@ import { UiButton } from "@/shared/ui/button";
 
 import maki_arrow from "@/assets/icons/arrows/right-short-arrow.svg";
 
-const { t } = useI18n()
-const { sendCode } = useSendCode()
+const { t } = useI18n();
+const { sendCode } = useSendCode();
 
 refClearErrorsOnChange(sendCodeForm, sendCodeFormErrorMessages);
 </script>
-

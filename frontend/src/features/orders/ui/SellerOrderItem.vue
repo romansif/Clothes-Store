@@ -23,7 +23,9 @@
               :style="{ background: sellerItem.color.hex }"
             ></span>
           </div>
-          <span class="font-montserrat rounded-2xl border border-[#A3A3A3] px-3.5 py-1.5">x{{ sellerItem.quantity }}</span>
+          <span class="font-montserrat rounded-2xl border border-[#A3A3A3] px-3.5 py-1.5"
+            >x{{ sellerItem.quantity }}</span
+          >
         </div>
       </div>
     </div>

@@ -5,6 +5,6 @@ export { default as MainNavBar } from "./ui/MainNavBar.vue";
 export { default as NavBar } from "./ui/NavBar.vue";
 export { default as InfoNavBar } from "./ui/InfoNavBar.vue";
 
-export { MAIN_SLIDES } from "./model/main-slides"
+export { MAIN_SLIDES } from "./model/main-slides";
 export { routeClass, selectRouteClass } from "./model/route.variants";
 export { useMainNavBar } from "./lib/use-main-nav-bar";

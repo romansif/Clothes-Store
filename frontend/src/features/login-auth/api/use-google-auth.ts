@@ -31,7 +31,7 @@ export const signGoogleAuth = () => {
     },
 
     onSuccess: async (data) => {
-      loginForm.value.role = ''
+      loginForm.value.role = "";
 
       localStorage.setItem("userId", data.id);
 

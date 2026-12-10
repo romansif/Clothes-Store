@@ -1,32 +1,36 @@
 import { ref } from "vue";
+
 import type {
-    SendCodeForm, SendCodeFormErrorMessages,
-    VerifyCodeForm, VerifyCodeFormErrorMessage,
-    ResetPasswordForm, ResetPasswordFormErrorMessage
+  ResetPasswordForm,
+  ResetPasswordFormErrorMessage,
+  SendCodeForm,
+  SendCodeFormErrorMessages,
+  VerifyCodeForm,
+  VerifyCodeFormErrorMessage,
 } from "@/entities/login";
 
 export const sendCodeForm = ref<SendCodeForm>({
-    name: "",
-    emailOrPhone: ""
-})
+  name: "",
+  emailOrPhone: "",
+});
 
 export const sendCodeFormErrorMessages = ref<SendCodeFormErrorMessages>({
-    name: "",
-    emailOrPhone: ""
-})
+  name: "",
+  emailOrPhone: "",
+});
 
 export const verifyCodeForm = ref<VerifyCodeForm>({
-    otpCode: ""
-})
+  otpCode: "",
+});
 
-export const  verifyCodeFormErrorMessage = ref<VerifyCodeFormErrorMessage>({
-    otpCode: ""
-})
+export const verifyCodeFormErrorMessage = ref<VerifyCodeFormErrorMessage>({
+  otpCode: "",
+});
 
 export const resetPasswordForm = ref<ResetPasswordForm>({
-    password: ""
-})
+  password: "",
+});
 
 export const resetPasswordFormErrorMessage = ref<ResetPasswordFormErrorMessage>({
-    password: ""
-})
+  password: "",
+});

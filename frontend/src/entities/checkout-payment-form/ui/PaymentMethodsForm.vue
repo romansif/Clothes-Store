@@ -17,8 +17,11 @@
 import { useI18n } from "vue-i18n";
 import { computed } from "vue";
 import {
-  PaymentCardForm, PaymentMethod, paymentForm,
-  paymentFormErrorMessage, allPaymentMethods
+  PaymentCardForm,
+  PaymentMethod,
+  paymentForm,
+  paymentFormErrorMessage,
+  allPaymentMethods,
 } from "@/entities/checkout-payment-form";
 import type { PaymentMethods } from "@/entities/checkout-payment-form";
 import type { UserPayment } from "@/shared/model";
@@ -40,5 +43,5 @@ const onSelect = (method: PaymentMethods) => {
   else emit("closeCardForm", method);
 };
 
-const { t } = useI18n()
+const { t } = useI18n();
 </script>

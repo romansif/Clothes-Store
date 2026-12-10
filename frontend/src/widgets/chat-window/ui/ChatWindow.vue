@@ -4,18 +4,19 @@
     <MessageList />
     <SendMessageForm />
   </div>
-  <div v-else class="flex justify-center items-center">
-    <span class="text-white bg-[rgba(0,0,0,0.8)] rounded-full px-4 py-1">{{ t("conversation.chooseConversation") }}</span>
+  <div v-else class="flex items-center justify-center">
+    <span class="rounded-full bg-[rgba(0,0,0,0.8)] px-4 py-1 text-white">{{
+      t("conversation.chooseConversation")
+    }}</span>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useConversationId } from "@/entities/conversation";
+import { useConversationId } from "@/shared/lib";
 import { ChatHeader, MessageList } from "@/widgets/chat-window";
 import { SendMessageForm } from "@/features/send-message";
 
-const { t } = useI18n()
-const conversationId = useConversationId()
+const { t } = useI18n();
+const conversationId = useConversationId();
 </script>
-

@@ -39,8 +39,10 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import {
-  useCreateInformation, useConfirmInformation,
-  toggleInformation, SavedCheckoutInfo
+  useCreateInformation,
+  useConfirmInformation,
+  toggleInformation,
+  SavedCheckoutInfo,
 } from "@/features/checkout-contact-info";
 import { refClearErrorsOnChange } from "@/shared/lib";
 import { useSavedAddressesData } from "@/shared/lib";

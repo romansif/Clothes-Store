@@ -1,9 +1,11 @@
 .message-enter-active,
 .message-leave-active {
-    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.3s ease;
+  transition:
+    transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+    opacity 0.3s ease;
 }
 .message-enter-from,
 .message-leave-to {
-    opacity: 0;
-    transform: translateY(calc(100% + 1.5rem));
+  opacity: 0;
+  transform: translateY(calc(100% + 1.5rem));
 }

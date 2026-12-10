@@ -1,7 +1,7 @@
 import { ref } from "vue";
 
-import { card_id } from "./use-saved-payment-data";
 import { useProfileModals } from "../user/profile-modal";
+import { card_id } from "./use-saved-payment-data";
 
 export const editCardModal = ref<boolean>(false);
 

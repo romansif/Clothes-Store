@@ -3,7 +3,10 @@
     <div>
       <Loader v-if="isLoading" variant="user" />
       <ErrorState v-else-if="isError" variant="user" :loading="isFetching" @reload="refetch()" />
-      <main v-else-if="user" :class="['font-montserrat flex justify-center', user.role === 'Buyer' ? 'py-22' : 'py-30']">
+      <main
+        v-else-if="user"
+        :class="['font-montserrat flex justify-center', user.role === 'Buyer' ? 'py-22' : 'py-30']"
+      >
         <ProfileSettings :user="user" />
       </main>
       <ProfileNotLoggedIn v-if="!user" />

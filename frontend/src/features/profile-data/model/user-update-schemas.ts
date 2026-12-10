@@ -23,8 +23,5 @@ export const updateUserPasswordSchema = z.object({
     .string()
     .min(8, "validation.passwordMin")
     .max(12, "validation.passwordMax")
-    .regex(
-      /^(?=.*[A-Za-zА-Яа-я])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-zА-Яа-я\d@$!%*#?&]+$/,
-      "validation.passwordRules",
-    ),
+    .regex(/^(?=.*[A-Za-zА-Яа-я])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-zА-Яа-я\d@$!%*#?&]+$/, "validation.passwordRules"),
 });

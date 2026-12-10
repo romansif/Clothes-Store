@@ -170,7 +170,7 @@ import {
   createProductFormErrorMessages,
   moreCreateItemForm,
   moreCreateItemFormErrorMessages,
-  SIZES
+  SIZES,
 } from "@/shared/model";
 import { MODES, productFormHelper, reactiveClearErrorsOnChange, useProductForm } from "@/shared/lib";
 import { UiInput } from "@/shared/ui/input";

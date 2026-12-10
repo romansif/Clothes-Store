@@ -42,7 +42,7 @@
 import { useI18n } from "vue-i18n";
 import { IMaskComponent as IMask } from "vue-imask";
 import { useSavedPaymentData } from "@/shared/lib";
-import { useUpdateCard} from "@/features/edit-saved-card";
+import { useUpdateCard } from "@/features/edit-saved-card";
 import { paymentForm, paymentFormErrorMessage } from "@/entities/checkout-payment-form";
 import { UiButton } from "@/shared/ui/button";
 import { UiInput } from "@/shared/ui/input";

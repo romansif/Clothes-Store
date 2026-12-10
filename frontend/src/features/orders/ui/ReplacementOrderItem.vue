@@ -19,10 +19,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { refClearErrorsOnChange } from "@/shared/lib";
-import {
-  useReplaceOrderItem, closeReplaceItem,
-  cancelChoiceForm, cancelChoiceMessage
-} from "@/features/orders";
+import { useReplaceOrderItem, closeReplaceItem, cancelChoiceForm, cancelChoiceMessage } from "@/features/orders";
 import { ReplacementForm } from "@/features/orders";
 import { UiButton } from "@/shared/ui/button";
 

@@ -14,7 +14,7 @@ export const applyErrors = <T extends object>(err: unknown, formErrorMessages: R
 
   Object.keys(messages).forEach((field) => {
     const errorEntry = Object.entries(errors).find(
-        ([key]) => key === field || key.startsWith(`${field}[`) || key.startsWith(`${field}.`),
+      ([key]) => key === field || key.startsWith(`${field}[`) || key.startsWith(`${field}.`),
     );
 
     messages[field] = errorEntry?.[1] || "";
@@ -36,15 +36,15 @@ export const applyZodErrors = <T extends object>(errors: ZodError, formErrorMess
 };
 
 export const refClearErrorsOnChange = <T extends object>(
-    form: Ref<T>,
-    formErrorMessages: Ref<Partial<Record<keyof T, string>>>,
+  form: Ref<T>,
+  formErrorMessages: Ref<Partial<Record<keyof T, string>>>,
 ) => {
   (Object.keys(form.value) as Array<keyof T>).forEach((field) => {
     watch(
-        () => form.value[field],
-        () => {
-          formErrorMessages.value[field] = "";
-        },
+      () => form.value[field],
+      () => {
+        formErrorMessages.value[field] = "";
+      },
     );
   });
 };

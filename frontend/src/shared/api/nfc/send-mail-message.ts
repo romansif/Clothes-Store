@@ -1,57 +1,57 @@
 import { useMutation } from "@tanstack/vue-query";
-import { clearNfcFormMessages, closeNfc, nfcForm, nfcFormErrorMessages, nfcSchema } from "@/shared/ui/nfc-modal";
-import { applyErrors, applyZodErrors } from "@/shared/lib";
+
 import { handler } from "@/shared/api";
+import { applyErrors, applyZodErrors } from "@/shared/lib";
+import { clearNfcFormMessages, closeNfc, nfcForm, nfcFormErrorMessages, nfcSchema } from "@/shared/ui/nfc-modal";
 import { useBaseModals } from "@/shared/ui/notification";
 
-
 export const useSendMailMessage = () => {
-    const { openNotify } = useBaseModals();
+  const { openNotify } = useBaseModals();
 
-    const {
-        mutate: sendMailMessage,
-        isPending,
-        isSuccess,
-        isError
-    } = useMutation({
-        mutationKey: ["sendMailMessage"],
-        mutationFn: async () => {
-            clearNfcFormMessages()
+  const {
+    mutate: sendMailMessage,
+    isPending,
+    isSuccess,
+    isError,
+  } = useMutation({
+    mutationKey: ["sendMailMessage"],
+    mutationFn: async () => {
+      clearNfcFormMessages();
 
-            const result = nfcSchema.safeParse(nfcForm.value);
-            if (!result.success) {
-                applyZodErrors(result.error, nfcFormErrorMessages);
+      const result = nfcSchema.safeParse(nfcForm.value);
+      if (!result.success) {
+        applyZodErrors(result.error, nfcFormErrorMessages);
 
-                throw new Error("Ошибка валидации письма с вопросом");
-            }
+        throw new Error("Ошибка валидации письма с вопросом");
+      }
 
-            return await handler('/contact', {
-                method: "POST",
-                body: JSON.stringify({
-                    name: nfcForm.value.name,
-                    email: nfcForm.value.email,
-                    message: nfcForm.value.message
-                }),
-            })
-        },
+      return await handler("/contact", {
+        method: "POST",
+        body: JSON.stringify({
+          name: nfcForm.value.name,
+          email: nfcForm.value.email,
+          message: nfcForm.value.message,
+        }),
+      });
+    },
 
-        onSuccess: async () => {
-            closeNfc()
+    onSuccess: async () => {
+      closeNfc();
 
-            await openNotify({ variant: "send-mail", state: "success" });
-        },
+      await openNotify({ variant: "send-mail", state: "success" });
+    },
 
-        onError: async (err) => {
-            applyErrors(err, nfcFormErrorMessages);
+    onError: async (err) => {
+      applyErrors(err, nfcFormErrorMessages);
 
-            await openNotify({ variant: "send-mail", state: "error" });
-        }
-    })
+      await openNotify({ variant: "send-mail", state: "error" });
+    },
+  });
 
-    return {
-        sendMailMessage,
-        isPending,
-        isSuccess,
-        isError
-    }
-}
+  return {
+    sendMailMessage,
+    isPending,
+    isSuccess,
+    isError,
+  };
+};

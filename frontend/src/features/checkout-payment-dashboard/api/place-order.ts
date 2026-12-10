@@ -4,9 +4,9 @@ import { useMutation } from "@tanstack/vue-query";
 
 import { clearPaymentForm } from "@/features/checkout-payment-dashboard";
 import { addPaymentSchema, paymentForm, paymentFormErrorMessage } from "@/entities/checkout-payment-form";
-import { checkoutSession } from "@/shared/model";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
+import { checkoutSession } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();

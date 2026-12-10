@@ -1,9 +1,10 @@
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { activeFilter, yearFilter, SIZES } from "@/shared/model";
-import { clearSearchProductForm } from "../product/clear-search";
+import { activeFilter, SIZES, yearFilter } from "@/shared/model";
 import type { Product } from "@/shared/model";
+
+import { clearSearchProductForm } from "../product/clear-search";
 
 const FILTER_LABEL_KEYS: Record<string, string> = {
   Man: "genders.man",

@@ -1,10 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
-import { handler } from "@/shared/api";
+
 import type { AddToOrderPayload } from "@/features/cart-item-action";
 import { saveOrderItems } from "@/features/cart-item-action";
+import { handler } from "@/shared/api";
 
 export const useAddToOrder = () => {
-  const queryClient = useQueryClient()
+  const queryClient = useQueryClient();
 
   const {
     mutate: addToOrder,
@@ -24,7 +25,7 @@ export const useAddToOrder = () => {
     onSuccess: async (_data, { product, orderItems }) => {
       saveOrderItems(orderItems, product);
 
-      await queryClient.invalidateQueries({ queryKey: ["cart"] })
+      await queryClient.invalidateQueries({ queryKey: ["cart"] });
     },
 
     onError: (err) => {

@@ -211,9 +211,13 @@
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { IMaskComponent as IMask } from "vue-imask";
-import { baseSelectClass, productSpecific,
-  SKU_CLASS, PRODUCT_FORM_ERROR_CLASS,
-  createProductForm, createProductFormErrorMessages
+import {
+  baseSelectClass,
+  productSpecific,
+  SKU_CLASS,
+  PRODUCT_FORM_ERROR_CLASS,
+  createProductForm,
+  createProductFormErrorMessages,
 } from "@/shared/model";
 import { refClearErrorsOnChange, isCreate } from "@/shared/lib";
 import { UiInput } from "@/shared/ui/input";

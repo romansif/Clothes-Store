@@ -12,9 +12,10 @@
       variant="useItemOrder"
       @click="openReplaceItem(props.item.orderId, props.item.id)"
     />
-    <UiButton :name="t('conversation.sendMessage')"
-              variant="useItemOrder"
-              @click="startConversation(props.item.productId)"
+    <UiButton
+      :name="t('conversation.sendMessage')"
+      variant="useItemOrder"
+      @click="startConversation(props.item.productId)"
     />
   </div>
 </template>
@@ -35,6 +36,6 @@ const props = defineProps<{
 
 const { t } = useI18n();
 const { hasReplace } = useOrder();
-const { startConversation } = useStartConversation()
+const { startConversation } = useStartConversation();
 const { hasReviewed } = useReviewButton(() => props.item.productId);
 </script>

@@ -2,8 +2,8 @@ import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 
-import { useCartData } from "@/shared/lib";
 import { isAgreeFormError, isAgreeFormErrorMessage } from "@/entities/product-info";
+import { useCartData } from "@/shared/lib";
 import type { CartItem } from "@/shared/model";
 
 const COMMISSION_RATE = 0.08;

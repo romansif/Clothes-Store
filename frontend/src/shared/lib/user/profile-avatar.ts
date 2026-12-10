@@ -1,5 +1,6 @@
+import { toValue, type MaybeRefOrGetter } from "vue";
+
 import { useUserData } from "@/shared/lib";
-import { type MaybeRefOrGetter, toValue } from "vue";
 
 export const userAvatar = (source?: MaybeRefOrGetter<string | null | undefined>) => {
   const { user } = useUserData();

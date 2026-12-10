@@ -1,40 +1,39 @@
-import { useMutation } from "@tanstack/vue-query";
-import { handler } from "@/shared/api";
 import { useRouter } from "vue-router";
-import { useConversationId } from "@/entities/conversation";
+import { useMutation } from "@tanstack/vue-query";
+
+import { useConversationId } from "@/shared/lib";
+import { handler } from "@/shared/api";
 
 export const useStartConversation = () => {
-    const router = useRouter()
-    const conversation = useConversationId()
+  const router = useRouter();
+  const conversation = useConversationId();
 
-    const {
-        mutate: startConversation,
-        isPending,
-        isError
-    } = useMutation({
-        mutationKey: ["startConversation"],
+  const {
+    mutate: startConversation,
+    isPending,
+    isError,
+  } = useMutation({
+    mutationKey: ["startConversation"],
 
-        mutationFn: async (id: string) => {
-            return await handler("/conversations", {
-                method: "POST",
-                body: JSON.stringify({
-                    productId: id
-                })
-            })
-        },
+    mutationFn: async (id: string) => {
+      return await handler("/conversations", {
+        method: "POST",
+        body: JSON.stringify({
+          productId: id,
+        }),
+      });
+    },
 
-        onSuccess: async () => {
-            await router.push(`/conversations/${conversation.value}`);
-        },
+    onSuccess: async () => {
+      await router.push(`/conversations/${conversation.value}`);
+    },
 
-        onError: async () => {
+    onError: async () => {},
+  });
 
-        }
-    })
-
-    return {
-        startConversation,
-        isPending,
-        isError
-    }
-}
+  return {
+    startConversation,
+    isPending,
+    isError,
+  };
+};

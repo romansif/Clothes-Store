@@ -2,8 +2,8 @@
   <li :class="useConversation(props.conversation).value">
     <router-link :to="{ path: `/conversations/${props.conversation.id}` }">
       <div class="flex gap-5">
-        <img :src="avatar()" alt="" class="rounded-full w-15 h-15">
-        <div class="flex flex-col gap-1.5 w-full">
+        <img :src="avatar()" alt="" class="h-15 w-15 rounded-full" />
+        <div class="flex w-full flex-col gap-1.5">
           <div class="flex items-center">
             <div class="flex flex-col gap-1.5">
               <span class="text-lg font-semibold">
@@ -14,7 +14,7 @@
             <span class="ml-auto text-[#A3A3A3]">{{ props.conversation.time_last_message_at }}</span>
           </div>
           <span :class="['font-medium', isReadOrYour ? 'text-[#A3A3A3]' : 'text-black']">
-            <span v-if="isYour">{{ t('conversation.you') }}</span> {{ props.conversation.lastMessageBody }}
+            <span v-if="isYour">{{ t("conversation.you") }}</span> {{ props.conversation.lastMessageBody }}
           </span>
         </div>
       </div>
@@ -26,26 +26,23 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { userAvatar, useUserData } from "@/shared/lib";
-import { useConversation, useConversationId } from "@/entities/conversation";
+import { useConversationId } from "@/shared/lib";
+import { useConversation } from "@/entities/conversation";
 import type { ConversationType } from "@/entities/conversation";
 
 const props = defineProps<{
-  conversation: ConversationType
-}>()
+  conversation: ConversationType;
+}>();
 
-const conversationId = useConversationId()
+const conversationId = useConversationId();
 
-const { t } = useI18n()
-const { user } = useUserData()
-const { avatar } = userAvatar(() => props.conversation.interlocutor?.avatarUrl)
+const { t } = useI18n();
+const { user } = useUserData();
+const { avatar } = userAvatar(() => props.conversation.interlocutor?.avatarUrl);
 
-const isReadOrYour = computed(() =>
-    props.conversation?.id === conversationId.value ||
-    props.conversation?.lastSenderId === user.value?.id
-)
+const isReadOrYour = computed(
+  () => props.conversation?.id === conversationId.value || props.conversation?.lastSenderId === user.value?.id,
+);
 
-const isYour = computed(() =>
-    props.conversation?.lastSenderId === user.value?.id
-)
+const isYour = computed(() => props.conversation?.lastSenderId === user.value?.id);
 </script>
-

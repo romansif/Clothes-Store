@@ -7,5 +7,5 @@
 </template>
 
 <script setup lang="ts">
-import { PaymentSuccess } from "@/features/payment-success";
+import { PaymentSuccess } from "@/features/checkout-payment-dashboard";
 </script>

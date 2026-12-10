@@ -1,6 +1,6 @@
 import { computed, ref } from "vue";
 
-import { sizeGuide } from "@/features/product-info"
+import { sizeGuide } from "@/features/product-info";
 import type { Product, SizeGuide } from "@/shared/model";
 
 const {

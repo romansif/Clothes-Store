@@ -7,4 +7,4 @@ export { registerPhoneInputVariants, registerSelectPhoneCode } from "./model/reg
 export { registerSchema } from "./model/register-schemas";
 export { currentRole } from "./model/register-auth.refs";
 export { clearRegisterForm, clearRegisterFormMessages } from "./lib/clear-register-form";
-export { signUp } from "./api/register"
+export { signUp } from "./api/register";

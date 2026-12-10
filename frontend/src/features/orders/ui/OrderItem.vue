@@ -138,7 +138,7 @@
 import { useI18n } from "vue-i18n";
 import { useOrder, orderStatusVariants } from "@/features/orders";
 import { reviewFormModal } from "@/features/orders";
-import { OrderItemActions, CreateReview} from "@/features/orders";
+import { OrderItemActions, CreateReview } from "@/features/orders";
 import { OrderStatus } from "@/entities/order";
 import type { OrderProps, OrderPosition } from "@/shared/model";
 import copy_btn from "@/assets/icons/squares/copy.svg";

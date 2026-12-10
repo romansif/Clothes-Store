@@ -15,8 +15,11 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import {
-  filterReviews, reviewLabelKey, REVIEW_FILTER_BLOCK,
-  REVIEW_FILTER_NAME_CLASS, SELECTED_FILTER_NAME_CLASS
+  filterReviews,
+  reviewLabelKey,
+  REVIEW_FILTER_BLOCK,
+  REVIEW_FILTER_NAME_CLASS,
+  SELECTED_FILTER_NAME_CLASS,
 } from "@/features/review-dashboard";
 
 const { t } = useI18n();

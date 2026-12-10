@@ -1,5 +1,6 @@
 import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
+
 import { handler } from "@/shared/api";
 import type { User } from "@/shared/model";
 

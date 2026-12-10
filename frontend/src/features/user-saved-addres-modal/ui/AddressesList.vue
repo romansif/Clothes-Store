@@ -19,9 +19,9 @@ import { useDeleteAddress } from "@/features/user-saved-addres-modal";
 
 const { userAddresses } = useSavedAddressesData();
 const { askDelete } = useConfirmDelete();
-const { deleteAddressItem } = useDeleteAddress()
+const { deleteAddressItem } = useDeleteAddress();
 
 const onDelete = (address_id: string) => {
-  askDelete('DELETE_SAVED_ADDRESS', () => deleteAddressItem(address_id))
-}
+  askDelete("DELETE_SAVED_ADDRESS", () => deleteAddressItem(address_id));
+};
 </script>

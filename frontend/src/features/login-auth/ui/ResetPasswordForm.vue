@@ -2,17 +2,17 @@
   <form action="" class="flex flex-col gap-5" @submit.prevent="resetPassword()">
     <div class="flex flex-col gap-2.5">
       <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">
-        {{ t('auth.forgotPasswordForm.password')}}
+        {{ t("auth.forgotPasswordForm.password") }}
       </label>
-      <UiInput v-model="resetPasswordForm.password"
-               variant="forgotPassword"
-               :placeholder="t('auth.forgotPasswordForm.passwordPh')"
-               :error-message="t(resetPasswordFormErrorMessage.password)" />
+      <UiInput
+        v-model="resetPasswordForm.password"
+        variant="forgotPassword"
+        :placeholder="t('auth.forgotPasswordForm.passwordPh')"
+        :error-message="t(resetPasswordFormErrorMessage.password)"
+      />
     </div>
     <div class="relative cursor-pointer duration-400 hover:scale-105">
-      <UiButton :name="t('auth.forgotPasswordForm.resetPassword')"
-                variant="sendCode"
-                type="submit" />
+      <UiButton :name="t('auth.forgotPasswordForm.resetPassword')" variant="sendCode" type="submit" />
       <img :src="maki_arrow" alt="" class="absolute top-4.5 left-58 w-6.25 sm:left-120" />
     </div>
   </form>
@@ -33,4 +33,3 @@ const { resetPassword } = useResetPassword();
 
 refClearErrorsOnChange(resetPasswordForm, resetPasswordFormErrorMessage);
 </script>
-

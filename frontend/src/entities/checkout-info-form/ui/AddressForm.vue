@@ -41,7 +41,12 @@
 
 <script setup lang="ts">
 import { IMaskComponent as IMask } from "vue-imask";
-import { postalCode, POSTAL_CODE_CLASS, informationForm, informationFormErrorMessages } from "@/entities/checkout-info-form";
+import {
+  postalCode,
+  POSTAL_CODE_CLASS,
+  informationForm,
+  informationFormErrorMessages,
+} from "@/entities/checkout-info-form";
 import { CheckoutInput } from "@/shared/ui/checkout-input";
 import { useI18n } from "vue-i18n";
 

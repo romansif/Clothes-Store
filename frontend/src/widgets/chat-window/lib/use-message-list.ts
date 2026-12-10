@@ -8,15 +8,15 @@ const THRESHOLD = 400;
 export const getEl = () => list.value?.$el;
 
 export const onScroll = () => {
-    const el = getEl();
-    if (!el) return;
+  const el = getEl();
+  if (!el) return;
 
-    const distanceToBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
-    showJump.value = distanceToBottom > THRESHOLD;
+  const distanceToBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+  showJump.value = distanceToBottom > THRESHOLD;
 };
 
 export const scrollToBottom = async () => {
-    await nextTick();
-    const el = getEl();
-    el?.scrollTo({ top: el.scrollHeight });
+  await nextTick();
+  const el = getEl();
+  el?.scrollTo({ top: el.scrollHeight });
 };

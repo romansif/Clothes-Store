@@ -59,7 +59,7 @@
 import { useI18n } from "vue-i18n";
 import { useUserData, useSavedAddressData, useSavedPaymentData } from "@/shared/lib";
 import { orderPriceInfo } from "@/shared/lib";
-import { closeSuccessFull } from "@/features/payment-success";
+import { closeSuccessFull } from "@/features/checkout-payment-dashboard";
 import { UiButton } from "@/shared/ui/button";
 
 import success from "@/assets/icons/checkout/payment/success.svg";
