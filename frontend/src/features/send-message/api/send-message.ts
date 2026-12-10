@@ -34,7 +34,7 @@ export const useSendMessage = () => {
 
         onSuccess: async () => {
             await Promise.all([
-                queryClient.invalidateQueries({ queryKey: ["messages", conversationId] }),
+                queryClient.invalidateQueries({ queryKey: ["messages", conversationId.value] }),
                 queryClient.invalidateQueries({ queryKey: ["conversations"] }),
             ]);
 

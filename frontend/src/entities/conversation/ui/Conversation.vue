@@ -13,7 +13,9 @@
             </div>
             <span class="ml-auto text-[#A3A3A3]">{{ props.conversation.time_last_message_at }}</span>
           </div>
-          <span class="text-[#A3A3A3] font-medium">{{ props.conversation.lastMessageBody }}</span>
+          <span :class="['font-medium', isReadOrYour ? 'text-[#A3A3A3]' : 'text-black']">
+            <span v-if="isYour">{{ t('conversation.you') }}</span> {{ props.conversation.lastMessageBody }}
+          </span>
         </div>
       </div>
     </router-link>
@@ -21,14 +23,29 @@
 </template>
 
 <script setup lang="ts">
-import { userAvatar } from "@/shared/lib";
-import { useConversation } from "@/entities/conversation";
+import { computed } from "vue";
+import { useI18n } from "vue-i18n";
+import { userAvatar, useUserData } from "@/shared/lib";
+import { useConversation, useConversationId } from "@/entities/conversation";
 import type { ConversationType } from "@/entities/conversation";
 
 const props = defineProps<{
   conversation: ConversationType
 }>()
 
+const conversationId = useConversationId()
+
+const { t } = useI18n()
+const { user } = useUserData()
 const { avatar } = userAvatar(() => props.conversation.interlocutor?.avatarUrl)
+
+const isReadOrYour = computed(() =>
+    props.conversation?.id === conversationId.value ||
+    props.conversation?.lastSenderId === user.value?.id
+)
+
+const isYour = computed(() =>
+    props.conversation?.lastSenderId === user.value?.id
+)
 </script>
 

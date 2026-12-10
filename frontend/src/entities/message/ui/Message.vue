@@ -11,11 +11,17 @@
         {{ props.message.body }}
       </span>
     </div>
-    <span :class="messageTime">{{ props.message.time_created_at }}</span>
+    <span :class="messageTime">
+      {{ props.message.time_created_at }}
+      <span v-if="props.message.readAt">
+        {{ t("conversation.read") }}
+      </span>
+    </span>
   </li>
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { useMessage, messageBody, messageLi, messageTime } from "@/entities/message";
 import type { MessageProps } from "@/entities/message";
 
@@ -23,5 +29,6 @@ const props = defineProps<{
   message: MessageProps;
 }>();
 
+const { t } = useI18n()
 const { isMine, variant, side, messageImages } = useMessage(props.message)
 </script>

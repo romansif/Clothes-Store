@@ -657,13 +657,14 @@
     "sellerProfile": "Профиль продавца",
     "replyTime": "Продавец · обычно отвечает в течение часа",
     "showEarlier": "Показать ранее",
-    "read": "прочитано",
+    "read": "· прочитано",
     "attachPhoto": "Прикрепить фото",
     "removePhoto": "Убрать фото",
     "photosCount": "{count} из {max} фото",
     "photoHint": "JPG, PNG, WebP до 5 МБ",
     "orderCreated": "Заказ № {id} оформлен",
-    "chooseConversation": "Выберите, кому хотели бы написать"
+    "chooseConversation": "Выберите, кому хотели бы написать",
+    "you": "Вы:"
   },
   "confirm": {
     "logout": "Вы уверены, что хотите выйти из этого аккаунта?",
