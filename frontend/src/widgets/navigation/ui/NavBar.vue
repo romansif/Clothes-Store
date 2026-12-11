@@ -2,13 +2,24 @@
   <nav class="font-montserrat bg-white p-4 md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
       <div class="flex items-center gap-5 justify-self-start lg:gap-10">
+        <button :class="!props.user ? 'flex md:hidden' : 'flex xl:hidden'">
+          <img :src="catalog" alt="" class="w-12">
+        </button>
+        <router-link
+            v-if="!props.user"
+            :to="{ name: `signUp` }"
+            class="hidden group items-center gap-2.5 transition duration-400 hover:scale-110 md:flex"
+        >
+          <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
+          <span class="font-medium text-[#722f37]">{{ t("nav.login") }}</span>
+        </router-link>
         <router-link v-if="props.user?.role === 'Buyer'" :to="{ path: `/shop/my-favorite/${props.user.id}` }">
-          <div class="hidden md:flex">
+          <div class="hidden xl:flex">
             <img :src="liked" alt="" class="h-12 w-12 rounded-full transition duration-400 hover:scale-110" />
           </div>
         </router-link>
         <router-link v-if="props.user?.role === 'Buyer'" :to="{ path: `/shop/my-cart/${props.user.id}` }">
-          <div class="gap-1 transition duration-400 hover:scale-110 md:flex lg:flex xl:flex xl:items-center">
+          <div class="hidden gap-1 transition duration-400 hover:scale-110 xl:flex xl:items-center">
             <span class="hidden items-center rounded-3xl bg-black px-7 py-3 text-white md:flex">
               {{ t("nav.cart") }}
             </span>
@@ -46,14 +57,16 @@
           <span v-if="props.user" class="font-medium text-[#722f37]">{{ props.user.name }}</span>
         </router-link>
         <router-link
-          v-else
-          :to="{ name: `signUp` }"
-          class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
+            v-if="!props.user"
+            :to="{ name: `signUp` }"
+            class="group flex items-center gap-2.5 transition duration-400 hover:scale-110 md:hidden"
         >
           <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
           <span class="font-medium text-[#722f37]">{{ t("nav.login") }}</span>
         </router-link>
-        <LanguageSwitcher class="w-40" />
+        <div :class="!props.user ? 'hidden sm:flex' : 'hidden xl:flex'">
+          <LanguageSwitcher class="w-40" />
+        </div>
       </div>
     </div>
   </nav>
@@ -71,6 +84,7 @@ import type { User } from "@/shared/model";
 import cart from "@/assets/icons/nav/cart.webp";
 import liked from "@/assets/icons/nav/favorite.webp";
 import profile from "@/assets/icons/user/default-avatar.webp";
+import catalog from "@/assets/icons/nav/main-catalog.svg"
 
 const route = useRoute();
 

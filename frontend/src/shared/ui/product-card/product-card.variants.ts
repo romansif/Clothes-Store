@@ -20,15 +20,15 @@ export const PRODUCT_CARD_VARIANTS = {
   },
 
   week: {
-    size: "w-full h-50 md:h-60 lg:h-85",
-    stack: "absolute top-28 -left-13 text-6xl font-semibold -rotate-52 w-110",
-    button: "absolute top-0.5 left-63 w-8 cursor-pointer",
+    size: "w-full h-50 sm:h-60 lg:h-85",
+    stack: "absolute -top-4 -left-13.5 text-2xl font-semibold -rotate-52 w-110 sm:top-5 sm:text-3xl lg:top-29 lg:text-5xl",
+    button: "absolute top-0.5 left-32.5 w-8 cursor-pointer sm:left-40.5 lg:left-61",
   },
 
   year: {
-    size: "w-full h-50 md:h-70 lg:h-105",
-    stack: "absolute top-45 -left-10 text-7xl font-semibold -rotate-50 w-110",
-    button: "absolute top-0.5 left-79.5 w-8 cursor-pointer",
+    size: "w-full h-50 sm:h-70 lg:h-105",
+    stack: "absolute -top-4 -left-13.5 text-2xl font-semibold -rotate-50 w-110 sm:top-13.5 sm:-left-12 sm:text-4xl lg:top-48 lg:text-6xl",
+    button: "absolute top-0.5 left-32.5 w-8 cursor-pointer sm:left-48.5 lg:left-77",
   },
 } satisfies Record<
   ProductCardVariant,

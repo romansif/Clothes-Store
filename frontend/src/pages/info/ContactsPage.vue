@@ -1,14 +1,15 @@
 <template>
   <div class="flex flex-col gap-15 px-10 py-10 md:px-11 lg:px-12">
     <div class="flex flex-col gap-5">
-      <h1 class="text-6xl font-extrabold">{{ t("footer.contacts") }}</h1>
+      <h1 class="text-3xl font-extrabold md:text-6xl">{{ t("footer.contacts") }}</h1>
       <div class="flex items-center justify-between">
-        <p class="w-180 text-xl font-medium text-[#A3A3A3]">{{ t("info.contacts.contactsHint") }}</p>
-        <UiButton v-if="user?.role !== 'Seller'" :name="t('footer.nfc')" variant="nearField" @click="openNfc()" />
+        <p class="w-60 text-xl font-medium text-[#A3A3A3] sm:w-120 md:w-180">{{ t("info.contacts.contactsHint") }}</p>
+        <UiButton v-if="user?.role !== 'Seller'" :name="t('footer.nfc')" variant="nearField" @click="openNfc()"
+                  class="hidden lg:flex"/>
       </div>
     </div>
-    <ul class="flex items-center gap-10 border-b border-white/30 pb-15">
-      <li v-for="item in INFO" class="flex h-35 w-85 flex-col gap-2.5 rounded-xl border border-white/30 px-10 py-5">
+    <ul class="grid grid-cols-1 gap-5 border-b border-white/30 pb-15 sm:grid-cols-2 xl:grid-cols-4">
+      <li v-for="item in INFO" class="flex min-h-35 max-w-85 flex-col gap-2.5 rounded-xl border border-white/30 p-5 lg:px-10 lg:py-5">
         <span class="text-lg font-semibold text-[#A3A3A3]">
           {{ t(item.name) }}
         </span>
@@ -17,9 +18,9 @@
         </h2>
       </li>
     </ul>
-    <div class="flex items-center justify-between">
-      <p class="w-185 text-xl font-medium text-[#A3A3A3]">{{ t("info.contacts.socialMedia") }}</p>
-      <ul class="flex items-center gap-5">
+    <div class="flex flex-col gap-10 items-center sm:items-start lg:flex-row lg:items-center lg:justify-between">
+      <p class="w-60 text-xl font-medium text-[#A3A3A3] md:w-176">{{ t("info.contacts.socialMedia") }}</p>
+      <ul class="flex flex-wrap items-center gap-5">
         <li v-for="item in SOCIAL_MEDIA">
           <UiButton :name="t(item.name)" variant="socialMedia" />
         </li>

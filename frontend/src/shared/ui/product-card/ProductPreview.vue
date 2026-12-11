@@ -27,7 +27,7 @@
 import { useI18n } from "vue-i18n";
 import { previewHelper } from "@/shared/ui/product-card/index";
 import { productPreviewClass } from "@/shared/model";
-import { PRODUCT_CARD_VARIANTS } from "@/shared/ui/product-card/index";
+import { PRODUCT_CARD_VARIANTS } from "./product-card.variants";
 import type { Product } from "@/shared/model";
 import type { User } from "@/shared/model";
 import type { ProductCardVariant } from "@/shared/ui/product-card/index";

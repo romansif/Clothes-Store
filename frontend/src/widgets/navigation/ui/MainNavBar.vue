@@ -2,13 +2,24 @@
   <nav class="font-montserrat bg-white p-4 md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
       <div class="flex items-center gap-5 justify-self-start lg:gap-10">
+        <button type="button" :class="!user ? 'flex md:hidden' : 'flex xl:hidden'">
+          <img :src="catalog" alt="" class="w-12" />
+        </button>
+        <router-link
+            v-if="isProfile && !user"
+            :to="{ name: `signUp` }"
+            class="group hidden items-center gap-2.5 transition duration-400 hover:scale-110 md:flex"
+        >
+          <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
+          <span class="font-medium text-[#722f37]">{{ t("nav.login") }}</span>
+        </router-link>
         <router-link v-if="user?.role === 'Buyer' && isFavorite" :to="{ path: `/shop/my-favorite/${user.id}` }">
-          <div class="hidden sm:hidden md:flex lg:flex xl:flex">
+          <div class="hidden xl:flex">
             <img :src="liked" alt="" class="h-12 w-12 rounded-full transition duration-400 hover:scale-110" />
           </div>
         </router-link>
         <router-link v-if="user?.role === 'Buyer' && isCart" :to="{ path: `/shop/my-cart/${user.id}` }">
-          <div class="gap-1 transition duration-400 hover:scale-110 md:flex lg:flex xl:flex xl:items-center">
+          <div class="hidden gap-1 transition duration-400 hover:scale-110 xl:flex xl:items-center">
             <span class="hidden items-center rounded-3xl bg-black px-7 py-3 text-white md:flex">
               {{ t("nav.cart") }}
             </span>
@@ -20,19 +31,14 @@
             </div>
           </div>
         </router-link>
-        <router-link :to="{ name: 'shop' }">
-          <div class="flex md:hidden">
-            <img :src="right_long_arrow" alt="" class="w-18 rotate-180 transition duration-400 hover:scale-110" />
-          </div>
-        </router-link>
       </div>
       <div class="hidden justify-self-center font-light md:flex md:gap-5 lg:gap-10">
         <router-link :to="{ name: 'home' }" :class="isHome ? selectRouteClass : routeClass">
           {{ t("nav.home") }}
         </router-link>
         <router-link
-          :to="{ name: 'shop/seasons-catalog' }"
-          :class="isSeasonCollections ? selectRouteClass : routeClass"
+            :to="{ name: 'shop/seasons-catalog' }"
+            :class="isSeasonCollections ? selectRouteClass : routeClass"
         >
           {{ t("nav.seasonal") }}
         </router-link>
@@ -48,22 +54,24 @@
       </div>
       <div class="flex items-center gap-3 justify-self-end md:gap-5 lg:gap-10">
         <router-link
-          v-if="isProfile && user"
-          :to="{ path: `/profile/${user.id}` }"
-          class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
+            v-if="isProfile && user"
+            :to="{ path: `/profile/${user.id}` }"
+            class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
         >
           <img :src="avatar()" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
           <span v-if="user" class="font-medium text-[#722f37]">{{ user.name }}</span>
         </router-link>
         <router-link
-          v-else-if="isProfile"
-          :to="{ name: `signUp` }"
-          class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
+            v-else-if="isProfile"
+            :to="{ name: `signUp` }"
+            class="group flex items-center gap-2.5 transition duration-400 hover:scale-110 md:hidden"
         >
           <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
           <span class="font-medium text-[#722f37]">{{ t("nav.login") }}</span>
         </router-link>
-        <LanguageSwitcher class="w-40" />
+        <div :class="!user ? 'hidden sm:flex' : 'hidden xl:flex'">
+          <LanguageSwitcher class="w-40" />
+        </div>
       </div>
     </div>
   </nav>
@@ -82,8 +90,8 @@ import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 
 import cart from "@/assets/icons/nav/cart.webp";
 import liked from "@/assets/icons/nav/favorite.webp";
+import catalog from "@/assets/icons/nav/main-catalog.svg";
 import profile from "@/assets/icons/user/default-avatar.webp";
-import right_long_arrow from "@/assets/icons/arrows/right-long-arrow.webp";
 
 const route = useRoute();
 
@@ -92,7 +100,7 @@ const { user } = useUserData();
 const { avatar } = userAvatar();
 const { unreadCount, reset } = cartStore();
 const { isHome, isConversation, isCart, isFavorite, isProducts, isNewCollections, isSeasonCollections, isProfile } =
-  useMainNavBar(route);
+    useMainNavBar(route);
 
 onMounted(reset);
 </script>

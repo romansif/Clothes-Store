@@ -411,7 +411,7 @@
     "whatsMySize": "Какой у меня размер?",
     "addToCart": "В КОРЗИНУ",
     "goToCart": "Перейти в корзину",
-    "outOfStock": "НЕТ В НАЛИЧИИ",
+    "outOfStock": "РАСПРОДАНО",
     "outOfStockBadge": "Нет в наличии",
     "onlyLeft": "🔥 Осталось всего {count}",
     "inStock": "В наличии: {count} шт.",
