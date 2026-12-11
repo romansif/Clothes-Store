@@ -1,21 +1,16 @@
 <template>
-  <header class="flex items-center gap-10">
-    <div class="flex items-center gap-14 text-sm font-semibold">
-      <router-link :to="{ name: 'cart' }">
-        <div class="flex items-center gap-2">
-          <span :class="[isCart ? 'text-black' : 'text-[#A3A3A3]']">{{ t("cart.shoppingBag") }}</span>
-          <span class="font-montserrat">({{ cartCount }})</span>
-        </div>
+  <header class="flex w-full items-center">
+    <div class="flex w-full items-center justify-between gap-4 text-sm font-semibold sm:w-auto sm:justify-start sm:gap-10 lg:gap-14">
+      <router-link :to="{ name: 'cart' }" class="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
+        <span :class="isCart ? 'text-black' : 'text-[#A3A3A3]'">{{ t("cart.shoppingBag") }}</span>
+        <span class="font-montserrat">({{ cartCount }})</span>
       </router-link>
-      <div class="flex items-center gap-2">
-        <img :src="liked" alt="" class="w-8.75" />
-        <router-link :to="{ name: 'favorite' }">
-          <div class="flex items-center gap-2">
-            <span :class="[isFavorite ? 'text-black' : 'text-[#A3A3A3]']">{{ t("cart.favorites") }}</span>
-            <span class="font-montserrat">({{ favoritesCount }})</span>
-          </div>
-        </router-link>
-      </div>
+
+      <router-link :to="{ name: 'favorite' }" class="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
+        <img :src="liked" alt="" class="w-6 shrink-0 sm:w-8.75" />
+        <span :class="isFavorite ? 'text-black' : 'text-[#A3A3A3]'">{{ t("cart.favorites") }}</span>
+        <span class="font-montserrat">({{ favoritesCount }})</span>
+      </router-link>
     </div>
   </header>
 </template>

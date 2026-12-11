@@ -1,5 +1,5 @@
 <template>
-  <header class="font-montserrat flex flex-col xl:flex-row xl:gap-30">
+  <header class="font-montserrat flex flex-col lg:gap-30 xl:flex-row xl:max-[1440px]:gap-60">
     <div class="flex flex-col">
       <div class="flex flex-col">
         <div class="flex flex-col items-center gap-2 xl:items-start">
@@ -13,28 +13,29 @@
           <h1 class="text-4xl font-extrabold">{{ t("nav.shopAll") }}</h1>
         </div>
       </div>
-      <div class="relative mt-15 flex">
-        <img :src="search" alt="" class="absolute top-1/2 left-4 -translate-y-1/2" />
+      <div class="relative mt-15 w-full xl:w-92.5">
+        <img
+            :src="search"
+            alt=""
+            class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2"
+        />
         <input
-          v-model="searchProductForm.search"
-          type="text"
-          :placeholder="t('nav.searchPlaceholder')"
-          class="font-montserrat h-12.5 border-b-2 border-[#D9D9D9] px-13 transition duration-400 outline-none sm:placeholder:px-114 md:placeholder:px-134 lg:placeholder:px-195 xl:w-92.5 xl:placeholder:px-62"
+            v-model="searchProductForm.search"
+            type="text"
+            :placeholder="t('nav.searchPlaceholder')"
+            class="font-montserrat h-12.5 w-full border-b-2 border-[#D9D9D9] px-11 outline-none transition duration-400
+           placeholder:text-right"
         />
         <img
-          v-if="searchProductForm.search"
-          :src="del"
-          alt=""
-          class="absolute top-1/4 left-85 w-6.25 cursor-pointer"
-          @click="clearSearchProductForm"
+            v-if="searchProductForm.search"
+            :src="del"
+            alt=""
+            class="absolute top-1/2 right-4 w-6 -translate-y-1/2 cursor-pointer"
+            @click="clearSearchProductForm"
         />
       </div>
     </div>
     <div class="mt-12 flex h-10 flex-col gap-5 sm:h-35 xl:mt-5 xl:h-53.75">
-      <div class="flex items-center gap-5 xl:hidden" @click="toggleFilterAside">
-        <span class="font-bold">{{ t("nav.filter") }}</span>
-        <img :src="right_arrow" alt="" />
-      </div>
       <div class="hidden gap-x-5 gap-y-2 font-medium sm:grid sm:grid-cols-4 xl:mt-19">
         <button
           v-for="(isActive, categoryName) in category"
@@ -51,6 +52,10 @@
           {{ t(filterLabelKey(categoryName)) }}
         </button>
       </div>
+      <button class="flex items-center gap-5 min-[1440px]:hidden" @click="toggleFilterAside">
+        <span class="font-bold">{{ t("nav.filter") }}</span>
+        <img :src="right_arrow" alt="" class="w-5"/>
+      </button>
     </div>
   </header>
 </template>

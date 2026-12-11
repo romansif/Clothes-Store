@@ -78,7 +78,7 @@ export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   "editAddress&Card": `${base} ${wine.solid} rounded-full w-56 py-4 ml-auto`,
 
   exitClose: `${base} ${gold.solid} rounded-full w-fit h-fit ml-auto px-10 py-2 font-medium text-xs text-start`,
-  stackInfo: `${base} ${gold.solid} rounded-full w-fit h-fit ml-auto px-20 py-4 font-medium text-start`,
+  stackInfo: `${base} ${gold.solid} rounded-full w-fit h-fit ml-auto px-18.5 py-2 font-medium text-start sm:px-14.5 md:px-20 md:py-4`,
 
   acceptStatus: `${baseSquare} ${ink.solid} rounded-full w-full py-2.5 text-lg`,
   sellerItemDetails: `${baseSquare} ${ink.outline} rounded-full w-38 py-2.5 text-lg`,

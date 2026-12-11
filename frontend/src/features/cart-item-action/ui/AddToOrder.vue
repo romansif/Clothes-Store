@@ -3,7 +3,7 @@
     :src="product.checked ? check_square : square"
     alt=""
     @click="addToOrder({ product: props.product, orderItems })"
-    class="w-7.5 cursor-pointer transition duration-400 hover:scale-120"
+    class="w-6 cursor-pointer transition duration-400 hover:scale-120 sm:w-7.5"
   />
 </template>
 

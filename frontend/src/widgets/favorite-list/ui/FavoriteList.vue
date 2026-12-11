@@ -6,7 +6,9 @@
       name="list"
       tag="ul"
       v-else-if="favorite.length"
-      class="no-scrollbar flex h-145 flex-col gap-10 overflow-y-auto sm:grid sm:h-145 sm:grid-cols-2 sm:gap-5 md:grid md:w-full md:grid-cols-2 md:gap-x-30 md:gap-y-15 lg:h-142.5 lg:grid-cols-3 lg:gap-15 xl:h-117.5 xl:w-full xl:grid-cols-3 xl:gap-30"
+      class="grid no-scrollbar h-145 gap-10 overflow-y-auto sm:h-145 sm:grid-cols-2 sm:gap-5
+      md:grid md:w-full md:grid-cols-2 md:gap-x-30 md:gap-y-15
+      lg:h-142.5 lg:grid-cols-3 lg:gap-15 xl:h-117.5 xl:w-full xl:grid-cols-3 xl:gap-30"
     >
       <ProductCard
         v-for="product in favorite"

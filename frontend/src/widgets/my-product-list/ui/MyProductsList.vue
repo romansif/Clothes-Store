@@ -6,7 +6,7 @@
       name="list"
       tag="ul"
       v-else-if="myProducts.length"
-      class="font-montserrat flex w-full flex-col items-center gap-20"
+      class="font-montserrat flex w-full flex-col items-center gap-12 px-4 sm:gap-16 sm:px-0 lg:gap-20"
     >
       <MyProductItem
         v-for="product in myProducts"

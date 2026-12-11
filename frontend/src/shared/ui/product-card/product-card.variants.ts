@@ -1,40 +1,50 @@
 import type { ProductCardVariant } from "@/shared/ui/product-card/index";
 
+const STACK_BASE =
+    "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-110 text-center whitespace-nowrap font-semibold";
+const BUTTON = "absolute top-0.5 right-0.5 w-8 cursor-pointer";
+
 export const PRODUCT_CARD_VARIANTS = {
   "main&favorite&Cart": {
-    size: "w-83.75 h-45 sm:h-78.5 xl:h-100",
-    stack: "absolute top-41 -left-12 text-7xl font-semibold -rotate-50 w-110",
-    button: "absolute top-0.5 left-75.5 w-8 cursor-pointer",
+    root: "w-full min-w-0",
+    size: "w-full h-45 sm:h-82 md:h-88 xl:h-100",
+    stack: `${STACK_BASE} -rotate-50 text-2xl sm:text-4xl lg:text-5xl`,
+    button: BUTTON,
   },
 
   myProduct: {
-    size: "w-90 h-78.5 md:h-[314px] xl:h-110",
-    stack: "absolute top-41 -left-12 text-7xl font-semibold -rotate-50 w-110",
-    button: "absolute top-0.5 left-75.5 w-8 cursor-pointer",
+    root: "w-full shrink-0 sm:w-72 xl:w-90",
+    size: "w-90 h-78.5 md:h-110 xl:h-110",
+    stack: `${STACK_BASE} -rotate-50 text-2xl sm:text-4xl lg:text-5xl`,
+    button: BUTTON,
   },
 
   season: {
-    size: "w-83.75 h-45 sm:h-78.5 xl:h-95",
-    stack: "absolute top-35 -left-6 text-6xl font-semibold -rotate-50 w-110",
-    button: "absolute top-0.5 left-75.5 w-8 cursor-pointer",
+    root: "w-50 shrink-0 sm:w-67 xl:w-75",
+    size: "w-full h-60 sm:h-83 md:h-78.5 xl:h-95",
+    stack: `${STACK_BASE} -rotate-50 text-2xl sm:text-4xl xl:text-5xl`,
+    button: BUTTON,
   },
 
   week: {
-    size: "w-full h-50 sm:h-60 lg:h-85",
-    stack: "absolute -top-4 -left-13.5 text-2xl font-semibold -rotate-52 w-110 sm:top-5 sm:text-3xl lg:top-29 lg:text-5xl",
-    button: "absolute top-0.5 left-32.5 w-8 cursor-pointer sm:left-40.5 lg:left-61",
+    root: "w-50 shrink-0 sm:w-71 xl:w-75",
+    size: "w-full h-60 sm:h-83 md:h-78.5 xl:h-95",
+    stack: `${STACK_BASE} -rotate-52 text-2xl lg:text-3xl xl:text-5xl`,
+    button: BUTTON,
   },
 
   year: {
-    size: "w-full h-50 sm:h-70 lg:h-105",
-    stack: "absolute -top-4 -left-13.5 text-2xl font-semibold -rotate-50 w-110 sm:top-13.5 sm:-left-12 sm:text-4xl lg:top-48 lg:text-6xl",
-    button: "absolute top-0.5 left-32.5 w-8 cursor-pointer sm:left-48.5 lg:left-77",
+    root: "w-50 shrink-0 sm:w-71 xl:w-96",
+    size: "w-full h-60 sm:h-70 lg:h-105",
+    stack: `${STACK_BASE} -rotate-50 text-2xl lg:text-4xl xl:text-6xl`,
+    button: BUTTON,
   },
 } satisfies Record<
-  ProductCardVariant,
-  {
-    size: string;
-    stack: string;
-    button: string;
-  }
+    ProductCardVariant,
+    {
+      root: string;
+      size: string;
+      stack: string;
+      button: string;
+    }
 >;

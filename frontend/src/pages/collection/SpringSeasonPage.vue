@@ -4,7 +4,7 @@
     <Transition name="view" mode="out-in">
       <Loader v-if="isLoading" variant="season-list" />
       <ErrorState v-else-if="isError" variant="season-list" :loading="isFetching" @reload="refetch()" />
-      <div v-else-if="seasonCatalog.length" :class="['flex gap-10', seasonCatalog.length ? '' : 'justify-center']">
+      <div v-else-if="seasonCatalog.length" :class="['flex min-w-0 gap-10', seasonCatalog.length ? '' : 'justify-center']">
         <SeasonList :user="user" :array="seasonCatalog" variant="season" />
       </div>
       <EmptyState v-else variant="season-list" :loading="isFetching" @reload="refetch()" />

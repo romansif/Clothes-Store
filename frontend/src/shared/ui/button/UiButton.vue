@@ -10,7 +10,6 @@ import { cn } from "@/shared/lib";
 import { BUTTON_BASE, BUTTON_SIZE_CLASSES, BUTTON_TONE_CLASSES, BUTTON_VARIANT_CLASSES } from "./button.variants";
 import type { ButtonProps } from "./button.types";
 
-// class и остальные атрибуты забираем сами, чтобы class можно было объединить с базой
 defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(defineProps<ButtonProps>(), {
@@ -38,7 +37,7 @@ const classes = computed(() => {
     BUTTON_SIZE_CLASSES[props.size],
     props.grow && "hover:scale-105",
     props.block && "w-full",
-    attrs.class as string, // класс снаружи побеждает любые конфликтующие классы базы
+    attrs.class as string,
   );
 });
 </script>

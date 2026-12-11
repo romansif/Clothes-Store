@@ -1,31 +1,37 @@
 <template>
-  <div v-if="props.user && props.product" class="mt-12 flex w-full items-center justify-between">
-    <ProductPhotos :product="props.product" />
-    <div class="flex w-125 flex-col px-4">
+  <div
+      v-if="props.user && props.product"
+      class="mx-auto mt-6 flex w-full max-w-7xl flex-col items-center gap-8 px-4 md:mt-12 md:px-6
+         lg:flex-row lg:justify-between"
+  >
+    <ProductPhotos :product="props.product" class="w-full lg:flex-1" />
+    <div class="flex w-full flex-col md:w-125 lg:shrink-0">
       <div class="flex flex-col gap-2">
-        <div class="flex">
-          <div class="mt-1 flex flex-col gap-1 font-medium">
-            <h1>{{ props.product.title }}</h1>
-            <h2>{{ props.product.collection?.name }} / {{ props.product.category }}</h2>
+        <div class="flex items-start gap-4">
+          <div class="mt-1 flex min-w-0 flex-col gap-1 font-medium">
+            <h1 class="text-xl md:text-2xl">{{ props.product.title }}</h1>
+            <h2 class="text-sm text-[#A3A3A3] md:text-base">
+              {{ props.product.collection?.name }} / {{ props.product.category }}
+            </h2>
           </div>
-          <div class="ml-auto flex flex-col gap-3 font-medium">
-            <img
+          <img
               v-if="props.user.role === 'Buyer'"
               :src="isFavorite(props.favorite, props.product, props.user.id) ? liked : like"
               alt=""
-              class="w-8.75 cursor-pointer"
+              class="ml-auto w-8 shrink-0 cursor-pointer md:w-8.75"
               @click="toggleFavorite({ favorite, product })"
-            />
-          </div>
+          />
         </div>
-        <div class="font-montserrat mt-1 flex text-sm font-medium text-[#A3A3A3]">
-          <span>{{ variantsInfo(addToCartForm, props.product) }}</span>
-          <span class="font-montserrat ml-auto text-black"> $ {{ props.product.price }} </span>
+        <div class="font-montserrat mt-1 flex items-start gap-4 text-sm font-medium text-[#A3A3A3]">
+          <span class="min-w-0">{{ variantsInfo(addToCartForm, props.product) }}</span>
+          <span class="ml-auto shrink-0 text-lg whitespace-nowrap text-black md:text-base">
+          $ {{ props.product.price }}
+        </span>
         </div>
       </div>
       <p
-        @click="toggleReadMore"
-        :class="['mt-3 cursor-pointer break-after-all font-medium', fullDescription ? 'line-clamp-0' : 'line-clamp-2']"
+          @click="toggleReadMore"
+          :class="['mt-3 w-full cursor-pointer font-medium', fullDescription ? 'line-clamp-none' : 'line-clamp-2']"
       >
         {{ product.description }}
       </p>

@@ -1,30 +1,30 @@
 <template>
-  <div class="flex w-100 flex-col gap-4 font-medium">
+  <div class="flex w-full flex-col gap-4 font-medium lg:w-100 lg:shrink-0">
     <div class="flex flex-col gap-2 sm:pb-3">
       <span class="text-lg xl:text-xl">{{ t("cart.orderSummary") }}</span>
       <div class="mt-2 flex flex-col gap-1 sm:gap-2 xl:mt-4">
-        <div class="flex justify-between text-sm xl:text-lg">
+        <div class="flex justify-between gap-4 text-sm xl:text-lg">
           <span>{{ t("cart.subtotal") }}</span>
-          <span class="font-montserrat">$ {{ price }}</span>
+          <span class="font-montserrat whitespace-nowrap">$ {{ price }}</span>
         </div>
-        <div class="flex justify-between text-sm xl:text-lg">
+        <div class="flex justify-between gap-4 text-sm xl:text-lg">
           <span>{{ t("cart.shipping") }}</span>
-          <span class="font-montserrat">$ {{ price }}</span>
+          <span class="font-montserrat whitespace-nowrap">$ {{ price }}</span>
         </div>
       </div>
     </div>
     <div class="border-b"></div>
-    <div class="flex items-center justify-between text-lg lg:gap-12 xl:text-xl">
-      <div class="flex flex-col">
-        <span class="font-montserrat text-xs text-[#A3A3A3]">{{
-          t("cart.commission", { price: commissionPrice })
-        }}</span>
-        <div class="mt-3 flex items-center gap-2">
+    <div class="flex items-end justify-between gap-4 text-lg xl:text-xl">
+      <div class="flex min-w-0 flex-col">
+      <span class="font-montserrat text-xs text-[#A3A3A3]">
+        {{ t("cart.commission", { price: commissionPrice }) }}
+      </span>
+        <div class="mt-3 flex flex-wrap items-baseline gap-x-2">
           <h1 class="font-medium">{{ t("cart.total") }}</h1>
           <span class="text-sm text-[#A3A3A3] xl:text-lg">{{ t("cart.taxIncl") }}</span>
         </div>
       </div>
-      <span class="font-montserrat">$ {{ totalPrice }}</span>
+      <span class="font-montserrat shrink-0 whitespace-nowrap">$ {{ totalPrice }}</span>
     </div>
     <ContinueToOrder />
   </div>

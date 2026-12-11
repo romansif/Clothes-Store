@@ -1,13 +1,13 @@
 <template>
   <aside class="fixed inset-0 z-50">
-    <div class="font-montserrat flex h-screen flex-col bg-white px-6 py-6 sm:w-76.25 md:w-82.5">
+    <div class="font-montserrat flex h-screen flex-col bg-white overflow-y-auto px-6 py-6 sm:w-76.25 md:w-82.5">
       <div class="flex items-center gap-5" @click="toggleFilterAside">
         <span class="cursor-pointer text-xl font-bold">{{ t("filters.title") }}</span>
-        <img :src="left_arrow" alt="" class="arrow w-5" :class="{ rotated: filterAside }" />
+        <img :src="right_arrow" alt="" class="arrow w-5" :class="{ rotated: filterAside }" />
       </div>
       <div class="mt-6 flex flex-col sm:mt-7.5">
         <span class="font-medium">{{ t("filters.size") }}</span>
-        <div class="mt-3.5 flex gap-4 sm:gap-1 md:gap-2">
+        <div class="mt-3.5 flex gap-1.5 sm:gap-1 md:gap-2">
           <img
             v-for="size in SIZES"
             :key="size.name"
@@ -101,14 +101,14 @@
         </div>
       </div>
       <div class="my-3.5 border-b border-gray-400"></div>
-      <div class="flex flex-col gap-2">
+      <div class="flex flex-col gap-2 sm:hidden">
         <div class="flex items-center font-medium" @click="toggleCategoryFilter()">
           <span class="font-bold">{{ t("filters.category") }}</span>
           <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: showCategory }" />
         </div>
         <div class="filter-body" :class="{ open: showCategory }">
           <div class="filter-inner">
-            <div v-if="route.name === 'home'" class="grid grid-cols-2 gap-x-6 gap-y-2 font-medium">
+            <div v-if="route.name !== 'home'" class="grid grid-cols-2 gap-x-6 gap-y-2 font-medium">
               <button
                 v-for="(isActive, categoryName) in category"
                 :class="[sidebarCategoryClass, isActive ? selectedCategoryAndCollectionClass : '']"
@@ -127,7 +127,7 @@
           </div>
         </div>
       </div>
-      <div class="my-3.5 border-b border-gray-400"></div>
+      <div class="my-3.5 border-b border-gray-400 sm:hidden"></div>
       <div class="flex flex-col gap-2 filter">
         <div class="flex items-center font-medium" @click="togglePriceFilter()">
           <span class="font-bold">{{ t("filters.price") }}</span>
@@ -185,7 +185,7 @@ import { SIZES } from "@/shared/model";
 import { showAvailability, showCategory, showColor, showGender, showPrice } from "@/widgets/filter-product";
 
 import square from "@/assets/icons/squares/square.webp";
-import left_arrow from "@/assets/icons/arrows/arrow-left.svg";
+import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
 import checked from "@/assets/icons/squares/check-square.webp";
 import arrow_down from "@/assets/icons/arrows/arrow-down.svg";
 

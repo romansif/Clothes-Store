@@ -1,5 +1,5 @@
 <template>
-  <li :key="product.id" class="flex w-fit flex-col">
+  <li :key="product.id" :class="['flex flex-col', PRODUCT_CARD_VARIANTS[variant].root]">
     <ProductPreview
       :user="props.user"
       :product="props.product"
@@ -21,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import { ProductPreview } from "@/shared/ui/product-card/index";
+import { PRODUCT_CARD_VARIANTS, ProductPreview } from "@/shared/ui/product-card/index";
 import type { Product } from "@/shared/model";
 import type { User } from "@/shared/model";
 import type { ProductCardVariant } from "@/shared/ui/product-card/index";

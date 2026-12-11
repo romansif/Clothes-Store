@@ -1,5 +1,5 @@
 <template>
-  <aside class="font-montserrat hidden xl:flex xl:flex-col">
+  <aside class="font-montserrat hidden flex-col min-[1440px]:flex">
     <span class="text-xl font-bold">{{ t("filters.title") }}</span>
     <div class="mt-6 flex flex-col">
       <span class="font-medium">{{ t("filters.size") }}</span>

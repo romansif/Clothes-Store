@@ -2,8 +2,8 @@ import type { PageVariant } from "@/shared/ui/state";
 
 export const stateSectionClass = "flex justify-center item-center w-full";
 
-export const stateBoxClass = `flex flex-col justify-center items-center gap-8 py-12 
-    font-montserrat bg-white border w-full`;
+export const stateBoxClass = `flex flex-col items-center text-center gap-8 py-8 
+    font-montserrat bg-white border w-full sm:py-12`;
 
 export const stateBoxVariantClass: Record<PageVariant, string> = {
   product: "",
@@ -28,7 +28,7 @@ export const stateTitleClass = "font-semibold text-xl";
 
 export const stateTextClass = "font-medium";
 
-export const buttonBoxClass = "flex items-center gap-6";
+export const buttonBoxClass = "flex flex-col items-center gap-6 sm:flex-row";
 
 export const stateRouteClass: Record<PageVariant, string> = {
   product: "",
@@ -49,7 +49,7 @@ export const stateRouteClass: Record<PageVariant, string> = {
 
 export const loaderSectionClass = "flex justify-center item-center w-full";
 
-export const loaderItemsClass = "flex flex-col items-center gap-8";
+export const loaderItemsClass = "flex flex-col items-center text-center gap-8";
 
 export const loaderBoxVariantClass: Record<PageVariant, string> = {
   product: `my-45`,

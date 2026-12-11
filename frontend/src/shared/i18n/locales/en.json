@@ -547,28 +547,28 @@
       "id": "01",
       "name": "Spring",
       "title": "SPRING",
-      "text": "Light layers, fresh colors and new energy.",
+      "text": "Light layers, fresh colors and new energy",
       "slogan": "LIGHT LAYERS"
     },
     "summer": {
       "id": "02",
       "name": "Summer",
       "title": "SUMMER",
-      "text": "Breathable fabrics and minimal designs.",
+      "text": "Breathable fabrics and minimal designs",
       "slogan": "BREATHABLE"
     },
     "autumn": {
       "id": "03",
       "name": "Autumn",
       "title": "AUTUMN",
-      "text": "Warm tones, rich textures and effortless style.",
+      "text": "Warm tones, rich textures and effortless style",
       "slogan": "WARM TONES"
     },
     "winter": {
       "id": "04",
       "name": "Winter",
       "title": "WINTER",
-      "text": "Maximum warmth. Minimal effort.",
+      "text": "Maximum warmth. Minimal effort",
       "slogan": "MINIMAL EFFORT"
     }
   },

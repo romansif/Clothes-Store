@@ -1,12 +1,12 @@
 <template>
   <footer
-    class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-t border-white/30 p-4 font-[Montserrat] text-[#A3A3A3] md:p-5 lg:p-6"
+    class="flex gap-2.5 items-center justify-between border-t border-white/30 p-4 font-[Montserrat] text-[#A3A3A3] md:p-5 lg:p-6"
   >
     <div class="flex items-center gap-2.5">
       <img :src="policy" alt="" />
       <span>{{ t("brand.name") }}</span>
     </div>
-    <span>{{ t("info.privacyPolicy") }}</span>
+    <span class="hidden sm:flex">{{ t("info.privacyPolicy") }}</span>
   </footer>
 </template>
 

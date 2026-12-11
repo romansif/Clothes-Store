@@ -1,5 +1,5 @@
 <template>
-  <main class="flex flex-col gap-8 px-12 xl:mt-20">
+  <main class="flex flex-col gap-8 sm:px-12 xl:mt-20">
     <FavoriteCartHeader />
     <FavoriteList :user="user" />
   </main>

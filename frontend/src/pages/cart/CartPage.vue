@@ -1,7 +1,7 @@
 <template>
-  <main class="flex flex-col gap-8 px-12 xl:mt-20">
+  <main class="flex flex-col gap-8 sm:px-12 xl:mt-20">
     <FavoriteCartHeader />
-    <div class="flex flex-col items-center justify-between xl:flex-row">
+    <div class="flex flex-col gap-15 xl:flex-row xl:justify-between">
       <Transition name="view" mode="out-in">
         <CartList :user="user" />
       </Transition>

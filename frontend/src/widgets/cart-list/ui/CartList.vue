@@ -5,7 +5,10 @@
     name="list"
     tag="ul"
     v-else-if="cart.length"
-    class="no-scrollbar flex max-h-92.5 w-81.25 flex-col gap-10 overflow-y-auto sm:max-h-92.5 md:grid md:w-full md:grid-cols-2 md:gap-30 lg:grid-cols-3 lg:gap-15 xl:max-h-117.5 xl:w-210 xl:grid-cols-2"
+    class="no-scrollbar grid w-full grid-cols-1 gap-x-6 gap-y-10
+         sm:grid-cols-2 sm:gap-x-8
+         lg:grid-cols-3 lg:gap-x-10
+         xl:max-h-117.5 xl:max-w-210 xl:grid-cols-2 xl:overflow-y-auto xl:gap-x-15"
   >
     <CartProduct
       v-for="product in cart"

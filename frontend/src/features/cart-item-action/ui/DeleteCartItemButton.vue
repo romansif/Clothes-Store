@@ -3,7 +3,7 @@
     @click="askDelete('DELETE_CART_ITEM', () => deleteCartItem(props.product.id))"
     :src="del"
     alt=""
-    class="cursor-pointer transition duration-400 hover:scale-120"
+    class="w-6 cursor-pointer transition duration-400 hover:scale-120 sm:w-7.5"
   />
 </template>
 
