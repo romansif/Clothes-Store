@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-4">
-    <div class="flex flex-col gap-3">
+    <div class="flex w-full flex-col gap-3">
       <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.emailOrPhone") }}</label>
       <UiInput
         v-model="loginForm.email"
@@ -8,7 +8,7 @@
         :error-message="t(useLoginErrorMessage)"
       />
     </div>
-    <div class="flex flex-col gap-3">
+    <div class="flex w-full flex-col gap-3">
       <div class="flex" @click.stop>
         <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.password") }}</label>
         <UiButton
@@ -35,7 +35,7 @@
     </div>
     <div class="flex flex-col gap-3">
       <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.role") }}</label>
-      <div class="flex gap-3">
+      <div class="flex flex-col items-center gap-3 sm:flex-row">
         <LoginRoleInput
           v-model="loginForm.role"
           :value="'Buyer'"

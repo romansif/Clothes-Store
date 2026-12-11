@@ -4,10 +4,10 @@
     <LoginForm v-if="!showSignSection.signIn" />
     <UiButton type="submit" variant="login" :name="t('auth.signIn')" />
   </form>
-  <div class="mt-4 flex items-center justify-center gap-2">
-    <span class="w-full border border-[#A3A3A3]"></span>
-    <span class="w-70 font-medium">{{ t("auth.signInWith") }}</span>
-    <span class="w-full border border-[#A3A3A3]"></span>
+  <div class="mt-4 flex items-center justify-center gap-4">
+    <div class="w-full border border-[#A3A3A3]"></div>
+    <span class="font-medium">{{ t("auth.signInWith") }}</span>
+    <div class="w-full border border-[#A3A3A3]"></div>
   </div>
   <div class="mt-3 flex flex-col items-center gap-3">
     <GoogleAuth />
