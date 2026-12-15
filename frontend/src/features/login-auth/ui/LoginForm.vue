@@ -5,7 +5,7 @@
       <UiInput
         v-model="loginForm.email"
         :placeholder="t('auth.placeholder.name')"
-        :error-message="t(useLoginErrorMessage)"
+        :error-message="useLoginErrorMessage"
       />
     </div>
     <div class="flex w-full flex-col gap-3">
@@ -23,7 +23,7 @@
           v-model="loginForm.password"
           :type="showPassword.password ? 'text' : 'password'"
           placeholder="••••••••"
-          :error-message="t(useLoginErrorMessage)"
+          :error-message="useLoginErrorMessage"
         />
         <img
           @click="togglePassword"
@@ -40,13 +40,13 @@
           v-model="loginForm.role"
           :value="'Buyer'"
           :role="t('roles.buyer')"
-          :error-message="t(loginFormErrorMessages.role)"
+          :error-message="loginFormErrorMessages.role"
         />
         <LoginRoleInput
           v-model="loginForm.role"
           :value="'Seller'"
           :role="t('roles.seller')"
-          :error-message="t(loginFormErrorMessages.role)"
+          :error-message="loginFormErrorMessages.role"
         />
       </div>
       <span v-if="loginFormErrorMessages.role" class="text-xs text-red-600">{{ t(loginFormErrorMessages.role) }}</span>

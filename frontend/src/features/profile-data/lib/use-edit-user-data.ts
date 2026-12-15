@@ -1,14 +1,12 @@
+import { handler } from "@/shared/api";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
-
 import {
   updateUserEmailSchema,
   updateUserNameSchema,
   updateUserPasswordSchema,
   updateUserPhoneSchema,
   updateUserSurNameSchema,
-  useBaseEditUser,
 } from "@/features/profile-data";
-import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors, clearUsersForms } from "@/shared/lib";
 import { updateUserForm, updateUserFormErrorMessages } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
@@ -21,139 +19,75 @@ const {
   clearUpdateUserFormPassword,
 } = clearUsersForms();
 
-export const useEditUserName = () => {
-  const { baseEditUser } = useBaseEditUser();
+import { ZodError } from "zod";
+
+const FIELDS = [
+  { key: "name", type: "name", schema: updateUserNameSchema },
+  { key: "surName", type: "surname", schema: updateUserSurNameSchema },
+  { key: "phone", type: "phone", schema: updateUserPhoneSchema },
+  { key: "email", type: "email", schema: updateUserEmailSchema },
+] as const;
+
+export const useEditUser = () => {
+  const queryClient = useQueryClient();
+  const { openNotify } = useBaseModals();
 
   const {
-    mutate: editUserName,
+    mutate: editUser,
     isPending,
     isError,
   } = useMutation({
-    mutationKey: ["editUserName"],
+    mutationKey: ["editUser"],
     mutationFn: async () => {
-      const result = updateUserNameSchema.safeParse(updateUserForm.value);
-      if (!result.success) {
-        applyZodErrors(result.error, updateUserFormErrorMessages);
-        throw result.error;
+      const userId = localStorage.getItem("userId");
+      const form = updateUserForm.value;
+
+      const filled = FIELDS.filter(({ key }) => String(form[key] ?? "").trim());
+      if (!filled.length) return null;
+
+      const issues = filled.flatMap(({ schema }) => {
+        const result = schema.safeParse(form);
+        return result.success ? [] : result.error.issues;
+      });
+      if (issues.length) {
+        applyZodErrors(new ZodError(issues), updateUserFormErrorMessages);
+        return null;
       }
 
-      return await baseEditUser({
-        dataToUpdate: { name: updateUserForm.value.name },
-        type: "name",
-      });
+      await Promise.all(
+          filled.map(({ key, type }) =>
+              handler(`/${type}/${userId}`, {
+                method: "PATCH",
+                body: JSON.stringify({ [key]: form[key] }),
+              }),
+          ),
+      );
+
+      return filled.map(({ key }) => key);
     },
 
-    onSuccess: () => {
+    onSuccess: async (updated) => {
+      if (!updated) return;
+
       clearUpdateUserFormName();
-    },
-  });
-
-  return {
-    editUserName,
-    isPending,
-    isError,
-  };
-};
-
-export const useEditUserSurName = () => {
-  const { baseEditUser } = useBaseEditUser();
-
-  const {
-    mutate: editUserSurName,
-    isPending,
-    isError,
-  } = useMutation({
-    mutationKey: ["editUserSurName"],
-    mutationFn: async () => {
-      const result = updateUserSurNameSchema.safeParse(updateUserForm.value);
-      if (!result.success) {
-        applyZodErrors(result.error, updateUserFormErrorMessages);
-        throw result.error;
-      }
-
-      return await baseEditUser({
-        dataToUpdate: { name: updateUserForm.value.surName },
-        type: "surname",
-      });
-    },
-
-    onSuccess: () => {
       clearUpdateUserFormSurName();
-    },
-  });
-
-  return {
-    editUserSurName,
-    isPending,
-    isError,
-  };
-};
-
-export const useEditUserPhone = () => {
-  const { baseEditUser } = useBaseEditUser();
-
-  const {
-    mutate: editUserPhone,
-    isPending,
-    isError,
-  } = useMutation({
-    mutationKey: ["editUserPhone"],
-    mutationFn: async () => {
-      const result = updateUserPhoneSchema.safeParse(updateUserForm.value);
-      if (!result.success) {
-        applyZodErrors(result.error, updateUserFormErrorMessages);
-        throw result.error;
-      }
-
-      return await baseEditUser({
-        dataToUpdate: { name: updateUserForm.value.surName },
-        type: "phone",
-      });
-    },
-
-    onSuccess: () => {
       clearUpdateUserFormPhone();
-    },
-  });
-
-  return {
-    editUserPhone,
-    isPending,
-    isError,
-  };
-};
-
-export const useEditUserEmail = () => {
-  const { baseEditUser } = useBaseEditUser();
-
-  const {
-    mutate: editUserEmail,
-    isPending,
-    isError,
-  } = useMutation({
-    mutationKey: ["editUserEmail"],
-    mutationFn: async () => {
-      const result = updateUserEmailSchema.safeParse(updateUserForm.value);
-      if (!result.success) {
-        applyZodErrors(result.error, updateUserFormErrorMessages);
-        throw result.error;
-      }
-
-      return await baseEditUser({
-        dataToUpdate: { name: updateUserForm.value.surName },
-        type: "email",
-      });
-    },
-
-    onSuccess: () => {
       clearUpdateUserFormEmail();
+
+      await queryClient.invalidateQueries({ queryKey: ["user"] });
+
+      await openNotify({ variant: "profile", state: "success" });
+    },
+
+    onError: (err) => {
+      applyErrors(err, updateUserFormErrorMessages);
     },
   });
 
   return {
-    editUserEmail,
+    editUser,
     isPending,
-    isError,
+    isError
   };
 };
 
@@ -172,7 +106,7 @@ export const useEditUserPassword = () => {
       const result = updateUserPasswordSchema.safeParse(updateUserForm.value);
       if (!result.success) {
         applyZodErrors(result.error, updateUserFormErrorMessages);
-        return;
+        throw result.error;
       }
 
       return await handler(`/password/${userId}`, {

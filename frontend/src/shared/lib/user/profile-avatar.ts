@@ -8,7 +8,7 @@ export const userAvatar = (source?: MaybeRefOrGetter<string | null | undefined>)
   const avatar = () => {
     const avatarUrl = source === undefined ? user.value?.avatarUrl : toValue(source);
 
-    if (!avatarUrl) return "@/assets/icons/user/default-avatar.webp";
+    if (!avatarUrl) return "@/assets/icons/profile/default-avatar.webp";
 
     if (avatarUrl.startsWith("http://") || avatarUrl.startsWith("https://")) return avatarUrl;
 

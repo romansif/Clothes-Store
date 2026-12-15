@@ -4,13 +4,15 @@
     <LoginForm v-if="!showSignSection.signIn" />
     <UiButton type="submit" variant="login" :name="t('auth.signIn')" />
   </form>
-  <div class="mt-4 flex items-center justify-center gap-4">
-    <div class="w-full border border-[#A3A3A3]"></div>
-    <span class="font-medium">{{ t("auth.signInWith") }}</span>
-    <div class="w-full border border-[#A3A3A3]"></div>
-  </div>
-  <div class="mt-3 flex flex-col items-center gap-3">
-    <GoogleAuth />
+  <div class="flex items-center justify-center gap-4 sm:flex-col sm:gap-0 sm:justify-start">
+    <div class="mt-2 flex items-center justify-center gap-2 sm:mt-4 sm:gap-4">
+      <div class="hidden w-full border border-[#A3A3A3] sm:flex"></div>
+      <span class="text-center font-medium sm:w-80">{{ t("auth.signInWith") }}</span>
+      <div class="hidden w-full border border-[#A3A3A3] sm:flex"></div>
+    </div>
+    <div class="mt-3 flex flex-col items-center gap-3">
+      <GoogleAuth />
+    </div>
   </div>
   <Transition name="modal">
     <ForgotPasswordModal v-if="forgotPassword" />

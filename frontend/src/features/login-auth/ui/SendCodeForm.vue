@@ -8,7 +8,7 @@
         v-model="sendCodeForm.name"
         variant="forgotPassword"
         :placeholder="t('auth.forgotPasswordForm.namePh')"
-        :error-message="t(sendCodeFormErrorMessages.name)"
+        :error-message="sendCodeFormErrorMessages.name"
       />
     </div>
     <div class="flex flex-col gap-2.5">
@@ -19,7 +19,7 @@
         v-model="sendCodeForm.emailOrPhone"
         variant="forgotPassword"
         :placeholder="t('auth.forgotPasswordForm.emailOrPhonePh')"
-        :error-message="t(sendCodeFormErrorMessages.emailOrPhone)"
+        :error-message="sendCodeFormErrorMessages.emailOrPhone"
       />
     </div>
     <div class="relative cursor-pointer duration-400 hover:scale-105">

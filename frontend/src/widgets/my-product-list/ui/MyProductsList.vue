@@ -21,12 +21,16 @@
     </TransitionGroup>
     <EmptyState v-else variant="my-products" :loading="isFetching" @reload="refetch()" />
   </Transition>
+  <Transition name="modal">
+    <StackInfoModal v-if="stackInfo" :product="stackInfoProduct" />
+  </Transition>
 </template>
 
 <script setup lang="ts">
 import { useMyProductsData } from "@/widgets/my-product-list";
 import { useFavoriteData } from "@/shared/lib";
-import { MyProductItem } from "@/entities/my-product-item";
+import { stackInfoProduct } from "@/entities/my-product-item";
+import { MyProductItem, stackInfo, StackInfoModal } from "@/entities/my-product-item";
 import { DeleteMyProductButton } from "@/features/delete-my-product";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
 import type { User } from "@/shared/model";

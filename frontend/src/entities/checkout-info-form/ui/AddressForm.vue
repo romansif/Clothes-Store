@@ -6,17 +6,17 @@
       <CheckoutInput
         v-model="informationForm.country"
         :placeholder="t('checkout.address.country')"
-        :error-message="t(informationFormErrorMessages.country)"
+        :error-message="informationFormErrorMessages.country"
       />
       <CheckoutInput
         v-model="informationForm.stateRegion"
         :placeholder="t('checkout.address.state')"
-        :error-message="t(informationFormErrorMessages.stateRegion)"
+        :error-message="informationFormErrorMessages.stateRegion"
       />
       <CheckoutInput
         v-model="informationForm.address"
         :placeholder="t('checkout.address.address')"
-        :error-message="t(informationFormErrorMessages.address)"
+        :error-message="informationFormErrorMessages.address"
       />
     </div>
     <div class="flex gap-2">
@@ -24,7 +24,7 @@
         <CheckoutInput
           v-model="informationForm.city"
           :placeholder="t('checkout.address.city')"
-          :error-message="t(informationFormErrorMessages.city)"
+          :error-message="informationFormErrorMessages.city"
         />
       </div>
       <div class="flex w-full flex-col">

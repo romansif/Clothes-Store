@@ -19,7 +19,7 @@
           :placeholder="t('productForm.titlePh')"
           variant="createProduct"
           :max-length="50"
-          :error-message="t(createProductFormErrorMessages.title)"
+          :error-message="createProductFormErrorMessages.title"
         />
       </div>
     </div>
@@ -184,7 +184,7 @@
           type="number"
           placeholder="$00.00"
           variant="createProduct"
-          :error-message="t(createProductFormErrorMessages.price)"
+          :error-message="createProductFormErrorMessages.price"
         />
       </div>
     </div>
@@ -201,7 +201,7 @@
         v-model="createProductForm.description"
         class="border bg-white py-4 text-sm sm:px-6 sm:py-5"
         :placeholder="t('productForm.descriptionPh')"
-        :error-message="t(createProductFormErrorMessages.description)"
+        :error-message="createProductFormErrorMessages.description"
       />
     </div>
   </div>

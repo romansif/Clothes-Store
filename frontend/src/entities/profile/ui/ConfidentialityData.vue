@@ -1,98 +1,32 @@
 <template>
-  <ul v-if="props.user" class="grid grid-cols-2 gap-5 gap-y-10">
-    <li class="flex items-center gap-3.5">
+  <ul v-if="props.user" class="grid grid-cols-1 gap-y-5 sm:grid-cols-2 sm:gap-x-10 xl:grid-cols-1">
+    <li v-for="item in items" :key="item.key" class="flex items-center gap-3.5">
       <div class="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[#F7F1E8]">
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#8C6A3F"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="8" r="4" />
-          <path d="M4 21a8 8 0 0 1 16 0" />
-        </svg>
+        <img :src="item.icon" alt="" class="h-5.5 w-5.5" />
       </div>
       <div class="flex min-w-0 flex-col gap-0.5">
-        <span class="text-sm font-normal text-[#A3A3A3]">{{ t("profile.role") }}</span>
-        <span class="text-lg font-semibold">{{ props.user.role }}</span>
-      </div>
-    </li>
-    <li v-if="props.user.role === 'Seller'" class="flex items-center gap-3.5">
-      <div class="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[#F7F1E8]">
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#8C6A3F"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M4 21V5l8-2v18M12 9l8 2v10M3 21h18M8 8h1M8 12h1M8 16h1M16 15h1M16 18h1" />
-        </svg>
-      </div>
-      <div class="flex min-w-0 flex-col gap-0.5">
-        <span class="text-sm font-normal text-[#A3A3A3]">{{ t("profile.company") }}</span>
-        <span class="text-lg font-semibold">{{ t("brand.name") }}</span>
-      </div>
-    </li>
-    <li class="flex items-center gap-3.5">
-      <div class="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[#F7F1E8]">
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#8C6A3F"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="3" y="5" width="18" height="14" rx="2" />
-          <path d="M3 7l9 6 9-6" />
-        </svg>
-      </div>
-      <div class="flex min-w-0 flex-col gap-0.5">
-        <span class="text-sm font-normal text-[#A3A3A3]">{{ t("profile.email") }}</span>
-        <span v-if="props.user.email" class="text-lg font-semibold break-all">{{ props.user.email }}</span>
-        <span v-else class="text-sm font-medium opacity-50">{{ t("profile.emailNotProvided") }}</span>
-      </div>
-    </li>
-    <li class="flex items-center gap-3.5">
-      <div class="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[#F7F1E8]">
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#8C6A3F"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
-        </svg>
-      </div>
-      <div class="flex min-w-0 flex-col gap-0.5">
-        <span class="text-sm font-normal text-[#A3A3A3]">{{ t("profile.phone") }}</span>
-        <span v-if="props.user.phone" class="text-lg font-semibold">{{ props.user.phone }}</span>
-        <span v-else class="text-sm font-medium opacity-50">{{ t("profile.phoneNotProvided") }}</span>
+        <span class="text-sm font-normal text-[#A3A3A3]">{{ item.label }}</span>
+        <span v-if="item.value"
+              class="text-base font-semibold sm:text-lg"
+              :class="item.key === 'email' || item.key === 'phone' ? 'whitespace-nowrap' : ''">
+          {{ item.value }}
+        </span>
+        <span v-else class="text-sm font-medium opacity-50">{{ item.empty }}</span>
       </div>
     </li>
   </ul>
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
 import { useI18n } from "vue-i18n";
+
+import role_icon from "@/assets/icons/profile/role.svg";
+import company_icon from "@/assets/icons/profile/company.svg";
+import email_icon from "@/assets/icons/profile/email.svg";
+import phone_icon from "@/assets/icons/profile/phone.svg";
+import name_icon from "@/assets/icons/profile/name.svg";
+
 import type { User } from "@/shared/model";
 
 const props = defineProps<{
@@ -100,4 +34,40 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+
+const items = computed(() => [
+  {
+    key: "role",
+    icon: role_icon,
+    label: t("profile.role"),
+    value: props.user?.role,
+  },
+  props.user?.role === "Seller"
+      ? {
+        key: "company",
+        icon: company_icon,
+        label: t("profile.company"),
+        value: t("brand.name"),
+      }
+      : {
+        key: "name",
+        icon: name_icon,
+        label: t("profile.name"),
+        value: [props.user?.name, props.user?.surName].filter(Boolean).join(" "),
+      },
+  {
+    key: "email",
+    icon: email_icon,
+    label: t("profile.email"),
+    value: props.user?.email,
+    empty: t("profile.emailNotProvided"),
+  },
+  {
+    key: "phone",
+    icon: phone_icon,
+    label: t("profile.phone"),
+    value: props.user?.phone,
+    empty: t("profile.phoneNotProvided"),
+  },
+]);
 </script>

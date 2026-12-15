@@ -4,7 +4,7 @@
       <div class="flex">
         <router-link
           @click="clearProductForm"
-          :to="{ path: `/my/products/${user?.id}` }"
+          :to="{ path: `/seller/products/${user?.id}` }"
           class="fixed right-4 h-fit w-fit transform cursor-pointer rounded-md bg-[#3B3C36] px-10 py-2 text-start text-xs font-medium text-white transition duration-300 hover:scale-108 hover:bg-[#1d1e1b]"
         >
           {{ t("common.exit") }}

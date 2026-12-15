@@ -182,10 +182,7 @@
       "newEmailPh": "example{'@'}gmail.com",
       "oldPasswordPh": "Old Password",
       "newPasswordPh": "New Password",
-      "saveName": "Save Name",
-      "saveSurname": "Save SurName",
-      "saveEmail": "Save Email",
-      "savePhone": "Save Phone",
+      "saveChanges": "Save Changes",
       "savePassword": "Save Password"
     }
   },

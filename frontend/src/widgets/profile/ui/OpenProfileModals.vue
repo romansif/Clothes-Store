@@ -10,7 +10,7 @@
     <ProfileTab :name="t('profile.menu.savedAddresses')" @click="toggleSavedAddresses" />
   </template>
   <template v-else>
-    <router-link :to="{ path: `/my/products/${props.user.id}` }">
+    <router-link :to="{ path: `/seller/products/${props.user.id}` }">
       <ProfileTab :name="t('profile.menu.allMyProducts')" />
     </router-link>
     <router-link :to="{ path: `/seller/orders/${props.user.id}` }">

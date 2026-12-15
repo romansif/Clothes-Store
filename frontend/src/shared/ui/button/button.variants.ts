@@ -75,7 +75,7 @@ export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   viewMyOrders: `${base} ${wine.solid} rounded-full w-87 py-3 font-medium`,
   useItemOrder: `${base} ${wine.outline} rounded-full h-fit w-35 py-3 font-medium text-sm text-center`,
   paymentSuccess: `${base} ${wine.outline} rounded-full w-87 py-3 font-medium`,
-  "editAddress&Card": `${base} ${wine.solid} rounded-full w-56 py-4 ml-auto`,
+  "editAddress&Card": `${base} ${wine.solid} rounded-full w-56 py-4 sm:ml-auto`,
 
   exitClose: `${base} ${gold.solid} rounded-full w-fit h-fit ml-auto px-10 py-2 font-medium text-xs text-start`,
   stackInfo: `${base} ${gold.solid} rounded-full w-fit h-fit ml-auto px-18.5 py-2 font-medium text-start sm:px-14.5 md:px-20 md:py-4`,

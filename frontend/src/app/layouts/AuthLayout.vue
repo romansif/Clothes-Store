@@ -1,13 +1,13 @@
 <template>
   <div class="min-h-screen bg-white">
     <main class="font-montserrat fixed inset-0 flex items-center justify-center">
-      <div :class="['rounded-lg px-4 py-8', isLogin ? 'sm:w-105' : 'sm:w-140']">
+      <div :class="['rounded-lg px-4 py-8', isLogin ? 'sm:w-100' : 'sm:w-140']">
         <div class="flex items-center justify-center">
           <div class="w-58.75 sm:w-68.75">
             <AuthHeader />
           </div>
         </div>
-        <div class="mt-10 flex flex-col text-3xl font-bold transition duration-400 hover:scale-110">
+        <div class="mt-10 flex flex-col text-2xl font-bold transition duration-400 hover:scale-110 sm:text-3xl">
           <h1>{{ t("auth.welcomeTo") }}</h1>
           <h2 class="text-[#A3A3A3]">{{ t("brand.name") }}</h2>
         </div>

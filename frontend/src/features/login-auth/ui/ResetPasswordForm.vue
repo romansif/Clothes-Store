@@ -8,7 +8,7 @@
         v-model="resetPasswordForm.password"
         variant="forgotPassword"
         :placeholder="t('auth.forgotPasswordForm.passwordPh')"
-        :error-message="t(resetPasswordFormErrorMessage.password)"
+        :error-message="resetPasswordFormErrorMessage.password"
       />
     </div>
     <div class="relative cursor-pointer duration-400 hover:scale-105">

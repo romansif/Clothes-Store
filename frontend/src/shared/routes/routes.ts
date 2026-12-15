@@ -92,8 +92,8 @@ export const routes: RouteRecordRaw[] = [
         component: () => import("@/pages/profile/ProfilePage.vue"),
       },
       {
-        path: "my/products/:id",
-        name: "my/products",
+        path: "seller/products/:id",
+        name: "seller/products",
         component: () => import("@/pages/product/MyProductsPage.vue"),
       },
       {

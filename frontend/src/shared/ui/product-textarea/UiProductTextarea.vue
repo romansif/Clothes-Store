@@ -10,7 +10,7 @@
     />
     <div class="flex items-start gap-3">
       <span v-if="props.errorMessage" role="alert" class="text-xs text-red-600">
-        {{ props.errorMessage }}
+        {{ t(props.errorMessage) }}
       </span>
       <span class="ml-auto shrink-0 text-xs font-medium text-[#A3A3A3]">{{ length }} / {{ props.maxLength }}</span>
     </div>
@@ -19,6 +19,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+import { useI18n } from "vue-i18n";
 import { TEXTAREA_CLASS } from "./product-textarea.variants";
 import type { ProductTextareaProps } from "./product-textarea.types";
 
@@ -35,4 +36,6 @@ const model = defineModel<string>({
 });
 
 const length = computed(() => model.value.length);
+
+const { t } = useI18n()
 </script>

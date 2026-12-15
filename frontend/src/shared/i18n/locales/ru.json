@@ -182,10 +182,7 @@
       "newEmailPh": "введите новый email",
       "oldPasswordPh": "введите старый пароль",
       "newPasswordPh": "введите новый пароль",
-      "saveName": "Сохранить имя",
-      "saveSurname": "Сохранить фамилию",
-      "saveEmail": "Сохранить эл. почту",
-      "savePhone": "Сохранить телефон",
+      "saveChanges": "Сохранить изменения",
       "savePassword": "Сохранить пароль"
     }
   },

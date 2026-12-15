@@ -29,7 +29,7 @@
       </span>
     </div>
     <span v-if="errorMessage" class="text-xs text-red-500">
-      {{ t(errorMessage) }}
+      {{ t(props.errorMessage) }}
     </span>
   </div>
 </template>

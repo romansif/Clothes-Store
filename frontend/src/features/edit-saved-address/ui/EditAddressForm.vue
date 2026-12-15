@@ -1,6 +1,6 @@
 <template>
-  <form action="" class="flex flex-col gap-5" @submit.prevent="updateAddress()">
-    <div class="mt-5 grid w-full grid-cols-2 gap-x-10 gap-y-2.5 font-medium">
+  <form action="" class="mt-5 no-scrollbar flex flex-col items-center gap-5 overflow-y-auto sm:overflow-y-hidden sm:gap-20 lg:gap-5" @submit.prevent="updateAddress()">
+    <div class="grid w-full gap-x-10 gap-y-2.5 font-medium sm:grid-cols-2 sm:gap-y-10 lg:gap-y-2.5">
       <div class="flex flex-col gap-2.5">
         <div class="font-montserrat flex gap-1.5">
           <h2>{{ t("checkout.editAddress.addressName") }}</h2>

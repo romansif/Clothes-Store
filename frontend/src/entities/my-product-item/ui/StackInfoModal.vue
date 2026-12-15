@@ -2,10 +2,10 @@
   <div
     v-if="product"
     class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
-    @click="toggleStackInfo"
+    @click="closeStackInfo"
   >
     <div @click.stop class="flex flex-col gap-5 rounded-xl bg-[#111111] p-5">
-      <div class="flex items-start">
+      <div class="flex flex-1 justify-between items-start">
         <div class="flex flex-col gap-5">
           <div class="flex flex-col gap-2.5">
             <h3 class="font-semibold text-[#A3A3A3]">
@@ -15,8 +15,8 @@
           </div>
           <h1 class="text-2xl font-medium text-white">{{ t("myProduct.stockQuantity") }}</h1>
         </div>
-        <button @click="toggleStackInfo">
-          <img :src="close" alt="" class="ml-auto w-6.5 cursor-pointer" />
+        <button @click="closeStackInfo">
+          <img :src="close" alt="" class="w-6.5 cursor-pointer" />
         </button>
       </div>
       <div class="border border-white/30" />
@@ -52,14 +52,13 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useAllStackInfo, useColorStackInfo, groupedVariants } from "@/entities/my-product-item";
-import { toggleStackInfo } from "@/entities/my-product-item";
+import { useAllStackInfo, useColorStackInfo, groupedVariants, closeStackInfo} from "@/entities/my-product-item";
 import type { Product } from "@/shared/model";
 
 import close from "@/assets/icons/delete-close/delete.svg";
 
 const props = defineProps<{
-  product: Product;
+  product: Product | null;
 }>();
 
 const { t } = useI18n();

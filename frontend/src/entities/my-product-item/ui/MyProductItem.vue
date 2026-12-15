@@ -4,7 +4,6 @@
            sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-6
            md:grid-rows-[auto_1fr] md:gap-x-10 md:gap-y-5"
   >
-    <!-- Превью: на md занимает обе строки слева -->
     <div class="md:row-span-2">
       <ProductPreview
           :user="props.user"
@@ -15,23 +14,19 @@
           @toggle-to-favorite="toggleFavorite({ favorite: props.favorite, product: props.product })"
       />
     </div>
-
-    <!-- Основная информация: справа от превью начиная с sm -->
     <div class="flex min-w-0 flex-col gap-4 lg:gap-5">
       <div class="flex items-start justify-between gap-4">
-        <h1 class="min-w-0 text-2xl font-bold break-words lg:text-3xl">{{ props.product.title }}</h1>
+        <h1 class="min-w-0 text-2xl font-bold lg:text-3xl">{{ props.product.title }}</h1>
         <div class="flex shrink-0 items-center gap-5">
           <router-link :to="{ name: 'edit/product', params: { id: getProductId(props.product) } }">
-            <img :src="pencil" alt="" class="w-7 cursor-pointer transition duration-400 hover:scale-120" />
+            <img :src="pencil" alt="" class="text-[#838383] w-7 cursor-pointer transition duration-400 hover:scale-120" />
           </router-link>
           <slot />
         </div>
       </div>
-
       <span class="font-montserrat text-sm font-medium text-[#A3A3A3] uppercase">
         {{ t("myProduct.sku", { sku: props.product.sku }) }}
       </span>
-
       <div class="flex flex-wrap items-center gap-2.5 text-sm font-medium">
         <span class="rounded-full bg-gray-100 px-3 py-1.5">{{ props.product.category }}</span>
         <span class="rounded-full bg-gray-100 px-3 py-1.5">{{ props.product.material }}</span>
@@ -40,14 +35,11 @@
           {{ t("myProduct.collection", { name: props.product.collection.name }) }}
         </span>
       </div>
-
       <div class="flex flex-col gap-1 text-sm text-[#A3A3A3] lg:flex-row lg:gap-2.5">
         <h4 class="shrink-0">{{ t("myProduct.description") }}</h4>
         <span class="font-medium">{{ props.product.description }}</span>
       </div>
     </div>
-
-    <!-- Детали: на sm на всю ширину под превью, на md в правой колонке -->
     <div class="flex min-w-0 flex-col gap-4 sm:col-span-2 md:col-span-1 md:col-start-2 lg:gap-5">
       <div class="grid w-full max-w-xl grid-cols-3 rounded-xl border-2 border-gray-300 py-2.5 font-medium">
         <div class="flex min-w-0 flex-col gap-2.5 border-r-2 border-gray-300 px-3 lg:px-5">
@@ -68,7 +60,6 @@
           <span class="font-montserrat text-xl font-bold lg:text-3xl">{{ inOrdersItemQuantity }}</span>
         </div>
       </div>
-
       <div class="flex flex-wrap items-center gap-x-10 gap-y-3 font-medium">
         <div class="flex flex-wrap items-center gap-2.5">
           <span class="text-sm text-[#A3A3A3]">{{ t("myProduct.colors") }}</span>
@@ -90,21 +81,14 @@
           </span>
         </div>
       </div>
-
       <div class="flex flex-wrap items-end justify-between gap-4 border-t-2 border-gray-300 pt-2.5">
         <div class="flex items-end gap-1">
           <span class="font-montserrat text-2xl font-bold text-gray-900 sm:text-4xl">$ {{ props.product.price }}</span>
           <span class="text-sm font-medium text-[#A3A3A3]">{{ t("myProduct.perItem") }}</span>
         </div>
-        <UiButton name="Stack Info" variant="stackInfo" @click="toggleStackInfo" />
+        <UiButton name="Stack Info" variant="stackInfo" @click="openStackInfo(product)" />
       </div>
     </div>
-
-    <Teleport to="body">
-      <Transition name="modal">
-        <StackInfoModal v-if="stackInfo" :product="props.product" />
-      </Transition>
-    </Teleport>
   </li>
 </template>
 
@@ -113,10 +97,9 @@ import { useI18n } from "vue-i18n";
 import { previewHelper } from "@/shared/ui/product-card";
 import { useToggleFavorite } from "@/shared/api";
 import { useSoldItem } from "@/shared/lib";
-import { stackInfo, toggleStackInfo } from "@/entities/my-product-item";
+import { openStackInfo } from "@/entities/my-product-item";
 import { UiButton } from "@/shared/ui/button";
 import { ProductPreview } from "@/shared/ui/product-card";
-import { StackInfoModal } from "@/entities/my-product-item";
 import type { FavoriteItem, Product, User } from "@/shared/model";
 
 import pencil from "@/assets/icons/my-products/pencil.svg";

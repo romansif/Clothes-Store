@@ -92,7 +92,7 @@ export const useEditProductInfo = () => {
     onSuccess: async () => {
       await openNotify({ variant: "edit-product", state: "success" });
 
-      await router.push({ path: `/my/products/${userId}` });
+      await router.push({ path: `/seller/products/${userId}` });
     },
 
     onError: async (err) => {
