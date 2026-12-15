@@ -5,7 +5,7 @@
     @click="closeStackInfo"
   >
     <div @click.stop class="flex flex-col gap-5 rounded-xl bg-[#111111] p-5">
-      <div class="flex flex-1 justify-between items-start">
+      <div class="flex flex-1 items-start justify-between">
         <div class="flex flex-col gap-5">
           <div class="flex flex-col gap-2.5">
             <h3 class="font-semibold text-[#A3A3A3]">
@@ -52,7 +52,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useAllStackInfo, useColorStackInfo, groupedVariants, closeStackInfo} from "@/entities/my-product-item";
+import { useAllStackInfo, useColorStackInfo, groupedVariants, closeStackInfo } from "@/entities/my-product-item";
 import type { Product } from "@/shared/model";
 
 import close from "@/assets/icons/delete-close/delete.svg";

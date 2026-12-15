@@ -1,5 +1,7 @@
 <template>
-  <aside class="w-full max-w-lg md:max-w-xl lg:sticky lg:top-6 lg:w-80 lg:max-w-none lg:shrink-0 lg:self-start xl:w-100">
+  <aside
+    class="w-full max-w-lg md:max-w-xl lg:sticky lg:top-6 lg:w-80 lg:max-w-none lg:shrink-0 lg:self-start xl:w-100"
+  >
     <div class="flex items-center">
       <h1 class="font-medium">{{ t("checkout.yourOrder") }}</h1>
       <span class="ml-auto bg-white px-2 py-1">

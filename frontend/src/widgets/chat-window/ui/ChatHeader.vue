@@ -35,10 +35,11 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { productHelper, userAvatar, useChatConversation, useUserData } from "@/shared/lib";
+import { useChatConversation } from "@/widgets/chat-window";
+import { productHelper, userAvatar, useUserData } from "@/shared/lib";
 
 const { t } = useI18n();
-const { user } = useUserData()
+const { user } = useUserData();
 const { conversation } = useChatConversation();
 const { productInfoPreview } = productHelper();
 const { avatar } = userAvatar(conversation?.value?.interlocutor.avatarUrl);

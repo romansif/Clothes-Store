@@ -6,8 +6,7 @@
       name="list"
       tag="ul"
       v-else-if="filteredProducts.length"
-      class="w-full font-montserrat no-scrollbar mt-5 grid max-h-132.5 grid-cols-2 gap-5 overflow-y-auto
-      sm:max-h-197.5 sm:grid-cols-2 sm:gap-8 md:max-h-200 md:gap-10 lg:grid-cols-3 xl:max-[1440px]:grid-cols-4 xl:mt-0 xl:max-h-116"
+      class="font-montserrat no-scrollbar mt-5 grid max-h-132.5 w-full grid-cols-2 gap-5 overflow-y-auto sm:max-h-197.5 sm:grid-cols-2 sm:gap-8 md:max-h-200 md:gap-10 lg:grid-cols-3 xl:mt-0 xl:max-h-116 xl:max-[1440px]:grid-cols-4"
     >
       <ProductCard
         v-for="product in filteredProducts"

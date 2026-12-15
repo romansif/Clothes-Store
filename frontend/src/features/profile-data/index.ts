@@ -13,8 +13,5 @@ export {
   updateUserSurNameSchema,
 } from "./model/user-update-schemas";
 export { useTogglePassword } from "./lib/toggle-password";
-export {
-  useEditUser,
-  useEditUserPassword,
-} from "./lib/use-edit-user-data";
+export { useEditUser, useEditUserPassword } from "./lib/use-edit-user-data";
 export { useBaseEditUser } from "./api/update-profile";

@@ -15,9 +15,9 @@
       <span class="text-gray-400">{{ item?.color?.colorName }} / {{ item?.size }}</span>
       <span class="mt-auto">
         (
-          <span class="font-montserrat font-medium text-blue-700">{{ item.quantity }}</span>
+        <span class="font-montserrat font-medium text-blue-700">{{ item.quantity }}</span>
         )
-        </span>
+      </span>
     </div>
   </li>
 </template>

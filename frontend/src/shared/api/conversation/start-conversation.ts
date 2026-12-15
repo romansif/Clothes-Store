@@ -1,8 +1,8 @@
 import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
 
-import { useConversationId } from "@/shared/lib";
 import { handler } from "@/shared/api";
+import { useConversationId } from "@/shared/lib";
 
 export const useStartConversation = () => {
   const router = useRouter();

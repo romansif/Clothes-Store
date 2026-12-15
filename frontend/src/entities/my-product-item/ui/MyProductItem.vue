@@ -1,17 +1,15 @@
 <template>
   <li
-      class="grid w-full grid-cols-1 items-start gap-6 rounded-xl bg-white p-4
-           sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-6
-           md:grid-rows-[auto_1fr] md:gap-x-10 md:gap-y-5"
+    class="grid w-full grid-cols-1 items-start gap-6 rounded-xl bg-white p-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-6 md:grid-rows-[auto_1fr] md:gap-x-10 md:gap-y-5"
   >
     <div class="md:row-span-2">
       <ProductPreview
-          :user="props.user"
-          :product="props.product"
-          :array="props.myProducts"
-          :favorite="props.favorite"
-          :variant="'myProduct'"
-          @toggle-to-favorite="toggleFavorite({ favorite: props.favorite, product: props.product })"
+        :user="props.user"
+        :product="props.product"
+        :array="props.myProducts"
+        :favorite="props.favorite"
+        :variant="'myProduct'"
+        @toggle-to-favorite="toggleFavorite({ favorite: props.favorite, product: props.product })"
       />
     </div>
     <div class="flex min-w-0 flex-col gap-4 lg:gap-5">
@@ -19,7 +17,11 @@
         <h1 class="min-w-0 text-2xl font-bold lg:text-3xl">{{ props.product.title }}</h1>
         <div class="flex shrink-0 items-center gap-5">
           <router-link :to="{ name: 'edit/product', params: { id: getProductId(props.product) } }">
-            <img :src="pencil" alt="" class="text-[#838383] w-7 cursor-pointer transition duration-400 hover:scale-120" />
+            <img
+              :src="pencil"
+              alt=""
+              class="w-7 cursor-pointer text-[#838383] transition duration-400 hover:scale-120"
+            />
           </router-link>
           <slot />
         </div>
@@ -64,18 +66,18 @@
         <div class="flex flex-wrap items-center gap-2.5">
           <span class="text-sm text-[#A3A3A3]">{{ t("myProduct.colors") }}</span>
           <span
-              v-for="color in props.product.colors"
-              :key="color.hex"
-              class="h-7 w-7 rounded-full border-2 border-gray-300 shadow-md"
-              :style="{ background: color.hex }"
+            v-for="color in props.product.colors"
+            :key="color.hex"
+            class="h-7 w-7 rounded-full border-2 border-gray-300 shadow-md"
+            :style="{ background: color.hex }"
           ></span>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
           <span class="text-sm text-[#A3A3A3]">{{ t("myProduct.sizes") }}</span>
           <span
-              v-for="size in props.product.sizes"
-              :key="size"
-              class="flex h-7 w-10 items-center justify-center rounded-lg border-2 border-gray-300 text-sm shadow-md"
+            v-for="size in props.product.sizes"
+            :key="size"
+            class="flex h-7 w-10 items-center justify-center rounded-lg border-2 border-gray-300 text-sm shadow-md"
           >
             {{ size }}
           </span>

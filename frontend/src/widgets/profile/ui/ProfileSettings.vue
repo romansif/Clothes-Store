@@ -1,16 +1,20 @@
 <template>
-  <div
-    v-if="props.user"
-    class="flex w-full flex-col  md:w-175"
-  >
+  <div v-if="props.user" class="flex w-full flex-col md:w-175">
     <div class="flex py-5">
       <div class="flex items-center gap-5 sm:gap-10">
-        <button type="button"
-                class="group relative h-15 w-15 overflow-hidden rounded-full sm:h-25 sm:w-25"
-                @click="toggleAvatar">
-          <img :src="props.user ? avatar() : profile" alt=""
-               class="h-full w-full rounded-full bg-white object-cover transition duration-300 group-hover:scale-110" />
-          <span class="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <button
+          type="button"
+          class="group relative h-15 w-15 overflow-hidden rounded-full sm:h-25 sm:w-25"
+          @click="toggleAvatar"
+        >
+          <img
+            :src="props.user ? avatar() : profile"
+            alt=""
+            class="h-full w-full rounded-full bg-white object-cover transition duration-300 group-hover:scale-110"
+          />
+          <span
+            class="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+          >
             <img :src="pencil" alt="" class="h-5 w-5 sm:h-7 sm:w-7" />
           </span>
         </button>
@@ -32,7 +36,7 @@
           </div>
         </div>
       </div>
-      <div class="hidden ml-auto sm:flex">
+      <div class="ml-auto hidden sm:flex">
         <ProfileMenu :user="props.user" />
       </div>
     </div>
@@ -52,7 +56,7 @@ import { ProfileMenu } from "@/features/profile-menu";
 import type { User } from "@/shared/model";
 
 import profile from "@/assets/icons/nav/default-avatar.webp";
-import pencil from "@/assets/icons/profile/pencil.svg"
+import pencil from "@/assets/icons/profile/pencil.svg";
 
 const props = defineProps<{
   user: User;

@@ -6,9 +6,11 @@
       </div>
       <div class="flex min-w-0 flex-col gap-0.5">
         <span class="text-sm font-normal text-[#A3A3A3]">{{ item.label }}</span>
-        <span v-if="item.value"
-              class="text-base font-semibold sm:text-lg"
-              :class="item.key === 'email' || item.key === 'phone' ? 'whitespace-nowrap' : ''">
+        <span
+          v-if="item.value"
+          class="text-base font-semibold sm:text-lg"
+          :class="item.key === 'email' || item.key === 'phone' ? 'whitespace-nowrap' : ''"
+        >
           {{ item.value }}
         </span>
         <span v-else class="text-sm font-medium opacity-50">{{ item.empty }}</span>
@@ -43,13 +45,13 @@ const items = computed(() => [
     value: props.user?.role,
   },
   props.user?.role === "Seller"
-      ? {
+    ? {
         key: "company",
         icon: company_icon,
         label: t("profile.company"),
         value: t("brand.name"),
       }
-      : {
+    : {
         key: "name",
         icon: name_icon,
         label: t("profile.name"),

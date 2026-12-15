@@ -1,5 +1,5 @@
 <template>
-  <TransitionGroup name="list" tag="ul" class="no-scrollbar h-92.5 grid overflow-y-auto pb-4 sm:grid-cols-2">
+  <TransitionGroup name="list" tag="ul" class="no-scrollbar grid h-92.5 overflow-y-auto pb-4 sm:grid-cols-2">
     <AddressItem
       v-for="address in userAddresses"
       :key="address.id"

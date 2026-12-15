@@ -1,7 +1,7 @@
 <template>
   <main class="font-montserrat mt-45 pb-45 md:mt-65 lg:mt-95 xl:mt-25">
     <div class="flex flex-col">
-      <div class="text-4xl flex flex-col sm:text-5xl font-extrabold">
+      <div class="flex flex-col text-4xl font-extrabold sm:text-5xl">
         <span>{{ t("home.new") }}</span>
         <span>{{ t("home.thisWeek") }}</span>
       </div>
@@ -18,7 +18,7 @@
       </div>
     </div>
     <div class="mt-10 flex flex-col lg:mt-25">
-      <div class="text-4xl mb-8 flex flex-col sm:text-5xl font-extrabold">
+      <div class="mb-8 flex flex-col text-4xl font-extrabold sm:text-5xl">
         <span>XIV</span>
         <span>{{ t("home.collections") }}</span>
         <span class="font-montserrat">25-26</span>

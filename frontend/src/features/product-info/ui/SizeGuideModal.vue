@@ -3,7 +3,7 @@
     class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
     @click="toggleSizeGuide"
   >
-    <div @click.stop class="flex h-full w-full flex-col gap-5 bg-white p-5 md:h-fit md:w-175 md:rounded-xl md:gap-2">
+    <div @click.stop class="flex h-full w-full flex-col gap-5 bg-white p-5 md:h-fit md:w-175 md:gap-2 md:rounded-xl">
       <div class="flex items-center justify-between">
         <h1 class="text-2xl font-medium">{{ t("sizeGuide.title") }}</h1>
         <button @click="toggleSizeGuide">
@@ -36,8 +36,7 @@
             {{ t("sizeGuide.cm") }}
           </button>
         </div>
-        <div class="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0 no-scrollbar"
-             v-horizontal-scroll >
+        <div class="no-scrollbar -mx-5 overflow-x-auto px-5 md:mx-0 md:px-0" v-horizontal-scroll>
           <table v-if="props.product" class="w-full border-collapse items-center">
             <thead>
               <tr v-if="props.product.category !== 'Shoes'" class="border-b border-neutral-400">
@@ -62,7 +61,11 @@
               </tr>
             </thead>
             <tbody>
-              <tr v-for="row in formatterSizeGuide(product)" :key="row.name" class="border-b border-neutral-200 text-sm">
+              <tr
+                v-for="row in formatterSizeGuide(product)"
+                :key="row.name"
+                class="border-b border-neutral-200 text-sm"
+              >
                 <th class="px-4 py-4 text-left font-normal">
                   {{ t(row.name) }}
                 </th>

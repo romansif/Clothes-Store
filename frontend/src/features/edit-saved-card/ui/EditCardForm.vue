@@ -1,6 +1,10 @@
 <template>
-  <form action="" class="mt-5 flex w-full flex-col items-center gap-20 font-medium lg:gap-5" @submit.prevent="updateCard()">
-    <div class="flex flex-col w-full gap-10 lg:gap-y-5">
+  <form
+    action=""
+    class="mt-5 flex w-full flex-col items-center gap-20 font-medium lg:gap-5"
+    @submit.prevent="updateCard()"
+  >
+    <div class="flex w-full flex-col gap-10 lg:gap-y-5">
       <div class="flex flex-col gap-2.5">
         <div class="font-montserrat flex gap-1.5">
           <h2>{{ t("checkout.editCard.cardName") }}</h2>

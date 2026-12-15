@@ -3,7 +3,10 @@
     @click="closeNfc"
     class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
   >
-    <div @click.stop class="flex flex-col w-full h-full gap-10 bg-[#111111] p-8 shadow-xl md:rounded-xl md:w-150 md:h-fit">
+    <div
+      @click.stop
+      class="flex h-full w-full flex-col gap-10 bg-[#111111] p-8 shadow-xl md:h-fit md:w-150 md:rounded-xl"
+    >
       <div class="flex flex-col gap-2.5">
         <h1 class="text-3xl font-bold text-white">{{ t("nfc.title") }}</h1>
         <span class="text-[#b4bacb]">{{ t("nfc.titleHint") }}</span>

@@ -1,15 +1,12 @@
 <template>
   <div
-      v-for="season in SEASONS_CATALOG"
-      :key="season.id"
-      @click="router.push({ name: `${season.route}` })"
-      class="font-montserrat min-h-100 w-full max-w-85 cursor-pointer justify-self-center rounded-2xl bg-cover bg-center text-white transition duration-500 hover:scale-105"
-      :style="{ backgroundImage: `url(${season.url})` }"
+    v-for="season in SEASONS_CATALOG"
+    :key="season.id"
+    @click="router.push({ name: `${season.route}` })"
+    class="font-montserrat min-h-100 w-full max-w-85 cursor-pointer justify-self-center rounded-2xl bg-cover bg-center text-white transition duration-500 hover:scale-105"
+    :style="{ backgroundImage: `url(${season.url})` }"
   >
-    <div
-        style="filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1))"
-        class="flex flex-col gap-25 px-8 py-12"
-    >
+    <div style="filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1))" class="flex flex-col gap-25 px-8 py-12">
       <div class="flex items-center gap-3">
         <span>{{ t(season.id) }}</span>
         <div class="w-15 border-2 border-b"></div>

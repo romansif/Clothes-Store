@@ -3,8 +3,8 @@
     <Transition name="slide" mode="out-in">
       <div :key="current.id" class="relative flex min-h-55 bg-black md:h-55 md:justify-between">
         <div
-            style="filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1))"
-            class="relative z-10 flex min-w-0 flex-1 flex-col justify-center gap-3 px-5 py-6 sm:px-10 lg:px-15"
+          style="filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1))"
+          class="relative z-10 flex min-w-0 flex-1 flex-col justify-center gap-3 px-5 py-6 sm:px-10 lg:px-15"
         >
           <h2 class="text-xl font-semibold text-gray-50 lg:text-2xl">
             {{ t(current.title) }}
@@ -14,9 +14,9 @@
           </p>
         </div>
         <img
-            :src="current.url"
-            alt=""
-            class="absolute inset-0 h-full w-full object-cover opacity-40 md:static md:w-1/2 md:rounded-r-2xl md:opacity-90 lg:w-130"
+          :src="current.url"
+          alt=""
+          class="absolute inset-0 h-full w-full object-cover opacity-40 md:static md:w-1/2 md:rounded-r-2xl md:opacity-90 lg:w-130"
         />
       </div>
     </Transition>

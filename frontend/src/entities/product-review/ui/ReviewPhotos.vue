@@ -1,6 +1,7 @@
 <template>
-  <div class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
-       @click="emit('toggleReview', [], 0)"
+  <div
+    class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
+    @click="emit('toggleReview', [], 0)"
   >
     <div @click.stop class="flex items-center justify-center gap-15">
       <div class="flex rounded-xl bg-white">

@@ -4,7 +4,7 @@
       class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
       @click="toggleSavedAddresses"
     >
-      <div @click.stop class="flex w-full h-full flex-col bg-white p-5 lg:h-fit lg:w-225 lg:rounded-xl">
+      <div @click.stop class="flex h-full w-full flex-col bg-white p-5 lg:h-fit lg:w-225 lg:rounded-xl">
         <UiButton :name="t('common.exit')" variant="exitClose" @click="toggleSavedAddresses" />
         <div class="flex flex-col gap-2 border-b py-4">
           <h1 class="text-2xl font-bold">{{ t("profile.modal.addresses") }}</h1>

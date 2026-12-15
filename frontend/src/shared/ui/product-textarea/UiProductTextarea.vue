@@ -37,5 +37,5 @@ const model = defineModel<string>({
 
 const length = computed(() => model.value.length);
 
-const { t } = useI18n()
+const { t } = useI18n();
 </script>

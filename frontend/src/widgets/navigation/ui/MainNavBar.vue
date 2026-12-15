@@ -6,9 +6,9 @@
           <img :src="catalog" alt="" class="w-12" />
         </button>
         <router-link
-            v-if="isProfile && !user"
-            :to="{ name: `signUp` }"
-            class="group hidden items-center gap-2.5 transition duration-400 hover:scale-110 md:flex"
+          v-if="isProfile && !user"
+          :to="{ name: `signUp` }"
+          class="group hidden items-center gap-2.5 transition duration-400 hover:scale-110 md:flex"
         >
           <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
           <span class="font-medium text-[#722f37]">{{ t("nav.login") }}</span>
@@ -37,8 +37,8 @@
           {{ t("nav.home") }}
         </router-link>
         <router-link
-            :to="{ name: 'shop/seasons-catalog' }"
-            :class="isSeasonCollections ? selectRouteClass : routeClass"
+          :to="{ name: 'shop/seasons-catalog' }"
+          :class="isSeasonCollections ? selectRouteClass : routeClass"
         >
           {{ t("nav.seasonal") }}
         </router-link>
@@ -54,17 +54,17 @@
       </div>
       <div class="flex items-center gap-3 justify-self-end md:gap-5 lg:gap-10">
         <router-link
-            v-if="isProfile && user"
-            :to="{ path: `/profile/${user.id}` }"
-            class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
+          v-if="isProfile && user"
+          :to="{ path: `/profile/${user.id}` }"
+          class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
         >
           <img :src="avatar()" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
           <span v-if="user" class="font-medium text-[#722f37]">{{ user.name }}</span>
         </router-link>
         <router-link
-            v-else-if="isProfile"
-            :to="{ name: `signUp` }"
-            class="group flex items-center gap-2.5 transition duration-400 hover:scale-110 md:hidden"
+          v-else-if="isProfile"
+          :to="{ name: `signUp` }"
+          class="group flex items-center gap-2.5 transition duration-400 hover:scale-110 md:hidden"
         >
           <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
           <span class="font-medium text-[#722f37]">{{ t("nav.login") }}</span>
@@ -100,7 +100,7 @@ const { user } = useUserData();
 const { avatar } = userAvatar();
 const { unreadCount, reset } = cartStore();
 const { isHome, isConversation, isCart, isFavorite, isProducts, isNewCollections, isSeasonCollections, isProfile } =
-    useMainNavBar(route);
+  useMainNavBar(route);
 
 onMounted(reset);
 </script>

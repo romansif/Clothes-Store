@@ -15,18 +15,19 @@
         </div>
         <div class="flex items-start justify-between gap-4 text-sm text-[#555] sm:text-base">
           <span class="shrink-0">{{ t("paymentSuccess.date") }}</span>
-          <span v-if="userPaymentCard"
-                class="font-montserrat min-w-0 text-right">{{ userPaymentCard.created_at }}</span>
+          <span v-if="userPaymentCard" class="font-montserrat min-w-0 text-right">{{
+            userPaymentCard.created_at
+          }}</span>
         </div>
         <div class="flex items-start justify-between gap-4 text-sm text-[#555] sm:text-base">
           <span class="shrink-0">{{ t("paymentSuccess.paymentMethod") }}</span>
-          <span v-if="userPaymentCard"
-                class="font-montserrat min-w-0 text-right">{{ userPaymentCard.paymentMethod }}</span>
+          <span v-if="userPaymentCard" class="font-montserrat min-w-0 text-right">{{
+            userPaymentCard.paymentMethod
+          }}</span>
         </div>
         <div class="flex items-start justify-between gap-4 text-sm text-[#555] sm:text-base">
           <span class="shrink-0">{{ t("paymentSuccess.deliveryAddress") }}</span>
-          <span v-if="userAddress"
-                class="font-montserrat min-w-0 text-right">{{ userAddress.address }}</span>
+          <span v-if="userAddress" class="font-montserrat min-w-0 text-right">{{ userAddress.address }}</span>
         </div>
       </div>
       <div class="flex flex-col gap-3.5">
@@ -40,18 +41,12 @@
         </div>
       </div>
     </div>
-    <div class="mt-2 flex w-full flex-col gap-3 sm:mt-7 sm:flex-row sm:justify-center sm:gap-6">
-      <router-link :to="{ path: `/profile/${user?.id}` }"
-                   class="block sm:w-auto"
-                   @click="closeSuccessFull">
-        <UiButton :name="t('paymentSuccess.viewOrders')"
-                  variant="viewMyOrders" />
+    <div @click.stop class="mt-2 flex w-full flex-col gap-3 sm:mt-7 sm:flex-row sm:justify-center sm:gap-6">
+      <router-link :to="{ path: `/profile/${user?.id}` }" class="block sm:w-auto" @click="closeSuccessFull">
+        <UiButton :name="t('paymentSuccess.viewOrders')" variant="viewMyOrders" />
       </router-link>
-      <router-link :to="{ name: 'shop' }"
-                   class="block sm:w-auto"
-                   @click="closeSuccessFull">
-        <UiButton :name="t('paymentSuccess.continueShopping')"
-                  variant="paymentSuccess" />
+      <router-link :to="{ name: 'shop' }" class="block sm:w-auto" @click="closeSuccessFull">
+        <UiButton :name="t('paymentSuccess.continueShopping')" variant="paymentSuccess" />
       </router-link>
     </div>
   </div>
@@ -59,9 +54,8 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useUserData, useSavedAddressData, useSavedPaymentData } from "@/shared/lib";
-import { orderPriceInfo } from "@/shared/lib";
 import { closeSuccessFull } from "@/features/checkout-payment-dashboard";
+import { useUserData, useSavedAddressData, useSavedPaymentData, orderPriceInfo } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 
 import success from "@/assets/icons/checkout/payment/success.svg";

@@ -1,8 +1,7 @@
 <template>
   <div
-      v-if="props.user && props.product"
-      class="mx-auto mt-6 flex w-full max-w-7xl flex-col items-center gap-8 px-4 md:mt-12 md:px-6
-         lg:flex-row lg:justify-between"
+    v-if="props.user && props.product"
+    class="mx-auto mt-6 flex w-full max-w-7xl flex-col items-center gap-8 px-4 md:mt-12 md:px-6 lg:flex-row lg:justify-between"
   >
     <ProductPhotos :product="props.product" class="w-full lg:flex-1" />
     <div class="flex w-full flex-col md:w-125 lg:shrink-0">
@@ -15,23 +14,23 @@
             </h2>
           </div>
           <img
-              v-if="props.user.role === 'Buyer'"
-              :src="isFavorite(props.favorite, props.product, props.user.id) ? liked : like"
-              alt=""
-              class="ml-auto w-8 shrink-0 cursor-pointer md:w-8.75"
-              @click="toggleFavorite({ favorite, product })"
+            v-if="props.user.role === 'Buyer'"
+            :src="isFavorite(props.favorite, props.product, props.user.id) ? liked : like"
+            alt=""
+            class="ml-auto w-8 shrink-0 cursor-pointer md:w-8.75"
+            @click="toggleFavorite({ favorite, product })"
           />
         </div>
         <div class="font-montserrat mt-1 flex items-start gap-4 text-sm font-medium text-[#A3A3A3]">
           <span class="min-w-0">{{ variantsInfo(addToCartForm, props.product) }}</span>
           <span class="ml-auto shrink-0 text-lg whitespace-nowrap text-black md:text-base">
-          $ {{ props.product.price }}
-        </span>
+            $ {{ props.product.price }}
+          </span>
         </div>
       </div>
       <p
-          @click="toggleReadMore"
-          :class="['mt-3 w-full cursor-pointer font-medium', fullDescription ? 'line-clamp-none' : 'line-clamp-2']"
+        @click="toggleReadMore"
+        :class="['mt-3 w-full cursor-pointer font-medium', fullDescription ? 'line-clamp-none' : 'line-clamp-2']"
       >
         {{ product.description }}
       </p>

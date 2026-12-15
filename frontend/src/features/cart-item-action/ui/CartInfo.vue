@@ -16,9 +16,9 @@
     <div class="border-b"></div>
     <div class="flex items-end justify-between gap-4 text-lg xl:text-xl">
       <div class="flex min-w-0 flex-col">
-      <span class="font-montserrat text-xs text-[#A3A3A3]">
-        {{ t("cart.commission", { price: commissionPrice }) }}
-      </span>
+        <span class="font-montserrat text-xs text-[#A3A3A3]">
+          {{ t("cart.commission", { price: commissionPrice }) }}
+        </span>
         <div class="mt-3 flex flex-wrap items-baseline gap-x-2">
           <h1 class="font-medium">{{ t("cart.total") }}</h1>
           <span class="text-sm text-[#A3A3A3] xl:text-lg">{{ t("cart.taxIncl") }}</span>

@@ -4,7 +4,7 @@
     <LoginForm v-if="!showSignSection.signIn" />
     <UiButton type="submit" variant="login" :name="t('auth.signIn')" />
   </form>
-  <div class="flex items-center justify-center gap-4 sm:flex-col sm:gap-0 sm:justify-start">
+  <div class="flex items-center justify-center gap-4 sm:flex-col sm:justify-start sm:gap-0">
     <div class="mt-2 flex items-center justify-center gap-2 sm:mt-4 sm:gap-4">
       <div class="hidden w-full border border-[#A3A3A3] sm:flex"></div>
       <span class="text-center font-medium sm:w-80">{{ t("auth.signInWith") }}</span>

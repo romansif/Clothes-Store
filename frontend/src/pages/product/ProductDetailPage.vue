@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center justify-center mt-10">
+  <div class="mt-10 flex items-center justify-center">
     <main class="flex flex-col gap-35 lg:w-300">
       <div class="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
         <Loader v-if="isLoading" variant="product" />

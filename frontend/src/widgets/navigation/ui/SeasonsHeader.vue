@@ -1,5 +1,7 @@
 <template>
-  <header class="font-montserrat flex flex-col items-center gap-6 xl:flex-row xl:items-start xl:justify-between xl:gap-10">
+  <header
+    class="font-montserrat flex flex-col items-center gap-6 xl:flex-row xl:items-start xl:justify-between xl:gap-10"
+  >
     <template v-for="season in SEASONS_CATALOG" :key="t(season.id)">
       <div v-if="route.name === season.route" class="flex flex-col items-center xl:items-start">
         <div class="flex flex-col items-center xl:items-start">
@@ -13,7 +15,7 @@
                 {{ t(season.name) }}
               </span>
             </div>
-            <h1 class="text-3xl font-extrabold text-center md:text-4xl">
+            <h1 class="text-center text-3xl font-extrabold md:text-4xl">
               {{ t(season.slogan) }}
             </h1>
           </div>

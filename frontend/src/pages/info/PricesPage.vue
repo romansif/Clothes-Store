@@ -5,9 +5,14 @@
       <p class="w-60 text-xl font-medium text-[#A3A3A3] sm:w-120 md:w-180">{{ t("info.aboutPrices.pricesHint") }}</p>
     </div>
     <div class="flex flex-col gap-10 pb-5 md:pb-10">
-      <h2 class="border-b border-white/30 pb-5 text-2xl font-extrabold md:pb-10 md:text-4xl">{{ t("info.aboutPrices.catalog") }}</h2>
+      <h2 class="border-b border-white/30 pb-5 text-2xl font-extrabold md:pb-10 md:text-4xl">
+        {{ t("info.aboutPrices.catalog") }}
+      </h2>
       <ul class="flex flex-col gap-5 md:gap-15">
-        <li v-for="item in CATALOG" class="flex flex-col gap-2.5 border-b border-white/30 pb-5 md:pb-10 md:flex-row md:items-center md:justify-between">
+        <li
+          v-for="item in CATALOG"
+          class="flex flex-col gap-2.5 border-b border-white/30 pb-5 md:flex-row md:items-center md:justify-between md:pb-10"
+        >
           <h3 class="text-xl font-bold md:text-2xl">
             {{ t(item.name) }}
           </h3>

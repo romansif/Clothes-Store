@@ -4,12 +4,12 @@
       <span class="font-medium text-[#A3A3A3]">{{ t("product.colors") }}</span>
       <div class="flex flex-wrap items-center gap-3 sm:gap-5">
         <div
-            v-for="color in pureInfoColors(props.product)"
-            :key="color.hex"
-            :style="{ background: color.hex }"
-            :title="color.hex"
-            :class="selectedColorClass(color, props.product, props.user.role)"
-            @click="emit('addColor', color, props.user, props.product)"
+          v-for="color in pureInfoColors(props.product)"
+          :key="color.hex"
+          :style="{ background: color.hex }"
+          :title="color.hex"
+          :class="selectedColorClass(color, props.product, props.user.role)"
+          @click="emit('addColor', color, props.user, props.product)"
         ></div>
       </div>
     </div>
@@ -17,12 +17,12 @@
       <span class="font-medium text-[#A3A3A3]">{{ t("product.sizes") }}</span>
       <div class="flex flex-wrap items-center gap-3 sm:gap-5">
         <img
-            v-for="size in isAvailableSizes(props.product)"
-            :key="size.name"
-            :src="size.url"
-            alt=""
-            :class="selectedSizesClass(size, props.product, props.user.role)"
-            @click="emit('addSize', size, props.user, props.product)"
+          v-for="size in isAvailableSizes(props.product)"
+          :key="size.name"
+          :src="size.url"
+          alt=""
+          :class="selectedSizesClass(size, props.product, props.user.role)"
+          @click="emit('addSize', size, props.user, props.product)"
         />
       </div>
       <div class="flex flex-wrap items-center gap-1 text-xs text-red-600">

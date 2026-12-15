@@ -1,7 +1,7 @@
 <template>
   <Transition name="view" mode="out-in">
     <div
-        class="flex min-h-[calc(100svh-101px-2rem)] items-center justify-center md:min-h-[calc(100svh-101px-2.5rem)] lg:min-h-[calc(100svh-101px-4rem)]"
+      class="flex min-h-[calc(100svh-101px-2rem)] items-center justify-center md:min-h-[calc(100svh-101px-2.5rem)] lg:min-h-[calc(100svh-101px-4rem)]"
     >
       <Loader v-if="isLoading" variant="user" />
       <ErrorState v-else-if="isError" variant="user" :loading="isFetching" @reload="refetch()" />
@@ -16,7 +16,7 @@ import { useUserData } from "@/shared/lib";
 import { ProfileSettings, ProfileNotLoggedIn } from "@/widgets/profile";
 import { ErrorState, Loader } from "@/shared/ui/state";
 
-const userId = localStorage.getItem('userId')
+const userId = localStorage.getItem("userId");
 
 const { user, isLoading, isFetching, isError, refetch } = useUserData();
 </script>

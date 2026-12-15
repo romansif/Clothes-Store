@@ -11,25 +11,11 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from "vue";
-import { useRoute, useRouter } from "vue-router";
 import { useCartData, useUserData } from "@/shared/lib";
-import { useResetCartSelection } from "@/shared/api";
 import { FavoriteCartHeader } from "@/widgets/favorite-cart-header";
 import { CartList } from "@/widgets/cart-list";
 import { CartInfo } from "@/features/cart-item-action";
 
-const route = useRoute();
-const router = useRouter();
-
 const { user } = useUserData();
 const { cart } = useCartData();
-const { resetSelection } = useResetCartSelection();
-
-onMounted(() => {
-  if (route.query.reset) {
-    resetSelection();
-    router.replace({ query: {} });
-  }
-});
 </script>

@@ -1,5 +1,6 @@
-import { handler } from "@/shared/api";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
+import { ZodError } from "zod";
+
 import {
   updateUserEmailSchema,
   updateUserNameSchema,
@@ -7,6 +8,7 @@ import {
   updateUserPhoneSchema,
   updateUserSurNameSchema,
 } from "@/features/profile-data";
+import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors, clearUsersForms } from "@/shared/lib";
 import { updateUserForm, updateUserFormErrorMessages } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
@@ -18,8 +20,6 @@ const {
   clearUpdateUserFormSurName,
   clearUpdateUserFormPassword,
 } = clearUsersForms();
-
-import { ZodError } from "zod";
 
 const FIELDS = [
   { key: "name", type: "name", schema: updateUserNameSchema },
@@ -55,12 +55,12 @@ export const useEditUser = () => {
       }
 
       await Promise.all(
-          filled.map(({ key, type }) =>
-              handler(`/${type}/${userId}`, {
-                method: "PATCH",
-                body: JSON.stringify({ [key]: form[key] }),
-              }),
-          ),
+        filled.map(({ key, type }) =>
+          handler(`/${type}/${userId}`, {
+            method: "PATCH",
+            body: JSON.stringify({ [key]: form[key] }),
+          }),
+        ),
       );
 
       return filled.map(({ key }) => key);
@@ -87,7 +87,7 @@ export const useEditUser = () => {
   return {
     editUser,
     isPending,
-    isError
+    isError,
   };
 };
 

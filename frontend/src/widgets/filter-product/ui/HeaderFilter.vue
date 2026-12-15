@@ -14,24 +14,19 @@
         </div>
       </div>
       <div class="relative mt-15 w-full xl:w-92.5">
-        <img
-            :src="search"
-            alt=""
-            class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2"
-        />
+        <img :src="search" alt="" class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2" />
         <input
-            v-model="searchProductForm.search"
-            type="text"
-            :placeholder="t('nav.searchPlaceholder')"
-            class="font-montserrat h-12.5 w-full border-b-2 border-[#D9D9D9] px-11 outline-none transition duration-400
-           placeholder:text-right"
+          v-model="searchProductForm.search"
+          type="text"
+          :placeholder="t('nav.searchPlaceholder')"
+          class="font-montserrat h-12.5 w-full border-b-2 border-[#D9D9D9] px-11 transition duration-400 outline-none placeholder:text-right"
         />
         <img
-            v-if="searchProductForm.search"
-            :src="del"
-            alt=""
-            class="absolute top-1/2 right-4 w-6 -translate-y-1/2 cursor-pointer"
-            @click="clearSearchProductForm"
+          v-if="searchProductForm.search"
+          :src="del"
+          alt=""
+          class="absolute top-1/2 right-4 w-6 -translate-y-1/2 cursor-pointer"
+          @click="clearSearchProductForm"
         />
       </div>
     </div>
@@ -54,7 +49,7 @@
       </div>
       <button class="flex items-center gap-5 min-[1440px]:hidden" @click="toggleFilterAside">
         <span class="font-bold">{{ t("nav.filter") }}</span>
-        <img :src="right_arrow" alt="" class="w-5"/>
+        <img :src="right_arrow" alt="" class="w-5" />
       </button>
     </div>
   </header>

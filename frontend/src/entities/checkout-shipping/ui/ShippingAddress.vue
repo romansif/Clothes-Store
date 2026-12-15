@@ -3,7 +3,9 @@
     <router-link :to="{ name: 'information' }" class="ml-auto text-xs text-gray-500 sm:hidden">
       {{ t("common.change") }}
     </router-link>
-    <div class="font-montserrat flex flex-col gap-1 rounded-xl border border-gray-400 bg-gray-50 px-3 py-6 transition duration-400 hover:bg-white">
+    <div
+      class="font-montserrat flex flex-col gap-1 rounded-xl border border-gray-400 bg-gray-50 px-3 py-6 transition duration-400 hover:bg-white"
+    >
       <div class="flex justify-between">
         <span class="font-semibold">{{ t("checkout.shipTo") }}</span>
         <router-link :to="{ name: 'information' }" class="hidden text-xs text-gray-500 sm:flex">

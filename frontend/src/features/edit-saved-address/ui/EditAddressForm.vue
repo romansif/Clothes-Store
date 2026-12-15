@@ -1,5 +1,9 @@
 <template>
-  <form action="" class="mt-5 no-scrollbar flex flex-col items-center gap-5 overflow-y-auto sm:overflow-y-hidden sm:gap-20 lg:gap-5" @submit.prevent="updateAddress()">
+  <form
+    action=""
+    class="no-scrollbar mt-5 flex flex-col items-center gap-5 overflow-y-auto sm:gap-20 sm:overflow-y-hidden lg:gap-5"
+    @submit.prevent="updateAddress()"
+  >
     <div class="grid w-full gap-x-10 gap-y-2.5 font-medium sm:grid-cols-2 sm:gap-y-10 lg:gap-y-2.5">
       <div class="flex flex-col gap-2.5">
         <div class="font-montserrat flex gap-1.5">

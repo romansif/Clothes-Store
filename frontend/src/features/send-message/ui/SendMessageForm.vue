@@ -28,8 +28,7 @@
         v-model="sendMessageForm.body"
         type="text"
         :placeholder="t('conversation.messagePh')"
-        class="field-sizing-content min-h-11 max-h-30 w-full resize-none rounded-xl
-        border border-[#A3A3A3] bg-[#FAF9F7] px-5 py-2.5 outline-none no-scrollbar"
+        class="no-scrollbar field-sizing-content max-h-30 min-h-11 w-full resize-none rounded-xl border border-[#A3A3A3] bg-[#FAF9F7] px-5 py-2.5 outline-none"
       />
       <button
         type="submit"

@@ -5,53 +5,53 @@
         {{ t("product.whatsMySize") }}
       </button>
       <button
-          v-if="user.role !== 'Seller'"
-          type="button"
-          class="w-fit cursor-pointer text-left text-[#A3A3A3] hover:text-black"
-          @click="startConversation(props.product.id)"
+        v-if="user.role !== 'Seller'"
+        type="button"
+        class="w-fit cursor-pointer text-left text-[#A3A3A3] hover:text-black"
+        @click="startConversation(props.product.id)"
       >
         {{ t("conversation.sendMessage") }}
       </button>
     </div>
     <router-link
-        v-if="!props.user.id"
-        :to="{ name: 'signIn' }"
-        class="font-montserrat block w-full bg-black py-4 text-center text-sm font-semibold text-white"
+      v-if="!props.user.id"
+      :to="{ name: 'signIn' }"
+      class="font-montserrat block w-full bg-black py-4 text-center text-sm font-semibold text-white"
     >
       {{ t("product.addToCart") }}
     </router-link>
     <UiButton
-        v-if="props.user.role === 'Buyer' && isInStock(props.product) !== 0 && !isInCart(props.cart, props.product)"
-        :name="t('product.addToCart')"
-        variant="addToCart"
-        @click="addToCart(props.product)"
+      v-if="props.user.role === 'Buyer' && isInStock(props.product) !== 0 && !isInCart(props.cart, props.product)"
+      :name="t('product.addToCart')"
+      variant="addToCart"
+      @click="addToCart(props.product)"
     />
     <UiButton
-        v-if="isInStock(props.product) === 0 && props.user.id"
-        :name="t('product.outOfStock')"
-        variant="outOfStack"
+      v-if="isInStock(props.product) === 0 && props.user.id"
+      :name="t('product.outOfStock')"
+      variant="outOfStack"
     />
     <div v-if="user.id && isInCart(props.cart, props.product)" class="flex items-center gap-3 sm:gap-6">
       <div
-          class="flex shrink-0 items-center gap-4 rounded-full bg-zinc-900 px-3 py-3 text-lg transition duration-300 hover:scale-105 sm:gap-6 sm:px-4 sm:py-3.5"
+        class="flex shrink-0 items-center gap-4 rounded-full bg-zinc-900 px-3 py-3 text-lg transition duration-300 hover:scale-105 sm:gap-6 sm:px-4 sm:py-3.5"
       >
         <button
-            class="rounded-full bg-zinc-600 p-2 transition duration-300 hover:bg-zinc-700"
-            @click="cartItem && updateCartItemQuantity({ type: 'add', cartItem })"
+          class="rounded-full bg-zinc-600 p-2 transition duration-300 hover:bg-zinc-700"
+          @click="cartItem && updateCartItemQuantity({ type: 'add', cartItem })"
         >
           <img :src="plus" alt="" class="w-4" />
         </button>
         <span class="font-montserrat min-w-5 text-center text-white">{{ cartItem?.quantity }}</span>
         <button
-            class="rounded-full bg-zinc-600 p-2 transition duration-300 hover:bg-zinc-700"
-            @click="cartItem && updateCartItemQuantity({ type: 'remove', cartItem })"
+          class="rounded-full bg-zinc-600 p-2 transition duration-300 hover:bg-zinc-700"
+          @click="cartItem && updateCartItemQuantity({ type: 'remove', cartItem })"
         >
           <img :src="minus" alt="" class="w-4" />
         </button>
       </div>
       <router-link
-          :to="{ name: 'cart' }"
-          class="font-montserrat block min-w-0 flex-1 rounded-full bg-[#722f37] py-4 text-center text-sm font-semibold text-white transition duration-400 hover:scale-105 hover:bg-[#5a252c] sm:py-5"
+        :to="{ name: 'cart' }"
+        class="font-montserrat block min-w-0 flex-1 rounded-full bg-[#722f37] py-4 text-center text-sm font-semibold text-white transition duration-400 hover:scale-105 hover:bg-[#5a252c] sm:py-5"
       >
         {{ t("product.goToCart") }}
       </router-link>

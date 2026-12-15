@@ -10,22 +10,26 @@
       </span>
     </div>
     <div class="flex gap-3 sm:gap-5">
-      <img :src="orderPreview(sellerItem).value" alt=""
-          class="h-36 w-28 shrink-0 rounded-2xl object-cover sm:h-44 sm:w-36 xl:h-50 xl:w-40"
+      <img
+        :src="orderPreview(sellerItem).value"
+        alt=""
+        class="h-36 w-28 shrink-0 rounded-2xl object-cover sm:h-44 sm:w-36 xl:h-50 xl:w-40"
       />
       <div class="flex min-w-0 flex-col gap-2 sm:gap-2.5">
-        <h1 class="text-xl break-after-all sm:text-2xl">{{ sellerItem.title }}</h1>
-        <span class="text-sm break-after-all text-[#A3A3A3] uppercase">{{ sellerItem.sku }}</span>
+        <h1 class="break-after-all text-xl sm:text-2xl">{{ sellerItem.title }}</h1>
+        <span class="break-after-all text-sm text-[#A3A3A3] uppercase">{{ sellerItem.sku }}</span>
         <div class="flex flex-wrap items-center gap-2 text-sm sm:gap-2.5 sm:text-base">
           <span class="rounded-2xl border border-[#A3A3A3] px-2.5 py-1.5">{{ sellerItem.size }}</span>
           <div class="flex items-center gap-1.5 rounded-2xl border border-[#A3A3A3] px-2.5 py-1.5">
             <span>{{ sellerItem.color.colorName }}</span>
             <span
-                class="inline-block h-5 w-5 shrink-0 rounded-full border border-black/15"
-                :style="{ background: sellerItem.color.hex }"
+              class="inline-block h-5 w-5 shrink-0 rounded-full border border-black/15"
+              :style="{ background: sellerItem.color.hex }"
             ></span>
           </div>
-          <span class="font-montserrat rounded-2xl border border-[#A3A3A3] px-3.5 py-1.5">x{{ sellerItem.quantity }}</span>
+          <span class="font-montserrat rounded-2xl border border-[#A3A3A3] px-3.5 py-1.5"
+            >x{{ sellerItem.quantity }}</span
+          >
         </div>
       </div>
     </div>
@@ -62,17 +66,19 @@
       </div>
     </div>
     <div v-if="sellerItem.status !== 'Cancelled'" class="flex flex-wrap items-stretch gap-2.5">
-      <div v-if="sellerItem.status === 'Delivered'"
-          class="flex min-w-40 flex-1 items-center justify-center gap-2.5 rounded-xl border border-teal-900 bg-teal-100 px-5 py-3 font-semibold text-teal-900">
+      <div
+        v-if="sellerItem.status === 'Delivered'"
+        class="flex min-w-40 flex-1 items-center justify-center gap-2.5 rounded-xl border border-teal-900 bg-teal-100 px-5 py-3 font-semibold text-teal-900"
+      >
         <img :src="success" alt="" class="h-5 w-5 shrink-0" />
         <span>{{ t(orderSetStatus(sellerItem)) }}</span>
       </div>
       <div v-else class="flex min-w-40 flex-1">
         <UiButton
-            :name="t(orderSetStatus(sellerItem))"
-            variant="acceptStatus"
-            class="w-full"
-            @click="emit('updateOrderStatus', sellerItem)"
+          :name="t(orderSetStatus(sellerItem))"
+          variant="acceptStatus"
+          class="w-full"
+          @click="emit('updateOrderStatus', sellerItem)"
         />
       </div>
       <router-link :to="{ name: 'seller/products' }" class="flex shrink-0">
@@ -82,7 +88,7 @@
     <div v-else class="flex flex-col gap-4 sm:gap-5">
       <div class="flex flex-col gap-2.5 rounded-xl border border-rose-900 bg-rose-100 px-4 py-3 font-medium sm:px-5">
         <h3 class="text-sm tracking-wide text-rose-900 uppercase">{{ t("orders.causeReplace") }}</h3>
-        <span class="text-base break-after-all sm:text-lg">{{ sellerItem.cause_replace }}</span>
+        <span class="break-after-all text-base sm:text-lg">{{ sellerItem.cause_replace }}</span>
         <OrderStatus :item="sellerItem" />
       </div>
       <router-link :to="{ name: 'seller/products' }" class="flex">

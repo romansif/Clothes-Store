@@ -8,9 +8,7 @@
     />
     <div v-if="props.errorMessage && props.maxLength" class="flex">
       <span class="text-xs text-red-600">{{ props.errorMessage }}</span>
-      <span class="ml-auto shrink-0 text-xs font-medium text-[#A3A3A3]">
-        {{ currentLength }} / {{ maxLength }}
-      </span>
+      <span class="ml-auto shrink-0 text-xs font-medium text-[#A3A3A3]"> {{ currentLength }} / {{ maxLength }} </span>
     </div>
     <span v-else-if="props.errorMessage" class="text-xs text-red-600">{{ t(props.errorMessage) }}</span>
   </div>
@@ -27,6 +25,6 @@ const props = withDefaults(defineProps<InputProps>(), {
 
 const model = defineModel<string | number>();
 
-const { t } = useI18n()
+const { t } = useI18n();
 const { currentLength } = useInput(model);
 </script>

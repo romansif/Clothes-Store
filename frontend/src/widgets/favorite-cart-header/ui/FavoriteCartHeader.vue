@@ -1,6 +1,8 @@
 <template>
   <header class="flex w-full items-center">
-    <div class="flex w-full items-center justify-between gap-4 text-sm font-semibold sm:w-auto sm:justify-start sm:gap-10 lg:gap-14">
+    <div
+      class="flex w-full items-center justify-between gap-4 text-sm font-semibold sm:w-auto sm:justify-start sm:gap-10 lg:gap-14"
+    >
       <router-link :to="{ name: 'cart' }" class="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
         <span :class="isCart ? 'text-black' : 'text-[#A3A3A3]'">{{ t("cart.shoppingBag") }}</span>
         <span class="font-montserrat">({{ cartCount }})</span>

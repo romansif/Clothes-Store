@@ -3,15 +3,15 @@
     <Transition name="slide" mode="out-in">
       <div :key="current.id" class="relative flex min-h-80 bg-black md:h-96 md:justify-between">
         <div
-            style="filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1))"
-            class="relative z-10 flex min-w-0 flex-1 flex-col justify-center gap-2 px-5 py-8 sm:px-10 lg:px-20"
+          style="filter: drop-shadow(0 0 8px rgba(255, 255, 255, 1))"
+          class="relative z-10 flex min-w-0 flex-1 flex-col justify-center gap-2 px-5 py-8 sm:px-10 lg:px-20"
         >
           <div class="flex max-w-100 flex-col gap-1 text-gray-50">
             <div class="w-20 border-t-4 pb-4 md:w-40 md:pb-6"></div>
-            <h2 class="text-3xl font-semibold break-after-all lg:text-5xl">
+            <h2 class="break-after-all text-3xl font-semibold lg:text-5xl">
               {{ t(current.title) }}
             </h2>
-            <h2 v-if="current.title1" class="text-3xl font-semibold break-after-all lg:text-5xl">
+            <h2 v-if="current.title1" class="break-after-all text-3xl font-semibold lg:text-5xl">
               {{ t(current.title1) }}
             </h2>
           </div>
@@ -20,20 +20,20 @@
           </p>
           <div class="mt-5 flex md:mt-8">
             <router-link
-                v-if="current.routeText"
-                :to="{ name: current.routeName }"
-                class="transition duration-500 hover:scale-108"
+              v-if="current.routeText"
+              :to="{ name: current.routeName }"
+              class="transition duration-500 hover:scale-108"
             >
-            <span class="border-b-2 pb-1.5 text-lg font-medium text-gray-200 lg:text-2xl">
-              {{ t(current.routeText) }}
-            </span>
+              <span class="border-b-2 pb-1.5 text-lg font-medium text-gray-200 lg:text-2xl">
+                {{ t(current.routeText) }}
+              </span>
             </router-link>
           </div>
         </div>
         <img
-            :src="HOME_SLIDES[activeSlide].url"
-            alt=""
-            class="absolute inset-0 h-full w-full object-cover opacity-40 xl:static xl:w-1/2 xl:rounded-r-2xl xl:opacity-75"
+          :src="HOME_SLIDES[activeSlide].url"
+          alt=""
+          class="absolute inset-0 h-full w-full object-cover opacity-40 xl:static xl:w-1/2 xl:rounded-r-2xl xl:opacity-75"
         />
       </div>
     </Transition>

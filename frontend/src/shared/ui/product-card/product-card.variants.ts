@@ -1,7 +1,7 @@
 import type { ProductCardVariant } from "@/shared/ui/product-card/index";
 
 const STACK_BASE =
-    "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-110 text-center whitespace-nowrap font-semibold";
+  "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-110 text-center whitespace-nowrap font-semibold";
 const BUTTON = "absolute top-0.5 right-0.5 w-8 cursor-pointer";
 
 export const PRODUCT_CARD_VARIANTS = {
@@ -40,11 +40,11 @@ export const PRODUCT_CARD_VARIANTS = {
     button: BUTTON,
   },
 } satisfies Record<
-    ProductCardVariant,
-    {
-      root: string;
-      size: string;
-      stack: string;
-      button: string;
-    }
+  ProductCardVariant,
+  {
+    root: string;
+    size: string;
+    stack: string;
+    button: string;
+  }
 >;

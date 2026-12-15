@@ -6,8 +6,12 @@
         :class="['flex flex-wrap gap-2.5', isMine ? 'justify-end' : 'justify-start']"
       >
         <li v-for="(image, index) in props.message.images" :key="image">
-          <img :src="messageImages(image)" alt="" class="h-35 w-30 rounded-xl object-cover cursor-pointer"
-               @click="emit('toggleMessagePhotos', props.message.images, index)"/>
+          <img
+            :src="messageImages(image)"
+            alt=""
+            class="h-35 w-30 cursor-pointer rounded-xl object-cover"
+            @click="emit('toggleMessagePhotos', props.message.images, index)"
+          />
         </li>
       </ul>
       <span v-if="props.message.body.length" :class="[messageBody, variant]">
