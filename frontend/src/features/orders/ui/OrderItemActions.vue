@@ -1,5 +1,5 @@
 <template>
-  <div class="ml-auto flex gap-4">
+  <div class="flex flex-wrap gap-2 sm:gap-4 lg:ml-auto lg:shrink-0 lg:justify-end">
     <UiButton
       v-if="!hasReviewed"
       :name="t('orders.writeReview')"

@@ -1,19 +1,15 @@
 <template>
   <div class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
-    <main class="flex h-full w-full flex-col bg-white p-5">
+    <main class="flex h-full w-full flex-col bg-white p-4 sm:p-5">
       <router-link :to="{ name: 'profile' }" class="ml-auto">
         <UiButton :name="t('common.exit')" variant="exitClose" />
       </router-link>
-      <header class="mb-4 flex flex-col border-b py-4">
-        <h1 class="text-2xl font-bold">{{ t("profile.modal.allOrders") }}</h1>
-        <div class="flex items-center">
-          <span class="text-sm text-[#A3A3A3]">
-            {{ t("profile.modal.ordersHint") }}
-          </span>
-          <div class="ml-auto flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm">
-            <span class="text-[#A3A3A3]">
-              {{ t("orders.ordersItem") }}
-            </span>
+      <header class="mb-4 flex flex-col gap-3 border-b py-4">
+        <h1 class="text-xl font-bold sm:text-2xl">{{ t("profile.modal.allOrders") }}</h1>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <span class="text-sm text-[#A3A3A3]">{{ t("profile.modal.ordersHint") }}</span>
+          <div class="flex w-fit items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm">
+            <span class="text-[#A3A3A3]">{{ t("orders.ordersItem") }}</span>
             <span class="font-montserrat font-bold text-black">{{ props.orders.length }}</span>
           </div>
         </div>

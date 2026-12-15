@@ -1,7 +1,7 @@
 <template>
-  <div class="flex flex-col lg:w-100 xl:w-125">
+  <div class="flex flex-col sm:w-130 md:w-145 lg:w-120">
     <ShippingAddress :user-address="userAddress" />
-    <div class="mt-8 flex flex-col gap-5">
+    <div class="mt-5 flex flex-col gap-5">
       <label class="text-xs font-medium md:text-sm">{{ t("checkout.shippingMethods") }}</label>
       <div class="flex gap-3">
         <form @submit.prevent="selectShipping()" class="flex w-full flex-col gap-6">
@@ -15,13 +15,9 @@
             :method="'express'"
             :error-message="shippingFormErrorMessage.delivery"
           />
-          <div class="relative mt-5 ml-auto transition duration-400 hover:scale-110">
+          <div class="w-full relative mt-5 ml-auto transition duration-400 hover:scale-110 md:w-fit">
             <UiButton type="submit" :name="t('checkout.toPayment')" variant="checkOut" />
-            <img
-              :src="arrow"
-              alt=""
-              class="absolute top-1/2 left-75 h-13 -translate-y-1/2 sm:left-60 md:left-77 lg:left-34 xl:left-46"
-            />
+            <img :src="arrow" alt="" class="absolute top-1/2 h-13 -translate-y-1/2 right-5 md:left-74 lg:left-44"/>
           </div>
         </form>
       </div>

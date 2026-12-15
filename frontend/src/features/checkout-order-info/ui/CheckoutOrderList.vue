@@ -2,10 +2,7 @@
   <TransitionGroup
     name="list"
     tag="ul"
-    :class="[
-      'no-scrollbar mt-10 flex flex-col gap-8 overflow-y-auto',
-      props.orderItems.length > 1 ? 'h-77.5' : 'h-37.5',
-    ]"
+    class="no-scrollbar mt-6 flex flex-col gap-6 sm:mt-10 sm:gap-8 lg:max-h-77.5 lg:overflow-y-auto"
   >
     <CheckoutOrderItem
       v-for="product in props.orderItems"

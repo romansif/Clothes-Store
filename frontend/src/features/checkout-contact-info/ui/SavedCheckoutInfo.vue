@@ -1,7 +1,7 @@
 <template>
-  <div class="flex flex-col gap-5 pt-5 font-[Montserrat]">
-    <div class="flex flex-col">
-      <div class="flex justify-between">
+  <div class="flex flex-col gap-5 pt-5 font-[Montserrat] sm:w-130 md:w-145 lg:w-120">
+    <div class="flex flex-col w-full">
+      <div class="flex flex-col gap-2.5 md:flex-row md:justify-between">
         <h1 class="text-sm font-medium">{{ t("checkout.contactInfo") }}</h1>
         <span @click="toggleShowContact" class="cursor-pointer text-xs text-indigo-500 hover:text-violet-600">
           {{ t("checkout.hideSavedContact") }}

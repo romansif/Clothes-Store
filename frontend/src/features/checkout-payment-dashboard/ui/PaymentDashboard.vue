@@ -1,9 +1,9 @@
 <template>
   <Loading v-if="isPending" />
-  <div class="flex flex-col lg:w-100 xl:w-125">
+  <div class="w-full flex flex-col lg:items-start sm:w-130 md:w-145 lg:w-120">
     <SavedCheckoutPayment v-if="isSavedPayment" />
-    <div v-else class="mt-8 flex flex-col gap-5">
-      <div class="flex justify-between">
+    <div v-else class="w-full mt-5 flex flex-col gap-5 ">
+      <div class="flex flex-col gap-2.5 md:flex-row md:justify-between">
         <label class="text-xs font-medium md:text-sm">{{ t("checkout.paymentMethods") }}</label>
         <span
           v-if="havePayments(userPaymentCards)"
@@ -25,29 +25,20 @@
             @open-card-form="openCardForm"
             @close-card-form="closeCardForm"
           />
-          <div class="relative mt-5 transition duration-400 hover:scale-110 sm:ml-auto">
+          <div class="w-full relative mt-5 transition duration-400 hover:scale-110 sm:ml-auto md:w-fit">
             <UiButton v-if="!isSavedPayment" type="submit" :name="t('checkout.pay')" variant="checkOut" />
             <img
               :src="arrow"
               alt=""
-              class="absolute top-1/2 left-75 h-13 -translate-y-1/2 sm:left-60 md:left-75 lg:left-34 xl:left-46"
+              class="absolute top-1/2 h-13 -translate-y-1/2 right-5 md:left-74 lg:left-44"
             />
           </div>
         </form>
       </div>
     </div>
-    <div class="relative mt-5 transition duration-400 hover:scale-110 sm:ml-auto">
-      <UiButton
-        v-if="isSavedPayment"
-        :name="t('checkout.pay')"
-        variant="checkOut"
-        @click="placeOrder({ useSaved: false })"
-      />
-      <img
-        :src="arrow"
-        alt=""
-        class="absolute top-1/2 left-75 h-13 -translate-y-1/2 sm:left-60 md:left-75 lg:left-34 xl:left-46"
-      />
+    <div v-if="isSavedPayment" class="w-full relative mt-5 transition duration-400 hover:scale-110 sm:ml-auto md:w-fit">
+      <UiButton :name="t('checkout.pay')" variant="checkOut" @click="placeOrder({ useSaved: false })" />
+      <img :src="arrow" alt="" class="absolute top-1/2 h-13 -translate-y-1/2 right-5 md:left-74 lg:left-44" />
     </div>
   </div>
 </template>

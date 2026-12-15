@@ -1,8 +1,8 @@
 <template>
-  <div class="flex flex-col lg:w-100 xl:w-125">
+  <div class="flex flex-col items-center lg:items-start sm:w-130 md:w-145 lg:w-120">
     <SavedCheckoutInfo v-if="isSavedAddress" />
-    <form v-else class="mt-5 flex flex-col gap-5" @submit.prevent="createInformation()">
-      <div v-if="userAddresses.length > 0 && !isSavedAddress" class="flex justify-between">
+    <form v-else class="mt-5 flex flex-col gap-5 w-full" @submit.prevent="createInformation()">
+      <div v-if="userAddresses.length > 0 && !isSavedAddress" class="flex flex-col gap-2.5 md:flex-row md:justify-between">
         <label class="text-xs font-medium md:text-sm">{{ t("checkout.contactInfo") }}</label>
         <span @click="toggleShowContact" class="cursor-pointer text-xs text-indigo-600 hover:text-violet-600">
           {{ t("checkout.showSavedContact") }}
@@ -10,28 +10,14 @@
       </div>
       <ContactForm />
       <AddressForm />
-      <div class="relative mt-5 ml-auto transition duration-400 hover:scale-110">
+      <div class="w-full relative mt-5 ml-auto transition duration-400 hover:scale-110 md:w-fit">
         <UiButton v-if="!isSavedAddress" type="submit" :name="t('checkout.shipping')" variant="checkOut" />
-        <img
-          :src="arrow"
-          alt=""
-          class="absolute top-1/2 left-70 h-13 -translate-y-1/2 sm:left-60 md:left-75 lg:left-34 xl:left-46"
-        />
+        <img :src="arrow" alt="" class="absolute top-1/2 h-13 -translate-y-1/2 right-5 md:left-74 lg:left-44"/>
       </div>
     </form>
-    <div class="relative mt-5 ml-auto transition duration-400 hover:scale-110">
-      <UiButton
-        v-if="isSavedAddress"
-        type="submit"
-        :name="t('checkout.shipping')"
-        variant="checkOut"
-        @click="confirmInformation()"
-      />
-      <img
-        :src="arrow"
-        alt=""
-        class="absolute top-1/2 left-70 h-13 -translate-y-1/2 sm:left-60 md:left-75 lg:left-34 xl:left-46"
-      />
+    <div v-if="isSavedAddress" class="w-full relative mt-5 ml-auto transition duration-400 hover:scale-110 md:w-fit">
+      <UiButton :name="t('checkout.shipping')" variant="checkOut" @click="confirmInformation()" />
+      <img :src="arrow" alt="" class="absolute top-1/2 h-13 -translate-y-1/2 right-5 md:left-74 lg:left-44" />
     </div>
   </div>
 </template>

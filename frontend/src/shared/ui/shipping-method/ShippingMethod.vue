@@ -4,7 +4,7 @@
       :class="[
         SHIPPING_METHOD_VARIANTS.default,
         model === methods.method ? SHIPPING_METHOD_VARIANTS.checked : '',
-        errorMessage ? SHIPPING_METHOD_VARIANTS.error : '',
+        props.errorMessage ? SHIPPING_METHOD_VARIANTS.error : '',
       ]"
     >
       <div class="flex items-center gap-3">

@@ -1,11 +1,11 @@
 <template>
   <li class="flex flex-col overflow-hidden rounded-2xl border border-gray-300">
-    <div class="flex border-b border-gray-300 bg-[#F0F0F0] p-5">
-      <div class="flex flex-col gap-2.5">
+    <div class="flex flex-col gap-4 border-b border-gray-300 bg-[#F0F0F0] p-4 sm:p-5 lg:flex-row">
+      <div class="flex min-w-0 flex-col gap-2.5">
         <div class="flex flex-col gap-2.5">
-          <h4 class="text-lg text-[#A3A3A3]">{{ t("orders.order") }}</h4>
-          <div class="flex items-center gap-2.5">
-            <span class="font-montserrat text-lg font-semibold">{{ props.order.id.slice(0, 8) }}</span>
+          <h4 class="text-base text-[#A3A3A3] sm:text-lg">{{ t("orders.order") }}</h4>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="font-montserrat text-base font-semibold sm:text-lg">{{ props.order.id.slice(0, 8) }}</span>
             <span :class="orderStatusVariants(order.status)">
               {{ t(`orders.status.${props.order.status}`) }}
             </span>
@@ -13,52 +13,51 @@
         </div>
         <OrderStatus :item="props.order" />
       </div>
-      <div class="ml-auto flex items-center gap-2.5">
-        <div class="flex items-center gap-2.5 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm">
+      <div class="flex flex-wrap items-center gap-2.5 lg:ml-auto lg:flex-nowrap">
+        <div class="flex items-center gap-2.5 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm sm:px-5 sm:py-2.5">
           <span class="text-[#A3A3A3]">{{ t("orders.delivery") }}</span>
           <span class="font-montserrat font-bold text-black">{{ props.order.delivery }}</span>
         </div>
-        <div class="flex items-center gap-2.5 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm">
-          <span class="text-[#A3A3A3]">
-            {{ t("orders.totalItems") }}
-          </span>
+        <div class="flex items-center gap-2.5 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm sm:px-5 sm:py-2.5">
+          <span class="text-[#A3A3A3]">{{ t("orders.totalItems") }}</span>
           <span class="font-montserrat font-bold text-black">{{ orderItems.length }}</span>
         </div>
       </div>
     </div>
     <OrderItemList :order="props.order" />
-    <div v-if="props.order.status !== 'Cancelled'" class="flex items-center bg-gray-100 p-4">
-      <div class="flex flex-col gap-2.5 px-5 py-2.5">
-        <span class="text-[#A3A3A3]">{{ t("orders.orderItems") }}</span>
-        <span class="font-montserrat font-bold text-black">$ {{ orderItemsPrice(orderItems) }}</span>
+    <div v-if="props.order.status !== 'Cancelled'" class="flex flex-col gap-4 bg-gray-100 p-4 lg:flex-row lg:items-center">
+      <div class="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 lg:flex lg:gap-0">
+        <div class="flex flex-col gap-1.5 lg:gap-2.5 lg:px-5 lg:py-2.5">
+          <span class="text-sm text-[#A3A3A3] sm:text-base">{{ t("orders.orderItems") }}</span>
+          <span class="font-montserrat font-bold text-black">$ {{ orderItemsPrice(orderItems) }}</span>
+        </div>
+        <div class="flex flex-col gap-1.5 lg:gap-2.5 lg:px-5 lg:py-2.5">
+          <span class="text-sm text-[#A3A3A3] sm:text-base">{{ t("orders.commission") }} 8%</span>
+          <span class="font-montserrat font-bold text-black">$ {{ orderCommission(orderItems) }}</span>
+        </div>
+        <div class="flex flex-col gap-1.5 lg:gap-2.5 lg:px-5 lg:py-2.5">
+          <span class="text-sm text-[#A3A3A3] sm:text-base">{{ t("orders.delivery") }}</span>
+          <span class="font-montserrat font-bold text-black">
+            {{ props.order.delivery === "express" ? `${props.order.delivery} $ 15` : "$ 0" }}
+          </span>
+        </div>
       </div>
-      <div class="flex flex-col gap-2.5 px-5 py-2.5">
-        <span class="text-[#A3A3A3]">{{ t("orders.commission") }} 8%</span>
-        <span class="font-montserrat font-bold text-black">$ {{ orderCommission(orderItems) }}</span>
-      </div>
-      <div v-if="props.order.delivery === 'express'" class="flex flex-col gap-2.5 px-5 py-2.5">
-        <span class="text-[#A3A3A3]">{{ t("orders.delivery") }}</span>
-        <span class="font-montserrat font-bold text-black">{{ props.order.delivery }} $ 15</span>
-      </div>
-      <div v-else class="flex flex-col gap-2.5 px-5 py-2.5">
-        <span class="text-[#A3A3A3]">{{ t("orders.delivery") }}</span>
-        <span class="font-montserrat font-bold text-black">$ 0</span>
-      </div>
-      <div class="ml-auto flex items-center gap-5">
-        <div class="flex gap-2.5 px-5 py-2.5">
-          <span class="text-lg text-[#A3A3A3]">{{ t("orders.total") }}</span>
-          <span class="font-montserrat text-xl font-bold text-black">$ {{ props.order.orderTotal }}</span>
+      <div class="flex flex-wrap items-center justify-between gap-3 lg:ml-auto lg:gap-5">
+        <div class="flex items-center gap-2.5 lg:px-5 lg:py-2.5">
+          <span class="text-base text-[#A3A3A3] sm:text-lg">{{ t("orders.total") }}</span>
+          <span class="font-montserrat text-lg font-bold text-black sm:text-xl">$ {{ props.order.orderTotal }}</span>
         </div>
         <UiButton
-          v-if="hasReplace(props.order.status).value"
-          :name="t('orders.cancelOrder')"
-          variant="useOrder"
-          @click="openReplaceOrder(props.order.id)"
+            v-if="hasReplace(props.order.status).value"
+            :name="t('orders.cancelOrder')"
+            variant="useOrder"
+            @click="openReplaceOrder(props.order.id)"
         />
       </div>
     </div>
   </li>
 </template>
+
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";

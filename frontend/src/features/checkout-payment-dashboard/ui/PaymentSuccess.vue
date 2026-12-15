@@ -1,57 +1,59 @@
 <template>
-  <img :src="success" alt="" />
-  <h1 class="text-5xl font-semibold">
-    {{ t("paymentSuccess.title") }}
-  </h1>
-  <span class="w-110 text-center font-medium text-[#555]">
-    {{ t("paymentSuccess.thanks") }}
-  </span>
-  <div class="flex w-180 flex-col gap-5 border-2 bg-white p-7">
-    <div class="flex flex-col gap-7 border-b-2 border-[#ccc] pb-7">
-      <div class="flex items-center">
-        <h3 class="text-xl font-semibold">{{ t("paymentSuccess.orderSummary") }}</h3>
-        <span class="font-montserrat ml-auto text-[#555]">$ {{ price }}</span>
+  <div class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-6 sm:gap-7 sm:py-10">
+    <img :src="success" alt="" class="w-20 sm:w-28" />
+    <h1 class="text-center text-2xl font-semibold sm:text-4xl lg:text-5xl">
+      {{ t("paymentSuccess.title") }}
+    </h1>
+    <p class="max-w-md text-center text-sm font-medium text-[#555] sm:text-base">
+      {{ t("paymentSuccess.thanks") }}
+    </p>
+    <div class="flex w-full max-w-180 flex-col gap-5 border-2 bg-white p-4 sm:p-7">
+      <div class="flex flex-col gap-4 border-b-2 border-[#ccc] pb-5 sm:gap-7 sm:pb-7">
+        <div class="flex items-center justify-between gap-4">
+          <h3 class="text-lg font-semibold sm:text-xl">{{ t("paymentSuccess.orderSummary") }}</h3>
+          <span class="font-montserrat shrink-0 text-[#555]">$ {{ price }}</span>
+        </div>
+        <div class="flex items-start justify-between gap-4 text-sm text-[#555] sm:text-base">
+          <span class="shrink-0">{{ t("paymentSuccess.date") }}</span>
+          <span v-if="userPaymentCard"
+                class="font-montserrat min-w-0 text-right">{{ userPaymentCard.created_at }}</span>
+        </div>
+        <div class="flex items-start justify-between gap-4 text-sm text-[#555] sm:text-base">
+          <span class="shrink-0">{{ t("paymentSuccess.paymentMethod") }}</span>
+          <span v-if="userPaymentCard"
+                class="font-montserrat min-w-0 text-right">{{ userPaymentCard.paymentMethod }}</span>
+        </div>
+        <div class="flex items-start justify-between gap-4 text-sm text-[#555] sm:text-base">
+          <span class="shrink-0">{{ t("paymentSuccess.deliveryAddress") }}</span>
+          <span v-if="userAddress"
+                class="font-montserrat min-w-0 text-right">{{ userAddress.address }}</span>
+        </div>
       </div>
-      <div v-if="userPaymentCard" class="flex items-center text-[#555]">
-        <span> {{ t("paymentSuccess.date") }}</span>
-        <span class="font-montserrat ml-auto">
-          {{ userPaymentCard.created_at }}
-        </span>
-      </div>
-      <div v-if="userPaymentCard" class="flex items-center text-[#555]">
-        <span> {{ t("paymentSuccess.paymentMethod") }}</span>
-        <span v-if="userPaymentCard.paymentMethod === 'card'" class="font-montserrat ml-auto">
-          {{ userPaymentCard.paymentMethod }}
-        </span>
-        <span v-else class="font-montserrat ml-auto"
-          >{{ t("paymentSuccess.pay") }} {{ userPaymentCard.paymentMethod }}</span
-        >
-      </div>
-      <div v-if="userAddress" class="flex items-center text-[#555]">
-        <span> {{ t("paymentSuccess.deliveryAddress") }}</span>
-        <span class="font-montserrat ml-auto">
-          {{ userAddress.address }}
-        </span>
-      </div>
-    </div>
-    <div class="flex flex-col gap-3.5">
-      <div class="flex items-center gap-3.5 text-sm text-[#555]">
-        <span> {{ t("paymentSuccess.commission") }}</span>
-        <span class="font-montserrat"> $ {{ commissionPrice }} </span>
-      </div>
-      <div class="flex items-center">
-        <h2 class="text-xl font-semibold">{{ t("paymentSuccess.totalPaid") }}</h2>
-        <span class="font-montserrat ml-auto"> $ {{ totalPrice }} </span>
+      <div class="flex flex-col gap-3.5">
+        <div class="flex items-center justify-between gap-3.5 text-sm text-[#555]">
+          <span>{{ t("paymentSuccess.commission") }}</span>
+          <span class="font-montserrat">$ {{ commissionPrice }}</span>
+        </div>
+        <div class="flex items-center justify-between gap-4">
+          <h2 class="text-lg font-semibold sm:text-xl">{{ t("paymentSuccess.totalPaid") }}</h2>
+          <span class="font-montserrat text-lg font-semibold sm:text-xl">$ {{ totalPrice }}</span>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="mt-7 flex items-center gap-6">
-    <router-link :to="{ path: `/profile/${user?.id}` }">
-      <UiButton :name="t('paymentSuccess.viewOrders')" variant="viewMyOrders" @click="closeSuccessFull" />
-    </router-link>
-    <router-link :to="{ name: 'shop' }">
-      <UiButton :name="t('paymentSuccess.continueShopping')" variant="paymentSuccess" @click="closeSuccessFull" />
-    </router-link>
+    <div class="mt-2 flex w-full flex-col gap-3 sm:mt-7 sm:flex-row sm:justify-center sm:gap-6">
+      <router-link :to="{ path: `/profile/${user?.id}` }"
+                   class="block sm:w-auto"
+                   @click="closeSuccessFull">
+        <UiButton :name="t('paymentSuccess.viewOrders')"
+                  variant="viewMyOrders" />
+      </router-link>
+      <router-link :to="{ name: 'shop' }"
+                   class="block sm:w-auto"
+                   @click="closeSuccessFull">
+        <UiButton :name="t('paymentSuccess.continueShopping')"
+                  variant="paymentSuccess" />
+      </router-link>
+    </div>
   </div>
 </template>
 

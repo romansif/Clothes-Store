@@ -1,19 +1,21 @@
 <template>
-  <button @click="goBack">
-    <img :src="right_long_arrow" alt="" class="rotate-180" />
-  </button>
-  <header class="mt-16 flex flex-col">
-    <h1 class="text-xl font-extrabold md:text-2xl xl:text-4xl">{{ t("checkout.title") }}</h1>
-    <div class="mt-8 flex gap-14 text-xs font-medium md:text-sm xl:text-lg">
-      <router-link :to="{ name: 'information' }">
-        <span :class="isInfo ? 'text-black' : 'text-gray-400'">{{ t("checkout.stepInformation") }}</span>
-      </router-link>
-      <router-link :to="{ name: 'shipping' }">
-        <span :class="isShipping ? 'text-black' : 'text-gray-400'">{{ t("checkout.stepShipping") }}</span>
-      </router-link>
-      <router-link :to="{ name: 'payment' }">
-        <span :class="isPayment ? 'text-black' : 'text-gray-400'">{{ t("checkout.stepPayment") }}</span>
-      </router-link>
+  <header class="flex flex-col">
+    <button @click="goBack">
+      <img :src="right_long_arrow" alt="" class="rotate-180" />
+    </button>
+    <div class="mt-8 flex flex-col items-center lg:items-start">
+      <h1 class="text-xl font-extrabold md:text-2xl lg:text-3xl xl:text-4xl">{{ t("checkout.title") }}</h1>
+      <div class="mt-4 flex gap-7 text-xs font-medium md:text-sm lg:mt-8 xl:text-lg">
+        <router-link :to="{ name: 'information' }">
+          <span :class="isInfo ? 'text-black' : 'text-gray-400'">{{ t("checkout.stepInformation") }}</span>
+        </router-link>
+        <router-link :to="{ name: 'shipping' }">
+          <span :class="isShipping ? 'text-black' : 'text-gray-400'">{{ t("checkout.stepShipping") }}</span>
+        </router-link>
+        <router-link :to="{ name: 'payment' }">
+          <span :class="isPayment ? 'text-black' : 'text-gray-400'">{{ t("checkout.stepPayment") }}</span>
+        </router-link>
+      </div>
     </div>
   </header>
 </template>

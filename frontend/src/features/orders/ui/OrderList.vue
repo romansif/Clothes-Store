@@ -1,5 +1,5 @@
 <template>
-  <TransitionGroup name="list" tag="ul" class="flex flex-col gap-6 pb-4">
+  <TransitionGroup name="list" tag="ul" class="flex flex-col gap-4 pb-4 sm:gap-6">
     <Order v-for="order in orders" :key="order.id" :order="order" :orders="props.orders" />
   </TransitionGroup>
 </template>

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex gap-2">
+  <div class="grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2">
     <div class="flex w-full flex-col gap-2">
       <label class="text-sm">{{ t("checkout.card.cardName") }}</label>
       <CheckoutInput v-model="paymentForm.cardName" :placeholder="'Card Name is optional'" variant="payment" />
@@ -17,8 +17,8 @@
       </span>
     </div>
   </div>
-  <div class="flex gap-2">
-    <div class="flex flex-col gap-2">
+  <div class="flex w-full gap-2">
+    <div class="flex w-full flex-col gap-2">
       <label class="text-sm">{{ t("checkout.card.expiry") }}</label>
       <IMask
         v-model:value="paymentForm.expiryDate"
@@ -30,7 +30,7 @@
         {{ t(paymentFormErrorMessage.expiryDate) }}
       </span>
     </div>
-    <div class="flex flex-col gap-2">
+    <div class="flex w-full flex-col gap-2">
       <label class="text-sm">{{ t("checkout.card.cvv") }}</label>
       <IMask
         v-model:value="paymentForm.cardCvv"

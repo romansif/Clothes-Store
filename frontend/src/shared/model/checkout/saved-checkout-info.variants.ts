@@ -3,4 +3,4 @@ export const getSavedClass = `flex flex-col mt-5 transition duration-400 bg-gray
 
 export const checkClass = "bg-white";
 
-export const checkoutClass = `flex flex-col lg:flex-row lg:gap-50 xl:gap-100`;
+export const checkoutClass = `flex flex-col gap-5 items-center lg:items-start lg:flex-row lg:gap-50 xl:gap-100`;

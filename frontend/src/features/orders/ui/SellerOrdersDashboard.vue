@@ -1,5 +1,5 @@
 <template>
-  <main class="flex items-center justify-center">
+  <main class="flex w-full items-center justify-center">
     <Loader v-if="isLoading" variant="seller-orders" />
     <ErrorState v-else-if="isError" variant="seller-orders" :loading="isFetching" @reload="refetch" />
     <SellerOrderList v-else-if="sellerItems.length" :seller-items="sellerItems" />

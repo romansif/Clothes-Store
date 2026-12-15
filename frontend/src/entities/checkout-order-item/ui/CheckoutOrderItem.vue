@@ -1,23 +1,23 @@
 <template>
-  <li class="flex w-full justify-between gap-3">
-    <div class="flex items-center gap-3 text-xs font-medium">
-      <router-link :to="{ name: 'product/info', params: { id: getProductId(props.product) } }">
-        <img :src="preview" alt="" class="w-28.25 cursor-pointer" />
-      </router-link>
-      <div class="mt-3 flex flex-col gap-3">
-        <div class="flex gap-25">
-          <div class="flex w-22 flex-col gap-1">
-            <span class="">{{ props.product?.title }}</span>
-            <span>{{ props.product?.category }}</span>
-          </div>
-          <span class="font-montserrat">$ {{ linePrice }}</span>
+  <li class="flex w-full gap-3 text-xs font-medium">
+    <router-link :to="{ name: 'product/info', params: { id: getProductId(props.product) } }" class="shrink-0">
+      <img :src="preview" alt="" class="w-24 cursor-pointer sm:w-28.25" />
+    </router-link>
+    <div class="flex min-w-0 flex-1 flex-col gap-2 pt-1">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex min-w-0 flex-col gap-1">
+          <span class="break-after-all">{{ props.product?.title }}</span>
+          <span>{{ props.product?.category }}</span>
         </div>
-        <span class="text-gray-400">{{ item?.color?.colorName }} / {{ item?.size }}</span>
-        <span class="mt-8">
-          (<span class="font-montserrat font-medium text-blue-700">{{ item.quantity }}</span
-          >)
-        </span>
+        <span class="font-montserrat shrink-0">$ {{ linePrice }}</span>
       </div>
+
+      <span class="text-gray-400">{{ item?.color?.colorName }} / {{ item?.size }}</span>
+      <span class="mt-auto">
+        (
+          <span class="font-montserrat font-medium text-blue-700">{{ item.quantity }}</span>
+        )
+        </span>
     </div>
   </li>
 </template>
