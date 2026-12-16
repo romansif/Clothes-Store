@@ -1,40 +1,31 @@
 <template>
-  <form
-    class="flex shrink-0 flex-col gap-3 border-t border-[#A3A3A3] bg-white p-5"
-    @submit.prevent="sendMessage(conversationId)"
-  >
+  <form class="flex shrink-0 flex-col gap-3 border-t border-[#A3A3A3] bg-white p-3 sm:p-5"
+        @submit.prevent="sendMessage(conversationId)">
     <AttachedPreviews :previews="previews" @remove="remove" />
-    <div class="flex items-end gap-5">
-      <button
-        type="button"
-        class="flex cursor-pointer items-center rounded-xl border border-[#A3A3A3] px-1.5 py-0.5 disabled:opacity-40"
-        @click="openImageFiles"
-      >
-        <img :src="paperclip" alt="" class="h-10 w-10" />
+    <div class="flex items-end gap-2 sm:gap-5">
+      <button type="button"
+              class="flex shrink-0 cursor-pointer items-center rounded-xl border border-[#A3A3A3] px-1 py-0.5 disabled:opacity-40 sm:px-1.5"
+              @click="openImageFiles">
+        <img :src="paperclip" alt="" class="h-9 w-9 sm:h-10 sm:w-10" />
       </button>
       <input
-        :ref="
+          :ref="
           (el) => {
             fileInput = el as HTMLInputElement;
           }
         "
-        type="file"
-        accept="image/*"
-        multiple
-        class="hidden"
-        @change="onSelected"
+          type="file"
+          accept="image/*"
+          multiple
+          class="hidden"
+          @change="onSelected"
       />
-      <textarea
-        v-model="sendMessageForm.body"
-        type="text"
-        :placeholder="t('conversation.messagePh')"
-        class="no-scrollbar field-sizing-content max-h-30 min-h-11 w-full resize-none rounded-xl border border-[#A3A3A3] bg-[#FAF9F7] px-5 py-2.5 outline-none"
+      <textarea v-model="sendMessageForm.body"
+                :placeholder="t('conversation.messagePh')"
+                class="no-scrollbar field-sizing-content max-h-30 min-h-11 min-w-0 flex-1 resize-none rounded-xl border border-[#A3A3A3] bg-[#FAF9F7] px-4 py-2.5 text-base outline-none sm:px-5"
       />
-      <button
-        type="submit"
-        class="cursor-pointer rounded-xl border bg-black px-5 py-2.5 text-white disabled:opacity-40"
-        @submit.prevent="sendMessage(conversationId)"
-      >
+      <button type="submit"
+              class="shrink-0 cursor-pointer rounded-xl border bg-black px-4 py-2.5 text-white disabled:opacity-40 sm:px-5">
         {{ t("conversation.send") }}
       </button>
     </div>

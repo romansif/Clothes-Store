@@ -6,7 +6,7 @@ import { useConversationId } from "@/shared/lib";
 
 export const useStartConversation = () => {
   const router = useRouter();
-  const conversation = useConversationId();
+  const conversationId = useConversationId();
 
   const {
     mutate: startConversation,
@@ -25,7 +25,7 @@ export const useStartConversation = () => {
     },
 
     onSuccess: async () => {
-      await router.push(`/conversations/${conversation.value}`);
+      await router.push(`/conversations/${conversationId.value}`);
     },
 
     onError: async () => {},

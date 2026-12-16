@@ -3,7 +3,7 @@
     <TransitionGroup
       name="list"
       tag="ul"
-      class="flex min-h-0 flex-1 flex-col gap-10 overflow-y-auto scroll-smooth py-5 md:px-5"
+      class="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-3 py-4 sm:px-5 lg:gap-10"
       :ref="setList"
       @scroll.passive="onScroll()"
     >
@@ -15,12 +15,10 @@
       />
     </TransitionGroup>
     <Transition name="message">
-      <button
-        v-if="showJump"
-        type="button"
-        class="absolute right-6.5 bottom-2.5 cursor-pointer rounded-full bg-[#FAF9F7] p-3 shadow-md"
-        @click="scrollToBottom()"
-      >
+      <button v-if="showJump"
+              type="button"
+              class="absolute right-6.5 bottom-2.5 cursor-pointer rounded-full bg-[#FAF9F7] p-3 shadow-md"
+              @click="scrollToBottom()">
         <img :src="down" alt="" class="h-7 w-7" />
       </button>
     </Transition>

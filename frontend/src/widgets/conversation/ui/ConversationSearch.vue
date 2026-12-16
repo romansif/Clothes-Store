@@ -1,17 +1,18 @@
 <template>
-  <div class="flex flex-col gap-5 border-b border-[#A3A3A3] p-5">
+  <div class="flex flex-col gap-4 border-b border-[#A3A3A3] p-4 lg:p-5">
     <div class="relative">
       <input
-        type="text"
-        :placeholder="t('conversation.searchPh')"
-        class="w-full rounded-xl border border-[#A3A3A3] bg-[#FAF9F7] px-7 py-2.5 pl-13 outline-none"
+          type="text"
+          :placeholder="t('conversation.searchPh')"
+          class="w-full rounded-xl border border-[#A3A3A3] bg-[#FAF9F7] py-2.5 pr-5 pl-13 text-base outline-none"
       />
-      <img :src="search" alt="" class="absolute top-1/2 left-5 -translate-y-1/2" />
+      <img :src="search" alt="" class="absolute top-1/2 left-5 h-5 w-5 -translate-y-1/2" />
     </div>
-    <ul class="flex items-center justify-between">
+    <ul class="no-scrollbar flex items-center gap-2 overflow-x-auto">
       <li
-        v-for="filter in FILTER"
-        class="w-fit cursor-pointer rounded-full border border-[#A3A3A3] px-5 py-2.5 text-center"
+          v-for="filter in FILTER"
+          :key="filter.name"
+          class="shrink-0 cursor-pointer rounded-full border border-[#A3A3A3] px-4 py-2 text-center text-sm whitespace-nowrap sm:px-5 sm:py-2.5 sm:text-base"
       >
         {{ t(filter.name) }}
       </li>

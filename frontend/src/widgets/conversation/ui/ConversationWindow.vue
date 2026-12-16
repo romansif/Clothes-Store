@@ -1,5 +1,5 @@
 <template>
-  <div class="flex min-h-0 flex-col">
+  <div class="min-h-0 flex-col">
     <ConversationSearch />
     <ConversationList />
   </div>

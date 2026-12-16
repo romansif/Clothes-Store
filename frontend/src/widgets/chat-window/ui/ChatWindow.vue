@@ -1,13 +1,13 @@
 <template>
-  <div v-if="conversationId" class="flex flex-col">
+  <div v-if="conversationId" class="min-h-0 flex-col">
     <ChatHeader />
     <MessageList />
     <SendMessageForm />
   </div>
   <div v-else class="flex items-center justify-center">
-    <span class="rounded-full bg-[rgba(0,0,0,0.8)] px-4 py-1 text-white">{{
-      t("conversation.chooseConversation")
-    }}</span>
+    <span class="rounded-full bg-[rgba(0,0,0,0.8)] px-4 py-1 text-white">
+      {{ t("conversation.chooseConversation") }}
+    </span>
   </div>
 </template>
 
