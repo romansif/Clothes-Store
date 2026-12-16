@@ -1,6 +1,6 @@
-## 🖤 THE NOIR — Online Clothing Store
+# 🖤 THE NOIR — Online Clothing Store
 
-A full-stack online clothing store built with Vue 3, TypeScript and an Express + Supabase backend. Two roles (Buyer and Seller), a filterable catalog, cart, favorites, checkout, orders with step-by-step statuses and replacement requests, reviews, private buyer–seller chat, password reset by email code, and a bilingual interface (Russian / English).
+A full-stack online clothing store built with Vue 3, TypeScript and an Express + Supabase backend. Two roles (Buyer and Seller), a filterable catalog, cart, favorites, checkout, orders with step-by-step statuses and replacement requests, reviews, private buyer–seller chat, password reset by email code, a bilingual interface (Russian / English) and a responsive layout that works on every screen from 320 px phones to wide desktops.
 
 This is a demo store: checkout does not process real payments.
 
@@ -65,6 +65,7 @@ Orders and order items move through a fixed flow:
 - 👁️ Read receipts and per-conversation unread counters; the last message preview shows who wrote it.
 - ⬇️ The message list scrolls to the newest message and shows a "jump to latest" button when you scroll up.
 - ♻️ Older messages are paged on the server (`hasMore`).
+- 📱 Responsive chat: on phones and tablets the conversation list and the chat are separate screens with a back button; from the `lg` breakpoint they sit side by side. The message box grows with the text, and photos and bubbles resize for narrow screens.
 - ✉️ Email notification when a new message arrives (sent for the first unread message, so the recipient is not spammed).
 - 🔒 Only the two participants can read or write in a conversation; a foreign conversation looks like a missing one (404).
 
@@ -76,7 +77,11 @@ Orders and order items move through a fixed flow:
 
 ### Interface
 - 🌍 Two languages (Russian / English) with a switcher.
-- 📱 Responsive design for phones, tablets and laptops.
+- 📱 Responsive design for every screen size, checked at 320, 360, 640, 768, 1024, 1280 and 1440 px:
+  - A slide-out side menu on phones and tablets (navigation links, favorites, cart, language switcher). Items that fit in the header on wider screens are removed from the menu.
+  - Tables that turn into cards on small screens (stock quantities by color and size in the product create and edit forms).
+  - Adaptive buyer and seller orders, checkout (order summary, card form), payment success page, cart, favorites, profile and the review filter panel.
+  - A centered 404 page and long values (emails, phone numbers, addresses) that never overflow their blocks.
 - 📄 Info pages: About, Prices, Contacts (with a contact form) and a custom 404 page.
 - 🔔 Notifications and shared confirm-delete modals.
 
