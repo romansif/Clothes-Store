@@ -3,7 +3,7 @@
     class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
     @click="closeReplaceItem()"
   >
-    <div @click.stop class="flex h-fit w-175 flex-col gap-2 rounded-xl bg-white p-5">
+    <div @click.stop class="flex h-full w-full flex-col gap-2 bg-white p-5 md:h-fit md:w-175 md:rounded-xl">
       <UiButton :name="t('common.exit')" variant="exitClose" @click="closeReplaceItem()" />
       <div class="flex flex-col gap-4 border-b pb-4">
         <h1 class="text-2xl font-bold">{{ t("profile.modal.replacement") }}</h1>

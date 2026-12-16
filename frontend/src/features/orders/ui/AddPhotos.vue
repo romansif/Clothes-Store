@@ -1,13 +1,15 @@
 <template>
-  <div class="flex flex-col gap-5">
-    <h2 class="text-lg">
-      {{ t("reviews.addPhotos") }}
-      <span class="text-[#A3A3A3]">{{ t("common.optional") }}</span>
-    </h2>
-    <div class="flex gap-2.5">
-      <div class="mt-auto flex flex-col gap-2.5">
-        <span class="text-sm text-[#A3A3A3]">{{ t("reviews.addPhotosHint") }}</span>
-        <div class="flex gap-2.5">
+  <div class="flex flex-col gap-2 lg:gap-4">
+    <div class="flex flex-col">
+      <div class="flex items-center gap-1">
+        <h2 class="text-lg">{{ t("reviews.addPhotos") }}</h2>
+        <span class="text-[#A3A3A3]">{{ t("common.optional") }}</span>
+      </div>
+      <span class="text-sm text-[#A3A3A3]">{{ t("reviews.addPhotosHint") }}</span>
+    </div>
+    <div class="flex gap-2">
+      <div class="mt-auto flex flex-col gap-2">
+        <div class="grid grid-cols-2 gap-x-10 gap-y-2 sm:grid-cols-4 sm:gap-4">
           <div
             v-for="index in [1, 2, 3, 4]"
             :key="index"

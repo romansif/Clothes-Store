@@ -4,8 +4,8 @@
       <h2 class="text-lg">{{ t("reviews.yourRating") }}</h2>
       <span class="text-red-500">*</span>
     </div>
-    <div class="mt-5 flex items-center gap-10">
-      <div class="flex items-center gap-5">
+    <div class="mt-4 flex items-center">
+      <div class="flex items-center gap-2 sm:gap-4">
         <img
           v-for="rating in props.ratings"
           :key="rating"
@@ -15,7 +15,7 @@
           @click="emit('addRating', rating)"
         />
       </div>
-      <span class="text-sm text-[#A3A3A3]">{{ t("reviews.tapToRate") }}</span>
+      <span class="hidden text-sm text-[#A3A3A3] ml-auto sm:flex">{{ t("reviews.tapToRate") }}</span>
     </div>
     <span v-if="reviewFormMessages.rating" class="mt-4 text-xs font-semibold text-red-600">{{
       t(reviewFormMessages.rating)

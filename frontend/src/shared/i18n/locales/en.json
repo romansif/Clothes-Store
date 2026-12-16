@@ -376,7 +376,7 @@
     "basedOn": "Based on {count} review | Based on {count} reviews",
     "writeHint": "Your feedback helps other customers make the right choice",
     "create": "Create Review",
-    "addPhotos": "Add Photos",
+    "addPhotos": "Add photos",
     "addPhotosHint": "Add up to 4 photos. JPG, PNG or WEBP. Max 10 MB each.",
     "yourRating": "Your rating",
     "tapToRate": "Tap to rate (1-5 star)",

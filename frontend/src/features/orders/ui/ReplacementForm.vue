@@ -1,5 +1,5 @@
 <template>
-  <form class="flex flex-col items-start gap-3.5">
+  <form class="flex flex-col items-start gap-7 md:gap-3.5">
     <ReplacementInput
       v-model="cancelChoiceForm.cancelChoice"
       :name="t('orders.reason.paymentMethod')"

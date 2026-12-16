@@ -6,7 +6,7 @@
     ]"
   >
     <input v-model="model" type="radio" :value="props.value" class="h-5 w-5 accent-black" v-bind="$attrs" />
-    <span>{{ props.name }}</span>
+    <span class="text-xl md:text-base">{{ props.name }}</span>
   </div>
 </template>
 

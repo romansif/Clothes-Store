@@ -1,5 +1,5 @@
 <template>
-  <label class="flex w-full flex-col gap-6">
+  <label class="flex w-full flex-col gap-2 lg:gap-4">
     <div class="flex gap-1">
       <h2 class="text-lg">{{ t("reviews.yourReview") }}</h2>
       <span class="text-red-500">*</span>

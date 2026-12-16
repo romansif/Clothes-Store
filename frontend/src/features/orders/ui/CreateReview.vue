@@ -1,14 +1,9 @@
 <template>
   <Loading v-if="isPending" />
-  <div
-    class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
-    @click="closeReviewModal()"
-  >
-    <form
-      class="flex h-fit w-180 flex-col gap-2 rounded-xl bg-white p-5"
-      @click.stop
-      @submit.prevent="createReview(user)"
-    >
+  <div class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
+       @click="closeReviewModal()">
+    <form class="no-scrollbar flex flex-col w-full h-full gap-2 rounded-xl bg-white p-5 overflow-y-auto lg:h-fit lg:w-fit" @click.stop
+          @submit.prevent="createReview(user)">
       <UiButton :name="t('common.exit')" variant="exitClose" @click="closeReviewModal()" />
       <div class="flex flex-col gap-2 border-b pb-4">
         <h1 class="text-2xl font-bold">{{ t("reviews.create") }}</h1>
@@ -16,7 +11,7 @@
           {{ t("reviews.writeHint") }}
         </span>
       </div>
-      <div class="mt-4 flex flex-col gap-4 font-medium">
+      <div class="mt-4 flex flex-col gap-2 lg:gap-4">
         <AddRating :ratings="RATINGS" @add-rating="addRating" />
         <AddReview />
         <AddPhotos />
@@ -24,10 +19,7 @@
       <div class="mt-4 flex justify-end">
         <UiButton type="submit" :name="t('reviews.create')" variant="replaceAndReview" />
       </div>
-      <input
-        type="file"
-        @change="onFilesSelected"
-        class="hidden"
+      <input type="file" @change="onFilesSelected" class="hidden"
         :ref="
           (el) => {
             fileInput = el as HTMLInputElement;
