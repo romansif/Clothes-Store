@@ -1,6 +1,6 @@
 <template>
   <Loading v-if="isPending" />
-  <form action="" class="mt-10" @submit.prevent="login()">
+  <form action="" class="mt-5 sm:mt-10" @submit.prevent="login()">
     <LoginForm v-if="!showSignSection.signIn" />
     <UiButton type="submit" variant="login" :name="t('auth.signIn')" />
   </form>

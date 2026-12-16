@@ -1,6 +1,6 @@
 <template>
   <Loading v-if="isPending" />
-  <form action="" class="mt-10" @submit.prevent="register(currentRole)">
+  <form action="" class="mt-5 sm:mt-10" @submit.prevent="register(currentRole)">
     <RegisterForm />
     <UiButton type="submit" variant="register" :name="t('auth.signUpBuyer')" />
   </form>
