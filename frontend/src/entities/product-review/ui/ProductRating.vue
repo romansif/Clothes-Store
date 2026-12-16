@@ -1,8 +1,8 @@
 <template>
-  <div class="font-montserrat flex gap-15">
+  <div class="font-montserrat flex flex-col gap-10 md:gap-15 lg:flex-row lg:gap-20">
     <div class="flex flex-col">
       <div class="flex items-baseline gap-2.5">
-        <span class="text-[115px] leading-none font-semibold">{{ averageRating(props.reviews) }}</span>
+        <span class="text-[95px] leading-none font-semibold md:text-[115px]">{{ averageRating(props.reviews) }}</span>
         <span class="text-3xl leading-none">/</span>
         <span class="text-3xl leading-none">5</span>
       </div>
@@ -23,7 +23,7 @@
           <span class="text-lg">{{ rating }}</span>
           <img :src="star" alt="" class="w-6" />
         </div>
-        <div class="h-5 w-100 overflow-hidden rounded-sm bg-[#D9D9D9]">
+        <div class="h-5 w-full overflow-hidden rounded-sm bg-[#D9D9D9] lg:w-100">
           <div class="h-full bg-black" :style="{ width: `${percentage(props.reviews, rating)}%` }"></div>
         </div>
         <span class="text-xl">{{ ratingCount(props.reviews, rating) }}</span>

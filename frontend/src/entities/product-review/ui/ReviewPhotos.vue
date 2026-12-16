@@ -3,17 +3,17 @@
     class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
     @click="emit('toggleReview', [], 0)"
   >
-    <div @click.stop class="flex items-center justify-center gap-15">
+    <div @click.stop class="flex flex-col items-center justify-center gap-15 md:flex-row">
       <div class="flex rounded-xl bg-white">
-        <img :src="images[props.currentIndex]" alt="" class="h-190 w-160" />
+        <img :src="images[props.currentIndex]" alt="" class="h-full w-full md:h-120 md:w-105 lg:h-180 lg:w-165" />
       </div>
-      <div class="flex flex-col gap-10">
+      <div class="flex gap-2.5 overflow-y-auto no-scrollbar md:flex-col md:gap-5 lg:gap-10">
         <img
           v-for="thumb in thumbnails"
           :key="thumb.index"
           :src="thumb.src"
           alt=""
-          class="h-30 w-30 cursor-pointer rounded object-cover opacity-60 transition duration-300 hover:opacity-100"
+          class="h-35 w-25 cursor-pointer rounded object-cover opacity-60 transition duration-300 hover:opacity-100"
           @click="emit('changePhoto', 'select', props.reviewImages, thumb.index)"
         />
       </div>

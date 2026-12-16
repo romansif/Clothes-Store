@@ -3,8 +3,8 @@
     <div>
       <Loader v-if="isLoading" variant="reviews" />
       <ErrorState v-else-if="isError" variant="reviews" :loading="isFetching" @reload="refetch()" />
-      <div v-else-if="filteredReviews" class="font-montserrat mb-5 flex flex-col gap-20">
-        <div v-if="filteredReviews.length" class="flex flex-col gap-15">
+      <div v-else-if="filteredReviews" class="font-montserrat mb-5 flex flex-col gap-10 md:gap-20">
+        <div v-if="filteredReviews.length" class="flex flex-col gap-10 md:gap-15">
           <div class="flex flex-col gap-2">
             <h1 class="text-5xl font-bold">{{ t("reviews.title") }}</h1>
             <h2 class="text-xl text-[#A3A3A3]">

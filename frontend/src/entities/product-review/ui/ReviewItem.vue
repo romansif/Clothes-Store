@@ -3,35 +3,43 @@
     <div class="flex w-full gap-10 font-medium">
       <img :src="props.userAvatar()" alt="" class="h-15.5 rounded-full bg-[#D9D9D9]" />
       <div class="flex flex-1 flex-col gap-2.5">
-        <div class="flex gap-1">
-          <span>{{ props.review.user.name }}</span>
-          <span v-if="review.user.surName">{{ props.review.user.surName[0] }}.</span>
-        </div>
-        <div class="flex w-full items-center justify-between">
-          <span class="font-montserrat text-[#A3A3A3]">
-            {{ props.review.created_at }}
-          </span>
-          <div class="flex items-center gap-2.5">
-            <img
-              v-for="index in Math.ceil(props.review.rating)"
-              :key="index"
-              :src="starCountSrc(index, props.review.rating)"
-              alt=""
-              class="w-8"
-            />
+        <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center gap-1 text-lg">
+              <span>{{ props.review.user.name }}</span>
+              <span v-if="review.user.surName">{{ props.review.user.surName[0] }}.</span>
+            </div>
+            <p class="hidden sm:flex">{{ props.review.comment }}</p>
+          </div>
+          <div class="flex flex-col gap-2.5">
+            <span class="font-montserrat text-[#A3A3A3] sm:ml-auto">
+              {{ props.review.created_at }}
+            </span>
+            <div class="flex gap-1.5 sm:justify-end md:gap-2.5">
+              <img
+                  v-for="index in Math.ceil(props.review.rating)"
+                  :key="index"
+                  :src="starCountSrc(index, props.review.rating)"
+                  alt=""
+                  class="w-8"
+              />
+            </div>
           </div>
         </div>
-        <p>{{ props.review.comment }}</p>
-        <div class="mt-2.5 flex gap-5">
-          <img
+      </div>
+    </div>
+    <div class="mt-2.5 flex flex-col gap-5">
+      <p class="flex sm:hidden">{{ props.review.comment }}</p>
+      <div class="grid grid-cols-2 gap-5 gap-y-2.5 md:grid-cols-4 lg:gap-0">
+        <img
             v-for="(img, index) in reviewAngel(props.review.images)"
             :key="index"
             :src="img"
             alt=""
             @click="emit('toggleReview', props.review.images, index)"
-            class="h-45 w-45 cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 transition duration-400 hover:scale-110"
-          />
-        </div>
+            class="w-full h-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50
+            transition duration-400 hover:scale-110 md:w-45 md:h-60 lg:w-55 lg:h-70"
+        />
       </div>
     </div>
   </li>

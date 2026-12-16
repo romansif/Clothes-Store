@@ -383,6 +383,7 @@
     "yourReview": "Your review",
     "reviewPh": "Tell us what you like or didnt like about this product",
     "filter": {
+      "reviewsFilter": "Reviews filter",
       "all": "All reviews",
       "withPhotos": "With photos",
       "latest": "Latest",

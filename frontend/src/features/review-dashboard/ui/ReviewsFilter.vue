@@ -1,5 +1,5 @@
 <template>
-  <div class="font-montserrat flex gap-30">
+  <div class="hidden gap-30 font-montserrat lg:flex">
     <div v-for="(isActive, filter) in reviewsType" :class="[REVIEW_FILTER_BLOCK, isActive ? 'font-semibold' : '']">
       <span
         :class="[REVIEW_FILTER_NAME_CLASS, isActive ? SELECTED_FILTER_NAME_CLASS : '']"
@@ -10,10 +10,17 @@
       <div v-if="isActive" class="scale-x-100 border-t-2 transition duration-400"></div>
     </div>
   </div>
+  <div class="flex items-center gap-5 lg:hidden">
+    <span class="font-bold">{{ t("reviews.filter.reviewsFilter") }}</span>
+    <button @click="openFilterReviews()">
+      <img :src="right_arrow" alt="" class="w-5" />
+    </button>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import { openFilterReviews } from "@/widgets/filter-reviews";
 import {
   filterReviews,
   reviewLabelKey,
@@ -21,6 +28,8 @@ import {
   REVIEW_FILTER_NAME_CLASS,
   SELECTED_FILTER_NAME_CLASS,
 } from "@/features/review-dashboard";
+
+import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
 
 const { t } = useI18n();
 const { reviewsType, toggleFilter } = filterReviews();

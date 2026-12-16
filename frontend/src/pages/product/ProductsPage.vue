@@ -7,14 +7,14 @@
     </div>
   </main>
   <Transition name="sidebar">
-    <AsideFilter v-if="filterAside" />
+    <AsideFilterProducts v-if="filterAside" />
   </Transition>
 </template>
 
 <script setup lang="ts">
 import { useUserData } from "@/shared/lib";
 import { filterAside } from "@/widgets/filter-product";
-import { AsideFilter, HeaderFilter } from "@/widgets/filter-product";
+import { AsideFilterProducts, HeaderFilter } from "@/widgets/filter-product";
 import { FilterProducts } from "@/widgets/filter-product";
 import { ProductList } from "@/widgets/product-list";
 

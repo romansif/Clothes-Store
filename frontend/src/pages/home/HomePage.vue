@@ -6,7 +6,7 @@
       <MainHome />
     </div>
     <Transition name="sidebar">
-      <AsideFilter v-if="filterAside" />
+      <AsideFilterProducts v-if="filterAside" />
     </Transition>
   </div>
   <Footer />
@@ -19,7 +19,7 @@
 import { useUserData } from "@/shared/lib";
 import { filterAside } from "@/widgets/filter-product";
 import { HomeSlider, MainHome } from "@/widgets/home";
-import { AsideFilter } from "@/widgets/filter-product";
+import { AsideFilterProducts } from "@/widgets/filter-product";
 import { NavBar } from "@/widgets/navigation";
 import { Footer } from "@/widgets/footer";
 import { NfcModal } from "@/shared/ui/nfc-modal";
