@@ -1,9 +1,9 @@
 <template>
   <aside class="fixed inset-0 z-50">
-    <div class="font-montserrat flex h-screen flex-col gap-5 items-start overflow-y-auto bg-white px-4 py-6 sm:w-76.25 md:w-82.5">
-      <div class="w-full flex flex-col gap-5">
+    <div class="font-montserrat flex h-screen flex-col items-start overflow-y-auto bg-white px-4 py-6 sm:w-76.25 md:w-82.5">
+      <div class="w-full flex flex-col gap-10">
         <div class="w-full flex items-start md:hidden">
-          <ul class="flex flex-col gap-5 font-light">
+          <ul class="flex flex-col gap-10 font-light">
             <li v-for="item in MAIN_LINKS" :key="item.link"
                 :class="route.name === item.link ? sideSelectRouteClass : sideRouteClass">
               <router-link :to="{ name: item.link }">
@@ -16,7 +16,7 @@
           </button>
         </div>
         <div class="w-full flex items-start">
-          <div class="flex flex-col gap-5">
+          <div class="flex flex-col gap-10">
             <router-link v-if="user?.role === 'Buyer'" :to="{ path: `/shop/my-favorite/${user.id}` }"
                          class="flex items-center gap-2">
               <img :src="liked" alt="" class="h-12 w-12 rounded-full transition duration-400 hover:scale-110" />
@@ -36,7 +36,8 @@
               </div>
             </router-link>
           </div>
-          <button type="button" @click="closeSideBar()" class="hidden md:block md:ml-auto">
+          <button type="button" class="hidden md:block md:ml-auto"
+                  @click="closeSideBar()">
             <img :src="right_arrow" alt="" class="arrow w-5" :class="{ rotated: sideBar }" />
           </button>
         </div>
