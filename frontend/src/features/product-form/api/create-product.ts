@@ -13,13 +13,11 @@ import {
 } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { openNotify } = useBaseModals();
-
 export const useCreateProduct = () => {
   const router = useRouter();
-
   const queryClient = useQueryClient();
   const userId = localStorage.getItem("userId");
+  const { openNotify } = useBaseModals();
 
   const {
     mutate: createProduct,

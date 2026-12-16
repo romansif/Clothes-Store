@@ -1,5 +1,5 @@
 <template>
-  <div class="mt-6 flex flex-col justify-center gap-8 rounded bg-white p-6.5 shadow-xl">
+  <div class="mt-6 flex w-80 flex-col gap-6 rounded bg-white p-4.5 sm:w-160 md:w-full md:p-6.5 md:shadow-xl">
     <div class="flex flex-col gap-1">
       <h2 class="text-2xl font-semibold tracking-wider">{{ t("productForm.basicInfo") }}</h2>
       <span class="text-sm font-medium text-[#A3A3A3]">{{ t("productForm.basicInfoHint") }}</span>
@@ -23,7 +23,7 @@
         />
       </div>
     </div>
-    <div class="flex gap-6">
+    <div class="flex flex-col gap-6 sm:flex-row">
       <div class="flex w-full flex-col gap-3">
         <label class="flex gap-1 text-xs font-semibold tracking-wider">
           {{ t("productForm.collection") }}
@@ -96,7 +96,7 @@
         </span>
       </div>
     </div>
-    <div class="flex w-full gap-6">
+    <div class="flex flex-col gap-6 sm:flex-row">
       <div class="flex w-full flex-col gap-3">
         <label class="flex gap-1 text-xs font-semibold tracking-wider">
           {{ t("productForm.material") }}
@@ -150,7 +150,7 @@
         </div>
       </div>
     </div>
-    <div class="flex w-full gap-6">
+    <div class="flex flex-col gap-6 sm:flex-row">
       <div class="flex w-full flex-col gap-3">
         <label class="flex gap-1 text-xs font-semibold tracking-wider">
           {{ t("productForm.sku") }}

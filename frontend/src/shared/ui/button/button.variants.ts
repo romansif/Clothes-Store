@@ -66,7 +66,7 @@ export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   catalog: `${base} ${ink.outline} rounded-full w-38 py-2 text-xl`,
   sendCode: `${base} ${ink.base} rounded-full w-full p-4 font-medium text-start`,
 
-  useProduct: `${base} ${wine.solid} rounded-full w-full py-5 font-semibold text-center uppercase tracking-wider text-sm shadow-md`,
+  useProduct: `${base} ${wine.solid} rounded-full px-10 py-5 font-semibold text-center uppercase tracking-wider text-sm shadow-md md:w-full`,
   addToCart: `${base} ${wine.solid} rounded-full w-full font-semibold text-sm py-5 lg:block`,
   addToOrder: `${base} ${wine.solid} rounded-full w-full font-semibold py-4 mt-8`,
   checkOut: `${base} ${wine.solid} rounded-full w-full font-semibold text-start px-3 py-2 text-sm md:w-[365px] lg:w-[246px]`,

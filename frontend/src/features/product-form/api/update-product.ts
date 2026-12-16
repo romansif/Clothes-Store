@@ -9,10 +9,9 @@ import { createProductForm } from "@/shared/model";
 import type { Product } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { openNotify } = useBaseModals();
-
 export const useEditProductImages = () => {
   const queryClient = useQueryClient();
+  const { openNotify } = useBaseModals();
 
   const {
     mutate: editProductImages,
@@ -63,6 +62,7 @@ export const useEditProductImages = () => {
 export const useEditProductInfo = () => {
   const router = useRouter();
   const userId = localStorage.getItem("userId");
+  const { openNotify } = useBaseModals();
 
   const {
     mutate: editProductInfo,
@@ -110,6 +110,8 @@ export const useEditProductInfo = () => {
 };
 
 export const useEditProductQuantity = () => {
+  const { openNotify } = useBaseModals();
+
   const {
     mutate: editProductQuantity,
     isPending,
@@ -153,6 +155,8 @@ export const useEditProductQuantity = () => {
 };
 
 export const useEditProductColors = () => {
+  const { openNotify } = useBaseModals();
+
   const {
     mutate: editProductColors,
     isPending,
