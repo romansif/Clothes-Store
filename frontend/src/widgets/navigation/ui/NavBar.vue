@@ -2,7 +2,8 @@
   <nav class="font-montserrat bg-white p-4 md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
       <div class="flex items-center gap-5 justify-self-start lg:gap-10">
-        <button :class="!props.user ? 'flex md:hidden' : 'flex xl:hidden'">
+        <button :class="!props.user ? 'flex md:hidden' : 'flex xl:hidden'"
+                @click="openSideBar()">
           <img :src="catalog" alt="" class="w-12" />
         </button>
         <router-link
@@ -76,7 +77,7 @@
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { userAvatar } from "@/shared/lib";
-import { useMainNavBar } from "@/widgets/navigation";
+import { openSideBar, useNavBar } from "@/widgets/navigation";
 import { routeClass, selectRouteClass } from "@/widgets/navigation";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 import type { User } from "@/shared/model";
@@ -90,7 +91,7 @@ const route = useRoute();
 
 const { t } = useI18n();
 const { avatar } = userAvatar();
-const { isHome, isConversation, isProducts, isNewCollections, isSeasonCollections } = useMainNavBar(route);
+const { isHome, isConversation, isProducts, isNewCollections, isSeasonCollections } = useNavBar(route);
 
 const props = defineProps<{
   user: User | undefined;

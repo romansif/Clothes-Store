@@ -125,7 +125,8 @@
     "searchPlaceholder": "Search",
     "viewCollection": "View Collection",
     "login": "Login",
-    "registration": "Registration"
+    "registration": "Registration",
+    "favorites": "Favorites"
   },
   "profile": {
     "account": "Account",

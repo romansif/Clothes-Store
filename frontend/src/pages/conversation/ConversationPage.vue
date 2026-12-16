@@ -8,12 +8,16 @@
       <ChatWindow :class="conversationId ? 'flex' : 'hidden lg:flex'" />
     </div>
   </div>
+  <Transition name="sidebar">
+    <SideBar v-if="sideBar" />
+  </Transition>
 </template>
 
 <script setup lang="ts">
 import { useConversationId } from "@/shared/lib";
+import { sideBar } from "@/widgets/navigation"
 import { ConversationWindow } from "@/widgets/conversation";
-import { MainNavBar } from "@/widgets/navigation";
+import { MainNavBar, SideBar} from "@/widgets/navigation";
 import { ChatWindow } from "@/widgets/chat-window";
 
 const conversationId = useConversationId();

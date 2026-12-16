@@ -2,30 +2,31 @@
   <nav class="font-montserrat bg-white p-4 md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
       <div class="flex items-center gap-5 justify-self-start lg:gap-10">
-        <button type="button" :class="!user ? 'flex md:hidden' : 'flex xl:hidden'">
+        <button type="button" :class="!user ? 'flex md:hidden' : 'flex xl:hidden'"
+                @click="openSideBar()">
           <img :src="catalog" alt="" class="w-12" />
         </button>
         <router-link
-          v-if="isProfile && !user"
+          v-if="isNotProfile && !user"
           :to="{ name: `signUp` }"
           class="group hidden items-center gap-2.5 transition duration-400 hover:scale-110 md:flex"
         >
           <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
           <span class="font-medium text-[#722f37]">{{ t("nav.login") }}</span>
         </router-link>
-        <router-link v-if="user?.role === 'Buyer' && isFavorite" :to="{ path: `/shop/my-favorite/${user.id}` }">
+        <router-link v-if="user?.role === 'Buyer' && isNotFavorite" :to="{ path: `/shop/my-favorite/${user.id}` }">
           <div class="hidden xl:flex">
             <img :src="liked" alt="" class="h-12 w-12 rounded-full transition duration-400 hover:scale-110" />
           </div>
         </router-link>
-        <router-link v-if="user?.role === 'Buyer' && isCart" :to="{ path: `/shop/my-cart/${user.id}` }">
+        <router-link v-if="user?.role === 'Buyer' && isNotCart" :to="{ path: `/shop/my-cart/${user.id}` }">
           <div class="hidden gap-1 transition duration-400 hover:scale-110 xl:flex xl:items-center">
             <span class="hidden items-center rounded-3xl bg-black px-7 py-3 text-white md:flex">
               {{ t("nav.cart") }}
             </span>
             <div class="relative">
               <img :src="cart" alt="" class="h-11.5 w-11.5 rounded-full" />
-              <div v-if="unreadCount > 0 && isCart" class="absolute bottom-7 left-7 rounded-full bg-black px-3 py-0.5">
+              <div v-if="unreadCount > 0 && isNotCart" class="absolute bottom-7 left-7 rounded-full bg-black px-3 py-0.5">
                 <span class="font-montserrat text-white">{{ unreadCount }}</span>
               </div>
             </div>
@@ -54,7 +55,7 @@
       </div>
       <div class="flex items-center gap-3 justify-self-end md:gap-5 lg:gap-10">
         <router-link
-          v-if="isProfile && user"
+          v-if="isNotProfile && user"
           :to="{ path: `/profile/${user.id}` }"
           class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
         >
@@ -62,7 +63,7 @@
           <span v-if="user" class="font-medium text-[#722f37]">{{ user.name }}</span>
         </router-link>
         <router-link
-          v-else-if="isProfile"
+          v-else-if="isNotProfile"
           :to="{ name: `signUp` }"
           class="group flex items-center gap-2.5 transition duration-400 hover:scale-110 md:hidden"
         >
@@ -83,7 +84,7 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { userAvatar } from "@/shared/lib";
 import { useUserData } from "@/shared/lib";
-import { useMainNavBar } from "@/widgets/navigation";
+import { openSideBar, useNavBar } from "@/widgets/navigation";
 import { cartStore } from "@/shared/model";
 import { routeClass, selectRouteClass } from "@/widgets/navigation";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
@@ -99,8 +100,8 @@ const { t } = useI18n();
 const { user } = useUserData();
 const { avatar } = userAvatar();
 const { unreadCount, reset } = cartStore();
-const { isHome, isConversation, isCart, isFavorite, isProducts, isNewCollections, isSeasonCollections, isProfile } =
-  useMainNavBar(route);
+const { isHome, isConversation, isNotCart, isNotFavorite, isProducts, isNewCollections, isSeasonCollections, isNotProfile } =
+  useNavBar(route);
 
 onMounted(reset);
 </script>

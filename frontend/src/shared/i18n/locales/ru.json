@@ -125,7 +125,8 @@
     "searchPlaceholder": "Поиск",
     "viewCollection": "Смотреть коллекцию",
     "login": "Вход",
-    "registration": "Регистрация"
+    "registration": "Регистрация",
+    "favorites": "Избранное"
   },
   "profile": {
     "account": "Аккаунт",

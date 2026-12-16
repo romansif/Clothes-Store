@@ -6,13 +6,17 @@
     </div>
   </div>
   <Footer />
+  <Transition name="sidebar">
+    <SideBar v-if="sideBar" />
+  </Transition>
   <Transition name="modal">
     <NfcModal v-if="nfcModal" />
   </Transition>
 </template>
 
 <script setup lang="ts">
-import { MainNavBar } from "@/widgets/navigation";
+import { sideBar } from "@/widgets/navigation";
+import { MainNavBar, SideBar } from "@/widgets/navigation";
 import { Footer } from "@/widgets/footer";
 import { NfcModal } from "@/shared/ui/nfc-modal";
 import { nfcModal } from "@/shared/ui/nfc-modal";
