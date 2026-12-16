@@ -1,15 +1,11 @@
 import { ref } from "vue";
 import namer from "color-namer";
-import { productHelper } from "@/shared/lib";
-import { useEditProductQuantity } from "@/features/product-form";
+
 import { createProductForm, moreCreateItemForm, type Product } from "@/shared/model";
 
 const countMode = ref<string>("SAME");
 
 export const productFormHelper = () => {
-  const { uniqueColors } = productHelper();
-  const { editProductQuantity } = useEditProductQuantity();
-
   const toggleAllVariants = () => {
     const quantity = Number(createProductForm.value.quantity);
     if (!quantity) {
@@ -96,16 +92,7 @@ export const productFormHelper = () => {
   };
 
   const variantCount = (product: Product, colorName: string, size: string) =>
-      product.variants.find((variant) => variant.colorName === colorName && variant.size === size)?.count ?? 0;
-
-  const onCountInput = (product: Product, color: ReturnType<typeof uniqueColors>[number], size: string, event: Event) => {
-    editProductQuantity({
-      product: product,
-      color,
-      size,
-      count: (event.target as HTMLInputElement).value,
-    });
-  };
+    product.variants.find((variant) => variant.colorName === colorName && variant.size === size)?.count ?? 0;
 
   return {
     countMode,
@@ -114,6 +101,5 @@ export const productFormHelper = () => {
     toggleColor,
     toggleSize,
     variantCount,
-    onCountInput
   };
 };

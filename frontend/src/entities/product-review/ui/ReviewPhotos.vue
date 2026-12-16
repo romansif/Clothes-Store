@@ -7,7 +7,7 @@
       <div class="flex rounded-xl bg-white">
         <img :src="images[props.currentIndex]" alt="" class="h-full w-full md:h-120 md:w-105 lg:h-180 lg:w-165" />
       </div>
-      <div class="flex gap-2.5 overflow-y-auto no-scrollbar md:flex-col md:gap-5 lg:gap-10">
+      <div class="no-scrollbar flex gap-2.5 overflow-y-auto md:flex-col md:gap-5 lg:gap-10">
         <img
           v-for="thumb in thumbnails"
           :key="thumb.index"

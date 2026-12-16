@@ -15,7 +15,7 @@
           @click="emit('addRating', rating)"
         />
       </div>
-      <span class="hidden text-sm text-[#A3A3A3] ml-auto sm:flex">{{ t("reviews.tapToRate") }}</span>
+      <span class="ml-auto hidden text-sm text-[#A3A3A3] sm:flex">{{ t("reviews.tapToRate") }}</span>
     </div>
     <span v-if="reviewFormMessages.rating" class="mt-4 text-xs font-semibold text-red-600">{{
       t(reviewFormMessages.rating)

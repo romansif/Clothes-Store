@@ -1,5 +1,5 @@
 <template>
-  <div class="hidden gap-30 font-montserrat lg:flex">
+  <div class="font-montserrat hidden gap-30 lg:flex">
     <div v-for="(isActive, filter) in reviewsType" :class="[REVIEW_FILTER_BLOCK, isActive ? 'font-semibold' : '']">
       <span
         :class="[REVIEW_FILTER_NAME_CLASS, isActive ? SELECTED_FILTER_NAME_CLASS : '']"
@@ -20,7 +20,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { openFilterReviews } from "@/widgets/filter-reviews";
+import { openFilterReviews } from "@/features/review-dashboard";
 import {
   filterReviews,
   reviewLabelKey,

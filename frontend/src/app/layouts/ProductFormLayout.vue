@@ -2,11 +2,9 @@
   <div class="font-montserrat fixed inset-0">
     <div class="flex">
       <router-link
-          @click="clearProductForm"
-          :to="{ path: `/seller/products/${user?.id}` }"
-          class="fixed top-2 right-2 h-fit w-fit transform cursor-pointer rounded-md bg-[#3B3C36]
-          px-10 py-2 text-start text-xs font-medium text-white transition duration-300 hover:scale-108 hover:bg-[#1d1e1b]
-          md:top-4 md:right-4"
+        @click="clearProductForm"
+        :to="{ path: `/seller/products/${user?.id}` }"
+        class="fixed top-2 right-2 h-fit w-fit transform cursor-pointer rounded-md bg-[#3B3C36] px-10 py-2 text-start text-xs font-medium text-white transition duration-300 hover:scale-108 hover:bg-[#1d1e1b] md:top-4 md:right-4"
       >
         {{ t("common.exit") }}
       </router-link>

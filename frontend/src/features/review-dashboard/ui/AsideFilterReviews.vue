@@ -9,8 +9,10 @@
       </div>
       <div v-if="reviewsFilter" class="mt-16 flex flex-col gap-12">
         <div v-for="(isActive, filter) in reviewsType" :key="filter" class="w-fit">
-          <span :class="['cursor-pointer transition duration-400 text-lg', isActive ? 'font-semibold' : 'text-[#A3A3A3]']"
-                @click="toggleFilter(filter)">
+          <span
+            :class="['cursor-pointer text-lg transition duration-400', isActive ? 'font-semibold' : 'text-[#A3A3A3]']"
+            @click="toggleFilter(filter)"
+          >
             {{ t(reviewLabelKey(filter)) }}
           </span>
           <div v-if="isActive" class="border-t-2"></div>
@@ -23,11 +25,10 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { filterReviews, reviewLabelKey } from "@/features/review-dashboard";
-import { reviewsFilter, closeFilterReviews } from "@/widgets/filter-reviews";
+import { reviewsFilter, closeFilterReviews } from "@/features/review-dashboard";
 
 import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
 
-const { t } = useI18n()
+const { t } = useI18n();
 const { reviewsType, toggleFilter } = filterReviews();
 </script>
-

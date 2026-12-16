@@ -17,11 +17,11 @@
             </span>
             <div class="flex gap-1.5 sm:justify-end md:gap-2.5">
               <img
-                  v-for="index in Math.ceil(props.review.rating)"
-                  :key="index"
-                  :src="starCountSrc(index, props.review.rating)"
-                  alt=""
-                  class="w-8"
+                v-for="index in Math.ceil(props.review.rating)"
+                :key="index"
+                :src="starCountSrc(index, props.review.rating)"
+                alt=""
+                class="w-8"
               />
             </div>
           </div>
@@ -32,13 +32,12 @@
       <p class="flex sm:hidden">{{ props.review.comment }}</p>
       <div class="grid grid-cols-2 gap-5 gap-y-2.5 md:grid-cols-4 lg:gap-0">
         <img
-            v-for="(img, index) in reviewAngel(props.review.images)"
-            :key="index"
-            :src="img"
-            alt=""
-            @click="emit('toggleReview', props.review.images, index)"
-            class="w-full h-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50
-            transition duration-400 hover:scale-110 md:w-45 md:h-60 lg:w-55 lg:h-70"
+          v-for="(img, index) in reviewAngel(props.review.images)"
+          :key="index"
+          :src="img"
+          alt=""
+          @click="emit('toggleReview', props.review.images, index)"
+          class="h-full w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 transition duration-400 hover:scale-110 md:h-60 md:w-45 lg:h-70 lg:w-55"
         />
       </div>
     </div>

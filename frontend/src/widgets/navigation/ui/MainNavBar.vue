@@ -2,8 +2,7 @@
   <nav class="font-montserrat bg-white p-4 md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
       <div class="flex items-center gap-5 justify-self-start lg:gap-10">
-        <button type="button" :class="!user ? 'flex md:hidden' : 'flex xl:hidden'"
-                @click="openSideBar()">
+        <button type="button" :class="!user ? 'flex md:hidden' : 'flex xl:hidden'" @click="openSideBar()">
           <img :src="catalog" alt="" class="w-12" />
         </button>
         <router-link
@@ -26,7 +25,10 @@
             </span>
             <div class="relative">
               <img :src="cart" alt="" class="h-11.5 w-11.5 rounded-full" />
-              <div v-if="unreadCount > 0 && isNotCart" class="absolute bottom-7 left-7 rounded-full bg-black px-3 py-0.5">
+              <div
+                v-if="unreadCount > 0 && isNotCart"
+                class="absolute bottom-7 left-7 rounded-full bg-black px-3 py-0.5"
+              >
                 <span class="font-montserrat text-white">{{ unreadCount }}</span>
               </div>
             </div>
@@ -34,8 +36,11 @@
         </router-link>
       </div>
       <ul class="hidden justify-self-center font-light md:flex md:gap-5 lg:gap-10">
-        <li v-for="item in MAIN_LINKS" :key="item.link"
-            :class="route.name === item.link ? selectRouteClass : routeClass">
+        <li
+          v-for="item in MAIN_LINKS"
+          :key="item.link"
+          :class="route.name === item.link ? selectRouteClass : routeClass"
+        >
           <router-link :to="{ name: item.link }">
             {{ t(item.name) }}
           </router-link>
@@ -95,5 +100,4 @@ const { unreadCount, reset } = cartStore();
 const { isNotCart, isNotFavorite, isNotProfile } = useNavBar(route);
 
 onMounted(reset);
-
 </script>

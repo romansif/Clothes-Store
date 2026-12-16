@@ -1,20 +1,20 @@
 import { ref } from "vue";
 
-export const sideBar = ref<boolean>(false)
-export const infoSideBar = ref<boolean>(false)
+export const sideBar = ref<boolean>(false);
+export const infoSideBar = ref<boolean>(false);
 
 export const openSideBar = () => {
-    sideBar.value = true
-}
+  sideBar.value = true;
+};
 
 export const closeSideBar = () => {
-    sideBar.value = false
-}
+  sideBar.value = false;
+};
 
 export const openInfoSideBar = () => {
-    infoSideBar.value = true
-}
+  infoSideBar.value = true;
+};
 
 export const closeInfoSideBar = () => {
-    infoSideBar.value = false
-}
+  infoSideBar.value = false;
+};

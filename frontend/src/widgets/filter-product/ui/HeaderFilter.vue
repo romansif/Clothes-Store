@@ -1,5 +1,5 @@
 <template>
-  <header class="font-montserrat flex flex-col xl:gap-30 xl:flex-row xl:max-[1440px]:gap-60">
+  <header class="font-montserrat flex flex-col xl:flex-row xl:gap-30 xl:max-[1440px]:gap-60">
     <div class="flex flex-col">
       <div class="flex flex-col">
         <div class="flex flex-col items-center gap-2 xl:items-start">

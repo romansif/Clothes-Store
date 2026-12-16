@@ -22,7 +22,7 @@ export const MAIN_LINKS = computed(() => [
   { link: "shop", name: "nav.shop" },
   { link: "shop/new-collections", name: "nav.new" },
   { link: "conversations", name: "nav.conversation" },
-])
+]);
 
 export const INFO_LINKS = [
   { link: "about", name: "footer.about" },

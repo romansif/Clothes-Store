@@ -4,7 +4,7 @@
     <CreateImageUpload />
     <ProductBaseInfo />
     <CreateVariants />
-    <div class="flex justify-center mt-4 mb-6 w-full">
+    <div class="mt-4 mb-6 flex w-full justify-center">
       <UiButton type="submit" :name="t('product.createTitle')" variant="useProduct" />
     </div>
     <input

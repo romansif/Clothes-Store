@@ -6,14 +6,12 @@
         {{ t("productForm.imageSlotsHint") }}
       </h2>
     </div>
-    <div class="w-full grid md:flex gap-6">
+    <div class="grid w-full gap-6 md:flex">
       <div
-        class="w-full h-90 cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50
-        transition duration-400 hover:scale-105 hover:bg-gray-100 md:w-90"
+        class="h-90 w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 transition duration-400 hover:scale-105 hover:bg-gray-100 md:w-90"
         @click="openSelectImage(1)"
       >
-        <img v-if="itemPreview[1]" :src="itemPreview[1]" alt=""
-             class="w-full h-90 transition duration-400 md:w-90" />
+        <img v-if="itemPreview[1]" :src="itemPreview[1]" alt="" class="h-90 w-full transition duration-400 md:w-90" />
         <div v-else class="p-4 text-mauve-100">
           <span class="rounded-full bg-black px-2 py-1.5 font-bold">{{ t("productForm.mainPhoto") }}</span>
         </div>
@@ -22,15 +20,14 @@
         <div
           v-for="index in [2, 3, 4, 5]"
           :key="index"
-          class="w-full h-43.5 cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50
-          transition duration-400 hover:scale-105 hover:bg-gray-100 md:w-38 lg:w-43.5"
+          class="h-43.5 w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 transition duration-400 hover:scale-105 hover:bg-gray-100 md:w-38 lg:w-43.5"
           @click="openSelectImage(index)"
         >
           <img
             v-if="itemPreview[index]"
             :src="itemPreview[index]"
             alt=""
-            class="w-full h-43.5 transition duration-400 md:w-43.5"
+            class="h-43.5 w-full transition duration-400 md:w-43.5"
           />
           <div v-else class="p-4 text-mauve-500">
             <span class="rounded-full border border-gray-400 bg-gray-100 px-2 py-1.5 font-bold">

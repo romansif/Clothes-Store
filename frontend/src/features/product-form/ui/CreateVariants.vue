@@ -45,22 +45,24 @@
           <ul class="flex flex-col divide-y divide-neutral-200 border-t-2 sm:hidden">
             <li v-for="color in moreCreateItemForm.colors" :key="color.hex" class="flex flex-col gap-3 py-4">
               <div :title="color.hex" class="flex items-center gap-2">
-                <span :style="{ background: color.hex }"
-                      class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm" />
+                <span
+                  :style="{ background: color.hex }"
+                  class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm"
+                />
                 <span class="text-xs font-bold text-black uppercase">{{ color.colorName }}</span>
               </div>
               <div class="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2 sm:gap-3">
                 <label v-for="size in moreCreateItemForm.sizes" :key="size" class="flex flex-col items-center gap-1">
                   <span class="text-xs font-medium text-[#A3A3A3]">{{ size }}</span>
                   <input
-                      v-model="toggleQuantity(color.hex, color.colorName, size).count"
-                      type="number"
-                      inputmode="numeric"
-                      min="0"
-                      step="1"
-                      placeholder="0"
-                      :aria-label="`${color.colorName}, ${size}`"
-                      class="h-10 w-full max-w-20 rounded-sm border-2 border-gray-300 text-center text-base outline-none"
+                    v-model="toggleQuantity(color.hex, color.colorName, size).count"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    step="1"
+                    placeholder="0"
+                    :aria-label="`${color.colorName}, ${size}`"
+                    class="h-10 w-full max-w-20 rounded-sm border-2 border-gray-300 text-center text-base outline-none"
                   />
                 </label>
               </div>
@@ -69,26 +71,32 @@
           <div class="hidden overflow-x-auto sm:block">
             <table class="w-full border-collapse text-left">
               <thead class="border-b-2">
-              <tr>
-                <th class="pb-4 font-medium">{{ t("productForm.colors") }}</th>
-                <th v-for="size in moreCreateItemForm.sizes" :key="size" class="min-w-16 pb-4 text-center font-medium">
-                  {{ size }}
-                </th>
-              </tr>
+                <tr>
+                  <th class="pb-4 font-medium">{{ t("productForm.colors") }}</th>
+                  <th
+                    v-for="size in moreCreateItemForm.sizes"
+                    :key="size"
+                    class="min-w-16 pb-4 text-center font-medium"
+                  >
+                    {{ size }}
+                  </th>
+                </tr>
               </thead>
               <tbody class="divide-y divide-neutral-200">
-              <tr v-for="color in moreCreateItemForm.colors" :key="color.hex">
-                <td :title="color.hex">
-                  <div class="flex items-center gap-2">
-                    <span :style="{ background: color.hex }"
-                          class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm" />
-                    <span class="text-xs font-bold whitespace-nowrap text-black uppercase">
-                  {{ color.colorName }}
-                </span>
-                  </div>
-                </td>
-                <td v-for="size in moreCreateItemForm.sizes" :key="size" class="py-6 text-center">
-                  <input
+                <tr v-for="color in moreCreateItemForm.colors" :key="color.hex">
+                  <td :title="color.hex">
+                    <div class="flex items-center gap-2">
+                      <span
+                        :style="{ background: color.hex }"
+                        class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm"
+                      />
+                      <span class="text-xs font-bold whitespace-nowrap text-black uppercase">
+                        {{ color.colorName }}
+                      </span>
+                    </div>
+                  </td>
+                  <td v-for="size in moreCreateItemForm.sizes" :key="size" class="py-6 text-center">
+                    <input
                       v-model="toggleQuantity(color.hex, color.colorName, size).count"
                       type="number"
                       min="0"
@@ -96,16 +104,18 @@
                       placeholder="0"
                       :aria-label="`${color.colorName}, ${size}`"
                       class="h-10 w-20 rounded-sm border-2 border-gray-300 text-center outline-none"
-                  />
-                </td>
-              </tr>
+                    />
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
         </template>
         <div class="flex justify-center">
-          <span v-if="!moreCreateItemForm.colors?.length && !moreCreateItemForm.sizes?.length"
-                class="py-8 text-center text-[#A3A3A3]">
+          <span
+            v-if="!moreCreateItemForm.colors?.length && !moreCreateItemForm.sizes?.length"
+            class="py-8 text-center text-[#A3A3A3]"
+          >
             {{ t("productForm.selectBoth") }}
           </span>
           <span v-else-if="!moreCreateItemForm.colors?.length" class="py-8 text-center text-[#A3A3A3]">
@@ -171,9 +181,7 @@
         <label
           v-if="moreCreateItemForm.colors?.length < 6"
           title="Выбрать любой цвет"
-          class="relative flex h-13.5 w-13.5 cursor-pointer items-center justify-center overflow-hidden rounded-full
-          border-2 border-dashed border-gray-300 bg-white text-2xl font-light text-gray-400
-          transition-all duration-400 hover:scale-108 hover:border-black hover:text-black sm:h-16 sm:w-16"
+          class="relative flex h-13.5 w-13.5 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-gray-300 bg-white text-2xl font-light text-gray-400 transition-all duration-400 hover:scale-108 hover:border-black hover:text-black sm:h-16 sm:w-16"
           >+
           <input
             @change="toggleColor(($event.target as HTMLInputElement).value, $event)"

@@ -43,23 +43,28 @@
         <ul class="flex flex-col divide-y divide-neutral-200 border-t-2 md:hidden">
           <li v-for="color in uniqueColors(props.product)" :key="color.colorName" class="flex flex-col gap-3 py-4">
             <div :title="color.hex" class="flex items-center gap-2">
-              <span :style="{ background: color.hex }"
-                    class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm" />
+              <span
+                :style="{ background: color.hex }"
+                class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm"
+              />
               <span class="text-xs font-bold text-black uppercase">{{ color.colorName }}</span>
             </div>
             <div class="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2 sm:gap-3">
-              <label v-for="size in uniqueSizes(props.product)" :key="`${color.colorName}-${size}`"
-                     class="flex flex-col items-center gap-1">
+              <label
+                v-for="size in uniqueSizes(props.product)"
+                :key="`${color.colorName}-${size}`"
+                class="flex flex-col items-center gap-1"
+              >
                 <span class="text-xs font-medium text-[#A3A3A3]">{{ size }}</span>
                 <input
-                    type="number"
-                    inputmode="numeric"
-                    min="0"
-                    step="1"
-                    :value="variantCount(props.product, color.colorName, size)"
-                    :aria-label="`${color.colorName}, ${size}`"
-                    class="h-10 w-full max-w-20 rounded-sm border-2 border-gray-300 text-center text-base outline-none"
-                    @input="onCountInput(props.product, color, size, $event)"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  step="1"
+                  :value="variantCount(props.product, color.colorName, size)"
+                  :aria-label="`${color.colorName}, ${size}`"
+                  class="h-10 w-full max-w-20 rounded-sm border-2 border-gray-300 text-center text-base outline-none"
+                  @input="onCountInput(color, size, $event)"
                 />
               </label>
             </div>
@@ -70,7 +75,11 @@
             <thead class="border-b-2">
               <tr>
                 <th class="pb-4 font-medium">{{ t("productForm.colors") }}</th>
-                <th v-for="size in uniqueSizes(props.product)" :key="size" class="min-w-16 pb-4 text-center font-medium">
+                <th
+                  v-for="size in uniqueSizes(props.product)"
+                  :key="size"
+                  class="min-w-16 pb-4 text-center font-medium"
+                >
                   {{ size }}
                 </th>
               </tr>
@@ -79,24 +88,28 @@
               <tr v-for="color in uniqueColors(props.product)" :key="color.colorName">
                 <td :title="color.hex">
                   <div class="flex items-center gap-2">
-                <span :style="{ background: color.hex }"
-                      class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm" />
+                    <span
+                      :style="{ background: color.hex }"
+                      class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm"
+                    />
                     <span class="text-xs font-bold whitespace-nowrap text-black uppercase">
-                  {{ color.colorName }}
-                </span>
+                      {{ color.colorName }}
+                    </span>
                   </div>
                 </td>
-                <td v-for="size in uniqueSizes(props.product)"
-                    :key="`${color.colorName}-${size}`"
-                    class="py-6 text-center">
+                <td
+                  v-for="size in uniqueSizes(props.product)"
+                  :key="`${color.colorName}-${size}`"
+                  class="py-6 text-center"
+                >
                   <input
-                      type="number"
-                      min="0"
-                      step="1"
-                      :value="variantCount(props.product, color.colorName, size)"
-                      :aria-label="`${color.colorName}, ${size}`"
-                      class="h-10 w-20 rounded-sm border-2 border-gray-300 text-center outline-none"
-                      @input="onCountInput(props.product, color, size, $event)"
+                    type="number"
+                    min="0"
+                    step="1"
+                    :value="variantCount(props.product, color.colorName, size)"
+                    :aria-label="`${color.colorName}, ${size}`"
+                    class="h-10 w-20 rounded-sm border-2 border-gray-300 text-center outline-none"
+                    @input="onCountInput(color, size, $event)"
                   />
                 </td>
               </tr>
@@ -164,7 +177,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useEditProductColors } from "@/features/product-form";
+import { useEditProductColors, useEditProductQuantity } from "@/features/product-form";
 import { MODES, productFormHelper, productHelper, useProductForm } from "@/shared/lib";
 import { createProductForm, createProductFormErrorMessages, moreCreateItemFormErrorMessages } from "@/shared/model";
 import type { Product } from "@/shared/model";
@@ -176,7 +189,17 @@ const props = defineProps<{
 
 const { t } = useI18n();
 const { editProductColors } = useEditProductColors();
-const { toggleAllVariants, variantCount, onCountInput, countMode } = productFormHelper();
+const { editProductQuantity } = useEditProductQuantity();
+const { toggleAllVariants, variantCount, countMode } = productFormHelper();
 const { indicatorStyle } = useProductForm(countMode);
 const { pureInfoColors, pureColorsName, pureSizesName, isAvailableSizes, uniqueSizes, uniqueColors } = productHelper();
+
+const onCountInput = (color: ReturnType<typeof uniqueColors>[number], size: string, event: Event) => {
+  editProductQuantity({
+    product: props.product,
+    color,
+    size,
+    count: (event.target as HTMLInputElement).value,
+  });
+};
 </script>

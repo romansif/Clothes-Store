@@ -2,15 +2,18 @@
   <li :class="[messageLi, side]">
     <div :class="['flex min-w-0 flex-col gap-1.5', side]">
       <ul
-          v-if="props.message.images.length"
-          :class="['grid grid-cols-2 gap-2 sm:gap-2.5 sm:grid-cols-3 lg:grid-cols-5', isMine ? 'justify-end' : 'justify-start']"
+        v-if="props.message.images.length"
+        :class="[
+          'grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5 lg:grid-cols-5',
+          isMine ? 'justify-end' : 'justify-start',
+        ]"
       >
         <li v-for="(image, index) in props.message.images" :key="`${image}-${index}`">
           <img
-              :src="messageImages(image)"
-              alt=""
-              class="h-28 w-24 cursor-pointer rounded-xl object-cover sm:h-35 sm:w-30"
-              @click="emit('toggleMessagePhotos', props.message.images, index)"
+            :src="messageImages(image)"
+            alt=""
+            class="h-28 w-24 cursor-pointer rounded-xl object-cover sm:h-35 sm:w-30"
+            @click="emit('toggleMessagePhotos', props.message.images, index)"
           />
         </li>
       </ul>

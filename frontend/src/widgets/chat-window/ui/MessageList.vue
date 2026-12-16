@@ -15,10 +15,12 @@
       />
     </TransitionGroup>
     <Transition name="message">
-      <button v-if="showJump"
-              type="button"
-              class="absolute right-6.5 bottom-2.5 cursor-pointer rounded-full bg-[#FAF9F7] p-3 shadow-md"
-              @click="scrollToBottom()">
+      <button
+        v-if="showJump"
+        type="button"
+        class="absolute right-6.5 bottom-2.5 cursor-pointer rounded-full bg-[#FAF9F7] p-3 shadow-md"
+        @click="scrollToBottom()"
+      >
         <img :src="down" alt="" class="h-7 w-7" />
       </button>
     </Transition>
