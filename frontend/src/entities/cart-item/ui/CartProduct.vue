@@ -6,7 +6,7 @@
         :product="props.product"
         :array="props.cart"
         :favorite="props.favorite"
-        :variant="'main&favorite&Cart'"
+        variant="cart"
         @toggle-to-favorite="emit('toggleToFavorite', props.favorite, props.product)"
       />
       <span class="mt-2 text-sm text-[#A3A3A3] sm:text-lg">

@@ -28,26 +28,14 @@
           </div>
         </router-link>
       </div>
-      <div class="hidden justify-self-center font-light md:flex md:gap-5 lg:gap-10">
-        <router-link :to="{ name: 'home' }" :class="isHome ? selectRouteClass : routeClass">
-          {{ t("nav.home") }}
-        </router-link>
-        <router-link
-          :to="{ name: 'shop/seasons-catalog' }"
-          :class="isSeasonCollections ? selectRouteClass : routeClass"
-        >
-          {{ t("nav.seasonal") }}
-        </router-link>
-        <router-link :to="{ name: 'shop' }" :class="isProducts ? selectRouteClass : routeClass">
-          {{ t("nav.shop") }}
-        </router-link>
-        <router-link :to="{ name: 'shop/new-collections' }" :class="isNewCollections ? selectRouteClass : routeClass">
-          {{ t("nav.new") }}
-        </router-link>
-        <router-link :to="{ name: `conversations` }" :class="isConversation ? selectRouteClass : routeClass">
-          {{ t("nav.conversation") }}
-        </router-link>
-      </div>
+      <ul class="hidden justify-self-center font-light md:flex md:gap-5 lg:gap-10">
+        <li v-for="item in MAIN_LINKS" :key="item.link"
+            :class="route.name === item.link ? selectRouteClass : routeClass">
+          <router-link :to="{ name: item.link }">
+            {{ t(item.name) }}
+          </router-link>
+        </li>
+      </ul>
       <div class="flex items-center gap-3 justify-self-end md:gap-5 lg:gap-10">
         <router-link
           v-if="props.user"
@@ -77,7 +65,7 @@
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { userAvatar } from "@/shared/lib";
-import { openSideBar, useNavBar } from "@/widgets/navigation";
+import { openSideBar, MAIN_LINKS } from "@/widgets/navigation";
 import { routeClass, selectRouteClass } from "@/widgets/navigation";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 import type { User } from "@/shared/model";
@@ -91,7 +79,6 @@ const route = useRoute();
 
 const { t } = useI18n();
 const { avatar } = userAvatar();
-const { isHome, isConversation, isProducts, isNewCollections, isSeasonCollections } = useNavBar(route);
 
 const props = defineProps<{
   user: User | undefined;

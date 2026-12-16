@@ -15,7 +15,7 @@
         :product="product"
         :array="filteredProducts"
         :favorite="favorite"
-        :variant="'main&favorite&Cart'"
+        variant="main"
         @toggle-to-favorite="toggleFavorite({ favorite, product })"
       />
     </TransitionGroup>

@@ -3,26 +3,14 @@
     <div class="font-montserrat flex h-screen flex-col gap-5 items-start overflow-y-auto bg-white px-4 py-6 sm:w-76.25 md:w-82.5">
       <div class="w-full flex flex-col gap-5">
         <div class="w-full flex items-start md:hidden">
-          <div class="flex flex-col gap-5 font-light">
-            <router-link :to="{ name: 'home' }" :class="isHome ? sideSelectRouteClass : sideRouteClass">
-              {{ t("nav.home") }}
-            </router-link>
-            <router-link
-                :to="{ name: 'shop/seasons-catalog' }"
-                :class="isSeasonCollections ? sideSelectRouteClass : sideRouteClass"
-            >
-              {{ t("nav.seasonal") }}
-            </router-link>
-            <router-link :to="{ name: 'shop' }" :class="isProducts ? sideSelectRouteClass : sideRouteClass">
-              {{ t("nav.shop") }}
-            </router-link>
-            <router-link :to="{ name: 'shop/new-collections' }" :class="isNewCollections ? sideSelectRouteClass : sideRouteClass">
-              {{ t("nav.new") }}
-            </router-link>
-            <router-link :to="{ name: `conversations` }" :class="isConversation ? sideSelectRouteClass : sideRouteClass">
-              {{ t("nav.conversation") }}
-            </router-link>
-          </div>
+          <ul class="flex flex-col gap-5 font-light">
+            <li v-for="item in MAIN_LINKS" :key="item.link"
+                :class="route.name === item.link ? sideSelectRouteClass : sideRouteClass">
+              <router-link :to="{ name: item.link }">
+                {{ t(item.name) }}
+              </router-link>
+            </li>
+          </ul>
           <button type="button" @click="closeSideBar()" class="ml-auto">
             <img :src="right_arrow" alt="" class="arrow w-5" :class="{ rotated: sideBar }" />
           </button>
@@ -65,7 +53,14 @@ import { onMounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { useUserData } from "@/shared/lib";
-import { closeSideBar, useNavBar, sideBar, sideRouteClass, sideSelectRouteClass } from "@/widgets/navigation";
+import {
+  closeSideBar,
+  useNavBar,
+  sideBar,
+  sideRouteClass,
+  sideSelectRouteClass,
+  MAIN_LINKS,
+} from "@/widgets/navigation";
 import { cartStore } from "@/shared/model";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 
@@ -78,7 +73,7 @@ const route = useRoute();
 const { t } = useI18n();
 const { user } = useUserData();
 const { unreadCount, reset } = cartStore();
-const { isHome, isConversation, isNotCart, isFavorite, isProducts, isNewCollections, isSeasonCollections } = useNavBar(route);
+const { isNotCart, isFavorite } = useNavBar(route);
 
 onMounted(reset);
 </script>

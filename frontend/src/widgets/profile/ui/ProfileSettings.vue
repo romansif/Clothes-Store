@@ -36,7 +36,7 @@
           </div>
         </div>
       </div>
-      <div class="ml-auto hidden sm:flex">
+      <div class="ml-auto hidden md:flex">
         <ProfileMenu :user="props.user" />
       </div>
     </div>

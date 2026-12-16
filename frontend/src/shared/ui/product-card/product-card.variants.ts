@@ -5,10 +5,24 @@ const STACK_BASE =
 const BUTTON = "absolute top-0.5 right-0.5 w-8 cursor-pointer";
 
 export const PRODUCT_CARD_VARIANTS = {
-  "main&favorite&Cart": {
+  main: {
     root: "w-full min-w-0",
     size: "w-full h-45 sm:h-82 md:h-88 xl:h-100",
     stack: `${STACK_BASE} -rotate-50 text-2xl sm:text-4xl lg:text-5xl`,
+    button: BUTTON,
+  },
+
+  favorite: {
+    root: "w-full min-w-0 shrink-0",
+    size: "w-full h-60 sm:h-72 md:h-88 xl:h-100",
+    stack: `${STACK_BASE} -rotate-50 text-sm min-[400px]:text-base sm:text-3xl lg:text-4xl xl:text-5xl`,
+    button: BUTTON,
+  },
+
+  cart: {
+    root: "w-36 min-w-0 shrink-0",
+    size: "w-full h-60 sm:h-72 md:h-88 xl:h-100",
+    stack: `${STACK_BASE} -rotate-50 text-sm sm:text-2xl lg:text-3xl`,
     button: BUTTON,
   },
 
