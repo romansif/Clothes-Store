@@ -9,14 +9,16 @@ export const productHelper = () => {
   const sizes = useSizesStore()
   const { t } = useI18n();
 
-  const onFilesSelected = (event: Event) => {
-    const target = event.target as HTMLInputElement;
+  const onFilesSelected = (event?: Event) => {
+    const target = event?.target as HTMLInputElement;
     if (!target.files || target.files.length === 0 || store.currentIndex === null) {
       return;
     }
 
     const file = target.files[0];
     const index = store.currentIndex;
+
+    if (index === null || index === undefined) return;
 
     if (store.imageFiles) {
       store.imageFiles[index] = file;
