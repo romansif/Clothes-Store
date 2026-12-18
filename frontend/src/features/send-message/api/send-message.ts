@@ -1,15 +1,12 @@
-import { ref } from "vue";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { sendMessageForm, useAttachments } from "@/features/send-message";
+import { useAttachments, useSendMessageFormStore } from "@/features/send-message";
 import { handler } from "@/shared/api";
 import { useConversationId } from "@/shared/lib";
 
-export const previews = ref<string[]>([]);
-export const files = ref<File[]>([]);
-export const fileInput = ref<HTMLInputElement | null>(null);
-
 export const useSendMessage = () => {
+  const store = useSendMessageFormStore()
+
   const queryClient = useQueryClient();
   const conversationId = useConversationId();
   const { reset } = useAttachments();
@@ -24,8 +21,8 @@ export const useSendMessage = () => {
     mutationFn: async (id: string | null) => {
       const formData = new FormData();
 
-      formData.append("body", sendMessageForm.value.body);
-      files.value.forEach((file) => formData.append("images", file));
+      formData.append("body", store.form.body);
+      store.files.forEach((file) => formData.append("images", file));
 
       return await handler(`/conversations/${id}/messages`, {
         method: "POST",
@@ -39,7 +36,7 @@ export const useSendMessage = () => {
         queryClient.invalidateQueries({ queryKey: ["conversations"] }),
       ]);
 
-      sendMessageForm.value.body = "";
+      store.form.body = "";
 
       reset();
     },

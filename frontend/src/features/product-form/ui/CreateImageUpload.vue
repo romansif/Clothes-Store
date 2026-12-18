@@ -11,7 +11,7 @@
         class="h-90 w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 transition duration-400 hover:scale-105 hover:bg-gray-100 md:w-90"
         @click="openSelectImage(1)"
       >
-        <img v-if="itemPreview[1]" :src="itemPreview[1]" alt="" class="h-90 w-full transition duration-400 md:w-90" />
+        <img v-if="store.itemPreview[1]" :src="store.itemPreview[1]" alt="" class="h-90 w-full transition duration-400 md:w-90" />
         <div v-else class="p-4 text-mauve-100">
           <span class="rounded-full bg-black px-2 py-1.5 font-bold">{{ t("productForm.mainPhoto") }}</span>
         </div>
@@ -24,8 +24,8 @@
           @click="openSelectImage(index)"
         >
           <img
-            v-if="itemPreview[index]"
-            :src="itemPreview[index]"
+            v-if="store.itemPreview[index]"
+            :src="store.itemPreview[index]"
             alt=""
             class="h-43.5 w-full transition duration-400 md:w-43.5"
           />
@@ -50,8 +50,10 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { itemPreview, productHelper } from "@/shared/lib";
+import { productHelper } from "@/shared/lib";
+import { useProductStore } from "@/shared/model";
 
 const { t } = useI18n();
+const store = useProductStore()
 const { openSelectImage } = productHelper();
 </script>

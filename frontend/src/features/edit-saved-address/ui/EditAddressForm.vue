@@ -13,9 +13,9 @@
         </div>
         <UiInput
           variant="editAddress"
-          v-model="informationForm.addressName"
+          v-model="store.form.addressName"
           :placeholder="t('checkout.editAddress.addressNamePh')"
-          :error-message="informationFormErrorMessages.address"
+          :error-message="store.errors.address"
         />
       </div>
       <div class="flex flex-col gap-2.5">
@@ -26,9 +26,9 @@
         </div>
         <UiInput
           variant="editAddress"
-          v-model="informationForm.country"
+          v-model="store.form.country"
           :placeholder="t('checkout.editAddress.countryPh')"
-          :error-message="informationFormErrorMessages.country"
+          :error-message="store.errors.country"
         />
       </div>
       <div class="flex flex-col gap-2.5">
@@ -39,9 +39,9 @@
         </div>
         <UiInput
           variant="editAddress"
-          v-model="informationForm.stateRegion"
+          v-model="store.form.stateRegion"
           :placeholder="t('checkout.editAddress.statePh')"
-          :error-message="informationFormErrorMessages.stateRegion"
+          :error-message="store.errors.stateRegion"
         />
       </div>
       <div class="flex flex-col gap-2.5">
@@ -52,9 +52,9 @@
         </div>
         <UiInput
           variant="editAddress"
-          v-model="informationForm.address"
+          v-model="store.form.address"
           :placeholder="t('checkout.editAddress.addressPh')"
-          :error-message="informationFormErrorMessages.address"
+          :error-message="store.errors.address"
         />
       </div>
       <div class="flex flex-col gap-2.5">
@@ -65,9 +65,9 @@
         </div>
         <UiInput
           variant="editAddress"
-          v-model="informationForm.city"
+          v-model="store.form.city"
           :placeholder="t('checkout.editAddress.cityPh')"
-          :error-message="informationFormErrorMessages.city"
+          :error-message="store.errors.city"
         />
       </div>
       <div class="flex flex-col gap-2.5">
@@ -78,9 +78,9 @@
         </div>
         <UiInput
           variant="editAddress"
-          v-model="informationForm.postalCode"
+          v-model="store.form.postalCode"
           :placeholder="t('checkout.editAddress.postalCodePh')"
-          :error-message="informationFormErrorMessages.postalCode"
+          :error-message="store.errors.postalCode"
         />
       </div>
     </div>
@@ -92,11 +92,12 @@
 import { useI18n } from "vue-i18n";
 import { useUpdateAddress } from "@/features/edit-saved-address";
 import { useSavedAddressData } from "@/shared/lib";
-import { informationForm, informationFormErrorMessages } from "@/entities/checkout-info-form";
+import { useInformationFormStore} from "@/entities/checkout-info-form";
 import { UiButton } from "@/shared/ui/button";
 import { UiInput } from "@/shared/ui/input";
 
 const { t } = useI18n();
+const store = useInformationFormStore()
 const { updateAddress } = useUpdateAddress();
 const { userAddress } = useSavedAddressData();
 </script>

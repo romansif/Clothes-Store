@@ -1,5 +1,5 @@
 <template>
-  <li :class="[getSavedClass, isChosenPayment ? checkClass : '']">
+  <li :class="[getSavedClass, store.isChosenPayment ? checkClass : '']">
     <div class="flex flex-col gap-5">
       <div class="flex gap-5">
         <span class="text-sm font-semibold">
@@ -28,7 +28,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { getSavedClass, checkClass } from "@/shared/model";
-import { isChosenPayment } from "@/entities/checkout-payment-item";
+import { usePaymentItemStore } from "@/entities/checkout-payment-item";
 import type { UserPayment } from "@/shared/model";
 
 const props = defineProps<{
@@ -36,4 +36,5 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+const store = usePaymentItemStore()
 </script>

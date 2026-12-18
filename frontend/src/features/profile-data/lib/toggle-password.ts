@@ -1,9 +1,10 @@
 import { ref } from "vue";
+import { defineStore } from "pinia";
 
-const showOldPassword = ref(false);
-const showNewPassword = ref(false);
+export const useChangePasswordStore = defineStore("changePassword", () => {
+  const showOldPassword = ref(false);
+  const showNewPassword = ref(false);
 
-export const useTogglePassword = () => {
   const toggleOldPassword = () => {
     showOldPassword.value = !showOldPassword.value;
   };
@@ -19,4 +20,4 @@ export const useTogglePassword = () => {
     toggleOldPassword,
     toggleNewPassword,
   };
-};
+})

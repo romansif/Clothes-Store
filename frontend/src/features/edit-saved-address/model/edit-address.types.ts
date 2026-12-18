@@ -1,12 +1,10 @@
-import { informationForm } from "@/entities/checkout-info-form";
+import type { Information } from "@/entities/checkout-info-form";
 
-type InformationForm = typeof informationForm.value;
-
-export const EDITABLE_ADDRESS: (keyof InformationForm)[] = [
+export const EDITABLE_ADDRESS: (keyof Information)[] = [
   "addressName",
   "country",
   "stateRegion",
   "address",
   "city",
   "postalCode",
-];
+] satisfies readonly (keyof Information)[]

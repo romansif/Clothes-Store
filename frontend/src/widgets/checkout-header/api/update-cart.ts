@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
-import { orderStore } from "@/shared/model";
-
-const { orderItems } = orderStore();
+import { useOrderStore } from "@/shared/model";
 
 export const useUnCheckCartItem = () => {
+  const store = useOrderStore();
+
   const queryClient = useQueryClient();
   const userId = localStorage.getItem("userId");
 
@@ -26,7 +26,7 @@ export const useUnCheckCartItem = () => {
     },
 
     onSuccess: async () => {
-      orderItems.value = [];
+      store.orderItems = [];
 
       await queryClient.invalidateQueries({ queryKey: ["cart"] });
     },

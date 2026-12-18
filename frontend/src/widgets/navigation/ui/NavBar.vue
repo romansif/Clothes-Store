@@ -2,7 +2,7 @@
   <nav class="font-montserrat bg-white p-4 md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
       <div class="flex items-center gap-5 justify-self-start lg:gap-10">
-        <button :class="!props.user ? 'flex md:hidden' : 'flex xl:hidden'" @click="openSideBar()">
+        <button :class="!props.user ? 'flex md:hidden' : 'flex xl:hidden'" @click="store.openSideBar()">
           <img :src="catalog" alt="" class="w-12" />
         </button>
         <router-link
@@ -67,7 +67,7 @@
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { userAvatar } from "@/shared/lib";
-import { openSideBar, MAIN_LINKS } from "@/widgets/navigation";
+import { useSideBarStore, MAIN_LINKS } from "@/widgets/navigation";
 import { routeClass, selectRouteClass } from "@/widgets/navigation";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 import type { User } from "@/shared/model";
@@ -77,12 +77,13 @@ import liked from "@/assets/icons/nav/favorite.webp";
 import profile from "@/assets/icons/profile/default-avatar.webp";
 import catalog from "@/assets/icons/nav/main-catalog.svg";
 
-const route = useRoute();
-
-const { t } = useI18n();
-const { avatar } = userAvatar();
-
 const props = defineProps<{
   user: User | undefined;
 }>();
+
+const route = useRoute();
+
+const { t } = useI18n();
+const store = useSideBarStore()
+const { avatar } = userAvatar();
 </script>

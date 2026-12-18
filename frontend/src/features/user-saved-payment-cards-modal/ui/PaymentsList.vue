@@ -5,17 +5,18 @@
       :key="payment.id"
       :payment="payment"
       @delete-payment="onDelete"
-      @update-card="openEditCard"
+      @update-card="paymentModal.openEditCard"
     />
   </TransitionGroup>
 </template>
 
 <script setup lang="ts">
 import { useConfirmDelete } from "@/shared/ui/base-delete";
-import { useSavedPaymentsData, openEditCard } from "@/shared/lib";
+import { useSavedPaymentsData, usePaymentEditStore } from "@/shared/lib";
 import { PaymentItem } from "@/entities/user-payment";
 import { useDeletePayment } from "@/features/user-saved-payment-cards-modal";
 
+const paymentModal = usePaymentEditStore()
 const { userPaymentCards } = useSavedPaymentsData();
 const { askDelete } = useConfirmDelete();
 const { deletePaymentCard } = useDeletePayment();

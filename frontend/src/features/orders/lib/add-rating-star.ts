@@ -1,32 +1,33 @@
-import { reviewForm } from "@/features/orders";
-import { reviewsStore } from "@/shared/model";
-
-const { ratingDirection } = reviewsStore();
+import { useReviewFormStore } from "@/features/orders";
+import { useReviewStore } from "@/shared/model";
 
 export const addRating = (rating: number) => {
+  const store = useReviewFormStore()
+  const review = useReviewStore()
+
   const half = rating - 0.5;
-  const current = reviewForm.value.rating;
+  const current = store.form.rating;
 
   if (current < half || current > rating) {
-    reviewForm.value.rating = half;
-    ratingDirection.value = "up";
+    store.form.rating = half;
+    review.ratingDirection = "up";
     return;
   }
 
-  if (ratingDirection.value === "up") {
+  if (review.ratingDirection === "up") {
     if (current === half) {
-      reviewForm.value.rating = rating;
-      ratingDirection.value = "down";
+      store.form.rating = rating;
+      review.ratingDirection = "down";
     } else {
-      reviewForm.value.rating = half;
+      store.form.rating = half;
     }
     return;
   }
 
   if (current === rating) {
-    reviewForm.value.rating = half;
+    store.form.rating = half;
   } else {
-    reviewForm.value.rating = rating - 1;
-    ratingDirection.value = "up";
+    store.form.rating = rating - 1;
+    review.ratingDirection = "up";
   }
 };

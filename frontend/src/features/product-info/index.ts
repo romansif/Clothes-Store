@@ -6,7 +6,6 @@ export { sizeGuide } from "./model/size-guide.store";
 export { toggleSizeGuide, sizeGuideModel } from "./model/toggle-size-guide";
 
 export { addColor, addSize } from "./lib/add-cart-specific";
-export { clearCartForm } from "./lib/clear-cart-form";
 export { toggleReadMore, fullDescription } from "./lib/toggle-more-info";
 export { useProductData } from "./lib/use-product-data";
 export { isInStock, isInCart } from "./lib/cart-form-helper";

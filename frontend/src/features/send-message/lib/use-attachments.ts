@@ -1,41 +1,40 @@
 import { onBeforeUnmount } from "vue";
 
-import { fileInput, files, previews } from "@/features/send-message";
+import { useSendMessageFormStore } from "@/features/send-message";
 
 export const MAX_PHOTOS = 100;
 
 export const useAttachments = () => {
-  const openImageFiles = () => fileInput.value?.click();
+  const store = useSendMessageFormStore()
+
+  const openImageFiles = () => store.fileInput?.click();
 
   const onSelected = (event: Event) => {
     const input = event.target as HTMLInputElement;
-    const picked = Array.from(input.files ?? []).slice(0, MAX_PHOTOS - files.value.length);
+    const picked = Array.from(input.files ?? []).slice(0, MAX_PHOTOS - store.files.length);
 
     for (const file of picked) {
-      files.value.push(file);
-      previews.value.push(URL.createObjectURL(file));
+      store.files.push(file);
+      store.previews.push(URL.createObjectURL(file));
     }
     input.value = "";
   };
 
   const remove = (index: number) => {
-    URL.revokeObjectURL(previews.value[index]!);
-    files.value.splice(index, 1);
-    previews.value.splice(index, 1);
+    URL.revokeObjectURL(store.previews[index]!);
+    store.files.splice(index, 1);
+    store.previews.splice(index, 1);
   };
 
   const reset = () => {
-    previews.value.forEach((url) => URL.revokeObjectURL(url));
-    files.value = [];
-    previews.value = [];
+    store.previews.forEach((url) => URL.revokeObjectURL(url));
+    store.files = [];
+    store.previews = [];
   };
 
   onBeforeUnmount(reset);
 
   return {
-    files,
-    previews,
-    fileInput,
     openImageFiles,
     onSelected,
     remove,

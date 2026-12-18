@@ -1,37 +1,50 @@
 import { ref } from "vue";
+import { defineStore } from "pinia";
+import { useCancelOrderFormStore } from "@/features/orders";
+import { useOrderStore } from "@/shared/model";
 
-import { cancelChoiceForm, clearReplaceForm } from "@/features/orders";
-import { orderStore } from "@/shared/model";
 
-const { orderId, itemId } = orderStore();
+export const useOrderModalStore = defineStore("orderModal", () => {
+  const store = useCancelOrderFormStore()
+  const order = useOrderStore();
 
-export const replaceOrder = ref<boolean>(false);
-export const replaceItem = ref<boolean>(false);
+  const replaceOrder = ref(false);
+  const replaceItem = ref(false);
 
-export const openReplaceOrder = (order_id: string) => {
-  replaceOrder.value = true;
-  orderId.value = order_id;
-};
+  const openReplaceOrder = (order_id: string) => {
+    replaceOrder.value = true;
+    order.orderId = order_id;
+  };
 
-export const closeReplaceOrder = () => {
-  clearReplaceForm();
+  const closeReplaceOrder = () => {
+    store.reset();
 
-  replaceOrder.value = false;
-  orderId.value = "";
-  cancelChoiceForm.value.cancelChoice = "";
-};
+    replaceOrder.value = false;
+    order.orderId = "";
+    store.form.cancelChoice = "";
+  };
 
-export const openReplaceItem = (order_id: string, item_id: string) => {
-  replaceItem.value = true;
-  orderId.value = order_id;
-  itemId.value = item_id;
-};
+  const openReplaceItem = (order_id: string, item_id: string) => {
+    replaceItem.value = true;
+    order.orderId = order_id;
+    order.itemId = item_id;
+  };
 
-export const closeReplaceItem = () => {
-  clearReplaceForm();
+  const closeReplaceItem = () => {
+    store.reset();
 
-  replaceItem.value = false;
-  orderId.value = "";
-  itemId.value = "";
-  cancelChoiceForm.value.cancelChoice = "";
-};
+    replaceItem.value = false;
+    order.orderId = "";
+    order.itemId = "";
+    store.form.cancelChoice = "";
+  };
+
+  return {
+    replaceOrder,
+    replaceItem,
+    openReplaceOrder,
+    closeReplaceOrder,
+    openReplaceItem,
+    closeReplaceItem
+  }
+})

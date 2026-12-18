@@ -27,17 +27,18 @@
 import { useI18n } from "vue-i18n";
 import { computed, onMounted, onUnmounted } from "vue";
 import { MAIN_SLIDES } from "@/widgets/navigation";
-import { activeSlide } from "@/shared/model";
+import { useSlideStore } from "@/shared/model";
 
 const { t } = useI18n();
+const store = useSlideStore()
 
-const current = computed(() => MAIN_SLIDES[activeSlide.value]);
+const current = computed(() => MAIN_SLIDES[store.activeSlide]);
 
 let interval: ReturnType<typeof setInterval>;
 
 onMounted(() => {
   interval = setInterval(() => {
-    activeSlide.value = (activeSlide.value + 1) % MAIN_SLIDES.length;
+    store.activeSlide = (store.activeSlide + 1) % MAIN_SLIDES.length;
   }, 4000);
 });
 

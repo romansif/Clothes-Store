@@ -1,13 +1,15 @@
 import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
 
-import { loginForm } from "@/entities/login";
+import { useLoginFormStore } from "@/entities/login";
 import { handler } from "@/shared/api";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 
 export const signGoogleAuth = () => {
+  const store = useLoginFormStore()
+
   const router = useRouter();
 
   const {
@@ -25,13 +27,13 @@ export const signGoogleAuth = () => {
           credential: response.credential,
           intent: "signIn" as const,
           created_at: date,
-          ...(loginForm.value.role ? { role: loginForm.value.role } : {}),
+          ...(store.form.role ? { role: store.form.role } : {}),
         }),
       });
     },
 
     onSuccess: async (data) => {
-      loginForm.value.role = "";
+      store.form.role = "";
 
       localStorage.setItem("userId", data.id);
 

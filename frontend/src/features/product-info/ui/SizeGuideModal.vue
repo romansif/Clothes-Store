@@ -42,7 +42,7 @@
               <tr v-if="props.product.category !== 'Shoes'" class="border-b border-neutral-400">
                 <th class="px-4 py-4 text-left tracking-wider uppercase">{{ t("sizeGuide.size") }}</th>
                 <th
-                  v-for="size in SIZES"
+                  v-for="size in store.SIZES"
                   :key="size.name"
                   class="font-montserrat px-4 py-4 text-center tracking-wider uppercase"
                 >
@@ -93,7 +93,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { SIZES } from "@/shared/model";
+import { useProductStore } from "@/shared/model";
 import { vHorizontalScroll } from "@/shared/lib";
 import { formatterSizeGuide, shoesSizes, toggleSizeGuide, unit } from "@/features/product-info";
 import type { Product } from "@/shared/model";
@@ -105,4 +105,5 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+const store = useProductStore()
 </script>

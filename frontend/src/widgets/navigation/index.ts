@@ -18,11 +18,4 @@ export {
   infoSelectRouteClass,
 } from "./model/route.variants";
 export { useNavBar, INFO_LINKS, MAIN_LINKS } from "./lib/use-nav-bar";
-export {
-  openSideBar,
-  closeSideBar,
-  openInfoSideBar,
-  closeInfoSideBar,
-  sideBar,
-  infoSideBar,
-} from "./lib/toggle-side-bar";
+export { useSideBarStore } from "./model/sidebar.store";

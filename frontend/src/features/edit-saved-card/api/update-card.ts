@@ -1,23 +1,27 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { EDITABLE_CARD } from "@/features/edit-saved-card";
-import { paymentForm } from "@/entities/checkout-payment-form";
+import { usePaymentFormStore } from "@/entities/checkout-payment-form";
 import { handler } from "@/shared/api";
-import { card_id, closeEditCard } from "@/shared/lib";
+import { usePaymentEditStore } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 
 const buildPatch = () => {
+  const store = usePaymentFormStore()
+
   const patch: Record<string, string> = {};
   for (const field of EDITABLE_CARD) {
-    const value = String(paymentForm.value[field] ?? "").trim();
+    const value = String(store.form[field] ?? "").trim();
     if (value) patch[field] = value;
   }
   return patch;
 };
 
 export const useUpdateCard = () => {
+  const paymentModal = usePaymentEditStore()
+
   const queryClient = useQueryClient();
 
   const {
@@ -27,19 +31,19 @@ export const useUpdateCard = () => {
   } = useMutation({
     mutationKey: ["updateCard"],
     mutationFn: async () => {
-      if (!card_id) {
+      if (!paymentModal.card_id) {
         throw new Error("Card id is missing");
       }
 
       const patch = buildPatch();
       if (!Object.keys(patch).length) throw new Error("Nothing to update");
 
-      await handler(`/payment/${card_id.value}`, {
+      await handler(`/payment/${paymentModal.card_id}`, {
         method: "PATCH",
         body: JSON.stringify(patch),
       });
 
-      closeEditCard();
+      paymentModal.closeEditCard();
     },
 
     onSuccess: async () => {
@@ -50,7 +54,7 @@ export const useUpdateCard = () => {
         queryClient.invalidateQueries({ queryKey: ["userPaymentCard"] }),
       ]);
 
-      closeEditCard();
+      paymentModal.closeEditCard();
     },
 
     onError: async () => {

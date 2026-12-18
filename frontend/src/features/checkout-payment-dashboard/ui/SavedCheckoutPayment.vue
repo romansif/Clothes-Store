@@ -3,7 +3,7 @@
     <div class="flex flex-col">
       <div class="flex justify-between">
         <h1 class="text-sm font-medium">{{ t("checkout.paymentCards") }}</h1>
-        <span @click="toggleShowPayment" class="cursor-pointer text-xs text-indigo-500 hover:text-violet-600">
+        <span @click="store.toggleShowPayment()" class="cursor-pointer text-xs text-indigo-500 hover:text-violet-600">
           {{ t("checkout.hideSavedPayment") }}
         </span>
       </div>
@@ -14,9 +14,9 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { togglePaymentForm } from "@/features/checkout-payment-dashboard";
+import { usePaymentItemStore } from "@/entities/checkout-payment-item";
 import { CheckoutPaymentList } from "@/features/checkout-payment-dashboard";
 
 const { t } = useI18n();
-const { toggleShowPayment } = togglePaymentForm();
+const store = usePaymentItemStore();
 </script>

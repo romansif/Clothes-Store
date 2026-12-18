@@ -2,10 +2,10 @@
   <div
     v-if="product"
     class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
-    @click="closeStackInfo"
+    @click="store.closeStackInfo()"
   >
-    <div @click.stop class="flex flex-col gap-5 rounded-xl bg-[#111111] p-5">
-      <div class="flex flex-1 items-start justify-between">
+    <div @click.stop class="no-scrollbar w-full h-full flex flex-col gap-5 bg-[#111111] p-5 overflow-y-auto md:h-fit md:w-fit md:rounded-xl ">
+      <div class="flex  items-start justify-between">
         <div class="flex flex-col gap-5">
           <div class="flex flex-col gap-2.5">
             <h3 class="font-semibold text-[#A3A3A3]">
@@ -15,7 +15,7 @@
           </div>
           <h1 class="text-2xl font-medium text-white">{{ t("myProduct.stockQuantity") }}</h1>
         </div>
-        <button @click="closeStackInfo">
+        <button @click="store.closeStackInfo()">
           <img :src="close" alt="" class="w-6.5 cursor-pointer" />
         </button>
       </div>
@@ -34,7 +34,7 @@
               >{{ useColorStackInfo(product, color.hex) }} {{ t("common.pcs") }}</span
             >
           </div>
-          <ul class="flex flex-wrap gap-2.5">
+          <ul class="grid grid-cols-2 gap-2.5 md:grid-cols-4">
             <li
               v-for="size in color.sizes"
               :key="size.size"
@@ -52,7 +52,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useAllStackInfo, useColorStackInfo, groupedVariants, closeStackInfo } from "@/entities/my-product-item";
+import { useAllStackInfo, useColorStackInfo, groupedVariants, useMyProductItemStore } from "@/entities/my-product-item";
 import type { Product } from "@/shared/model";
 
 import close from "@/assets/icons/delete-close/delete.svg";
@@ -62,4 +62,5 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+const store = useMyProductItemStore()
 </script>

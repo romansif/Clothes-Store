@@ -1,17 +1,18 @@
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
-
-import { clearPaymentForm } from "@/features/checkout-payment-dashboard";
-import { addPaymentSchema, paymentForm, paymentFormErrorMessage } from "@/entities/checkout-payment-form";
+import { addPaymentSchema, usePaymentFormStore } from "@/entities/checkout-payment-form";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
-import { checkoutSession } from "@/shared/model";
+import { useCheckoutSessionStore  } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 
 export const usePlaceOrder = () => {
+  const store = usePaymentFormStore()
+  const checkoutStore = useCheckoutSessionStore()
+
   const router = useRouter();
 
   const idempotencyKey = ref(crypto.randomUUID());
@@ -19,39 +20,39 @@ export const usePlaceOrder = () => {
   const { mutate, isPending, isError } = useMutation({
     mutationKey: ["placeOrder"],
     mutationFn: async ({ useSaved }: { useSaved: boolean }) => {
-      const { contactId, addressId, delivery } = checkoutSession;
+      const { contactId, addressId, delivery } = checkoutStore.session;
       if (!contactId || !addressId || !delivery) {
         throw new Error("Please complete the contact and shipping steps first");
       }
 
-      let paymentId = checkoutSession.paymentId;
+      let paymentId = checkoutStore.session.paymentId;
 
       if (useSaved) {
-        if (!checkoutSession.paymentId) throw new Error("Please choose a saved payment method.");
+        if (!checkoutStore.session.paymentId) throw new Error("Please choose a saved payment method.");
       } else {
-        const result = addPaymentSchema.safeParse(paymentForm.value);
+        const result = addPaymentSchema.safeParse(store.form);
         if (!result.success) {
-          applyZodErrors(result.error, paymentFormErrorMessage);
+          applyZodErrors(result.error, store.errors);
           return;
         }
 
-        const isCard = paymentForm.value.paymentMethod === "card";
+        const isCard = store.form.paymentMethod === "card";
         const payment = await handler<{ id: string }>("/payment", {
           method: "POST",
           body: JSON.stringify(
             isCard
               ? {
                   paymentMethod: "card",
-                  cardName: paymentForm.value.cardName,
-                  cardNumber: paymentForm.value.cardNumber,
-                  expiryDate: paymentForm.value.expiryDate,
-                  cardCvv: paymentForm.value.cardCvv,
+                  cardName: store.form.cardName,
+                  cardNumber: store.form.cardNumber,
+                  expiryDate: store.form.expiryDate,
+                  cardCvv: store.form.cardCvv,
                 }
-              : { paymentMethod: paymentForm.value.paymentMethod },
+              : { paymentMethod: store.form.paymentMethod },
           ),
         });
         paymentId = payment.id;
-        checkoutSession.paymentId = payment.id;
+        checkoutStore.session.paymentId = payment.id;
       }
 
       return await handler("/orders", {
@@ -68,14 +69,14 @@ export const usePlaceOrder = () => {
 
     onSuccess: async () => {
       idempotencyKey.value = crypto.randomUUID();
-      clearPaymentForm();
+      store.reset();
 
       await openNotify({ variant: "payment", state: "success" });
       await router.push({ name: "payment-success" });
     },
 
     onError: async (err) => {
-      applyErrors(err, paymentFormErrorMessage);
+      applyErrors(err, store.errors);
 
       await openNotify({ variant: "payment", state: "error" });
     },

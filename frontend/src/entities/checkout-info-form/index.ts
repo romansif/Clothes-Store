@@ -3,7 +3,7 @@ export { default as ContactForm } from "./ui/ContactForm.vue";
 
 export type * from "./model/information-form.types";
 
-export { informationForm, informationFormErrorMessages } from "./model/information-form";
+export { useInformationFormStore } from "./model/information-form.store";
 export {
   POSTAL_CODE_CLASS,
   INFORMATION_SELECT_PHONE_CLASS,

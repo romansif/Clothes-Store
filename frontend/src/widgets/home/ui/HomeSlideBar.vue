@@ -31,7 +31,7 @@
           </div>
         </div>
         <img
-          :src="HOME_SLIDES[activeSlide].url"
+          :src="HOME_SLIDES[store.activeSlide].url"
           alt=""
           class="absolute inset-0 h-full w-full object-cover opacity-40 xl:static xl:w-1/2 xl:rounded-r-2xl xl:opacity-75"
         />
@@ -44,17 +44,18 @@
 import { useI18n } from "vue-i18n";
 import { computed, onMounted, onUnmounted } from "vue";
 import { HOME_SLIDES } from "@/widgets/home";
-import { activeSlide } from "@/shared/model";
+import { useSlideStore } from "@/shared/model";
 
 const { t } = useI18n();
+const store = useSlideStore()
 
-const current = computed(() => HOME_SLIDES[activeSlide.value]);
+const current = computed(() => HOME_SLIDES[store.activeSlide]);
 
 let interval: ReturnType<typeof setInterval>;
 
 onMounted(() => {
   interval = setInterval(() => {
-    activeSlide.value = (activeSlide.value + 1) % HOME_SLIDES.length;
+    store.activeSlide = (store.activeSlide + 1) % HOME_SLIDES.length;
   }, 8000);
 });
 

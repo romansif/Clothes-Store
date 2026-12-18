@@ -3,7 +3,7 @@
     <div class="flex w-full flex-col">
       <div class="flex flex-col gap-2.5 md:flex-row md:justify-between">
         <h1 class="text-sm font-medium">{{ t("checkout.contactInfo") }}</h1>
-        <span @click="toggleShowContact" class="cursor-pointer text-xs text-indigo-500 hover:text-violet-600">
+        <span @click="store.toggleShowContact()" class="cursor-pointer text-xs text-indigo-500 hover:text-violet-600">
           {{ t("checkout.hideSavedContact") }}
         </span>
       </div>
@@ -18,9 +18,9 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { toggleInformation } from "@/features/checkout-contact-info";
+import { useInformationItemStore } from "@/entities/checkout-info-item";
 import { CheckoutAddressList, CheckoutContactList } from "@/features/checkout-contact-info";
 
 const { t } = useI18n();
-const { toggleShowContact } = toggleInformation();
+const store = useInformationItemStore();
 </script>

@@ -5,10 +5,10 @@
         {{ t("auth.forgotPasswordForm.password") }}
       </label>
       <UiInput
-        v-model="resetPasswordForm.password"
+        v-model="store.resetPasswordForm.password"
         variant="forgotPassword"
         :placeholder="t('auth.forgotPasswordForm.passwordPh')"
-        :error-message="resetPasswordFormErrorMessage.password"
+        :error-message="store.resetPasswordErrors.password"
       />
     </div>
     <div class="relative cursor-pointer duration-400 hover:scale-105">
@@ -20,16 +20,17 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { refClearErrorsOnChange } from "@/shared/lib";
+import { clearErrorsOnChange } from "@/shared/lib";
 import { useResetPassword } from "@/features/login-auth";
-import { resetPasswordForm, resetPasswordFormErrorMessage } from "@/entities/login";
+import { useResetPasswordFormStore } from "@/entities/login";
 import { UiInput } from "@/shared/ui/input";
 import { UiButton } from "@/shared/ui/button";
 
 import maki_arrow from "@/assets/icons/arrows/right-short-arrow.svg";
 
 const { t } = useI18n();
+const store = useResetPasswordFormStore()
 const { resetPassword } = useResetPassword();
 
-refClearErrorsOnChange(resetPasswordForm, resetPasswordFormErrorMessage);
+clearErrorsOnChange(store.resetPasswordForm, store.resetPasswordErrors);
 </script>

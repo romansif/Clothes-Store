@@ -1,15 +1,15 @@
 <template>
   <aside class="fixed inset-0 z-50">
     <div class="font-montserrat flex h-screen flex-col overflow-y-auto bg-white px-6 py-6 sm:w-76.25 md:w-82.5">
-      <div class="flex items-center gap-5" @click="toggleFilterAside">
+      <div class="flex items-center gap-5" @click="filter.toggleFilterAside()">
         <span class="cursor-pointer text-xl font-bold">{{ t("filters.title") }}</span>
-        <img :src="right_arrow" alt="" class="arrow w-5" :class="{ rotated: filterAside }" />
+        <img :src="right_arrow" alt="" class="arrow w-5" :class="{ rotated: filter.filterAside }" />
       </div>
       <div class="mt-6 flex flex-col sm:mt-7.5">
         <span class="font-medium">{{ t("filters.size") }}</span>
         <div class="mt-3.5 flex gap-1.5 sm:gap-1 md:gap-2">
           <img
-            v-for="size in SIZES"
+            v-for="size in store.SIZES"
             :key="size.name"
             :src="size.url"
             alt=""
@@ -20,11 +20,11 @@
       </div>
       <div class="my-3.5 border-b border-gray-400 sm:mt-5"></div>
       <div class="flex flex-col gap-2">
-        <div class="flex items-center font-medium" @click="toggleAvailabilityFilter()">
+        <div class="flex items-center font-medium" @click="filter.toggleAvailabilityFilter()">
           <span class="font-bold">{{ t("filters.availability") }}</span>
-          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: showAvailability }" />
+          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: filter.showAvailability }" />
         </div>
-        <div class="filter-body" :class="{ open: showAvailability }">
+        <div class="filter-body" :class="{ open: filter.showAvailability }">
           <div class="filter-inner">
             <div class="flex flex-col gap-2">
               <div v-for="(isActive, stackName) in stackProducts" class="flex gap-3">
@@ -49,11 +49,11 @@
       </div>
       <div class="my-3.5 border-b border-gray-400"></div>
       <div class="flex flex-col gap-2">
-        <div class="flex items-center font-medium" @click="toggleGenderFilter()">
+        <div class="flex items-center font-medium" @click="filter.toggleGenderFilter()">
           <span class="font-bold">{{ t("filters.gender") }}</span>
-          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: showGender }" />
+          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: filter.showGender }" />
         </div>
-        <div class="filter-body" :class="{ open: showGender }">
+        <div class="filter-body" :class="{ open: filter.showGender }">
           <div class="filter-inner">
             <div class="flex flex-col gap-2">
               <div v-for="(isActive, genderName) in genders" class="flex gap-3">
@@ -78,11 +78,11 @@
       </div>
       <div class="my-3.5 border-b border-gray-400"></div>
       <div class="flex flex-col gap-2">
-        <div class="flex items-center font-medium" @click="toggleColorFilter()">
+        <div class="flex items-center font-medium" @click="filter.toggleColorFilter()">
           <span class="font-bold">{{ t("filters.color") }}</span>
-          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: showColor }" />
+          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: filter.showColor }" />
         </div>
-        <div class="filter-body" :class="{ open: showColor }">
+        <div class="filter-body" :class="{ open: filter.showColor }">
           <div class="filter-inner">
             <div class="grid grid-cols-2 gap-x-6 gap-y-2">
               <div v-for="(isActive, colorName) in colors" :key="colorName" class="flex gap-3">
@@ -102,11 +102,11 @@
       </div>
       <div class="my-3.5 border-b border-gray-400"></div>
       <div class="flex flex-col gap-2 sm:hidden">
-        <div class="flex items-center font-medium" @click="toggleCategoryFilter()">
+        <div class="flex items-center font-medium" @click="filter.toggleCategoryFilter()">
           <span class="font-bold">{{ t("filters.category") }}</span>
-          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: showCategory }" />
+          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: filter.showCategory }" />
         </div>
-        <div class="filter-body" :class="{ open: showCategory }">
+        <div class="filter-body" :class="{ open: filter.showCategory }">
           <div class="filter-inner">
             <div v-if="route.name !== 'home'" class="grid grid-cols-2 gap-x-6 gap-y-2 font-medium">
               <button
@@ -129,11 +129,11 @@
       </div>
       <div class="my-3.5 border-b border-gray-400 sm:hidden"></div>
       <div class="flex flex-col gap-2 filter">
-        <div class="flex items-center font-medium" @click="togglePriceFilter()">
+        <div class="flex items-center font-medium" @click="filter.togglePriceFilter()">
           <span class="font-bold">{{ t("filters.price") }}</span>
-          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: showPrice }" />
+          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: filter.showPrice }" />
         </div>
-        <div class="filter-body" :class="{ open: showPrice }">
+        <div class="filter-body" :class="{ open: filter.showPrice }">
           <div class="filter-inner font-montserrat">
             <div class="flex flex-col gap-2">
               <div v-for="(isActive, priceName) in prices" :key="priceName" class="flex gap-3">
@@ -166,14 +166,7 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { filterLabelKey, filterProduct } from "@/shared/lib";
 import { useProductsData } from "@/shared/lib";
-import { filterAside, toggleFilterAside } from "@/widgets/filter-product";
-import {
-  toggleAvailabilityFilter,
-  toggleCategoryFilter,
-  toggleColorFilter,
-  toggleGenderFilter,
-  togglePriceFilter,
-} from "@/widgets/filter-product";
+import { useFilterStore } from "@/widgets/filter-product";
 import {
   sidebarCategoryClass,
   selectedCategoryAndCollectionClass,
@@ -181,8 +174,7 @@ import {
   selectedFilterAndSizeClass,
   filterClass,
 } from "@/widgets/filter-product";
-import { SIZES } from "@/shared/model";
-import { showAvailability, showCategory, showColor, showGender, showPrice } from "@/widgets/filter-product";
+import { useProductStore } from "@/shared/model";
 
 import square from "@/assets/icons/squares/square.webp";
 import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
@@ -192,6 +184,8 @@ import arrow_down from "@/assets/icons/arrows/arrow-down.svg";
 const route = useRoute();
 
 const { t } = useI18n();
+const store = useProductStore()
+const filter = useFilterStore()
 const { products } = useProductsData();
 const {
   priceLabel,

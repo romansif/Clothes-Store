@@ -10,14 +10,14 @@
     </main>
   </div>
   <Transition name="sidebar">
-    <AsideFilterReviews v-if="reviewsFilter" />
+    <AsideFilterReviews v-if="store.reviewsFilter" />
   </Transition>
 </template>
 
 <script setup lang="ts">
 import { useRoute } from "vue-router";
 import { useProductData } from "@/features/product-info";
-import { reviewsFilter } from "@/features/review-dashboard";
+import { useReviewDashboardStore } from "@/features/review-dashboard";
 import { useCartData, useFavoriteData, useUserData } from "@/shared/lib";
 import { ProductInfo } from "@/features/product-info";
 import { ProductReviews } from "@/features/review-dashboard";
@@ -25,7 +25,7 @@ import { ErrorState, Loader } from "@/shared/ui/state";
 import { AsideFilterReviews } from "@/features/review-dashboard";
 
 const route = useRoute();
-
+const store = useReviewDashboardStore()
 const { cart } = useCartData();
 const { user } = useUserData();
 const { favorite } = useFavoriteData();

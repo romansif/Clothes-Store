@@ -9,13 +9,13 @@
         v-for="(_, i) in otpCode.length"
         :key="i"
         :ref="(el) => (inputs[i] = el as HTMLInputElement)"
-        :value="verifyCodeForm.otpCode[i] ?? ''"
+        :value="store.verifyCodeForm.otpCode[i] ?? ''"
         type="text"
         inputmode="numeric"
         maxlength="1"
         :autocomplete="i === 0 ? 'one-time-code' : 'off'"
         class="font-montserrat w-11 rounded-sm bg-[#1f1f1f] px-2 py-4 text-center text-xl text-[#A3A3A3] transition duration-400 outline-none hover:bg-[#262626] focus:bg-[#262626] sm:w-15 sm:px-4 sm:py-5"
-        :class="{ 'ring-2 ring-red-500': verifyCodeFormErrorMessage.otpCode }"
+        :class="{ 'ring-2 ring-red-500': store.verifyCodeErrors.otpCode }"
         @input="onInput(i, $event)"
         @keydown="onKeydown(i, $event)"
         @focus="onFocus(i)"
@@ -26,14 +26,15 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { refClearErrorsOnChange } from "@/shared/lib";
+import { clearErrorsOnChange } from "@/shared/lib";
 import { addCode } from "@/features/login-auth/lib/add-code";
-import { verifyCodeForm, verifyCodeFormErrorMessage } from "@/entities/login";
+import { useResetPasswordFormStore } from "@/entities/login";
 
 const { t } = useI18n();
+const store = useResetPasswordFormStore()
 const { onKeydown, onPaste, onFocus, onInput, focusAt, inputs, otpCode } = addCode();
 
-defineExpose({ focus: () => focusAt(verifyCodeForm.value.otpCode.length) });
+defineExpose({ focus: () => focusAt(store.verifyCodeForm.otpCode.length) });
 
-refClearErrorsOnChange(verifyCodeForm, verifyCodeFormErrorMessage);
+clearErrorsOnChange(store.verifyCodeForm, store.verifyCodeErrors);
 </script>

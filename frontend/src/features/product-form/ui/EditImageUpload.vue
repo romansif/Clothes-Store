@@ -56,19 +56,20 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { onMounted } from "vue";
-import { productHelper, activeProductImg } from "@/shared/lib";
-import type { Product } from "@/shared/model";
+import { productHelper } from "@/shared/lib";
+import {type Product, useProductStore} from "@/shared/model";
 
 const props = defineProps<{
   product: Product;
 }>();
 
 const { t } = useI18n();
+const store = useProductStore()
 const { openSelectImage, pureCards, productInfoPreview } = productHelper();
 
 onMounted(async () => {
   if (props.product && Array.isArray(props.product.images) && props.product.images[0]) {
-    activeProductImg.value = productInfoPreview(props.product) ?? "";
+    store.activeProductImg = productInfoPreview(props.product) ?? "";
   }
 });
 </script>

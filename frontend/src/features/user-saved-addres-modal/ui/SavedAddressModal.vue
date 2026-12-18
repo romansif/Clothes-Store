@@ -2,10 +2,10 @@
   <div>
     <div
       class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
-      @click="toggleSavedAddresses"
+      @click="store.toggleSavedAddresses()"
     >
       <div @click.stop class="flex h-full w-full flex-col bg-white p-5 lg:h-fit lg:w-225 lg:rounded-xl">
-        <UiButton :name="t('common.exit')" variant="exitClose" @click="toggleSavedAddresses" />
+        <UiButton :name="t('common.exit')" variant="exitClose" @click="store.toggleSavedAddresses()" />
         <div class="flex flex-col gap-2 border-b py-4">
           <h1 class="text-2xl font-bold">{{ t("profile.modal.addresses") }}</h1>
           <div class="flex">
@@ -34,7 +34,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useProfileModals } from "@/shared/lib";
+import { useProfileModalStore } from "@/shared/lib";
 import { useSavedAddressesData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 import { DeleteModal, useConfirmDelete } from "@/shared/ui/base-delete";
@@ -42,7 +42,7 @@ import { AddressesList } from "@/features/user-saved-addres-modal";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
 
 const { t } = useI18n();
+const store = useProfileModalStore();
 const { state } = useConfirmDelete();
-const { toggleSavedAddresses } = useProfileModals();
 const { userAddresses, isLoading, isFetching, isError, refetch } = useSavedAddressesData();
 </script>

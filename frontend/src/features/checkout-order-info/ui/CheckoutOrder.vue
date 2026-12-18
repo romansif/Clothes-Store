@@ -21,8 +21,8 @@
       </div>
       <div class="flex items-start justify-between gap-4">
         <span class="shrink-0">{{ t("checkout.shipping") }}</span>
-        <span v-if="checkoutSession.delivery" class="font-montserrat min-w-0 text-right break-words text-gray-400">
-          {{ checkoutSession.delivery }} · $ {{ ship }}
+        <span v-if="store.session.delivery" class="font-montserrat min-w-0 text-right break-words text-gray-400">
+          {{ store.session.delivery }} · $ {{ ship }}
         </span>
         <span v-else class="text-right text-gray-400">{{ t("checkout.calculatedNext") }}</span>
       </div>
@@ -41,10 +41,11 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useCheckoutItems, orderPriceInfo } from "@/shared/lib";
-import { checkoutSession } from "@/shared/model";
+import { useCheckoutSessionStore } from "@/shared/model";
 import { CheckoutOrderList } from "@/features/checkout-order-info";
 
 const { t } = useI18n();
+const store = useCheckoutSessionStore()
 const { checkoutItems } = useCheckoutItems();
 const { price, totalPrice, commissionPrice, ship } = orderPriceInfo();
 </script>

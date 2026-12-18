@@ -29,21 +29,21 @@
       </div>
       <div v-if="countMode === 'SAME'" class="flex flex-col gap-3 md:flex-row md:items-center md:gap-0">
         <UiInput
-          v-model="createProductForm.quantity"
+          v-model="form.productForm.quantity"
           @input="toggleAllVariants"
           :placeholder="t('productForm.quantityPh')"
           class="w-75"
           variant="createProduct"
-          :error-message="createProductFormErrorMessages.quantity ? createProductFormErrorMessages.quantity : ''"
+          :error-message="form.productErrors.quantity ? form.productErrors.quantity : ''"
         />
         <span class="w-85 text-sm font-medium text-[#A3A3A3] md:ml-auto">
           {{ t("productForm.sameHint") }}
         </span>
       </div>
       <div v-else class="pt-3">
-        <template v-if="moreCreateItemForm.colors?.length && moreCreateItemForm.sizes?.length">
+        <template v-if="form.moreItemForm.colors?.length && form.moreItemForm.sizes?.length">
           <ul class="flex flex-col divide-y divide-neutral-200 border-t-2 sm:hidden">
-            <li v-for="color in moreCreateItemForm.colors" :key="color.hex" class="flex flex-col gap-3 py-4">
+            <li v-for="color in form.moreItemForm.colors" :key="color.hex" class="flex flex-col gap-3 py-4">
               <div :title="color.hex" class="flex items-center gap-2">
                 <span
                   :style="{ background: color.hex }"
@@ -52,7 +52,7 @@
                 <span class="text-xs font-bold text-black uppercase">{{ color.colorName }}</span>
               </div>
               <div class="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2 sm:gap-3">
-                <label v-for="size in moreCreateItemForm.sizes" :key="size" class="flex flex-col items-center gap-1">
+                <label v-for="size in form.moreItemForm.sizes" :key="size" class="flex flex-col items-center gap-1">
                   <span class="text-xs font-medium text-[#A3A3A3]">{{ size }}</span>
                   <input
                     v-model="toggleQuantity(color.hex, color.colorName, size).count"
@@ -74,7 +74,7 @@
                 <tr>
                   <th class="pb-4 font-medium">{{ t("productForm.colors") }}</th>
                   <th
-                    v-for="size in moreCreateItemForm.sizes"
+                    v-for="size in form.moreItemForm.sizes"
                     :key="size"
                     class="min-w-16 pb-4 text-center font-medium"
                   >
@@ -83,7 +83,7 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-neutral-200">
-                <tr v-for="color in moreCreateItemForm.colors" :key="color.hex">
+                <tr v-for="color in form.moreItemForm.colors" :key="color.hex">
                   <td :title="color.hex">
                     <div class="flex items-center gap-2">
                       <span
@@ -95,7 +95,7 @@
                       </span>
                     </div>
                   </td>
-                  <td v-for="size in moreCreateItemForm.sizes" :key="size" class="py-6 text-center">
+                  <td v-for="size in form.moreItemForm.sizes" :key="size" class="py-6 text-center">
                     <input
                       v-model="toggleQuantity(color.hex, color.colorName, size).count"
                       type="number"
@@ -113,20 +113,20 @@
         </template>
         <div class="flex justify-center">
           <span
-            v-if="!moreCreateItemForm.colors?.length && !moreCreateItemForm.sizes?.length"
+            v-if="!form.moreItemForm.colors?.length && !form.moreItemForm.sizes?.length"
             class="py-8 text-center text-[#A3A3A3]"
           >
             {{ t("productForm.selectBoth") }}
           </span>
-          <span v-else-if="!moreCreateItemForm.colors?.length" class="py-8 text-center text-[#A3A3A3]">
+          <span v-else-if="!form.moreItemForm.colors?.length" class="py-8 text-center text-[#A3A3A3]">
             {{ t("productForm.selectColors") }}
           </span>
-          <span v-else-if="!moreCreateItemForm.sizes?.length" class="py-8 text-center text-[#A3A3A3]">
+          <span v-else-if="!form.moreItemForm.sizes?.length" class="py-8 text-center text-[#A3A3A3]">
             {{ t("productForm.selectSizes") }}
           </span>
         </div>
-        <span v-if="moreCreateItemFormErrorMessages.variants" class="text-xs text-red-600">
-          {{ t(moreCreateItemFormErrorMessages.variants) }}
+        <span v-if="form.moreItemErrors.variants" class="text-xs text-red-600">
+          {{ t(form.moreItemErrors.variants) }}
         </span>
       </div>
     </div>
@@ -137,26 +137,26 @@
           <span class="text-red-500">*</span>
         </span>
         <span class="ml-auto text-xs font-medium text-[#A3A3A3]">
-          {{ t("productForm.sizesCount", moreCreateItemForm.sizes.length) }}
+          {{ t("productForm.sizesCount", form.moreItemForm.sizes.length) }}
         </span>
       </div>
       <div class="flex flex-wrap gap-6">
         <img
-          v-for="size in SIZES"
+          v-for="size in store.SIZES"
           :key="size.name"
           :src="size.url"
           alt=""
           :class="[
             size.class,
-            moreCreateItemForm.sizes.includes(size.name)
+            form.moreItemForm.sizes.includes(size.name)
               ? 'w-13 scale-110 rounded-full transition duration-400 sm:w-15'
               : 'w-13 rounded-full transition duration-400 hover:scale-110 sm:w-15',
           ]"
           @click="toggleSize(size.name)"
         />
       </div>
-      <span v-if="moreCreateItemFormErrorMessages.sizes" class="text-xs text-red-600">
-        {{ t(moreCreateItemFormErrorMessages.sizes) }}
+      <span v-if="form.moreItemErrors.sizes" class="text-xs text-red-600">
+        {{ t(form.moreItemErrors.sizes) }}
       </span>
     </div>
     <div class="flex w-full flex-col gap-3">
@@ -166,12 +166,12 @@
           <span class="text-red-500">*</span>
         </label>
         <span class="ml-auto text-xs font-medium text-[#A3A3A3]">
-          {{ t("productForm.colorsCount", moreCreateItemForm.colors.length) }}
+          {{ t("productForm.colorsCount", form.moreItemForm.colors.length) }}
         </span>
       </div>
       <div class="flex flex-wrap gap-6">
         <div
-          v-for="color in moreCreateItemForm.colors"
+          v-for="color in form.moreItemForm.colors"
           :key="color.hex"
           class="h-13 w-13 scale-110 rounded-full border-2 border-[#A3A3A3] transition-all duration-300 sm:h-15 sm:w-15"
           :title="color.hex"
@@ -179,7 +179,7 @@
           @click="toggleColor(color.hex, $event)"
         ></div>
         <label
-          v-if="moreCreateItemForm.colors?.length < 6"
+          v-if="form.moreItemForm.colors?.length < 6"
           title="Выбрать любой цвет"
           class="relative flex h-13.5 w-13.5 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-gray-300 bg-white text-2xl font-light text-gray-400 transition-all duration-400 hover:scale-108 hover:border-black hover:text-black sm:h-16 sm:w-16"
           >+
@@ -190,8 +190,8 @@
           />
         </label>
       </div>
-      <span v-if="moreCreateItemFormErrorMessages.colors" class="text-xs text-red-600">
-        {{ t(moreCreateItemFormErrorMessages.colors) }}
+      <span v-if="form.moreItemErrors.colors" class="text-xs text-red-600">
+        {{ t(form.moreItemErrors.colors) }}
       </span>
     </div>
   </div>
@@ -200,18 +200,17 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import {
-  createProductForm,
-  createProductFormErrorMessages,
-  moreCreateItemForm,
-  moreCreateItemFormErrorMessages,
-  SIZES,
+  useProductFormStore,
+  useProductStore,
 } from "@/shared/model";
-import { MODES, productFormHelper, reactiveClearErrorsOnChange, useProductForm } from "@/shared/lib";
+import { MODES, productFormHelper, clearErrorsOnChange, useProductForm } from "@/shared/lib";
 import { UiInput } from "@/shared/ui/input";
 
 const { t } = useI18n();
+const store = useProductStore()
+const form = useProductFormStore()
 const { toggleAllVariants, toggleQuantity, toggleSize, toggleColor, countMode } = productFormHelper();
 const { indicatorStyle } = useProductForm(countMode);
 
-reactiveClearErrorsOnChange(moreCreateItemForm, moreCreateItemFormErrorMessages);
+clearErrorsOnChange(form.moreItemForm, form.moreItemErrors);
 </script>

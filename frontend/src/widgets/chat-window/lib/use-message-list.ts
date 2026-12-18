@@ -1,6 +1,6 @@
 import { nextTick, ref } from "vue";
 
-export const list = ref<{ $el: HTMLElement } | null>(null);
+const list = ref<{ $el: HTMLElement } | null>(null);
 export const showJump = ref(false);
 
 const THRESHOLD = 400;

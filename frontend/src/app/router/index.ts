@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 
 import { getCheckoutItems } from "@/shared/lib";
-import { checkoutSession } from "@/shared/model";
+import { useCheckoutSessionStore  } from "@/shared/model";
 import { routes } from "@/shared/routes";
 
 declare module "vue-router" {
@@ -19,6 +19,8 @@ const router = createRouter({
 const isLoggedIn = () => Boolean(localStorage.getItem("userId"));
 
 router.beforeEach((to, from) => {
+  const store = useCheckoutSessionStore()
+
   if (to.meta.requiresAuth && !isLoggedIn()) {
     return {
       name: "signIn",
@@ -48,12 +50,12 @@ router.beforeEach((to, from) => {
   }
 
   if (to.name === "shipping" || to.name === "payment") {
-    if (!checkoutSession.contactId || !checkoutSession.addressId) {
+    if (!store.session.contactId || !store.session.addressId) {
       return { name: "information" };
     }
   }
 
-  if (to.name === "payment" && !checkoutSession.delivery) {
+  if (to.name === "payment" && !store.session.delivery) {
     return { name: "shipping" };
   }
 });

@@ -1,16 +1,19 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { addToCartForm, addToCartFormErrorMessages, addToCartSchema } from "@/entities/product-info";
+import { addToCartSchema, useCartFormStore } from "@/entities/product-info";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { cartStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { increment } = cartStore();
 const { openNotify } = useBaseModals();
 
+
 export const useAddToCart = () => {
+  const cartForm = useCartFormStore()
+  const store = cartStore();
+
   const queryClient = useQueryClient();
 
   const {
@@ -20,10 +23,10 @@ export const useAddToCart = () => {
   } = useMutation({
     mutationKey: ["addToCart"],
     mutationFn: async (product: Product) => {
-      const result = addToCartSchema.safeParse(addToCartForm.value);
+      const result = addToCartSchema.safeParse(cartForm.form);
 
       if (!result.success) {
-        applyZodErrors(result.error, addToCartFormErrorMessages);
+        applyZodErrors(result.error, cartForm.errors);
 
         throw new Error("Ошибка валидации добавления товара в корзину");
       }
@@ -38,17 +41,18 @@ export const useAddToCart = () => {
         body: JSON.stringify({
           productId: currentProduct.id,
           color: {
-            hex: addToCartForm.value.colors.hex,
-            colorName: addToCartForm.value.colors.colorName,
+            hex: cartForm.form.colors.hex,
+            colorName: cartForm.form.colors.colorName,
           },
-          size: addToCartForm.value.sizes,
+          size: cartForm.form.sizes,
           checked: false,
         }),
       });
     },
 
     onSuccess: async () => {
-      increment();
+      store.increment();
+      store.reset()
 
       await openNotify({ variant: "add-to-cart", state: "success" });
 
@@ -56,7 +60,7 @@ export const useAddToCart = () => {
     },
 
     onError: async (err) => {
-      applyErrors(err, addToCartFormErrorMessages);
+      applyErrors(err, cartForm.errors);
 
       await openNotify({ variant: "add-to-cart", state: "error" });
     },

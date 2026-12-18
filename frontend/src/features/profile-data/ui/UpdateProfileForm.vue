@@ -3,40 +3,40 @@
     <div class="flex w-full flex-col gap-3">
       <label>{{ t("profile.form.name") }}</label>
       <UiInput
-        v-model="updateUserForm.name"
+        v-model="store.form.name"
         :placeholder="t('profile.form.newNamePh')"
         variant="confidentialityData"
-        :error-message="updateUserFormErrorMessages.name"
+        :error-message="store.errors.name"
       />
     </div>
     <div class="flex w-full flex-col gap-3">
       <label>{{ t("profile.form.surname") }}</label>
       <UiInput
-        v-model="updateUserForm.surName"
+        v-model="store.form.surName"
         :placeholder="t('profile.form.newSurnamePh')"
         variant="confidentialityData"
-        :error-message="updateUserFormErrorMessages.surName"
+        :error-message="store.errors.surName"
       />
     </div>
     <div class="flex w-full flex-col gap-3">
       <label>{{ t("profile.form.email") }}</label>
       <UiInput
-        v-model="updateUserForm.email"
+        v-model="store.form.email"
         :placeholder="t('profile.form.newEmailPh')"
         variant="confidentialityData"
-        :error-message="updateUserFormErrorMessages.email"
+        :error-message="store.errors.email"
       />
     </div>
     <div class="flex w-full flex-col gap-3">
       <label>{{ t("profile.form.privatePhone") }}</label>
       <UiPhoneInput
-        v-model="updateUserForm.phone"
+        v-model="store.form.phone"
         :select-class="PROFILE_FORM_SELECT_PHONE_CODE_CLASS"
         :input-class="[
           PROFILE_FORM_PHONE_INPUT_CLASS.default,
-          updateUserFormErrorMessages.phone ? PROFILE_FORM_PHONE_INPUT_CLASS.error : '',
+          store.errors.phone ? PROFILE_FORM_PHONE_INPUT_CLASS.error : '',
         ]"
-        :error-message="updateUserFormErrorMessages.phone"
+        :error-message="store.errors.phone"
       />
     </div>
     <UiButton type="submit" :name="t('profile.form.saveChanges')" variant="profileForm" />
@@ -48,16 +48,16 @@
         <div class="relative">
           <div class="flex flex-col gap-3">
             <UiInput
-              v-model="updateUserForm.oldPassword"
-              :type="showOldPassword ? 'text' : 'password'"
+              v-model="store.form.oldPassword"
+              :type="changePassword.showOldPassword ? 'text' : 'password'"
               :placeholder="t('profile.form.oldPasswordPh')"
               variant="confidentialityData"
-              :error-message="updateUserFormErrorMessages.oldPassword"
+              :error-message="store.errors.oldPassword"
             />
           </div>
           <img
-            @click.prevent="toggleOldPassword"
-            :src="showOldPassword ? opened : closed"
+            @click.prevent="changePassword.toggleOldPassword"
+            :src="changePassword.showOldPassword ? opened : closed"
             alt=""
             class="absolute top-4.5 right-3 w-7.5"
           />
@@ -68,16 +68,16 @@
         <div class="relative">
           <div class="flex flex-col gap-3">
             <UiInput
-              v-model="updateUserForm.newPassword"
-              :type="showNewPassword ? 'text' : 'password'"
+              v-model="store.form.newPassword"
+              :type="changePassword.showNewPassword ? 'text' : 'password'"
               :placeholder="t('profile.form.newPasswordPh')"
               variant="confidentialityData"
-              :error-message="updateUserFormErrorMessages.newPassword"
+              :error-message="store.errors.newPassword"
             />
           </div>
           <img
-            @click.prevent="toggleNewPassword"
-            :src="showNewPassword ? opened : closed"
+            @click.prevent="changePassword.toggleNewPassword"
+            :src="changePassword.showNewPassword ? opened : closed"
             alt=""
             class="absolute top-4.5 right-3 w-7.5"
           />
@@ -90,15 +90,15 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { refClearErrorsOnChange } from "@/shared/lib";
+import { clearErrorsOnChange } from "@/shared/lib";
 import {
   useEditUserPassword,
-  useTogglePassword,
+  useChangePasswordStore,
   PROFILE_FORM_PHONE_INPUT_CLASS,
   PROFILE_FORM_SELECT_PHONE_CODE_CLASS,
   useEditUser,
 } from "@/features/profile-data";
-import { updateUserForm, updateUserFormErrorMessages } from "@/shared/model";
+import { useUpdateUserFormStore } from "@/shared/model";
 import { UiButton } from "@/shared/ui/button";
 import { UiInput } from "@/shared/ui/input";
 import { UiPhoneInput } from "@/shared/ui/phone-input";
@@ -107,9 +107,10 @@ import opened from "@/assets/icons/password/opened.webp";
 import closed from "@/assets/icons/password/closed.webp";
 
 const { t } = useI18n();
+const store = useUpdateUserFormStore()
+const changePassword = useChangePasswordStore();
 const { editUser } = useEditUser();
 const { editUserPassword } = useEditUserPassword();
-const { toggleOldPassword, toggleNewPassword, showOldPassword, showNewPassword } = useTogglePassword();
 
-refClearErrorsOnChange(updateUserForm, updateUserFormErrorMessages);
+clearErrorsOnChange(store.form, store.errors);
 </script>

@@ -1,8 +1,7 @@
 import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
 
-import { clearLoginForm, clearLoginFormMessages } from "@/features/login-auth";
-import { loginForm, loginFormErrorMessages, loginSchema } from "@/entities/login";
+import { loginSchema, useLoginFormStore } from "@/entities/login";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
@@ -10,6 +9,8 @@ import { useBaseModals } from "@/shared/ui/notification";
 const { openNotify } = useBaseModals();
 
 export const signIn = () => {
+  const store = useLoginFormStore()
+
   const router = useRouter();
 
   const {
@@ -19,11 +20,11 @@ export const signIn = () => {
   } = useMutation({
     mutationKey: ["login"],
     mutationFn: async () => {
-      clearLoginFormMessages();
+      store.resetErrors();
 
-      const result = loginSchema.safeParse(loginForm.value);
+      const result = loginSchema.safeParse(store.form);
       if (!result.success) {
-        applyZodErrors(result.error, loginFormErrorMessages);
+        applyZodErrors(result.error, store.errors);
 
         throw new Error("Ошибка валидации авторизации");
       }
@@ -31,15 +32,15 @@ export const signIn = () => {
       return await handler("/auth/signIn", {
         method: "POST",
         body: JSON.stringify({
-          email: loginForm.value.email,
-          password: loginForm.value.password,
-          role: loginForm.value.role,
+          email: store.form.email,
+          password: store.form.password,
+          role: store.form.role,
         }),
       });
     },
 
     onSuccess: async (data) => {
-      clearLoginForm();
+      store.reset();
 
       localStorage.setItem("userId", data.id);
 
@@ -48,7 +49,7 @@ export const signIn = () => {
     },
 
     onError: async (err) => {
-      applyErrors(err, loginFormErrorMessages);
+      applyErrors(err, store.errors);
 
       await openNotify({ variant: "login", state: "error" });
     },

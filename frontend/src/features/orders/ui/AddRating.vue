@@ -11,21 +11,21 @@
           :key="rating"
           :src="ratingSrc(rating)"
           alt=""
-          :class="ratingStar(reviewForm.rating, rating)"
+          :class="ratingStar(store.form.rating, rating)"
           @click="emit('addRating', rating)"
         />
       </div>
       <span class="ml-auto hidden text-sm text-[#A3A3A3] sm:flex">{{ t("reviews.tapToRate") }}</span>
     </div>
-    <span v-if="reviewFormMessages.rating" class="mt-4 text-xs font-semibold text-red-600">{{
-      t(reviewFormMessages.rating)
+    <span v-if="store.errors.rating" class="mt-4 text-xs font-semibold text-red-600">{{
+      t(store.errors.rating)
     }}</span>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { ratingSrc, ratingStar, reviewForm, reviewFormMessages } from "@/features/orders";
+import { ratingSrc, ratingStar, useReviewFormStore } from "@/features/orders";
 
 const props = defineProps<{
   ratings: number[];
@@ -36,4 +36,5 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const store = useReviewFormStore()
 </script>

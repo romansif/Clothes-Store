@@ -5,7 +5,7 @@
       <span class="font-medium">{{ t("filters.size") }}</span>
       <div class="mt-2 flex items-center gap-2">
         <img
-          v-for="size in SIZES"
+          v-for="size in store.SIZES"
           :key="size.name"
           :src="size.url"
           alt=""
@@ -16,11 +16,11 @@
     </div>
     <div class="my-3 border-b border-gray-400"></div>
     <div class="flex flex-col gap-2 filter">
-      <div class="flex cursor-pointer items-center font-medium" @click="toggleAvailabilityFilter()">
+      <div class="flex cursor-pointer items-center font-medium" @click="filter.toggleAvailabilityFilter()">
         <span class="font-bold">{{ t("filters.availability") }}</span>
-        <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: showAvailability }" />
+        <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: filter.showAvailability }" />
       </div>
-      <div class="filter-body" :class="{ open: showAvailability }">
+      <div class="filter-body" :class="{ open: filter.showAvailability }">
         <div class="filter-inner">
           <div class="flex flex-col gap-2">
             <div v-for="(isActive, stackName) in stackProducts" :key="stackName" class="flex gap-3">
@@ -45,11 +45,11 @@
     </div>
     <div class="my-3 border-b border-gray-400"></div>
     <div class="flex flex-col gap-2 filter">
-      <div class="flex items-center font-medium" @click="toggleGenderFilter()">
+      <div class="flex items-center font-medium" @click="filter.toggleGenderFilter()">
         <span class="font-bold">{{ t("filters.gender") }}</span>
-        <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: showGender }" />
+        <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: filter.showGender }" />
       </div>
-      <div class="filter-body" :class="{ open: showGender }">
+      <div class="filter-body" :class="{ open: filter.showGender }">
         <div class="filter-inner">
           <div class="grid grid-cols-2 gap-x-6 gap-y-2">
             <div v-for="(isActive, genderName) in genders" class="flex gap-3">
@@ -74,11 +74,11 @@
     </div>
     <div class="my-3 border-b border-gray-400"></div>
     <div class="flex flex-col gap-2 filter">
-      <div class="flex items-center font-medium" @click="toggleColorFilter()">
+      <div class="flex items-center font-medium" @click="filter.toggleColorFilter()">
         <span class="font-bold">{{ t("filters.color") }}</span>
-        <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: showColor }" />
+        <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: filter.showColor }" />
       </div>
-      <div class="filter-body" :class="{ open: showColor }">
+      <div class="filter-body" :class="{ open: filter.showColor }">
         <div class="filter-inner">
           <div class="grid grid-cols-2 gap-x-6 gap-y-2">
             <div v-for="(isActive, colorName) in colors" :key="colorName" class="flex gap-3">
@@ -98,11 +98,11 @@
     </div>
     <div class="my-3 border-b border-gray-400"></div>
     <div class="flex flex-col gap-2 filter">
-      <div class="flex items-center font-medium" @click="togglePriceFilter()">
+      <div class="flex items-center font-medium" @click="filter.togglePriceFilter()">
         <span class="font-bold">{{ t("filters.price") }}</span>
-        <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: showPrice }" />
+        <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: filter.showPrice }" />
       </div>
-      <div class="filter-body" :class="{ open: showPrice }">
+      <div class="filter-body" :class="{ open: filter.showPrice }">
         <div class="filter-inner font-montserrat">
           <div class="flex flex-col gap-2">
             <div v-for="(isActive, priceName) in prices" :key="priceName" class="flex gap-3">
@@ -131,23 +131,19 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { SIZES } from "@/shared/model";
+import { useProductStore } from "@/shared/model";
 import { filterLabelKey, filterProduct } from "@/shared/lib";
 import { useProductsData } from "@/shared/lib";
-import {
-  toggleAvailabilityFilter,
-  toggleColorFilter,
-  toggleGenderFilter,
-  togglePriceFilter,
-} from "@/widgets/filter-product/lib/show-filter";
 import { filterSizeClass, filterClass, selectedFilterAndSizeClass } from "@/widgets/filter-product";
-import { showAvailability, showColor, showGender, showPrice } from "@/widgets/filter-product";
+import { useFilterStore } from "@/widgets/filter-product";
 
 import square from "@/assets/icons/squares/square.webp";
 import checked from "@/assets/icons/squares/check-square.webp";
 import arrow_down from "@/assets/icons/arrows/arrow-down.svg";
 
 const { t } = useI18n();
+const store = useProductStore()
+const filter = useFilterStore()
 const { products } = useProductsData();
 const { priceLabel, toggleFilter, getStackCount, toggleSize, stackProducts, genders, colors, prices } = filterProduct();
 </script>

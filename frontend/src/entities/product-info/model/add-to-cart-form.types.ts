@@ -12,12 +12,3 @@ export interface AddFormErrorMessage {
   colors: string;
   sizes: string;
 }
-
-export interface IsAgreeFormErrorMessage {
-  agree: string;
-}
-
-export interface IsAgreeFormError {
-  agree: boolean;
-  agreeMessage: boolean;
-}

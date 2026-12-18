@@ -13,7 +13,7 @@
       class="hidden"
       :ref="
         (el) => {
-          fileInput = el as HTMLInputElement;
+          store.fileInput = el as HTMLInputElement;
         }
       "
       multiple
@@ -25,13 +25,15 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useCreateProduct } from "@/features/product-form";
-import { fileInput, productHelper } from "@/shared/lib";
+import { productHelper } from "@/shared/lib";
+import { useProductStore } from "@/shared/model";
 import { UiButton } from "@/shared/ui/button";
 import { ProductBaseInfo } from "@/shared/ui/product-form";
 import { CreateImageUpload, CreateVariants } from "@/features/product-form";
 import { Loading } from "@/shared/ui/state";
 
 const { t } = useI18n();
+const store = useProductStore()
 const { onFilesSelected } = productHelper();
 const { createProduct, isPending } = useCreateProduct();
 </script>

@@ -60,7 +60,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useNfcMailMessage } from "@/shared/api";
-import { refClearErrorsOnChange } from "@/shared/lib";
+import { clearErrorsOnChange } from "@/shared/lib";
 import { closeNfc, nfcForm, nfcFormErrorMessages } from "@/shared/ui/nfc-modal";
 import { UiButton } from "@/shared/ui/button";
 import { UiInput } from "@/shared/ui/input";
@@ -69,5 +69,5 @@ import { UiProductTextarea } from "@/shared/ui/product-textarea";
 const { t } = useI18n();
 const { sendMailMessage } = useNfcMailMessage();
 
-refClearErrorsOnChange(nfcForm, nfcFormErrorMessages);
+clearErrorsOnChange(nfcForm, nfcFormErrorMessages);
 </script>

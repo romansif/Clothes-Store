@@ -1,37 +1,32 @@
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { SIZES } from "@/shared/model";
+import { useProductStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 
-export const itemPreview = ref<string[]>([]);
-export const activeProductImg = ref<string>("");
-export const currentFile = ref<number | null>(null);
-export const fileInput = ref<HTMLInputElement | null>(null);
-export const imageFiles = ref<(File | null)[]>([null, null, null, null, null]);
-
 export const productHelper = () => {
+  const store = useProductStore()
   const { t } = useI18n();
 
   const openSelectImage = (index: number) => {
-    currentFile.value = index;
-    fileInput.value?.click();
+    store.currentFile = index;
+    store.fileInput?.click();
   };
 
   const onFilesSelected = (event: Event) => {
     const target = event.target as HTMLInputElement;
-    if (!target.files || target.files.length === 0 || currentFile.value === null) {
+    if (!target.files || target.files.length === 0 || store.currentFile === null) {
       return;
     }
 
     const file = target.files[0];
-    const index = currentFile.value;
+    const index = store.currentFile;
 
-    if (imageFiles.value) {
-      imageFiles.value[index] = file;
+    if (store.imageFiles) {
+      store.imageFiles[index] = file;
     }
-    if (itemPreview.value) {
-      itemPreview.value[index] = URL.createObjectURL(file);
+    if (store.itemPreview) {
+      store.itemPreview[index] = URL.createObjectURL(file);
     }
 
     target.value = "";
@@ -50,7 +45,7 @@ export const productHelper = () => {
     images[0] = images[realIndex];
     images[realIndex] = mainPath;
 
-    activeProductImg.value = `${import.meta.env.VITE_SERVER_URL}/${images[0]}`;
+    store.activeProductImg = `${import.meta.env.VITE_SERVER_URL}/${images[0]}`;
   };
 
   const productInfoPreview = (product: Product) => {
@@ -145,7 +140,7 @@ export const productHelper = () => {
     if (!product.sizes) {
       return [];
     }
-    return SIZES.value.filter((size) => product.sizes.includes(size.name));
+    return store.SIZES.filter((size) => product.sizes.includes(size.name));
   };
 
   const variantsInfo = (

@@ -5,10 +5,10 @@
         {{ t("auth.forgotPasswordForm.name") }}
       </label>
       <UiInput
-        v-model="sendCodeForm.name"
+        v-model="store.sendCodeForm.name"
         variant="forgotPassword"
         :placeholder="t('auth.forgotPasswordForm.namePh')"
-        :error-message="sendCodeFormErrorMessages.name"
+        :error-message="store.sendCodeErrors.name"
       />
     </div>
     <div class="flex flex-col gap-2.5">
@@ -16,10 +16,10 @@
         {{ t("auth.forgotPasswordForm.emailOrPhone") }}
       </label>
       <UiInput
-        v-model="sendCodeForm.emailOrPhone"
+        v-model="store.sendCodeForm.emailOrPhone"
         variant="forgotPassword"
         :placeholder="t('auth.forgotPasswordForm.emailOrPhonePh')"
-        :error-message="sendCodeFormErrorMessages.emailOrPhone"
+        :error-message="store.sendCodeErrors.emailOrPhone"
       />
     </div>
     <div class="relative cursor-pointer duration-400 hover:scale-105">
@@ -31,16 +31,17 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { refClearErrorsOnChange } from "@/shared/lib";
+import { clearErrorsOnChange } from "@/shared/lib";
 import { useSendCode } from "@/features/login-auth";
-import { sendCodeForm, sendCodeFormErrorMessages } from "@/entities/login";
+import { useResetPasswordFormStore } from "@/entities/login";
 import { UiInput } from "@/shared/ui/input";
 import { UiButton } from "@/shared/ui/button";
 
 import maki_arrow from "@/assets/icons/arrows/right-short-arrow.svg";
 
 const { t } = useI18n();
+const store = useResetPasswordFormStore()
 const { sendCode } = useSendCode();
 
-refClearErrorsOnChange(sendCodeForm, sendCodeFormErrorMessages);
+clearErrorsOnChange(store.sendCodeForm, store.sendCodeErrors);
 </script>

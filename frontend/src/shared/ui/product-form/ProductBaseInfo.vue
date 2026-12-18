@@ -15,11 +15,11 @@
           </template>
         </label>
         <UiInput
-          v-model="createProductForm.title"
+          v-model="store.productForm.title"
           :placeholder="t('productForm.titlePh')"
           variant="createProduct"
           :max-length="50"
-          :error-message="createProductFormErrorMessages.title"
+          :error-message="store.productErrors.title"
         />
       </div>
     </div>
@@ -35,10 +35,10 @@
         </label>
         <div class="relative">
           <select
-            v-model="createProductForm.collections"
+            v-model="store.productForm.collections"
             :class="[
-              baseSelectClass(createProductForm.collections),
-              createProductFormErrorMessages.collections ? PRODUCT_FORM_ERROR_CLASS : '',
+              baseSelectClass(store.productForm.collections),
+              store.productErrors.collections ? PRODUCT_FORM_ERROR_CLASS : '',
             ]"
           >
             <option
@@ -60,14 +60,14 @@
             </option>
           </select>
           <span
-            v-if="createProductForm.collections.name.length === 0"
+            v-if="store.productForm.collections.name.length === 0"
             class="absolute top-1/3 left-5 text-sm text-gray-400"
           >
             {{ t("productForm.collectionEmpty") }}
           </span>
         </div>
-        <span v-if="createProductFormErrorMessages.collections" class="text-xs text-red-600">
-          {{ t(createProductFormErrorMessages.collections) }}
+        <span v-if="store.productErrors.collections" class="text-xs text-red-600">
+          {{ t(store.productErrors.collections) }}
         </span>
       </div>
       <div class="flex w-full flex-col gap-3">
@@ -80,10 +80,10 @@
           </template>
         </label>
         <select
-          v-model="createProductForm.category"
+          v-model="store.productForm.category"
           :class="[
-            baseSelectClass(createProductForm.category),
-            createProductFormErrorMessages.category ? PRODUCT_FORM_ERROR_CLASS : '',
+            baseSelectClass(store.productForm.category),
+            store.productErrors.category ? PRODUCT_FORM_ERROR_CLASS : '',
           ]"
         >
           <option disabled hidden value="">{{ t("productForm.categoryPh") }}</option>
@@ -91,8 +91,8 @@
             {{ t(category.categoryLabel) }}
           </option>
         </select>
-        <span v-if="createProductFormErrorMessages.category" class="text-xs text-red-600">
-          {{ t(createProductFormErrorMessages.category) }}
+        <span v-if="store.productErrors.category" class="text-xs text-red-600">
+          {{ t(store.productErrors.category) }}
         </span>
       </div>
     </div>
@@ -107,10 +107,10 @@
           </template>
         </label>
         <select
-          v-model="createProductForm.material"
+          v-model="store.productForm.material"
           :class="[
-            baseSelectClass(createProductForm.material),
-            createProductFormErrorMessages.material ? PRODUCT_FORM_ERROR_CLASS : '',
+            baseSelectClass(store.productForm.material),
+            store.productErrors.material ? PRODUCT_FORM_ERROR_CLASS : '',
           ]"
         >
           <option disabled hidden value="">{{ t("productForm.materialPh") }}</option>
@@ -118,8 +118,8 @@
             {{ t(material.materialLabel) }}
           </option>
         </select>
-        <span v-if="createProductFormErrorMessages.material" class="text-xs text-red-600">
-          {{ t(createProductFormErrorMessages.material) }}
+        <span v-if="store.productErrors.material" class="text-xs text-red-600">
+          {{ t(store.productErrors.material) }}
         </span>
       </div>
       <div class="flex w-full flex-col gap-3">
@@ -133,10 +133,10 @@
         </label>
         <div class="flex flex-col gap-3">
           <select
-            v-model="createProductForm.gender"
+            v-model="store.productForm.gender"
             :class="[
-              baseSelectClass(createProductForm.gender),
-              createProductFormErrorMessages.gender ? PRODUCT_FORM_ERROR_CLASS : '',
+              baseSelectClass(store.productForm.gender),
+              store.productErrors.gender ? PRODUCT_FORM_ERROR_CLASS : '',
             ]"
           >
             <option disabled hidden value="">{{ t("productForm.genderPh") }}</option>
@@ -144,8 +144,8 @@
               {{ t(gender.genderLabel) }}
             </option>
           </select>
-          <span v-if="createProductFormErrorMessages.gender" class="text-xs text-red-600">
-            {{ t(createProductFormErrorMessages.gender) }}
+          <span v-if="store.productErrors.gender" class="text-xs text-red-600">
+            {{ t(store.productErrors.gender) }}
           </span>
         </div>
       </div>
@@ -161,13 +161,13 @@
           </template>
         </label>
         <IMask
-          v-model:value="createProductForm.sku"
+          v-model:value="store.productForm.sku"
           placeholder="BLC-XS-001"
           :mask="SKU_MASK.mask"
-          :class="[SKU_CLASS, createProductFormErrorMessages.sku ? PRODUCT_FORM_ERROR_CLASS : '']"
+          :class="[SKU_CLASS, store.productErrors.sku ? PRODUCT_FORM_ERROR_CLASS : '']"
         />
-        <span v-if="createProductFormErrorMessages.sku" class="text-xs text-red-600">
-          {{ t(createProductFormErrorMessages.sku) }}
+        <span v-if="store.productErrors.sku" class="text-xs text-red-600">
+          {{ t(store.productErrors.sku) }}
         </span>
       </div>
       <div class="flex w-full flex-col gap-3">
@@ -180,11 +180,11 @@
           </template>
         </label>
         <UiInput
-          v-model="createProductForm.price"
+          v-model="store.productForm.price"
           type="number"
           placeholder="$00.00"
           variant="createProduct"
-          :error-message="createProductFormErrorMessages.price"
+          :error-message="store.productErrors.price"
         />
       </div>
     </div>
@@ -198,10 +198,10 @@
         </template>
       </label>
       <UiProductTextarea
-        v-model="createProductForm.description"
+        v-model="store.productForm.description"
         class="border bg-white py-4 text-sm sm:px-6 sm:py-5"
         :placeholder="t('productForm.descriptionPh')"
-        :error-message="createProductFormErrorMessages.description"
+        :error-message="store.productErrors.description"
       />
     </div>
   </div>
@@ -216,10 +216,9 @@ import {
   productSpecific,
   SKU_CLASS,
   PRODUCT_FORM_ERROR_CLASS,
-  createProductForm,
-  createProductFormErrorMessages,
+  useProductFormStore
 } from "@/shared/model";
-import { refClearErrorsOnChange, isCreate } from "@/shared/lib";
+import { clearErrorsOnChange, isCreate } from "@/shared/lib";
 import { UiInput } from "@/shared/ui/input";
 import { UiProductTextarea } from "@/shared/ui/product-textarea";
 import type { Product } from "@/shared/model";
@@ -229,10 +228,9 @@ const props = defineProps<{
 }>();
 
 const route = useRoute();
-
 const { t } = useI18n();
-
+const store = useProductFormStore()
 const { COLLECTIONS, CATEGORIES, MATERIALS, GENDERS, SKU_MASK } = productSpecific();
 
-refClearErrorsOnChange(createProductForm, createProductFormErrorMessages);
+clearErrorsOnChange(store.productForm, store.productErrors);
 </script>

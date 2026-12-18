@@ -1,10 +1,10 @@
 <template>
   <div
     class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
-    @click="closeReplaceItem()"
+    @click="actions.closeReplaceItem()"
   >
     <div @click.stop class="flex h-full w-full flex-col gap-2 bg-white p-5 md:h-fit md:w-175 md:rounded-xl">
-      <UiButton :name="t('common.exit')" variant="exitClose" @click="closeReplaceItem()" />
+      <UiButton :name="t('common.exit')" variant="exitClose" @click="actions.closeReplaceItem()" />
       <div class="flex flex-col gap-4 border-b pb-4">
         <h1 class="text-2xl font-bold">{{ t("profile.modal.replacement") }}</h1>
         <span class="text-sm text-[#A3A3A3]">
@@ -18,13 +18,11 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { refClearErrorsOnChange } from "@/shared/lib";
-import { useReplaceOrderItem, closeReplaceItem, cancelChoiceForm, cancelChoiceMessage } from "@/features/orders";
+import { useReplaceOrderItem, useOrderModalStore } from "@/features/orders";
 import { ReplacementForm } from "@/features/orders";
 import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();
+const actions = useOrderModalStore()
 const { replaceItem } = useReplaceOrderItem();
-
-refClearErrorsOnChange(cancelChoiceForm, cancelChoiceMessage);
 </script>

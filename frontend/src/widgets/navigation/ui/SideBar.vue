@@ -16,8 +16,8 @@
               </router-link>
             </li>
           </ul>
-          <button type="button" @click="closeSideBar()" class="ml-auto">
-            <img :src="right_arrow" alt="" class="arrow w-5" :class="{ rotated: sideBar }" />
+          <button type="button" @click="store.closeSideBar()" class="ml-auto">
+            <img :src="right_arrow" alt="" class="arrow w-5" :class="{ rotated: store.sideBar }" />
           </button>
         </div>
         <div class="flex w-full items-start">
@@ -36,19 +36,19 @@
                   {{ t("nav.cart") }}
                 </span>
                 <div class="relative">
-                  <img :src="cart" alt="" class="h-11.5 w-11.5 rounded-full" />
+                  <img :src="bag" alt="" class="h-11.5 w-11.5 rounded-full" />
                   <div
-                    v-if="unreadCount > 0 && isNotCart"
+                    v-if="cart.unreadCount > 0 && isNotCart"
                     class="absolute bottom-7 left-7 rounded-full bg-black px-3 py-0.5"
                   >
-                    <span class="font-montserrat text-white">{{ unreadCount }}</span>
+                    <span class="font-montserrat text-white">{{ cart.unreadCount }}</span>
                   </div>
                 </div>
               </div>
             </router-link>
           </div>
-          <button type="button" class="hidden md:ml-auto md:block" @click="closeSideBar()">
-            <img :src="right_arrow" alt="" class="arrow w-5" :class="{ rotated: sideBar }" />
+          <button type="button" class="hidden md:ml-auto md:block" @click="store.closeSideBar()">
+            <img :src="right_arrow" alt="" class="arrow w-5" :class="{ rotated: store.sideBar }" />
           </button>
         </div>
       </div>
@@ -65,26 +65,26 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { useUserData } from "@/shared/lib";
 import {
-  closeSideBar,
   useNavBar,
-  sideBar,
   sideRouteClass,
   sideSelectRouteClass,
   MAIN_LINKS,
+  useSideBarStore
 } from "@/widgets/navigation";
 import { cartStore } from "@/shared/model";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 
 import liked from "@/assets/icons/nav/favorite.webp";
-import cart from "@/assets/icons/nav/cart.webp";
+import bag from "@/assets/icons/nav/cart.webp";
 import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
 
 const route = useRoute();
 
 const { t } = useI18n();
+const cart = cartStore();
+const store = useSideBarStore()
 const { user } = useUserData();
-const { unreadCount, reset } = cartStore();
 const { isNotCart, isFavorite } = useNavBar(route);
 
-onMounted(reset);
+onMounted(cart.reset);
 </script>

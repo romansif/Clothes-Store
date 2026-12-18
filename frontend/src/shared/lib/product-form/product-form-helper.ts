@@ -1,22 +1,24 @@
 import { ref } from "vue";
 import namer from "color-namer";
 
-import { createProductForm, moreCreateItemForm, type Product } from "@/shared/model";
+import { useProductFormStore, type Product } from "@/shared/model";
 
 const countMode = ref<string>("SAME");
 
 export const productFormHelper = () => {
+  const store = useProductFormStore()
+
   const toggleAllVariants = () => {
-    const quantity = Number(createProductForm.value.quantity);
+    const quantity = Number(store.productForm.quantity);
     if (!quantity) {
       return;
     }
 
-    moreCreateItemForm.variants = [];
+    store.moreItemForm.variants = [];
 
-    moreCreateItemForm.colors.forEach((color) => {
-      moreCreateItemForm.sizes.forEach((size) => {
-        moreCreateItemForm.variants.push({
+    store.moreItemForm.colors.forEach((color) => {
+      store.moreItemForm.sizes.forEach((size) => {
+        store.moreItemForm.variants.push({
           hex: color.hex,
           colorName: color.colorName,
           size: size,
@@ -27,7 +29,7 @@ export const productFormHelper = () => {
   };
 
   const toggleQuantity = (hex: string, colorName: string, size: string) => {
-    let item = moreCreateItemForm.variants.find((v) => v.hex === hex && v.size === size);
+    let item = store.moreItemForm.variants.find((v) => v.hex === hex && v.size === size);
 
     if (!item) {
       item = {
@@ -36,14 +38,14 @@ export const productFormHelper = () => {
         size,
         count: 0,
       };
-      moreCreateItemForm.variants.push(item);
+      store.moreItemForm.variants.push(item);
     }
     return item;
   };
 
   const toggleColor = (color: string, eventOrColor: Event | string) => {
-    if (!Array.isArray(moreCreateItemForm.colors)) {
-      moreCreateItemForm.colors = [];
+    if (!Array.isArray(store.moreItemForm.colors)) {
+      store.moreItemForm.colors = [];
     }
 
     if (
@@ -54,7 +56,7 @@ export const productFormHelper = () => {
       const hexColor = eventOrColor.target.value;
       if (!hexColor) return;
 
-      const exists = moreCreateItemForm.colors.some((c) =>
+      const exists = store.moreItemForm.colors.some((c) =>
         typeof c === "string" ? c === hexColor : c.hex === hexColor,
       );
 
@@ -62,7 +64,7 @@ export const productFormHelper = () => {
         const names = namer(hexColor);
         const colorName = names.ntc[0].name;
 
-        moreCreateItemForm.colors.push({
+        store.moreItemForm.colors.push({
           hex: hexColor,
           colorName: colorName,
         });
@@ -70,24 +72,24 @@ export const productFormHelper = () => {
       return;
     }
 
-    const index = moreCreateItemForm.colors.findIndex((c) => (typeof c === "string" ? c === color : c.hex === color));
+    const index = store.moreItemForm.colors.findIndex((c) => (typeof c === "string" ? c === color : c.hex === color));
     if (typeof eventOrColor === "string") {
       return;
     }
     if (index !== -1) {
-      moreCreateItemForm.colors.splice(index, 1);
+      store.moreItemForm.colors.splice(index, 1);
     }
   };
 
   const toggleSize = (sizeName: string) => {
-    const index = moreCreateItemForm.sizes.indexOf(sizeName);
-    if (!Array.isArray(moreCreateItemForm.sizes)) {
-      moreCreateItemForm.sizes = [];
+    const index = store.moreItemForm.sizes.indexOf(sizeName);
+    if (!Array.isArray(store.moreItemForm.sizes)) {
+      store.moreItemForm.sizes = [];
     }
     if (index === -1) {
-      moreCreateItemForm.sizes.push(sizeName);
+      store.moreItemForm.sizes.push(sizeName);
     } else {
-      moreCreateItemForm.sizes.splice(index, 1);
+      store.moreItemForm.sizes.splice(index, 1);
     }
   };
 

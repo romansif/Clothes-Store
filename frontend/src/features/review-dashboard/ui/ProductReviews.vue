@@ -23,11 +23,11 @@
       <EmptyState v-else variant="reviews" :loading="isFetching" @reload="refetch()" />
       <Transition name="modal">
         <ReviewPhotos
-          v-if="reviewModal"
-          :current-index="currentIndex"
-          :review-images="reviewImages"
-          @toggle-review="toggleReviewPhotos"
-          @change-photo="changeReviewPhoto"
+          v-if="store.reviewModal"
+          :current-index="store.currentIndex"
+          :review-images="store.reviewImages"
+          @toggle-review="store.toggleReviewPhotos"
+          @change-photo="store.changeReviewPhoto"
         />
       </Transition>
     </div>
@@ -38,13 +38,7 @@
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { useFilteredReviewsData } from "@/features/review-dashboard";
-import {
-  changeReviewPhoto,
-  toggleReviewPhotos,
-  reviewModal,
-  currentIndex,
-  reviewImages,
-} from "@/features/review-dashboard";
+import { useReviewDashboardStore } from "@/features/review-dashboard";
 import { ProductRating, ReviewPhotos } from "@/entities/product-review";
 import { ReviewList, ReviewsFilter } from "@/features/review-dashboard";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
@@ -52,5 +46,6 @@ import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
 const route = useRoute();
 
 const { t } = useI18n();
+const store = useReviewDashboardStore()
 const { filteredReviews, isLoading, isFetching, isError, refetch } = useFilteredReviewsData(route);
 </script>

@@ -1,24 +1,25 @@
 import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
-
-import { clearInformationForm } from "@/features/checkout-contact-info";
-import { addContactInfoSchema, informationForm, informationFormErrorMessages } from "@/entities/checkout-info-form";
+import { addContactInfoSchema, useInformationFormStore } from "@/entities/checkout-info-form";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
-import { checkoutSession } from "@/shared/model";
+import { useCheckoutSessionStore  } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 
 export const useConfirmInformation = () => {
+  const store = useInformationFormStore();
+  const checkoutStore = useCheckoutSessionStore()
+
   const router = useRouter();
 
   const confirmInformation = async () => {
-    if (!checkoutSession.contactId || !checkoutSession.addressId) {
+    if (!checkoutStore.session.contactId || !checkoutStore.session.addressId) {
       await openNotify({ variant: "information", state: "error" });
       return;
     }
-    clearInformationForm();
+    store.reset();
 
     await openNotify({ variant: "information", state: "success" });
     await router.push({ name: "shipping" });
@@ -30,35 +31,38 @@ export const useConfirmInformation = () => {
 };
 
 export const useCreateInformation = () => {
+  const store = useInformationFormStore();
+  const checkoutStore = useCheckoutSessionStore()
+
   const router = useRouter();
 
   const { mutate: createInformation } = useMutation({
     mutationKey: ["createInformation"],
     mutationFn: async () => {
-      const result = addContactInfoSchema.safeParse(informationForm.value);
+      const result = addContactInfoSchema.safeParse(store.form);
       if (!result.success) {
-        applyZodErrors(result.error, informationFormErrorMessages);
+        applyZodErrors(result.error, store.errors);
         return;
       }
 
       return await handler(`/address`, {
         method: "POST",
-        body: JSON.stringify(informationForm.value),
+        body: JSON.stringify(store.form),
       });
     },
 
     onSuccess: async (address) => {
-      checkoutSession.contactId = address.id;
-      checkoutSession.addressId = address.id;
+      checkoutStore.session.contactId = address.id;
+      checkoutStore.session.addressId = address.id;
 
-      clearInformationForm();
+      store.reset();
 
       await openNotify({ variant: "information", state: "success" });
       await router.push({ name: "shipping" });
     },
 
     onError: (err) => {
-      applyErrors(err, informationFormErrorMessages);
+      applyErrors(err, store.errors);
     },
   });
 

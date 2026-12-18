@@ -9,16 +9,17 @@
     </div>
   </div>
   <Transition name="sidebar">
-    <SideBar v-if="sideBar" />
+    <SideBar v-if="store.sideBar" />
   </Transition>
 </template>
 
 <script setup lang="ts">
 import { useConversationId } from "@/shared/lib";
-import { sideBar } from "@/widgets/navigation";
+import { useSideBarStore } from "@/widgets/navigation";
 import { ConversationWindow } from "@/widgets/conversation";
 import { MainNavBar, SideBar } from "@/widgets/navigation";
 import { ChatWindow } from "@/widgets/chat-window";
 
+const store = useSideBarStore()
 const conversationId = useConversationId();
 </script>

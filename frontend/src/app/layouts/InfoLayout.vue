@@ -7,7 +7,7 @@
     <InfoFooter />
   </div>
   <Transition name="sidebar">
-    <InfoSideBar v-if="infoSideBar" />
+    <InfoSideBar v-if="store.infoSideBar" />
   </Transition>
   <Transition name="modal">
     <NfcModal v-if="nfcModal" />
@@ -15,9 +15,11 @@
 </template>
 
 <script setup lang="ts">
-import { infoSideBar } from "@/widgets/navigation";
+import { useSideBarStore } from "@/widgets/navigation";
 import { InfoNavBar, InfoSideBar } from "@/widgets/navigation";
 import { InfoFooter } from "@/widgets/footer";
 import { NfcModal } from "@/shared/ui/nfc-modal";
 import { nfcModal } from "@/shared/ui/nfc-modal";
+
+const store = useSideBarStore()
 </script>

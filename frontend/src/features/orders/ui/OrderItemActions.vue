@@ -4,13 +4,13 @@
       v-if="!hasReviewed"
       :name="t('orders.writeReview')"
       variant="useItemOrder"
-      @click="openReviewModal(props.item.productId)"
+      @click="reviewActions.openReviewModal(props.item.productId)"
     />
     <UiButton
       v-if="hasReplace(props.item.status).value"
       :name="t('orders.cancelItem')"
       variant="useItemOrder"
-      @click="openReplaceItem(props.item.orderId, props.item.id)"
+      @click="orderActions.openReplaceItem(props.item.orderId, props.item.id)"
     />
     <UiButton
       :name="t('conversation.sendMessage')"
@@ -23,8 +23,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useOrder } from "@/features/orders";
-import { openReviewModal, useReviewButton } from "@/features/orders";
-import { openReplaceItem } from "@/features/orders";
+import { useReviewFormModalStore, useOrderModalStore, useReviewButton } from "@/features/orders";
 import { useStartConversation } from "@/shared/api";
 import { UiButton } from "@/shared/ui/button";
 import type { OrderPosition, OrderProps } from "@/shared/model";
@@ -35,6 +34,8 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+const reviewActions = useReviewFormModalStore()
+const orderActions = useOrderModalStore()
 const { hasReplace } = useOrder();
 const { startConversation } = useStartConversation();
 const { hasReviewed } = useReviewButton(() => props.item.productId);

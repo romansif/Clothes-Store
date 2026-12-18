@@ -6,14 +6,14 @@
       <div class="flex gap-3">
         <form @submit.prevent="selectShipping()" class="flex w-full flex-col gap-6">
           <ShippingMethod
-            v-model="shippingForm.delivery"
+            v-model="store.form.delivery"
             :method="'standard'"
-            :error-message="shippingFormErrorMessage.delivery"
+            :error-message="store.errors.delivery"
           />
           <ShippingMethod
-            v-model="shippingForm.delivery"
+            v-model="store.form.delivery"
             :method="'express'"
-            :error-message="shippingFormErrorMessage.delivery"
+            :error-message="store.errors.delivery"
           />
           <div class="relative mt-5 ml-auto w-full transition duration-400 hover:scale-110 md:w-fit">
             <UiButton type="submit" :name="t('checkout.toPayment')" variant="checkOut" />
@@ -28,11 +28,11 @@
 <script setup lang="ts">
 import { onMounted } from "vue";
 import { useI18n } from "vue-i18n";
-import { refClearErrorsOnChange } from "@/shared/lib";
+import { clearErrorsOnChange } from "@/shared/lib";
 import { useSavedAddressData } from "@/shared/lib";
 import { useSelectShipping } from "@/features/checkout-shipping-info";
-import { checkoutSession } from "@/shared/model";
-import { shippingForm, shippingFormErrorMessage } from "@/entities/checkout-shipping";
+import { useCheckoutSessionStore  } from "@/shared/model";
+import { useShippingFormStore } from "@/entities/checkout-shipping";
 import { UiButton } from "@/shared/ui/button";
 import { ShippingAddress } from "@/entities/checkout-shipping";
 import { ShippingMethod } from "@/shared/ui/shipping-method";
@@ -40,12 +40,14 @@ import { ShippingMethod } from "@/shared/ui/shipping-method";
 import arrow from "@/assets/icons/arrows/right-shop.svg";
 
 const { t } = useI18n();
+const store = useShippingFormStore()
+const checkoutStore = useCheckoutSessionStore()
 const { userAddress } = useSavedAddressData();
 const { selectShipping } = useSelectShipping();
 
-refClearErrorsOnChange(shippingForm, shippingFormErrorMessage);
+clearErrorsOnChange(store.form, store.errors);
 
 onMounted(() => {
-  shippingForm.value.delivery = checkoutSession.delivery;
+  store.form.delivery = checkoutStore.session.delivery;
 });
 </script>

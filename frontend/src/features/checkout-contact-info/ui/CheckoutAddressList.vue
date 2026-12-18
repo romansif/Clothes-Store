@@ -10,9 +10,10 @@
 </template>
 
 <script setup lang="ts">
-import { useSavedAddress } from "@/features/checkout-contact-info";
+import { useSavedInfo } from "@/features/checkout-contact-info";
 import { useSavedAddressesData } from "@/shared/lib";
 import { CheckoutAddressItem } from "@/entities/checkout-info-item";
 
+const { useSavedAddress } = useSavedInfo()
 const { userAddresses } = useSavedAddressesData();
 </script>

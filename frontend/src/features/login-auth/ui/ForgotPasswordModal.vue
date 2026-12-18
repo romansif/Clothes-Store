@@ -9,15 +9,15 @@
         <span class="text-[#b4bacb]">{{ t("auth.forgotPasswordForm.forgotPasswordHint") }}</span>
       </div>
       <Transition name="notify" mode="out-in">
-        <SendCodeForm v-if="forgotPasswordStep === 'sendCode'" />
-        <VerifyCodeForm v-else-if="forgotPasswordStep === 'verifyCode'" />
-        <ResetPasswordForm v-else-if="forgotPasswordStep === 'resetPassword'" />
+        <SendCodeForm v-if="store.forgotPasswordStep === 'sendCode'" />
+        <VerifyCodeForm v-else-if="store.forgotPasswordStep === 'verifyCode'" />
+        <ResetPasswordForm v-else-if="store.forgotPasswordStep === 'resetPassword'" />
       </Transition>
       <div class="flex justify-center">
         <UiButton
           :name="t('auth.forgotPasswordForm.backToLogin')"
           variant="backToSignIn"
-          @click="closeForgotPassword()"
+          @click="store.closeForgotPassword()"
         />
       </div>
     </div>
@@ -26,10 +26,11 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { closeForgotPassword } from "@/features/login-auth";
+import { useLoginAuthStore } from "@/features/login-auth";
 import { SendCodeForm, VerifyCodeForm, ResetPasswordForm } from "@/features/login-auth";
-import { forgotPasswordStep } from "@/features/login-auth/model/login-auth.refs";
 import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();
+
+const store = useLoginAuthStore()
 </script>

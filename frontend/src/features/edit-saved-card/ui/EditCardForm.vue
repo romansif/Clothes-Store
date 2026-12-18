@@ -11,7 +11,7 @@
           <span>-</span>
           <h3>{{ userPaymentCard?.cardName }}</h3>
         </div>
-        <UiInput variant="editCard" v-model="paymentForm.cardName" :placeholder="t('checkout.editCard.cardNamePh')" />
+        <UiInput variant="editCard" v-model="store.form.cardName" :placeholder="t('checkout.editCard.cardNamePh')" />
       </div>
       <div class="flex flex-col gap-2.5">
         <div class="font-montserrat flex gap-1.5">
@@ -20,9 +20,9 @@
           <h3>{{ userPaymentCard?.cardNumber }}</h3>
         </div>
         <IMask
-          v-model:value="paymentForm.cardNumber"
+          v-model:value="store.form.cardNumber"
           :placeholder="t('checkout.editCard.cardNumberPh')"
-          :class="[cardNumberClass, paymentFormErrorMessage.cardNumber ? paymentCardErrorClass : '']"
+          :class="[cardNumberClass, store.errors.cardNumber ? paymentCardErrorClass : '']"
           :mask="cardNumberMask.mask"
         />
       </div>
@@ -33,9 +33,9 @@
           <h3>{{ userPaymentCard?.expiryDate }}</h3>
         </div>
         <IMask
-          v-model:value="paymentForm.expiryDate"
+          v-model:value="store.form.expiryDate"
           :placeholder="t('checkout.editCard.expiryPh')"
-          :class="[expiryDateClass, paymentFormErrorMessage.expiryDate ? paymentCardErrorClass : '']"
+          :class="[expiryDateClass, store.errors.expiryDate ? paymentCardErrorClass : '']"
           :mask="expiryDateMask.mask"
         />
       </div>
@@ -49,13 +49,14 @@ import { useI18n } from "vue-i18n";
 import { IMaskComponent as IMask } from "vue-imask";
 import { useSavedPaymentData } from "@/shared/lib";
 import { useUpdateCard } from "@/features/edit-saved-card";
-import { paymentForm, paymentFormErrorMessage } from "@/entities/checkout-payment-form";
+import { usePaymentFormStore } from "@/entities/checkout-payment-form";
 import { UiButton } from "@/shared/ui/button";
 import { UiInput } from "@/shared/ui/input";
 import { cardNumberClass, expiryDateClass, paymentCardErrorClass } from "@/shared/model";
 import { cardNumberMask, expiryDateMask } from "@/entities/checkout-payment-form";
 
 const { t } = useI18n();
+const store = usePaymentFormStore()
 const { updateCard } = useUpdateCard();
 const { userPaymentCard } = useSavedPaymentData();
 </script>

@@ -1,7 +1,7 @@
 <template>
   <Loading v-if="isPending" />
   <form action="" class="mt-5 sm:mt-10" @submit.prevent="login()">
-    <LoginForm v-if="!showSignSection.signIn" />
+    <LoginForm v-if="!store.signInSection" />
     <UiButton type="submit" variant="login" :name="t('auth.signIn')" />
   </form>
   <div class="flex items-center justify-center gap-4 sm:flex-col sm:justify-start sm:gap-0">
@@ -15,17 +15,18 @@
     </div>
   </div>
   <Transition name="modal">
-    <ForgotPasswordModal v-if="forgotPassword" />
+    <ForgotPasswordModal v-if="store.forgotPassword" />
   </Transition>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { signIn, showSignSection, forgotPassword } from "@/features/login-auth";
+import { signIn, useLoginAuthStore } from "@/features/login-auth";
 import { UiButton } from "@/shared/ui/button";
 import { GoogleAuth, LoginForm, ForgotPasswordModal } from "@/features/login-auth";
 import { Loading } from "@/shared/ui/state";
 
 const { t } = useI18n();
+const store = useLoginAuthStore()
 const { login, isPending } = signIn();
 </script>

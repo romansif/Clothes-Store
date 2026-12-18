@@ -1,32 +1,31 @@
-import { watch } from "vue";
-import type { Ref } from "vue";
 import type { ZodError } from "zod";
-
 import { ApiError } from "@/shared/api";
+import { unref, watch, type MaybeRef } from "vue";
 
-export const applyErrors = <T extends object>(err: unknown, formErrorMessages: Ref<T>) => {
+type Messages = Record<string, string | undefined>;
+
+export const applyErrors = <T extends object>(err: unknown, formErrorMessages: MaybeRef<T>) => {
   if (!(err instanceof ApiError)) return;
 
   const errors = err.response?.errors;
   if (!errors) return;
 
-  const messages = formErrorMessages.value as Record<string, string>;
+  const messages = unref(formErrorMessages) as Messages;
 
   Object.keys(messages).forEach((field) => {
     const errorEntry = Object.entries(errors).find(
-      ([key]) => key === field || key.startsWith(`${field}[`) || key.startsWith(`${field}.`),
+        ([key]) => key === field || key.startsWith(`${field}[`) || key.startsWith(`${field}.`),
     );
 
     messages[field] = errorEntry?.[1] || "";
   });
 };
 
-export const applyZodErrors = <T extends object>(errors: ZodError, formErrorMessages: Ref<T>) => {
-  const messages = formErrorMessages.value as Record<string, string>;
+export const applyZodErrors = <T extends object>(errors: ZodError, formErrorMessages: MaybeRef<T>) => {
+  const messages = unref(formErrorMessages) as Messages;
 
   errors.issues.forEach((issue) => {
     const field = issue.path[0];
-
     if (typeof field !== "string") return;
 
     if (!messages[field]) {
@@ -35,33 +34,21 @@ export const applyZodErrors = <T extends object>(errors: ZodError, formErrorMess
   });
 };
 
-export const refClearErrorsOnChange = <T extends object>(
-  form: Ref<T>,
-  formErrorMessages: Ref<Partial<Record<keyof T, string>>>,
+export const clearErrorsOnChange = <F extends object, E extends object>(
+    form: MaybeRef<F>,
+    formErrorMessages: MaybeRef<E>,
 ) => {
-  (Object.keys(form.value) as Array<keyof T>).forEach((field) => {
-    watch(
-      () => form.value[field],
-      () => {
-        formErrorMessages.value[field] = "";
-      },
-    );
-  });
-};
+  const messages = unref(formErrorMessages) as Messages;
 
-export const reactiveClearErrorsOnChange = (
-  form: Record<string, unknown>,
-  formErrorMessages: Ref<Partial<Record<string, string | undefined>>>,
-) => {
-  Object.keys(form).forEach((field) => {
-    if (!(field in formErrorMessages.value)) return;
+  Object.keys(unref(form)).forEach((field) => {
+    if (!(field in messages)) return;
 
     watch(
-      () => form[field as keyof typeof form],
-      () => {
-        formErrorMessages.value[field] = "";
-      },
-      { deep: true },
+        () => (unref(form) as Record<string, unknown>)[field],
+        () => {
+          messages[field] = "";
+        },
+        { deep: true },
     );
   });
 };

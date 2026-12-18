@@ -90,18 +90,17 @@
         </div>
       </div>
     </div>
-    <Teleport to="body">
-      <Transition name="modal">
-        <CreateReview v-if="reviewFormModal" />
-      </Transition>
-    </Teleport>
+    <Transition name="modal">
+      <CreateReview v-if="actions.reviewFormModal" />
+    </Transition>
   </li>
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { useOrder, orderStatusVariants } from "@/features/orders";
-import { reviewFormModal } from "@/features/orders";
+import { useReviewFormModalStore } from "@/features/orders";
 import { OrderItemActions, CreateReview } from "@/features/orders";
 import { OrderStatus } from "@/entities/order";
 import type { OrderProps, OrderPosition } from "@/shared/model";
@@ -114,9 +113,9 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+const actions = useReviewFormModalStore()
 const { orderPreview, copyText } = useOrder();
 
-import { computed } from "vue";
 
 const chips = computed(() => [
   { key: "size", label: t("orders.size"), value: props.item.size },

@@ -16,17 +16,17 @@
       <div class="relative mt-15 w-full xl:w-92.5">
         <img :src="search" alt="" class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2" />
         <input
-          v-model="searchProductForm.search"
+          v-model="searchForm.form"
           type="text"
           :placeholder="t('nav.searchPlaceholder')"
           class="font-montserrat h-12.5 w-full border-b-2 border-[#D9D9D9] px-11 transition duration-400 outline-none placeholder:text-right"
         />
         <img
-          v-if="searchProductForm.search"
+          v-if="searchForm.form"
           :src="del"
           alt=""
           class="absolute top-1/2 right-4 w-6 -translate-y-1/2 cursor-pointer"
-          @click="clearSearchProductForm"
+          @click="searchForm.reset()"
         />
       </div>
     </div>
@@ -47,7 +47,7 @@
           {{ t(filterLabelKey(categoryName)) }}
         </button>
       </div>
-      <button class="flex items-center gap-5 min-[1440px]:hidden" @click="toggleFilterAside">
+      <button class="flex items-center gap-5 min-[1440px]:hidden" @click="filter.toggleFilterAside()">
         <span class="font-bold">{{ t("nav.filter") }}</span>
         <img :src="right_arrow" alt="" class="w-5" />
       </button>
@@ -59,14 +59,15 @@
 import { useI18n } from "vue-i18n";
 import { filterLabelKey, filterProduct } from "@/shared/lib";
 import { categoryAndCollectionClass, selectedCategoryAndCollectionClass } from "@/widgets/filter-product";
-import { clearSearchProductForm } from "@/shared/lib";
-import { toggleFilterAside } from "@/widgets/filter-product";
-import { searchProductForm } from "@/shared/model";
+import { useFilterStore } from "@/widgets/filter-product";
+import { useSearchProductStore } from "@/shared/model";
 
 import del from "@/assets/icons/delete-close/clean_search.svg";
 import search from "@/assets/icons/nav/search.webp";
 import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
 
 const { t } = useI18n();
+const filter = useFilterStore()
+const searchForm = useSearchProductStore()
 const { toggleFilter, categories, category } = filterProduct();
 </script>

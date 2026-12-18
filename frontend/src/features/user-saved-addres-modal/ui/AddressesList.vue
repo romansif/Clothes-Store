@@ -5,20 +5,21 @@
       :key="address.id"
       :address="address"
       @delete-address="onDelete"
-      @update-address="openEditAddress"
+      @update-address="addressModal.openEditAddress"
     />
   </TransitionGroup>
 </template>
 
 <script setup lang="ts">
 import { useConfirmDelete } from "@/shared/ui/base-delete";
-import { openEditAddress } from "@/shared/lib";
+import { useAddressEditStore } from "@/shared/lib";
 import { useSavedAddressesData } from "@/shared/lib";
 import { AddressItem } from "@/entities/user-address";
 import { useDeleteAddress } from "@/features/user-saved-addres-modal";
 
-const { userAddresses } = useSavedAddressesData();
+const addressModal = useAddressEditStore()
 const { askDelete } = useConfirmDelete();
+const { userAddresses } = useSavedAddressesData();
 const { deleteAddressItem } = useDeleteAddress();
 
 const onDelete = (address_id: string) => {

@@ -4,12 +4,13 @@ import namer from "color-namer";
 
 import type { EditColorsPayload, EditImagesPayload, EditQuantityPayload } from "@/features/product-form";
 import { handler } from "@/shared/api";
-import { currentFile } from "@/shared/lib";
-import { createProductForm } from "@/shared/model";
+import { useProductFormStore, useProductStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 export const useEditProductImages = () => {
+  const store = useProductStore()
+
   const queryClient = useQueryClient();
   const { openNotify } = useBaseModals();
 
@@ -26,14 +27,14 @@ export const useEditProductImages = () => {
 
       const target = event.target as HTMLInputElement;
       const file = target.files?.[0];
-      if (!file || currentFile.value === null) {
+      if (!file || store.currentFile === null) {
         return;
       }
 
       const formData = new FormData();
       formData.append(`images`, file);
 
-      return await handler(`/products/${product.id}/${currentFile.value}/images`, {
+      return await handler(`/products/${product.id}/${store.currentFile}/images`, {
         method: "PATCH",
         body: formData,
       });
@@ -60,6 +61,8 @@ export const useEditProductImages = () => {
 };
 
 export const useEditProductInfo = () => {
+  const form = useProductFormStore()
+
   const router = useRouter();
   const userId = localStorage.getItem("userId");
   const { openNotify } = useBaseModals();
@@ -78,13 +81,13 @@ export const useEditProductInfo = () => {
       return await handler(`/products/${product.id}`, {
         method: "PATCH",
         body: JSON.stringify({
-          collections: createProductForm.value.collections,
-          title: createProductForm.value.title,
-          category: createProductForm.value.category,
-          material: createProductForm.value.material,
-          gender: createProductForm.value.gender,
-          price: createProductForm.value.price,
-          description: createProductForm.value.description,
+          collections: form.productForm.collections,
+          title: form.productForm.title,
+          category: form.productForm.category,
+          material: form.productForm.material,
+          gender: form.productForm.gender,
+          price: form.productForm.price,
+          description: form.productForm.description,
         }),
       });
     },

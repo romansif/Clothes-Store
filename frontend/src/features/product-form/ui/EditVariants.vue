@@ -28,12 +28,12 @@
       </div>
       <div v-if="countMode === 'SAME'" class="flex flex-col gap-3 md:flex-row md:items-center md:gap-0">
         <UiInput
-          v-model="createProductForm.quantity"
+          v-model="store.productForm.quantity"
           @input="toggleAllVariants"
           :placeholder="t('productForm.quantityPh')"
           class="w-75"
           variant="createProduct"
-          :error-message="createProductFormErrorMessages.quantity ? createProductFormErrorMessages.quantity : ''"
+          :error-message="store.productErrors.quantity ? store.productErrors.quantity : ''"
         />
         <span class="w-85 text-sm font-medium text-[#A3A3A3] md:ml-auto">
           {{ t("productForm.sameHint") }}
@@ -138,8 +138,8 @@
           :class="[size.class, 'w-13 scale-110 rounded-full transition duration-400 sm:w-15']"
         />
       </div>
-      <span v-if="moreCreateItemFormErrorMessages.sizes" class="text-xs text-red-600">
-        {{ t(moreCreateItemFormErrorMessages.sizes) }}
+      <span v-if="store.moreItemErrors.sizes" class="text-xs text-red-600">
+        {{ t(store.moreItemErrors.sizes) }}
       </span>
     </div>
     <div class="flex w-full flex-col gap-3">
@@ -168,8 +168,8 @@
           />
         </label>
       </div>
-      <span v-if="moreCreateItemFormErrorMessages.colors" class="text-xs text-red-600">
-        {{ t(moreCreateItemFormErrorMessages.colors) }}
+      <span v-if="store.moreItemErrors.colors" class="text-xs text-red-600">
+        {{ t(store.moreItemErrors.colors) }}
       </span>
     </div>
   </div>
@@ -179,7 +179,7 @@
 import { useI18n } from "vue-i18n";
 import { useEditProductColors, useEditProductQuantity } from "@/features/product-form";
 import { MODES, productFormHelper, productHelper, useProductForm } from "@/shared/lib";
-import { createProductForm, createProductFormErrorMessages, moreCreateItemFormErrorMessages } from "@/shared/model";
+import { useProductFormStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 import { UiInput } from "@/shared/ui/input";
 
@@ -188,6 +188,7 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+const store = useProductFormStore()
 const { editProductColors } = useEditProductColors();
 const { editProductQuantity } = useEditProductQuantity();
 const { toggleAllVariants, variantCount, countMode } = productFormHelper();

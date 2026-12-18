@@ -1,11 +1,10 @@
-import { computed, ref, toValue } from "vue";
+import { computed, toValue } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
-import { checkoutSession } from "@/shared/model";
+import { useCheckoutSessionStore  } from "@/shared/model";
+import { useAddressEditStore } from "@/shared/lib";
 import type { UserContactInfo } from "@/shared/model";
-
-export const address_id = ref<string>("");
 
 const getAddresses = async (userId: string) => {
   return await handler<UserContactInfo[]>(`/address/${userId}`, {
@@ -52,7 +51,10 @@ export const useSavedAddressesData = () => {
 };
 
 export const useSavedAddressData = () => {
-  const id = computed(() => toValue(address_id.value) || checkoutSession.addressId || null);
+  const store = useCheckoutSessionStore()
+  const addressModal = useAddressEditStore()
+
+  const id = computed(() => toValue(addressModal.address_id) || store.session.addressId || null);
 
   const {
     data: userAddress,
@@ -64,7 +66,7 @@ export const useSavedAddressData = () => {
     queryKey: computed(() => ["userAddress", id.value]),
 
     queryFn: () => {
-      if (!checkoutSession.addressId) {
+      if (!store.session.addressId) {
         throw new Error("User is not authenticated");
       } else if (!id.value) {
         throw new Error("Address id is required");

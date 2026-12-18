@@ -3,13 +3,13 @@
   <PaymentMethod
     v-for="payment in visibleMethods"
     :key="payment.method"
-    v-model="paymentForm.paymentMethod"
+    v-model="store.form.paymentMethod"
     :payment="payment"
-    :error="paymentFormErrorMessage.paymentMethod"
-    @select="onSelect"
+    :error="store.errors.paymentMethod"
+    @select="onSelect()"
   />
-  <span v-if="paymentFormErrorMessage.paymentMethod" class="text-xs text-red-600">
-    {{ t(paymentFormErrorMessage.paymentMethod) }}
+  <span v-if="store.errors.paymentMethod" class="text-xs text-red-600">
+    {{ t(store.errors.paymentMethod) }}
   </span>
 </template>
 
@@ -19,8 +19,7 @@ import { computed } from "vue";
 import {
   PaymentCardForm,
   PaymentMethod,
-  paymentForm,
-  paymentFormErrorMessage,
+  usePaymentFormStore,
   allPaymentMethods,
 } from "@/entities/checkout-payment-form";
 import type { PaymentMethods } from "@/entities/checkout-payment-form";
@@ -44,4 +43,5 @@ const onSelect = (method: PaymentMethods) => {
 };
 
 const { t } = useI18n();
+const store = usePaymentFormStore()
 </script>

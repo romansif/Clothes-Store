@@ -1,13 +1,23 @@
-import { isChosenAddress, isChosenContactInfo } from "@/entities/checkout-info-item";
-import { checkoutSession } from "@/shared/model";
+import { useInformationItemStore } from "@/entities/checkout-info-item";
+import { useCheckoutSessionStore  } from "@/shared/model";
 import type { UserContactInfo } from "@/shared/model";
 
-export const useSavedContactInfo = (info: UserContactInfo) => {
-  checkoutSession.contactId = info.id;
-  isChosenContactInfo.value = true;
-};
+export const useSavedInfo = () => {
+  const store = useInformationItemStore();
+  const checkoutStore = useCheckoutSessionStore()
 
-export const useSavedAddress = (info: UserContactInfo) => {
-  checkoutSession.addressId = info.id;
-  isChosenAddress.value = true;
-};
+  const useSavedContactInfo = (info: UserContactInfo) => {
+    checkoutStore.session.contactId = info.id;
+    store.isChosenContactInfo = true;
+  };
+
+  const useSavedAddress = (info: UserContactInfo) => {
+    checkoutStore.session.addressId = info.id;
+    store.isChosenAddress = true;
+  };
+
+  return {
+    useSavedContactInfo,
+    useSavedAddress
+  }
+}

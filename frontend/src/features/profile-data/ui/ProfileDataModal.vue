@@ -1,14 +1,14 @@
 <template>
   <div
     class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
-    @click="toggleConfidentialityData"
+    @click="store.toggleConfidentialityData()"
   >
     <div @click.stop class="no-scrollbar flex h-full w-full flex-col overflow-y-auto bg-white p-5">
       <div class="flex flex-col gap-2 border-b pb-4">
         <UiButton
           :name="t('common.exit')"
           variant="exitClose"
-          @click="toggleConfidentialityData"
+          @click="store.toggleConfidentialityData()"
           class="flex sm:hidden"
         />
         <div class="flex items-center">
@@ -16,7 +16,7 @@
           <UiButton
             :name="t('common.exit')"
             variant="exitClose"
-            @click="toggleConfidentialityData"
+            @click="store.toggleConfidentialityData()"
             class="hidden sm:flex"
           />
         </div>
@@ -24,7 +24,7 @@
       </div>
       <div class="grid gap-10 py-10 xl:grid-cols-[minmax(22rem,3fr)_6fr]">
         <div class="font-montserrat flex flex-col gap-10 text-lg font-semibold">
-          <button type="button" class="group relative hidden w-full overflow-hidden xl:flex" @click="toggleAvatar">
+          <button type="button" class="group relative hidden w-full overflow-hidden xl:flex" @click="store.toggleAvatar()">
             <img
               :src="user ? avatar() : not_avatar"
               alt=""
@@ -48,7 +48,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useUserData, userAvatar, useProfileModals, toggleAvatar } from "@/shared/lib";
+import { useUserData, userAvatar, useProfileModalStore } from "@/shared/lib";
 
 import { UiButton } from "@/shared/ui/button";
 import { ConfidentialityData } from "@/entities/profile";
@@ -58,7 +58,7 @@ import not_avatar from "@/assets/icons/nav/default-avatar.webp";
 import pencil from "@/assets/icons/profile/pencil.svg";
 
 const { t } = useI18n();
+const store = useProfileModalStore();
 const { user } = useUserData();
 const { avatar } = userAvatar();
-const { toggleConfidentialityData } = useProfileModals();
 </script>

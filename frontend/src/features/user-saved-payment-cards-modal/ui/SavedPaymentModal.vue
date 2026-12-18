@@ -2,10 +2,10 @@
   <div>
     <div
       class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
-      @click="toggleSavedPaymentCard"
+      @click="store.toggleSavedPaymentCard()"
     >
       <div @click.stop class="flex h-full w-full flex-col bg-white p-5 lg:h-fit lg:w-225 lg:rounded-xl">
-        <UiButton :name="t('common.exit')" variant="exitClose" @click="toggleSavedPaymentCard" />
+        <UiButton :name="t('common.exit')" variant="exitClose" @click="store.toggleSavedPaymentCard()" />
         <div class="flex flex-col gap-2 border-b py-4">
           <h1 class="text-2xl font-bold">{{ t("profile.modal.cards") }}</h1>
           <div class="flex">
@@ -35,7 +35,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useConfirmDelete } from "@/shared/ui/base-delete";
-import { useProfileModals } from "@/shared/lib";
+import { useProfileModalStore } from "@/shared/lib";
 import { useSavedPaymentsData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 import { DeleteModal } from "@/shared/ui/base-delete";
@@ -43,7 +43,7 @@ import { PaymentsList } from "@/features/user-saved-payment-cards-modal";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
 
 const { t } = useI18n();
+const store = useProfileModalStore();
 const { state } = useConfirmDelete();
-const { toggleSavedPaymentCard } = useProfileModals();
 const { userPaymentCards, isLoading, isFetching, isError, refetch } = useSavedPaymentsData();
 </script>

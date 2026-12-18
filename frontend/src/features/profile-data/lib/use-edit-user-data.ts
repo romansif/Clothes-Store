@@ -10,7 +10,7 @@ import {
 } from "@/features/profile-data";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors, clearUsersForms } from "@/shared/lib";
-import { updateUserForm, updateUserFormErrorMessages } from "@/shared/model";
+import { useUpdateUserFormStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const {
@@ -29,6 +29,8 @@ const FIELDS = [
 ] as const;
 
 export const useEditUser = () => {
+  const store = useUpdateUserFormStore()
+
   const queryClient = useQueryClient();
   const { openNotify } = useBaseModals();
 
@@ -40,7 +42,7 @@ export const useEditUser = () => {
     mutationKey: ["editUser"],
     mutationFn: async () => {
       const userId = localStorage.getItem("userId");
-      const form = updateUserForm.value;
+      const form = store.form;
 
       const filled = FIELDS.filter(({ key }) => String(form[key] ?? "").trim());
       if (!filled.length) return null;
@@ -50,7 +52,7 @@ export const useEditUser = () => {
         return result.success ? [] : result.error.issues;
       });
       if (issues.length) {
-        applyZodErrors(new ZodError(issues), updateUserFormErrorMessages);
+        applyZodErrors(new ZodError(issues), store.errors);
         return null;
       }
 
@@ -80,7 +82,7 @@ export const useEditUser = () => {
     },
 
     onError: (err) => {
-      applyErrors(err, updateUserFormErrorMessages);
+      applyErrors(err, store.errors);
     },
   });
 
@@ -92,6 +94,8 @@ export const useEditUser = () => {
 };
 
 export const useEditUserPassword = () => {
+  const store = useUpdateUserFormStore()
+
   const queryClient = useQueryClient();
   const { openNotify } = useBaseModals();
   const userId = localStorage.getItem("userId");
@@ -103,17 +107,17 @@ export const useEditUserPassword = () => {
   } = useMutation({
     mutationKey: ["editUserPassword"],
     mutationFn: async () => {
-      const result = updateUserPasswordSchema.safeParse(updateUserForm.value);
+      const result = updateUserPasswordSchema.safeParse(store.form);
       if (!result.success) {
-        applyZodErrors(result.error, updateUserFormErrorMessages);
+        applyZodErrors(result.error, store.errors);
         throw result.error;
       }
 
       return await handler(`/password/${userId}`, {
         method: "POST",
         body: JSON.stringify({
-          oldPassword: updateUserForm.value.oldPassword,
-          newPassword: updateUserForm.value.newPassword,
+          oldPassword: store.form.oldPassword,
+          newPassword: store.form.newPassword,
         }),
       });
     },
@@ -127,7 +131,7 @@ export const useEditUserPassword = () => {
     },
 
     onError: (err) => {
-      applyErrors(err, updateUserFormErrorMessages);
+      applyErrors(err, store.errors);
 
       console.error(`Failed to the change password:`, err);
     },

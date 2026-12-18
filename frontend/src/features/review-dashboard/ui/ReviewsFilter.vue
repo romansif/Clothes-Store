@@ -12,7 +12,7 @@
   </div>
   <div class="flex items-center gap-5 lg:hidden">
     <span class="font-bold">{{ t("reviews.filter.reviewsFilter") }}</span>
-    <button @click="openFilterReviews()">
+    <button @click="dashboard.openFilterReviews()">
       <img :src="right_arrow" alt="" class="w-5" />
     </button>
   </div>
@@ -20,7 +20,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { openFilterReviews } from "@/features/review-dashboard";
+import { useReviewDashboardStore } from "@/features/review-dashboard";
 import {
   filterReviews,
   reviewLabelKey,
@@ -32,5 +32,6 @@ import {
 import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
 
 const { t } = useI18n();
+const dashboard = useReviewDashboardStore()
 const { reviewsType, toggleFilter } = filterReviews();
 </script>

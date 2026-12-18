@@ -1,5 +1,5 @@
 <template>
-  <li :class="[getSavedClass, isChosenAddress ? checkClass : '']">
+  <li :class="[getSavedClass, store.isChosenAddress ? checkClass : '']">
     <div class="flex flex-col gap-5">
       <div class="flex">
         <span class="text-sm font-semibold">
@@ -24,7 +24,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { getSavedClass, checkClass } from "@/shared/model";
-import { isChosenAddress } from "@/entities/checkout-info-item";
+import { useInformationItemStore } from "@/entities/checkout-info-item";
 import type { UserContactInfo } from "@/shared/model";
 
 const props = defineProps<{
@@ -32,4 +32,5 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+const store = useInformationItemStore()
 </script>

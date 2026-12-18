@@ -1,23 +1,27 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { EDITABLE_ADDRESS } from "@/features/edit-saved-address";
-import { informationForm } from "@/entities/checkout-info-form";
+import { useInformationFormStore } from "@/entities/checkout-info-form";
 import { handler } from "@/shared/api";
-import { address_id, closeEditAddress } from "@/shared/lib";
+import { useAddressEditStore } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 
 const buildPatch = () => {
+  const store = useInformationFormStore()
+
   const patch: Record<string, string> = {};
   for (const field of EDITABLE_ADDRESS) {
-    const value = String(informationForm.value[field] ?? "").trim();
+    const value = String(store.form[field] ?? "").trim();
     if (value) patch[field] = value;
   }
   return patch;
 };
 
 export const useUpdateAddress = () => {
+  const addressModal = useAddressEditStore()
+
   const queryClient = useQueryClient();
 
   const {
@@ -27,19 +31,19 @@ export const useUpdateAddress = () => {
   } = useMutation({
     mutationKey: ["updateAddress"],
     mutationFn: async () => {
-      if (!address_id) {
+      if (!addressModal.address_id) {
         throw new Error("Address id is missing");
       }
 
       const patch = buildPatch();
       if (!Object.keys(patch).length) throw new Error("Nothing to update");
 
-      await handler(`/address/${address_id.value}`, {
+      await handler(`/address/${addressModal.address_id}`, {
         method: "PATCH",
         body: JSON.stringify(patch),
       });
 
-      closeEditAddress();
+      addressModal.closeEditAddress();
     },
 
     onSuccess: async () => {
@@ -50,7 +54,7 @@ export const useUpdateAddress = () => {
         queryClient.invalidateQueries({ queryKey: ["userAddress"] }),
       ]);
 
-      closeEditAddress();
+      addressModal.closeEditAddress();
     },
 
     onError: async () => {

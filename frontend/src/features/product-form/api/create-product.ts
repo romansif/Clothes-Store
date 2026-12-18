@@ -2,18 +2,14 @@ import { useRouter } from "vue-router";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
-import { applyErrors, applyZodErrors, clearProductForm, imageFiles } from "@/shared/lib";
-import {
-  createProductForm,
-  createProductFormErrorMessages,
-  createProductSchema,
-  moreCreateItemForm,
-  moreCreateItemFormErrorMessages,
-  moreCreateItemsSchema,
-} from "@/shared/model";
+import { applyErrors, applyZodErrors } from "@/shared/lib";
+import { useProductStore, useProductFormStore, createProductSchema, moreCreateItemsSchema } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 export const useCreateProduct = () => {
+  const store = useProductStore()
+  const form = useProductFormStore()
+
   const router = useRouter();
   const queryClient = useQueryClient();
   const userId = localStorage.getItem("userId");
@@ -26,14 +22,14 @@ export const useCreateProduct = () => {
   } = useMutation({
     mutationKey: ["createProduct"],
     mutationFn: async () => {
-      const result1 = createProductSchema.safeParse(createProductForm.value);
-      const result2 = moreCreateItemsSchema.safeParse(moreCreateItemForm);
+      const result1 = createProductSchema.safeParse(form.productForm);
+      const result2 = moreCreateItemsSchema.safeParse(form.moreItemForm);
 
       if (!result1.success) {
-        applyZodErrors(result1.error, createProductFormErrorMessages);
+        applyZodErrors(result1.error, form.productErrors);
       }
       if (!result2.success) {
-        applyZodErrors(result2.error, moreCreateItemFormErrorMessages);
+        applyZodErrors(result2.error, form.moreItemErrors);
       }
       if (!result1.success || !result2.success) {
         throw new Error("Ошибка валидации создания товара", { cause: result1.error });
@@ -43,23 +39,23 @@ export const useCreateProduct = () => {
 
       const productData = {
         userId: userId,
-        title: createProductForm.value.title,
-        collection: createProductForm.value.collections,
-        category: createProductForm.value.category,
-        material: createProductForm.value.material,
-        gender: createProductForm.value.gender,
-        sku: createProductForm.value.sku,
-        price: createProductForm.value.price,
-        description: createProductForm.value.description,
-        sizes: moreCreateItemForm.sizes,
-        colors: moreCreateItemForm.colors,
-        variants: moreCreateItemForm.variants,
+        title: form.productForm.title,
+        collection: form.productForm.collections,
+        category: form.productForm.category,
+        material: form.productForm.material,
+        gender: form.productForm.gender,
+        sku: form.productForm.sku,
+        price: form.productForm.price,
+        description: form.productForm.description,
+        sizes: form.moreItemForm.sizes,
+        colors: form.moreItemForm.colors,
+        variants: form.moreItemForm.variants,
         status: "Availability",
       };
 
       formData.append("product", JSON.stringify(productData));
 
-      imageFiles.value.forEach((file) => {
+      store.imageFiles.forEach((file) => {
         if (file) {
           formData.append("images", file);
         } else {
@@ -83,12 +79,12 @@ export const useCreateProduct = () => {
         queryClient.invalidateQueries({ queryKey: ["filteredProducts"] }),
       ]);
 
-      clearProductForm();
+      form.reset();
     },
 
     onError: (err) => {
-      applyErrors(err, createProductFormErrorMessages);
-      applyErrors(err, moreCreateItemFormErrorMessages);
+      applyErrors(err, form.productErrors);
+      applyErrors(err, form.moreItemErrors);
     },
   });
 

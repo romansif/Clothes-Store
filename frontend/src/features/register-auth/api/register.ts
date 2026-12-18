@@ -1,20 +1,17 @@
 import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
 
-import {
-  clearRegisterForm,
-  clearRegisterFormMessages,
-  registerForm,
-  registerFormErrorMessages,
-  registerSchema,
-} from "@/features/register-auth";
+import { useRegisterFormStore, registerSchema } from "@/features/register-auth";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 
+
 export const signUp = () => {
+  const store = useRegisterFormStore()
+
   const router = useRouter();
 
   const {
@@ -24,11 +21,11 @@ export const signUp = () => {
   } = useMutation({
     mutationKey: ["register"],
     mutationFn: async (role: string) => {
-      clearRegisterFormMessages();
+      store.resetErrors();
 
-      const result = registerSchema.safeParse(registerForm.value);
+      const result = registerSchema.safeParse(store.form);
       if (!result.success) {
-        applyZodErrors(result.error, registerFormErrorMessages);
+        applyZodErrors(result.error, store.errors);
         throw new Error("Ошибка валидации регистрации");
       }
 
@@ -38,18 +35,18 @@ export const signUp = () => {
         method: "POST",
         body: JSON.stringify({
           role: role,
-          name: registerForm.value.name,
-          surName: registerForm.value.surName,
-          phone: registerForm.value.phone,
-          email: registerForm.value.email,
-          password: registerForm.value.password,
+          name: store.form.name,
+          surName: store.form.surName,
+          phone: store.form.phone,
+          email: store.form.email,
+          password: store.form.password,
           created_at: date,
         }),
       });
     },
 
     onSuccess: async (data) => {
-      clearRegisterForm();
+      store.reset();
 
       localStorage.setItem("userId", data.id);
 
@@ -58,7 +55,7 @@ export const signUp = () => {
     },
 
     onError: async (err) => {
-      applyErrors(err, registerFormErrorMessages);
+      applyErrors(err, store.errors);
 
       await openNotify({ variant: "register", state: "error" });
     },

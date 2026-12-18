@@ -2,7 +2,7 @@
   <nav class="font-montserrat bg-white p-4 md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
       <div class="flex items-center gap-5 justify-self-start lg:gap-10">
-        <button type="button" :class="!user ? 'flex md:hidden' : 'flex xl:hidden'" @click="openSideBar()">
+        <button type="button" :class="!user ? 'flex md:hidden' : 'flex xl:hidden'" @click="store.openSideBar()">
           <img :src="catalog" alt="" class="w-12" />
         </button>
         <router-link
@@ -24,12 +24,12 @@
               {{ t("nav.cart") }}
             </span>
             <div class="relative">
-              <img :src="cart" alt="" class="h-11.5 w-11.5 rounded-full" />
+              <img :src="bag" alt="" class="h-11.5 w-11.5 rounded-full" />
               <div
-                v-if="unreadCount > 0 && isNotCart"
+                v-if="cart.unreadCount > 0 && isNotCart"
                 class="absolute bottom-7 left-7 rounded-full bg-black px-3 py-0.5"
               >
-                <span class="font-montserrat text-white">{{ unreadCount }}</span>
+                <span class="font-montserrat text-white">{{ cart.unreadCount }}</span>
               </div>
             </div>
           </div>
@@ -80,13 +80,13 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { userAvatar } from "@/shared/lib";
 import { useUserData } from "@/shared/lib";
-import { openSideBar, useNavBar, MAIN_LINKS } from "@/widgets/navigation";
+import { useNavBar, useSideBarStore, MAIN_LINKS } from "@/widgets/navigation";
 import { cartStore } from "@/shared/model";
 import { routeClass, selectRouteClass } from "@/widgets/navigation";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 import { ProfileMenu } from "@/features/profile-menu";
 
-import cart from "@/assets/icons/nav/cart.webp";
+import bag from "@/assets/icons/nav/cart.webp";
 import liked from "@/assets/icons/nav/favorite.webp";
 import catalog from "@/assets/icons/nav/main-catalog.svg";
 import profile from "@/assets/icons/profile/default-avatar.webp";
@@ -94,10 +94,11 @@ import profile from "@/assets/icons/profile/default-avatar.webp";
 const route = useRoute();
 
 const { t } = useI18n();
+const cart = cartStore();
+const store = useSideBarStore()
 const { user } = useUserData();
 const { avatar } = userAvatar();
-const { unreadCount, reset } = cartStore();
 const { isNotCart, isNotFavorite, isNotProfile } = useNavBar(route);
 
-onMounted(reset);
+onMounted(cart.reset);
 </script>

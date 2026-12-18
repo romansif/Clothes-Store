@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
-import { orderStore } from "@/shared/model";
+import { useOrderStore } from "@/shared/model";
 
-const { orderItems } = orderStore();
+const store = useOrderStore();
 
 export const useResetCartSelection = () => {
   const { mutate: resetSelection, isPending } = useMutation({
@@ -15,7 +15,7 @@ export const useResetCartSelection = () => {
     },
 
     onSuccess: async () => {
-      orderItems.value = [];
+      store.orderItems = [];
       localStorage.removeItem("orderItems");
     },
   });

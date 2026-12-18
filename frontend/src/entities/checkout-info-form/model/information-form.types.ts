@@ -1,3 +1,5 @@
+import { useInformationFormStore } from "@/entities/checkout-info-form";
+
 export type InformationFormVariant = "default" | "error";
 
 export interface InformationForm {
@@ -24,3 +26,5 @@ export interface InformationFormErrorMessage {
   city: string;
   postalCode: string;
 }
+
+export type Information = ReturnType<typeof useInformationFormStore>["form"];

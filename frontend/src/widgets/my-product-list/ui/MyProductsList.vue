@@ -22,23 +22,24 @@
     <EmptyState v-else variant="my-products" :loading="isFetching" @reload="refetch()" />
   </Transition>
   <Transition name="modal">
-    <StackInfoModal v-if="stackInfo" :product="stackInfoProduct" />
+    <StackInfoModal v-if="store.stackInfo" :product="store.stackInfoProduct" />
   </Transition>
 </template>
 
 <script setup lang="ts">
 import { useMyProductsData } from "@/widgets/my-product-list";
 import { useFavoriteData } from "@/shared/lib";
-import { stackInfoProduct } from "@/entities/my-product-item";
-import { MyProductItem, stackInfo, StackInfoModal } from "@/entities/my-product-item";
+import { useMyProductItemStore } from "@/entities/my-product-item";
+import { MyProductItem, StackInfoModal } from "@/entities/my-product-item";
 import { DeleteMyProductButton } from "@/features/delete-my-product";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
 import type { User } from "@/shared/model";
 
-const { favorite } = useFavoriteData();
-const { myProducts, isLoading, isFetching, isError, refetch } = useMyProductsData();
-
 const props = defineProps<{
   user: User | undefined;
 }>();
+
+const store = useMyProductItemStore()
+const { favorite } = useFavoriteData();
+const { myProducts, isLoading, isFetching, isError, refetch } = useMyProductsData();
 </script>

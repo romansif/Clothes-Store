@@ -2,7 +2,7 @@ import { computed } from "vue";
 import type { RouteLocationNormalizedLoaded } from "vue-router";
 import { keepPreviousData, useQuery } from "@tanstack/vue-query";
 
-import { reviewFilter } from "@/features/review-dashboard";
+import { useReviewDashboardStore } from "@/features/review-dashboard";
 import { useGetReviews } from "@/shared/api";
 
 const { getReviews, getFilteredReviews } = useGetReviews();
@@ -29,6 +29,8 @@ export const useReviewsData = () => {
 };
 
 export const useFilteredReviewsData = (route: RouteLocationNormalizedLoaded) => {
+  const store = useReviewDashboardStore()
+
   const {
     data: filteredReviews,
     isLoading,
@@ -36,9 +38,9 @@ export const useFilteredReviewsData = (route: RouteLocationNormalizedLoaded) => 
     isError,
     refetch,
   } = useQuery({
-    queryKey: computed(() => ["filteredReviews", route.params.id, reviewFilter.value]),
-    queryFn: () => getFilteredReviews(route.params.id, reviewFilter.value),
-    enabled: computed(() => Boolean(route.params.id && reviewFilter.value)),
+    queryKey: computed(() => ["filteredReviews", route.params.id, store.reviewFilter]),
+    queryFn: () => getFilteredReviews(route.params.id, store.reviewFilter),
+    enabled: computed(() => Boolean(route.params.id && store.reviewFilter)),
     placeholderData: keepPreviousData,
   });
 

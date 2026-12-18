@@ -1,21 +1,21 @@
 <template>
   <Transition name="modal">
-    <ChangeAvatarModal v-if="avatarModal" />
+    <ChangeAvatarModal v-if="profileModal.avatarModal" />
   </Transition>
   <Transition name="modal">
-    <SavedAddressModal v-if="savedAddresses" />
+    <SavedAddressModal v-if="profileModal.savedAddresses" />
   </Transition>
   <Transition name="modal">
-    <EditAddressModal v-if="editAddressModal" />
+    <EditAddressModal v-if="addressModal.editAddressModal" />
   </Transition>
   <Transition name="modal">
-    <SavedPaymentModal v-if="savedPaymentCard" />
+    <SavedPaymentModal v-if="profileModal.savedPaymentCard" />
   </Transition>
   <Transition name="modal">
-    <EditCardModal v-if="editCardModal" />
+    <EditCardModal v-if="paymentModal.editCardModal" />
   </Transition>
   <Transition name="modal">
-    <ProfileDataModal v-if="confidentialityData" />
+    <ProfileDataModal v-if="profileModal.confidentialityData" />
   </Transition>
   <Transition name="modal">
     <DeleteModal v-if="state.open" />
@@ -24,8 +24,7 @@
 
 <script setup lang="ts">
 import { useConfirmDelete } from "@/shared/ui/base-delete";
-import { useProfileModals, editAddressModal, editCardModal } from "@/shared/lib";
-import { avatarModal } from "@/shared/model";
+import { useProfileModalStore, useAddressEditStore, usePaymentEditStore } from "@/shared/lib";
 import { SavedPaymentModal } from "@/features/user-saved-payment-cards-modal";
 import { ProfileDataModal } from "@/features/profile-data";
 import { SavedAddressModal } from "@/features/user-saved-addres-modal";
@@ -35,5 +34,7 @@ import { EditAddressModal } from "@/features/edit-saved-address";
 import { EditCardModal } from "@/features/edit-saved-card";
 
 const { state } = useConfirmDelete();
-const { savedAddresses, savedPaymentCard, confidentialityData } = useProfileModals();
+const addressModal = useAddressEditStore()
+const paymentModal = usePaymentEditStore()
+const profileModal = useProfileModalStore()
 </script>

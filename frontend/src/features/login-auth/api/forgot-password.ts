@@ -1,25 +1,17 @@
 import { useMutation } from "@tanstack/vue-query";
 
-import { forgotPassword } from "@/features/login-auth";
-import { clearForgotPasswordForm, clearForgotPasswordFormMessages } from "@/features/login-auth/lib/clear-login-form";
-import { forgotPasswordStep } from "@/features/login-auth/model/login-auth.refs";
-import {
-  resetPasswordForm,
-  resetPasswordFormErrorMessage,
-  resetPasswordSchema,
-  sendCodeForm,
-  sendCodeFormErrorMessages,
-  sendCodeSchema,
-  verifyCodeForm,
-  verifyCodeFormErrorMessage,
-} from "@/entities/login";
+import { resetPasswordSchema, sendCodeSchema, useResetPasswordFormStore } from "@/entities/login";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
+import { useLoginAuthStore } from "@/features/login-auth";
 
 const { openNotify } = useBaseModals();
 
 export const useSendCode = () => {
+  const store = useResetPasswordFormStore()
+  const login = useLoginAuthStore()
+
   const {
     mutate: sendCode,
     isPending,
@@ -28,11 +20,11 @@ export const useSendCode = () => {
   } = useMutation({
     mutationKey: ["sendCode"],
     mutationFn: async () => {
-      clearForgotPasswordFormMessages();
+      store.resetSendCodeErrors();
 
-      const result = sendCodeSchema.safeParse(sendCodeForm.value);
+      const result = sendCodeSchema.safeParse(store.sendCodeForm);
       if (!result.success) {
-        applyZodErrors(result.error, sendCodeFormErrorMessages);
+        applyZodErrors(result.error, store.sendCodeErrors);
 
         throw new Error("Ошибка валидации авторизации");
       }
@@ -40,20 +32,20 @@ export const useSendCode = () => {
       return await handler("/auth/password/send-code", {
         method: "POST",
         body: JSON.stringify({
-          name: sendCodeForm.value.name,
-          email: sendCodeForm.value.emailOrPhone,
+          name: store.sendCodeForm.name,
+          email: store.sendCodeForm.emailOrPhone,
         }),
       });
     },
 
     onSuccess: async () => {
-      forgotPasswordStep.value = "verifyCode";
+      login.forgotPasswordStep = "verifyCode";
 
       await openNotify({ variant: "send-code", state: "success" });
     },
 
     onError: async (err) => {
-      applyErrors(err, sendCodeFormErrorMessages);
+      applyErrors(err, store.sendCodeErrors);
 
       await openNotify({ variant: "send-code", state: "error" });
     },
@@ -68,6 +60,9 @@ export const useSendCode = () => {
 };
 
 export const useVerifyCode = () => {
+  const store = useResetPasswordFormStore()
+  const login = useLoginAuthStore()
+
   const {
     mutate: verifyCode,
     isPending,
@@ -76,26 +71,26 @@ export const useVerifyCode = () => {
   } = useMutation({
     mutationKey: ["verifyCode"],
     mutationFn: async () => {
-      clearForgotPasswordFormMessages();
+      store.resetVerifyCodeErrors();
 
       return await handler("/auth/password/verify-code", {
         method: "POST",
         body: JSON.stringify({
-          name: sendCodeForm.value.name,
-          email: sendCodeForm.value.emailOrPhone,
-          code: verifyCodeForm.value.otpCode,
+          name: store.sendCodeForm.name,
+          email: store.sendCodeForm.emailOrPhone,
+          code: store.verifyCodeForm.otpCode,
         }),
       });
     },
 
     onSuccess: async () => {
-      forgotPasswordStep.value = "resetPassword";
+      login.forgotPasswordStep = "resetPassword";
 
       await openNotify({ variant: "verify-code", state: "success" });
     },
 
     onError: async (err) => {
-      applyErrors(err, verifyCodeFormErrorMessage);
+      applyErrors(err, store.verifyCodeErrors);
 
       await openNotify({ variant: "verify-code", state: "error" });
     },
@@ -110,6 +105,9 @@ export const useVerifyCode = () => {
 };
 
 export const useResetPassword = () => {
+  const store = useResetPasswordFormStore()
+  const login = useLoginAuthStore()
+
   const {
     mutate: resetPassword,
     isPending,
@@ -117,11 +115,11 @@ export const useResetPassword = () => {
   } = useMutation({
     mutationKey: ["resetPassword"],
     mutationFn: async () => {
-      clearForgotPasswordFormMessages();
+      store.resetResetPasswordErrors();
 
-      const result = resetPasswordSchema.safeParse(resetPasswordForm.value);
+      const result = resetPasswordSchema.safeParse(store.resetPasswordForm);
       if (!result.success) {
-        applyZodErrors(result.error, resetPasswordFormErrorMessage);
+        applyZodErrors(result.error, store.resetPasswordErrors);
 
         throw new Error("Ошибка валидации авторизации");
       }
@@ -129,25 +127,25 @@ export const useResetPassword = () => {
       return await handler("/auth/password/reset", {
         method: "POST",
         body: JSON.stringify({
-          name: sendCodeForm.value.name,
-          email: sendCodeForm.value.emailOrPhone,
-          password: resetPasswordForm.value.password,
-          code: verifyCodeForm.value.otpCode,
+          name: store.sendCodeForm.name,
+          email: store.sendCodeForm.emailOrPhone,
+          password: store.resetPasswordForm.password,
+          code: store.verifyCodeForm.otpCode,
         }),
       });
     },
 
     onSuccess: async () => {
-      clearForgotPasswordForm();
+      store.resetResetPassword();
 
       await openNotify({ variant: "reset-password", state: "success" });
 
-      forgotPassword.value = false;
-      forgotPasswordStep.value = "sendCode";
+      login.forgotPassword = false;
+      login.forgotPasswordStep = "sendCode";
     },
 
     onError: async (err) => {
-      applyErrors(err, resetPasswordFormErrorMessage);
+      applyErrors(err, store.resetPasswordErrors);
 
       await openNotify({ variant: "reset-password", state: "error" });
     },

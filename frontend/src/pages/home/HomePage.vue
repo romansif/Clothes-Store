@@ -6,12 +6,12 @@
       <MainHome />
     </div>
     <Transition name="sidebar">
-      <AsideFilterProducts v-if="filterAside" />
+      <AsideFilterProducts v-if="filter.filterAside" />
     </Transition>
   </div>
   <Footer />
   <Transition name="sidebar">
-    <SideBar v-if="sideBar" />
+    <SideBar v-if="store.sideBar" />
   </Transition>
   <Transition name="modal">
     <NfcModal v-if="nfcModal" />
@@ -20,8 +20,8 @@
 
 <script setup lang="ts">
 import { useUserData } from "@/shared/lib";
-import { sideBar } from "@/widgets/navigation";
-import { filterAside } from "@/widgets/filter-product";
+import { useSideBarStore } from "@/widgets/navigation";
+import { useFilterStore } from "@/widgets/filter-product";
 import { HomeSlider, MainHome } from "@/widgets/home";
 import { AsideFilterProducts } from "@/widgets/filter-product";
 import { NavBar, SideBar } from "@/widgets/navigation";
@@ -29,5 +29,7 @@ import { Footer } from "@/widgets/footer";
 import { NfcModal } from "@/shared/ui/nfc-modal";
 import { nfcModal } from "@/shared/ui/nfc-modal/toggle-nfc";
 
+const filter = useFilterStore()
+const store = useSideBarStore()
 const { user } = useUserData();
 </script>

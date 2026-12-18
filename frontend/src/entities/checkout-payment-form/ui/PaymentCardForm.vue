@@ -2,18 +2,18 @@
   <div class="grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2">
     <div class="flex w-full flex-col gap-2">
       <label class="text-sm">{{ t("checkout.card.cardName") }}</label>
-      <CheckoutInput v-model="paymentForm.cardName" :placeholder="'Card Name is optional'" variant="payment" />
+      <CheckoutInput v-model="store.form.cardName" :placeholder="'Card Name is optional'" variant="payment" />
     </div>
     <div class="flex w-full flex-col gap-2">
       <label class="text-sm">{{ t("checkout.card.cardNumber") }}</label>
       <IMask
-        v-model:value="paymentForm.cardNumber"
+        v-model:value="store.form.cardNumber"
         placeholder="XXXX-XXXX-XXXX-XXXX"
-        :class="[cardNumberClass, paymentFormErrorMessage.cardNumber ? paymentCardErrorClass : '']"
+        :class="[cardNumberClass, store.errors.cardNumber ? paymentCardErrorClass : '']"
         :mask="cardNumberMask.mask"
       />
-      <span v-if="paymentFormErrorMessage.cardNumber" class="text-xs text-red-600">
-        {{ t(paymentFormErrorMessage.cardNumber) }}
+      <span v-if="store.errors.cardNumber" class="text-xs text-red-600">
+        {{ t(store.errors.cardNumber) }}
       </span>
     </div>
   </div>
@@ -21,25 +21,25 @@
     <div class="flex w-full flex-col gap-2">
       <label class="text-sm">{{ t("checkout.card.expiry") }}</label>
       <IMask
-        v-model:value="paymentForm.expiryDate"
+        v-model:value="store.form.expiryDate"
         placeholder="MM / YY"
-        :class="[expiryDateClass, paymentFormErrorMessage.expiryDate ? paymentCardErrorClass : '']"
+        :class="[expiryDateClass, store.errors.expiryDate ? paymentCardErrorClass : '']"
         :mask="expiryDateMask.mask"
       />
-      <span v-if="paymentFormErrorMessage.expiryDate" class="text-xs text-red-600">
-        {{ t(paymentFormErrorMessage.expiryDate) }}
+      <span v-if="store.errors.expiryDate" class="text-xs text-red-600">
+        {{ t(store.errors.expiryDate) }}
       </span>
     </div>
     <div class="flex w-full flex-col gap-2">
       <label class="text-sm">{{ t("checkout.card.cvv") }}</label>
       <IMask
-        v-model:value="paymentForm.cardCvv"
+        v-model:value="store.form.cardCvv"
         placeholder="••••"
-        :class="[cardCvvClass, paymentFormErrorMessage.cardCvv ? paymentCardErrorClass : '']"
+        :class="[cardCvvClass, store.errors.cardCvv ? paymentCardErrorClass : '']"
         :mask="cardCvvMask.mask"
       />
-      <span v-if="paymentFormErrorMessage.cardCvv" class="text-xs text-red-600">
-        {{ t(paymentFormErrorMessage.cardCvv) }}
+      <span v-if="store.errors.cardCvv" class="text-xs text-red-600">
+        {{ t(store.errors.cardCvv) }}
       </span>
     </div>
   </div>
@@ -52,11 +52,11 @@ import {
   cardNumberMask,
   expiryDateMask,
   cardCvvMask,
-  paymentForm,
-  paymentFormErrorMessage,
+  usePaymentFormStore
 } from "@/entities/checkout-payment-form";
 import { cardNumberClass, expiryDateClass, cardCvvClass, paymentCardErrorClass } from "@/shared/model";
 import { CheckoutInput } from "@/shared/ui/checkout-input";
 
 const { t } = useI18n();
+const store = usePaymentFormStore()
 </script>

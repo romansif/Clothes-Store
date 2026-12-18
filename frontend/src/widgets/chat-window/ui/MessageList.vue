@@ -11,7 +11,7 @@
         v-for="message in messages"
         :key="message.id"
         :message="message"
-        @toggle-message-photos="toggleMessagePhotos"
+        @toggle-message-photos="store.toggleMessagePhotos"
       />
     </TransitionGroup>
     <Transition name="message">
@@ -26,7 +26,7 @@
     </Transition>
   </div>
   <Transition name="modal">
-    <MessagePhotos v-if="messagePhotoModal" />
+    <MessagePhotos v-if="store.messagePhotoModal" />
   </Transition>
 </template>
 
@@ -37,15 +37,15 @@ import {
   scrollToBottom,
   useMessageData,
   setList,
-  toggleMessagePhotos,
   showJump,
-  messagePhotoModal,
+  useMessagePhotosStore
 } from "@/widgets/chat-window";
 import { Message } from "@/entities/message";
 import { MessagePhotos } from "@/widgets/chat-window";
 
 import down from "@/assets/icons/arrows/arrow-down.svg";
 
+const store = useMessagePhotosStore()
 const { messages } = useMessageData();
 
 onMounted(async () => {

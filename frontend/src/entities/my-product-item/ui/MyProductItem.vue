@@ -88,7 +88,7 @@
           <span class="font-montserrat text-2xl font-bold text-gray-900 sm:text-4xl">$ {{ props.product.price }}</span>
           <span class="text-sm font-medium text-[#A3A3A3]">{{ t("myProduct.perItem") }}</span>
         </div>
-        <UiButton name="Stack Info" variant="stackInfo" @click="openStackInfo(product)" />
+        <UiButton name="Stack Info" variant="stackInfo" @click="store.openStackInfo(product)" />
       </div>
     </div>
   </li>
@@ -99,7 +99,7 @@ import { useI18n } from "vue-i18n";
 import { previewHelper } from "@/shared/ui/product-card";
 import { useToggleFavorite } from "@/shared/api";
 import { useSoldItem } from "@/shared/lib";
-import { openStackInfo } from "@/entities/my-product-item";
+import { useMyProductItemStore } from "@/entities/my-product-item";
 import { UiButton } from "@/shared/ui/button";
 import { ProductPreview } from "@/shared/ui/product-card";
 import type { FavoriteItem, Product, User } from "@/shared/model";
@@ -114,6 +114,7 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+const store = useMyProductItemStore()
 const { getProductId } = previewHelper();
 const { toggleFavorite } = useToggleFavorite();
 const { soldItemQuantity, soldItemTotalPrice, inOrdersItemQuantity } = useSoldItem(props.product.id);

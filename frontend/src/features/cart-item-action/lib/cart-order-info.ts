@@ -1,15 +1,16 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
-
-import { isAgreeFormError, isAgreeFormErrorMessage } from "@/entities/product-info";
 import { useCartData } from "@/shared/lib";
+import { useAgreeFormStore } from "@/features/cart-item-action";
 import type { CartItem } from "@/shared/model";
 
 const COMMISSION_RATE = 0.08;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export const useCartOrderInfo = () => {
+  const store = useAgreeFormStore()
+
   const { t } = useI18n();
   const { cart } = useCartData();
   const router = useRouter();
@@ -34,25 +35,25 @@ export const useCartOrderInfo = () => {
   });
 
   const toggleAgree = () => {
-    isAgreeFormError.value.agree = !isAgreeFormError.value.agree;
+    store.form.agree = !store.form.agree;
   };
 
   const continueToOrder = async () => {
     const isChecked = cart.value.some((item) => item.checked);
 
     try {
-      if (!isAgreeFormError.value.agree && !isChecked) {
-        isAgreeFormErrorMessage.value.agree = t("errors.selectItemsAndAgree");
+      if (!store.form.agree && !isChecked) {
+        store.errors.agree = t("errors.selectItemsAndAgree");
         return;
-      } else if (!isAgreeFormError.value.agree) {
-        isAgreeFormErrorMessage.value.agree = t("errors.agreeTerms");
+      } else if (!store.form.agree) {
+        store.errors.agree = t("errors.agreeTerms");
         return;
       } else if (!isChecked) {
-        isAgreeFormErrorMessage.value.agree = t("errors.selectItems");
+        store.errors.agree = t("errors.selectItems");
         return;
       } else {
-        isAgreeFormErrorMessage.value.agree = "";
-        isAgreeFormError.value.agree = false;
+        store.errors.agree = "";
+        store.form.agree = false;
 
         await router.push({ name: "information" });
       }

@@ -7,6 +7,7 @@ export { default as ContinueToOrder } from "./ui/ContinueToOrder.vue";
 
 export type * from "./model/add-to-order.types";
 
+export { useAgreeFormStore } from "./model/agree-form.store"
 export { saveOrderItems } from "./lib/save-order-items";
 export { useCartOrderInfo } from "./lib/cart-order-info";
 export { useAddToOrder } from "./api/add-to-order";

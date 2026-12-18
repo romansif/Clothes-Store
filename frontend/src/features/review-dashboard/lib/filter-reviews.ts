@@ -1,6 +1,6 @@
 import { ref } from "vue";
 
-import { reviewFilter } from "@/features/review-dashboard";
+import { useReviewDashboardStore } from "@/features/review-dashboard";
 
 const reviewLabelKeys: Record<string, string> = {
   "All reviews": "reviews.filter.all",
@@ -13,6 +13,8 @@ const reviewLabelKeys: Record<string, string> = {
 export const reviewLabelKey = (name: string) => reviewLabelKeys[name] ?? name;
 
 export const filterReviews = () => {
+  const store = useReviewDashboardStore()
+
   const reviewsType = ref<Record<string, boolean>>({
     "All reviews": true,
     "With photos": false,
@@ -30,7 +32,7 @@ export const filterReviews = () => {
   const toggleFilter = async (value: string) => {
     setActiveKey(reviewsType.value, value);
 
-    reviewFilter.value = value;
+    store.reviewFilter = value;
   };
 
   return {

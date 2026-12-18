@@ -15,8 +15,8 @@
               </router-link>
             </li>
           </ul>
-          <button type="button" class="ml-auto" @click="closeInfoSideBar()">
-            <img :src="right_arrow" alt="" class="arrow w-5" :class="{ rotated: infoSideBar }" />
+          <button type="button" class="ml-auto" @click="store.closeInfoSideBar()">
+            <img :src="right_arrow" alt="" class="arrow w-5" :class="{ rotated: store.infoSideBar }" />
           </button>
         </div>
       </div>
@@ -29,12 +29,11 @@ import { onMounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import {
-  closeInfoSideBar,
   infoRouteClass,
   infoSelectRouteClass,
-  infoSideBar,
   INFO_LINKS,
   baseInfoRouteClass,
+  useSideBarStore
 } from "@/widgets/navigation";
 import { cartStore } from "@/shared/model";
 
@@ -43,7 +42,8 @@ import right_arrow from "@/assets/icons/arrows/arrow-right-white.svg";
 const route = useRoute();
 
 const { t } = useI18n();
-const { reset } = cartStore();
+const cart = cartStore();
+const store = useSideBarStore()
 
-onMounted(reset);
+onMounted(cart.reset);
 </script>

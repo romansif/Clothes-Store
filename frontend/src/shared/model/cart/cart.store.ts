@@ -1,13 +1,20 @@
 import { ref } from "vue";
+import { defineStore } from "pinia";
 
-const unreadCount = ref<number>(0);
+export const cartStore = defineStore("cartStore", () => {
+  const unreadCount = ref(0);
 
-export const cartStore = () => ({
-  unreadCount,
-  increment: () => {
+  const increment = () => {
     unreadCount.value++;
-  },
-  reset: () => {
+  }
+
+  const reset = () => {
     unreadCount.value = 0;
-  },
-});
+  }
+
+  return {
+    unreadCount,
+    increment,
+    reset
+  }
+})

@@ -4,53 +4,53 @@
       <div class="flex w-full flex-col gap-3">
         <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.name") }}</label>
         <UiInput
-          v-model="registerForm.name"
+          v-model="store.form.name"
           :placeholder="t('auth.placeholder.name')"
-          :error-message="registerFormErrorMessages.name"
+          :error-message="store.errors.name"
         />
       </div>
       <div class="flex w-full flex-col gap-3">
         <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.surname") }}</label>
         <UiInput
-          v-model="registerForm.surName"
+          v-model="store.form.surName"
           :placeholder="t('auth.placeholder.surname')"
-          :error-message="registerFormErrorMessages.surName"
+          :error-message="store.errors.surName"
         />
       </div>
     </div>
     <div class="flex flex-col gap-3">
       <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.privatePhone") }}</label>
       <UiPhoneInput
-        v-model="registerForm.phone"
+        v-model="store.form.phone"
         :select-class="registerSelectPhoneCode"
         :input-class="registerPhoneInputVariants"
-        :error-message="registerFormErrorMessages.phone"
+        :error-message="store.errors.phone"
       />
     </div>
     <div class="flex flex-col gap-3 sm:flex-row">
       <div class="flex w-full flex-col gap-3">
         <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.email") }}</label>
         <UiInput
-          v-model="registerForm.email"
+          v-model="store.form.email"
           type="email"
           :placeholder="t('auth.placeholder.email')"
-          :error-message="registerFormErrorMessages.email ? registerFormErrorMessages.email : ''"
+          :error-message="store.errors.email ? store.errors.email : ''"
         />
       </div>
       <div class="flex w-full flex-col gap-3">
         <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.password") }}</label>
         <div class="relative">
           <UiInput
-            v-model="registerForm.password"
-            :type="showPassword.password ? 'text' : 'password'"
+            v-model="store.form.password"
+            :type="auth.password ? 'text' : 'password'"
             placeholder="••••••••"
-            :error-message="registerFormErrorMessages.password ? registerFormErrorMessages.password : ''"
+            :error-message="store.errors.password ? store.errors.password : ''"
           />
           <img
-            @click="togglePassword"
-            :src="showPassword.password ? opened : closed"
+            @click="auth.togglePassword()"
+            :src="auth.password ? opened : closed"
             alt=""
-            :class="[SHOW_PASSWORD_CLASS.register, registerFormErrorMessages.password ? SHOW_PASSWORD_ERROR_CLASS : '']"
+            :class="[SHOW_PASSWORD_CLASS.register, store.errors.password ? SHOW_PASSWORD_ERROR_CLASS : '']"
           />
         </div>
       </div>
@@ -60,15 +60,10 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { showPassword } from "@/shared/model";
+import { useAuthPasswordStore } from "@/shared/model";
 import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/shared/ui/auth-form";
-import { refClearErrorsOnChange, togglePassword } from "@/shared/lib";
-import {
-  registerForm,
-  registerFormErrorMessages,
-  registerPhoneInputVariants,
-  registerSelectPhoneCode,
-} from "@/features/register-auth";
+import { clearErrorsOnChange } from "@/shared/lib";
+import { useRegisterFormStore, registerPhoneInputVariants, registerSelectPhoneCode } from "@/features/register-auth";
 import { UiInput } from "@/shared/ui/input";
 import { UiPhoneInput } from "@/shared/ui/phone-input";
 
@@ -76,6 +71,8 @@ import closed from "@/assets/icons/password/closed.webp";
 import opened from "@/assets/icons/password/opened.webp";
 
 const { t } = useI18n();
+const store = useRegisterFormStore()
+const auth = useAuthPasswordStore()
 
-refClearErrorsOnChange(registerForm, registerFormErrorMessages);
+clearErrorsOnChange(store.form, store.errors);
 </script>

@@ -1,5 +1,5 @@
 <template>
-  <li :class="[getSavedClass, isChosenContactInfo ? checkClass : '']">
+  <li :class="[getSavedClass, store.isChosenContactInfo ? checkClass : '']">
     <div class="flex flex-col gap-5">
       <span class="text-sm font-semibold">
         {{ t("checkout.item.phone") }} <span class="font-normal">{{ props.address.phone }},</span>
@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 import { getSavedClass, checkClass } from "@/shared/model";
-import { isChosenContactInfo } from "@/entities/checkout-info-item";
+import { useInformationItemStore } from "@/entities/checkout-info-item";
 import type { UserContactInfo } from "@/shared/model";
 import { useI18n } from "vue-i18n";
 
@@ -22,4 +22,5 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+const store = useInformationItemStore()
 </script>

@@ -5,7 +5,7 @@
         <button
           type="button"
           class="group relative h-15 w-15 overflow-hidden rounded-full sm:h-25 sm:w-25"
-          @click="toggleAvatar"
+          @click="store.toggleAvatar()"
         >
           <img
             :src="props.user ? avatar() : profile"
@@ -49,7 +49,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { toggleAvatar, userAvatar } from "@/shared/lib";
+import { userAvatar, useProfileModalStore } from "@/shared/lib";
 import { OpenProfileModals } from "@/widgets/profile";
 import { ProfileModals } from "@/widgets/profile";
 import { ProfileMenu } from "@/features/profile-menu";
@@ -63,5 +63,6 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+const store = useProfileModalStore()
 const { avatar } = userAvatar();
 </script>

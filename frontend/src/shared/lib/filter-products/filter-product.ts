@@ -1,10 +1,10 @@
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { activeFilter, SIZES, yearFilter } from "@/shared/model";
+import { useActiveFilterStore, useProductStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 
-import { clearSearchProductForm } from "../product/clear-search";
+import { useSearchProductStore } from "@/shared/model";
 
 const FILTER_LABEL_KEYS: Record<string, string> = {
   Man: "genders.man",
@@ -37,6 +37,10 @@ const PRICE_RANGES: Record<string, { min?: number; max?: number }> = {
 export const filterLabelKey = (name: string) => FILTER_LABEL_KEYS[name] ?? name;
 
 export const filterProduct = () => {
+  const activeFilter = useActiveFilterStore()
+  const store = useProductStore()
+  const search = useSearchProductStore()
+
   const { t } = useI18n();
 
   const priceLabels: Record<string, () => string> = {
@@ -133,11 +137,11 @@ export const filterProduct = () => {
     clearActiveKey();
     if (groups[categoryGroup]) setActiveKey(groups[categoryGroup], value);
 
-    clearSearchProductForm();
-    activeFilter.value = { type: categoryGroup, value };
-    yearFilter.value = { type: categoryGroup, value };
+    search.reset();
+    activeFilter.activeFilter = { type: categoryGroup, value };
+    activeFilter.yearFilter = { type: categoryGroup, value };
     selectedGender.value = value;
-    SIZES.value.forEach((s) => {
+    store.SIZES.forEach((s) => {
       s.isActive = false;
     });
   };
@@ -162,16 +166,16 @@ export const filterProduct = () => {
   const selectGender = (type: string, filter: string) => {
     selectedGender.value = filter;
     clearActiveKey();
-    yearFilter.value = { type, value: filter };
+    activeFilter.yearFilter = { type, value: filter };
   };
 
   const toggleSize = (categoryGroup: string, value: string) => {
-    SIZES.value.forEach((s) => {
+    store.SIZES.forEach((s) => {
       s.isActive = s.name === value;
     });
     clearActiveKey();
-    clearSearchProductForm();
-    activeFilter.value = { type: categoryGroup, value };
+    search.reset();
+    activeFilter.activeFilter = { type: categoryGroup, value };
   };
 
   return {

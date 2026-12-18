@@ -1,26 +1,49 @@
+import { defineStore } from "pinia";
 import { reactive, watch } from "vue";
 
 export type DeliveryMethod = "standard" | "express";
 
-export const checkoutSession = reactive({
+const emptySession = () => ({
   contactId: "",
   addressId: "",
   delivery: "",
-  paymentId: "",
+  paymentId: ""
 });
 
-try {
-  const saved = sessionStorage.getItem("checkoutSession");
-  if (saved) Object.assign(checkoutSession, JSON.parse(saved));
-} catch {}
+export const useCheckoutSessionStore = defineStore("checkoutSession", () => {
+  const session = reactive(emptySession());
 
-watch(checkoutSession, () => {
-  sessionStorage.setItem("checkoutSession", JSON.stringify(checkoutSession));
-});
+  const load = () => {
+    if (typeof window === "undefined") return;
+    try{
+      const saved = sessionStorage.getItem("checkoutSession");
+      if (saved) Object.assign(session, JSON.parse(saved));
+    } catch{
 
-export const resetCheckoutSession = () => {
-  checkoutSession.contactId = "";
-  checkoutSession.addressId = "";
-  checkoutSession.delivery = "";
-  checkoutSession.paymentId = "";
-};
+    }
+  }
+
+  const save = () => {
+    if (typeof window === "undefined") return;
+    try{
+      sessionStorage.setItem("checkoutSession", JSON.stringify(session));
+    } catch{
+
+    }
+  };
+
+  const reset = () => {
+    Object.assign(session, emptySession());
+    if (typeof window !== "undefined") sessionStorage.removeItem("checkoutSession");
+  };
+
+  watch(session, save);
+
+  load();
+
+  return {
+    session,
+    load,
+    reset
+  }
+})

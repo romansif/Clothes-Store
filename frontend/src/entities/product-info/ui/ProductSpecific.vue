@@ -26,9 +26,9 @@
         />
       </div>
       <div class="flex flex-wrap items-center gap-1 text-xs text-red-600">
-        <span v-if="addToCartFormErrorMessages.colors">{{ t(addToCartFormErrorMessages.colors) }}</span>
-        <span v-if="addToCartFormErrorMessages.colors && addToCartFormErrorMessages.sizes">/</span>
-        <span v-if="addToCartFormErrorMessages.sizes">{{ t(addToCartFormErrorMessages.sizes) }}</span>
+        <span v-if="store.errors.colors">{{ t(store.errors.colors) }}</span>
+        <span v-if="store.errors.colors && store.errors.sizes">/</span>
+        <span v-if="store.errors.sizes">{{ t(store.errors.sizes) }}</span>
       </div>
     </div>
   </div>
@@ -37,7 +37,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { productHelper } from "@/shared/lib";
-import { addToCartVariants, addToCartFormErrorMessages } from "@/entities/product-info";
+import { addToCartVariants, useCartFormStore } from "@/entities/product-info";
 import type { User } from "@/shared/model";
 import type { ColorItem, Product, Size } from "@/shared/model";
 
@@ -52,6 +52,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const store = useCartFormStore()
 const { pureInfoColors, isAvailableSizes } = productHelper();
 const { selectedColorClass, selectedSizesClass } = addToCartVariants();
 </script>

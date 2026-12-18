@@ -1,7 +1,7 @@
 import { ref } from "vue";
 
 import { useVerifyCode } from "@/features/login-auth";
-import { verifyCodeForm } from "@/entities/login";
+import { useResetPasswordFormStore } from "@/entities/login";
 
 const otpCode = {
   length: 6,
@@ -11,14 +11,16 @@ const otpCode = {
 const inputs = ref<HTMLInputElement[]>([]);
 
 export const addCode = () => {
+  const store = useResetPasswordFormStore()
+
   const { verifyCode } = useVerifyCode();
 
   const focusAt = (i: number) => inputs.value[Math.max(0, Math.min(i, otpCode.length - 1))]?.focus();
 
   const setCode = (code: string) => {
-    verifyCodeForm.value.otpCode = code.slice(0, code.length);
+    store.verifyCodeForm.otpCode = code.slice(0, code.length);
 
-    if (verifyCodeForm.value.otpCode.length === code.length) {
+    if (store.verifyCodeForm.otpCode.length === code.length) {
       verifyCode();
     }
   };
@@ -29,8 +31,8 @@ export const addCode = () => {
 
     setCode(
       digit
-        ? verifyCodeForm.value.otpCode.slice(0, i) + digit + verifyCodeForm.value.otpCode.slice(i + 1)
-        : verifyCodeForm.value.otpCode.slice(0, i) + verifyCodeForm.value.otpCode.slice(i + 1),
+        ? store.verifyCodeForm.otpCode.slice(0, i) + digit + store.verifyCodeForm.otpCode.slice(i + 1)
+        : store.verifyCodeForm.otpCode.slice(0, i) + store.verifyCodeForm.otpCode.slice(i + 1),
     );
 
     el.value = digit;
@@ -38,9 +40,9 @@ export const addCode = () => {
   };
 
   const onKeydown = (i: number, event: KeyboardEvent) => {
-    if (event.key === "Backspace" && !verifyCodeForm.value.otpCode[i] && i > 0) {
+    if (event.key === "Backspace" && !store.verifyCodeForm.otpCode[i] && i > 0) {
       event.preventDefault();
-      setCode(verifyCodeForm.value.otpCode.slice(0, i - 1) + verifyCodeForm.value.otpCode.slice(i));
+      setCode(store.verifyCodeForm.otpCode.slice(0, i - 1) + store.verifyCodeForm.otpCode.slice(i));
       focusAt(i - 1);
     }
 
@@ -51,7 +53,7 @@ export const addCode = () => {
   };
 
   const onFocus = (i: number) => {
-    const target = Math.min(i, verifyCodeForm.value.otpCode.length);
+    const target = Math.min(i, store.verifyCodeForm.otpCode.length);
     if (target !== i) return focusAt(target);
     inputs.value[i]?.select();
   };

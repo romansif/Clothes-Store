@@ -1,7 +1,9 @@
 import { computed } from "vue";
 
-import { loginFormErrorMessages } from "@/entities/login";
+import { useLoginFormStore } from "@/entities/login";
+
+const store = useLoginFormStore()
 
 export const useLoginErrorMessage = computed(() => {
-  return loginFormErrorMessages.value.email || loginFormErrorMessages.value.password;
+  return store.form.email || store.form.password;
 });

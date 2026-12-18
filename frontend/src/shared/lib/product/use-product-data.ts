@@ -1,15 +1,8 @@
+import { handler } from "@/shared/api";
 import { computed, toValue, type MaybeRefOrGetter } from "vue";
 import { keepPreviousData, useQuery } from "@tanstack/vue-query";
-import { refDebounced } from "@vueuse/core";
-
-import { handler } from "@/shared/api";
-import { activeFilter, searchProductForm } from "@/shared/model";
+import { useActiveFilterStore, useProductStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
-
-export const search = computed(() => searchProductForm.value.search);
-export const debouncedSearch = refDebounced(search, 700);
-
-export const activeSearch = computed(() => (search.value.trim() ? debouncedSearch.value.trim() : ""));
 
 const getAllProducts = async () => {
   return await handler<Product[]>(`/products`, {
@@ -69,9 +62,13 @@ export const useFilteredProductData = (
 };
 
 export const useProductListData = () => {
+  const store = useProductStore()
+
+  const activeFilter = useActiveFilterStore()
+
   return useFilteredProductData(
-    () => activeFilter.value.type,
-    () => activeFilter.value.value,
-    activeSearch,
+    () => activeFilter.activeFilter.type,
+    () => activeFilter.activeFilter.value,
+      store.activeSearch,
   );
 };

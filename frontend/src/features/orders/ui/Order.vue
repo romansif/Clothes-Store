@@ -58,7 +58,7 @@
           v-if="hasReplace(props.order.status).value"
           :name="t('orders.cancelOrder')"
           variant="useOrder"
-          @click="openReplaceOrder(props.order.id)"
+          @click="actions.openReplaceOrder(props.order.id)"
         />
       </div>
     </div>
@@ -67,7 +67,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useOrder, orderStatusVariants, openReplaceOrder } from "@/features/orders";
+import { useOrder, orderStatusVariants, useOrderModalStore } from "@/features/orders";
 import { useOrderItemsData } from "@/shared/lib";
 import { OrderStatus } from "@/entities/order";
 import { OrderItemList } from "@/features/orders";
@@ -80,6 +80,7 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+const actions = useOrderModalStore()
 const { orderItems } = useOrderItemsData(props.order.id);
 const { orderItemsPrice, orderCommission, hasReplace } = useOrder();
 </script>

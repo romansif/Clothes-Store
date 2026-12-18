@@ -1,16 +1,21 @@
 import { useMutation } from "@tanstack/vue-query";
 
-import { closeReviewModal, reviewForm, reviewFormMessages, reviewFormSchema } from "@/features/orders";
+import { useReviewFormModalStore, reviewFormSchema, useReviewFormStore } from "@/features/orders";
 import { handler } from "@/shared/api";
-import { applyErrors, applyZodErrors, imageFiles } from "@/shared/lib";
-import { reviewsStore } from "@/shared/model";
+import { applyErrors, applyZodErrors } from "@/shared/lib";
+import { useProductStore, useReviewStore } from "@/shared/model";
 import type { User } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { productId } = reviewsStore();
 const { openNotify } = useBaseModals();
 
+
 export const useCreateReview = () => {
+  const product = useProductStore()
+  const review = useReviewStore();
+  const store = useReviewFormStore()
+  const actions = useReviewFormModalStore()
+
   const {
     mutate: createReview,
     isPending,
@@ -22,10 +27,10 @@ export const useCreateReview = () => {
         throw new Error("Вы должны быть зарегистрированы что бы написать отзыв");
       }
 
-      const result = reviewFormSchema.safeParse(reviewForm.value);
+      const result = reviewFormSchema.safeParse(store.form);
 
       if (!result.success) {
-        applyZodErrors(result.error, reviewFormMessages);
+        applyZodErrors(result.error, store.errors);
 
         throw new Error("Ошибка валидации отзыва");
       }
@@ -35,7 +40,7 @@ export const useCreateReview = () => {
       formData.append(
         "review",
         JSON.stringify({
-          productId: productId.value,
+          productId: review.productId,
           user: {
             name: user.name,
             surName: user.surName,
@@ -46,7 +51,7 @@ export const useCreateReview = () => {
         }),
       );
 
-      imageFiles.value.forEach((file) => {
+      product.imageFiles.forEach((file) => {
         if (file) {
           formData.append("images", file);
         }
@@ -61,11 +66,11 @@ export const useCreateReview = () => {
     onSuccess: async () => {
       await openNotify({ variant: "add-review", state: "success" });
 
-      await closeReviewModal();
+      await actions.closeReviewModal();
     },
 
     onError: async (err) => {
-      applyErrors(err, reviewFormMessages);
+      applyErrors(err, store.errors);
 
       await openNotify({ variant: "add-review", state: "error" });
     },

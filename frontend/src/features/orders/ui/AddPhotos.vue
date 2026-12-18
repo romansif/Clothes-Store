@@ -16,7 +16,7 @@
             @click="openSelectImage(index)"
             class="h-35 w-30 cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 transition duration-400 hover:scale-105 hover:bg-gray-100"
           >
-            <img v-if="itemPreview[index]" :src="itemPreview[index]" alt="" class="h-35 w-30 transition duration-400" />
+            <img v-if="store.itemPreview[index]" :src="store.itemPreview[index]" alt="" class="h-35 w-30 transition duration-400" />
             <div v-else class="flex justify-center py-12 font-extralight">
               <span class="text-4xl text-[#A3A3A3]">+</span>
             </div>
@@ -29,8 +29,10 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { itemPreview, productHelper } from "@/shared/lib";
+import { productHelper } from "@/shared/lib";
+import { useProductStore } from "@/shared/model";
 
 const { t } = useI18n();
+const store = useProductStore()
 const { openSelectImage } = productHelper();
 </script>

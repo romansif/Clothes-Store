@@ -1,22 +1,18 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import {
-  cancelChoiceForm,
-  cancelChoiceMessage,
-  clearReplaceForm,
-  closeReplaceItem,
-  closeReplaceOrder,
-  replaceOrderSchema,
-} from "@/features/orders";
+import { useCancelOrderFormStore, useOrderModalStore, replaceOrderSchema } from "@/features/orders";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
-import { orderStore } from "@/shared/model";
+import { useOrderStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { orderId, itemId } = orderStore();
 const { openNotify } = useBaseModals();
 
 export const useReplaceOrder = () => {
+  const store = useCancelOrderFormStore()
+  const actions = useOrderModalStore()
+  const order = useOrderStore()
+
   const queryClient = useQueryClient();
 
   const {
@@ -26,9 +22,9 @@ export const useReplaceOrder = () => {
   } = useMutation({
     mutationKey: ["replaceOrder"],
     mutationFn: async () => {
-      const result = replaceOrderSchema.safeParse(cancelChoiceForm.value);
+      const result = replaceOrderSchema.safeParse(store.form);
       if (!result.success) {
-        applyZodErrors(result.error, cancelChoiceMessage);
+        applyZodErrors(result.error, store.errors);
         return;
       }
 
@@ -39,11 +35,11 @@ export const useReplaceOrder = () => {
         minute: "2-digit",
       });
 
-      return await handler(`/orders/${orderId.value}`, {
+      return await handler(`/orders/${order.orderId}`, {
         method: "PATCH",
         body: JSON.stringify({
           status: "Cancelled",
-          cause_replace: cancelChoiceForm.value.cancelChoice,
+          cause_replace: store.form.cancelChoice,
           cancelled_at: date,
           date_cancelled_at: dateCreated,
           time_cancelled_at: time,
@@ -52,7 +48,7 @@ export const useReplaceOrder = () => {
     },
 
     onSuccess: async () => {
-      clearReplaceForm();
+      store.reset();
 
       await Promise.all([
         await queryClient.invalidateQueries({ queryKey: ["orders"] }),
@@ -61,11 +57,11 @@ export const useReplaceOrder = () => {
 
       await openNotify({ variant: "replace-order", state: "success" });
 
-      closeReplaceOrder();
+      actions.closeReplaceOrder();
     },
 
     onError: async (err) => {
-      applyErrors(err, cancelChoiceMessage);
+      applyErrors(err, store.errors);
 
       await openNotify({ variant: "replace-order", state: "error" });
     },
@@ -107,6 +103,10 @@ export const useDeleteOrder = () => {
 };
 
 export const useReplaceOrderItem = () => {
+  const store = useCancelOrderFormStore()
+  const actions = useOrderModalStore()
+  const order = useOrderStore()
+
   const queryClient = useQueryClient();
 
   const {
@@ -116,9 +116,9 @@ export const useReplaceOrderItem = () => {
   } = useMutation({
     mutationKey: ["replaceItem"],
     mutationFn: async () => {
-      const result = replaceOrderSchema.safeParse(cancelChoiceForm.value);
+      const result = replaceOrderSchema.safeParse(store.form);
       if (!result.success) {
-        applyZodErrors(result.error, cancelChoiceMessage);
+        applyZodErrors(result.error, store.errors);
         return;
       }
 
@@ -129,11 +129,11 @@ export const useReplaceOrderItem = () => {
         minute: "2-digit",
       });
 
-      return await handler(`/orders/${orderId.value}/items/${itemId.value}`, {
+      return await handler(`/orders/${order.orderId}/items/${order.itemId}`, {
         method: "PATCH",
         body: JSON.stringify({
           status: "Cancelled",
-          cause_replace: cancelChoiceForm.value.cancelChoice,
+          cause_replace: store.form.cancelChoice,
           cancelled_at: date,
           date_cancelled_at: dateCreated,
           time_cancelled_at: time,
@@ -142,7 +142,7 @@ export const useReplaceOrderItem = () => {
     },
 
     onSuccess: async () => {
-      clearReplaceForm();
+      store.reset();
 
       await Promise.all([
         await queryClient.invalidateQueries({ queryKey: ["orders"] }),
@@ -151,11 +151,11 @@ export const useReplaceOrderItem = () => {
 
       await openNotify({ variant: "replace-order", state: "success" });
 
-      closeReplaceItem();
+      actions.closeReplaceItem();
     },
 
     onError: async (err) => {
-      applyErrors(err, cancelChoiceMessage);
+      applyErrors(err, store.errors);
 
       await openNotify({ variant: "replace-order", state: "error" });
     },

@@ -1,16 +1,15 @@
 import { ref } from "vue";
-
+import { defineStore } from "pinia";
 import type { NewOrderPosition } from "@/shared/model";
 
-const orderItems = ref<NewOrderPosition[]>([]);
+export const useOrderStore = defineStore("orderStore", () => {
+  const orderItems = ref<NewOrderPosition[]>([]);
+  const orderId = ref("");
+  const itemId = ref("");
 
-const orderId = ref<string>("");
-const itemId = ref<string>("");
-
-export const orderStore = () => {
   return {
     orderItems,
     orderId,
     itemId,
   };
-};
+});

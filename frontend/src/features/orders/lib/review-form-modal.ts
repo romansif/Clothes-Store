@@ -1,30 +1,39 @@
 import { ref } from "vue";
-
-import { clearReviewForm } from "@/features/orders";
+import { defineStore } from "pinia";
+import { useReviewFormStore } from "@/features/orders";
 import { queryClient } from "@/shared/api";
-import { reviewsStore } from "@/shared/model";
+import { useReviewStore } from "@/shared/model";
 
-const { productId } = reviewsStore();
+export const useReviewFormModalStore = defineStore("reviewsFormModal", ()=> {
+  const store = useReviewFormStore()
+  const review = useReviewStore()
 
-export const reviewFormModal = ref<boolean>(false);
+  const reviewFormModal = ref(false);
 
-export const openReviewModal = (id: string) => {
-  clearReviewForm();
+  const openReviewModal = (id: string) => {
+    store.reset();
 
-  reviewFormModal.value = true;
+    reviewFormModal.value = true;
 
-  productId.value = id;
-};
+    review.productId = id;
+  };
 
-export const closeReviewModal = async () => {
-  clearReviewForm();
+  const closeReviewModal = async () => {
+    store.reset();
 
-  reviewFormModal.value = false;
+    reviewFormModal.value = false;
 
-  productId.value = "";
+    review.productId = "";
 
-  await Promise.all([
-    queryClient.invalidateQueries({ queryKey: ["reviews"] }),
-    queryClient.invalidateQueries({ queryKey: ["filteredReviews"] }),
-  ]);
-};
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["reviews"] }),
+      queryClient.invalidateQueries({ queryKey: ["filteredReviews"] }),
+    ]);
+  };
+
+  return {
+    reviewFormModal,
+    openReviewModal,
+    closeReviewModal,
+  }
+})

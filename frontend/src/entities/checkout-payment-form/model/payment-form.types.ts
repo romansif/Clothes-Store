@@ -1,4 +1,4 @@
-import type { PaymentMethods } from "@/entities/checkout-payment-form";
+import { type PaymentMethods, usePaymentFormStore } from "@/entities/checkout-payment-form";
 
 export interface PaymentForm {
   cardName: string;
@@ -14,3 +14,5 @@ export interface PaymentFormErrorMessage {
   cardCvv: string;
   paymentMethod: string;
 }
+
+export type Payment = ReturnType<typeof usePaymentFormStore>["form"];

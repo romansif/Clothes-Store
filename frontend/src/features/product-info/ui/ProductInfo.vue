@@ -22,7 +22,7 @@
           />
         </div>
         <div class="font-montserrat mt-1 flex items-start gap-4 text-sm font-medium text-[#A3A3A3]">
-          <span class="min-w-0">{{ variantsInfo(addToCartForm, props.product) }}</span>
+          <span class="min-w-0">{{ variantsInfo(store.form, props.product) }}</span>
           <span class="ml-auto shrink-0 text-lg whitespace-nowrap text-black md:text-base">
             $ {{ props.product.price }}
           </span>
@@ -44,8 +44,8 @@
 import { addColor, addSize, toggleReadMore, fullDescription } from "@/features/product-info";
 import { previewHelper } from "@/shared/ui/product-card";
 import { useToggleFavorite } from "@/shared/api";
-import { refClearErrorsOnChange, productHelper } from "@/shared/lib";
-import { ProductPhotos, ProductSpecific, addToCartForm, addToCartFormErrorMessages } from "@/entities/product-info";
+import { clearErrorsOnChange, productHelper } from "@/shared/lib";
+import { ProductPhotos, ProductSpecific, useCartFormStore } from "@/entities/product-info";
 import { ProductToCart } from "@/features/product-info";
 import type { CartItem, FavoriteItem, Product, User } from "@/shared/model";
 
@@ -59,9 +59,10 @@ const props = defineProps<{
   favorite: FavoriteItem[];
 }>();
 
+const store = useCartFormStore()
 const { isFavorite } = previewHelper();
 const { variantsInfo } = productHelper();
 const { toggleFavorite } = useToggleFavorite();
 
-refClearErrorsOnChange(addToCartForm, addToCartFormErrorMessages);
+clearErrorsOnChange(store.form, store.errors);
 </script>

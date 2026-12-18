@@ -31,10 +31,10 @@
         <Clipboard v-if="clipboard" />
       </Transition>
       <Transition name="modal">
-        <ReplacementOrder v-if="replaceOrder" />
+        <ReplacementOrder v-if="actions.replaceOrder" />
       </Transition>
       <Transition name="modal">
-        <ReplacementOrderItem v-if="replaceItem" />
+        <ReplacementOrderItem v-if="actions.replaceItem" />
       </Transition>
     </main>
   </div>
@@ -49,7 +49,7 @@ import { OrderList } from "@/features/orders";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
 import type { OrderProps } from "@/shared/model";
 import { ReplacementOrder, ReplacementOrderItem } from "@/features/orders";
-import { replaceItem, replaceOrder } from "@/features/orders";
+import { useOrderModalStore } from "@/features/orders";
 
 const props = defineProps<{
   orders: OrderProps[];
@@ -63,5 +63,6 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const actions = useOrderModalStore()
 const { clipboard } = useOrder();
 </script>

@@ -1,18 +1,16 @@
 import { ref } from "vue";
+import { defineStore } from "pinia";
+import { useProductStore } from "@/shared/model";
+import { useUpdateUserFormStore } from "@/shared/model";
 
-import { clearUsersForms } from "./clear-user-update";
+export const useProfileModalStore = defineStore("profileModal", () => {
+  const store = useProductStore()
+  const form = useUpdateUserFormStore()
 
-const savedAddresses = ref<boolean>(false);
-const savedPaymentCard = ref<boolean>(false);
-const confidentialityData = ref<boolean>(false);
-
-const { clearUpdateUserForm } = clearUsersForms();
-
-export const useProfileModals = () => {
-  const toggleConfidentialityData = () => {
-    confidentialityData.value = !confidentialityData.value;
-    clearUpdateUserForm();
-  };
+  const avatarModal = ref(false);
+  const savedAddresses = ref(false);
+  const savedPaymentCard = ref(false);
+  const confidentialityData = ref(false);
 
   const toggleSavedAddresses = () => {
     savedAddresses.value = !savedAddresses.value;
@@ -22,13 +20,28 @@ export const useProfileModals = () => {
     savedPaymentCard.value = !savedPaymentCard.value;
   };
 
-  return {
-    toggleConfidentialityData,
-    toggleSavedAddresses,
-    toggleSavedPaymentCard,
+  const toggleConfidentialityData = () => {
+    confidentialityData.value = !confidentialityData.value;
+    form.reset();
+  };
 
-    confidentialityData,
+  const toggleAvatar = () => {
+    avatarModal.value = !avatarModal.value;
+  };
+
+  const openSelectAvatar = () => {
+    store.fileInput?.click();
+  };
+
+  return {
+    avatarModal,
     savedAddresses,
     savedPaymentCard,
-  };
-};
+    confidentialityData,
+    toggleSavedAddresses,
+    toggleSavedPaymentCard,
+    toggleConfidentialityData,
+    toggleAvatar,
+    openSelectAvatar
+  }
+})

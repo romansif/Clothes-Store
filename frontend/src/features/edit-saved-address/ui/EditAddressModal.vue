@@ -2,10 +2,10 @@
   <div>
     <div
       class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
-      @click="closeEditAddress"
+      @click="addressModal.closeEditAddress()"
     >
       <div @click.stop class="flex h-full w-full flex-col bg-white p-5 lg:h-fit lg:w-225 lg:rounded-xl">
-        <UiButton :name="t('common.exit')" variant="exitClose" @click="closeEditAddress" />
+        <UiButton :name="t('common.exit')" variant="exitClose" @click="addressModal.closeEditAddress()" />
         <div class="flex flex-col gap-2 border-b py-4">
           <h1 class="text-2xl font-bold">{{ t("profile.modal.editAddress") }}</h1>
           <div class="flex">
@@ -22,9 +22,10 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { closeEditAddress } from "@/shared/lib";
+import { useAddressEditStore } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 import { EditAddressForm } from "@/features/edit-saved-address";
 
 const { t } = useI18n();
+const addressModal = useAddressEditStore()
 </script>
