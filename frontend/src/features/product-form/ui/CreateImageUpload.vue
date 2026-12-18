@@ -9,7 +9,7 @@
     <div class="grid w-full gap-6 md:flex">
       <div
         class="h-90 w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 transition duration-400 hover:scale-105 hover:bg-gray-100 md:w-90"
-        @click="openSelectImage(1)"
+        @click="onPickImage(1)"
       >
         <img v-if="store.itemPreview[1]" :src="store.itemPreview[1]" alt="" class="h-90 w-full transition duration-400 md:w-90" />
         <div v-else class="p-4 text-mauve-100">
@@ -21,7 +21,7 @@
           v-for="index in [2, 3, 4, 5]"
           :key="index"
           class="h-43.5 w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 transition duration-400 hover:scale-105 hover:bg-gray-100 md:w-38 lg:w-43.5"
-          @click="openSelectImage(index)"
+          @click="onPickImage(index)"
         >
           <img
             v-if="store.itemPreview[index]"
@@ -50,10 +50,13 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { productHelper } from "@/shared/lib";
+import { useTemplateRef } from "vue";
 import { useProductStore } from "@/shared/model";
 
 const { t } = useI18n();
 const store = useProductStore()
-const { openSelectImage } = productHelper();
+const uploader = useTemplateRef("uploader")
+const onPickImage = (index?: number) => {
+  uploader.value?.open(index);
+}
 </script>

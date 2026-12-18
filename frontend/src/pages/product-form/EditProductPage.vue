@@ -9,18 +9,7 @@
     <div class="mt-4 mb-6 flex w-full justify-center">
       <UiButton type="submit" :name="t('product.editTitle')" variant="useProduct" />
     </div>
-    <input
-      type="file"
-      @change="(e) => editProductImages({ product, event: e })"
-      class="hidden"
-      :ref="
-        (el) => {
-          store.fileInput = el as HTMLInputElement;
-        }
-      "
-      multiple
-      accept="image/*"
-    />
+    <ImageUploads @change="(e) => editProductImages({ product, event: e })" />
   </form>
 </template>
 
@@ -29,16 +18,15 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { useProductData } from "@/features/product-info";
 import { useEditProductImages, useEditProductInfo } from "@/features/product-form";
-import { useProductStore } from "@/shared/model";
 import { UiButton } from "@/shared/ui/button";
 import { ProductBaseInfo } from "@/shared/ui/product-form";
 import { EditImageUpload, EditVariants } from "@/features/product-form";
 import { Loading } from "@/shared/ui/state";
+import { ImageUploads } from "@/shared/ui/image-uploads";
 
 const route = useRoute();
 
 const { t } = useI18n();
-const store = useProductStore()
 const { product } = useProductData(route);
 const { editProductImages } = useEditProductImages();
 const { editProductInfo, isPending } = useEditProductInfo();

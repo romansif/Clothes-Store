@@ -29,18 +29,18 @@
     <ContinueToOrder />
   </div>
   <Transition name="modal">
-    <DeleteModal v-if="state.open" />
+    <DeleteModal v-if="baseDelete.state.open" />
   </Transition>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useCartOrderInfo } from "@/features/cart-item-action";
-import { useConfirmDelete } from "@/shared/ui/base-delete";
+import { useBaseDeleteStore } from "@/shared/ui/base-delete";
 import { ContinueToOrder } from "@/features/cart-item-action";
 import { DeleteModal } from "@/shared/ui/base-delete";
 
 const { t } = useI18n();
-const { state } = useConfirmDelete();
+const baseDelete = useBaseDeleteStore();
 const { price, commissionPrice, totalPrice } = useCartOrderInfo();
 </script>

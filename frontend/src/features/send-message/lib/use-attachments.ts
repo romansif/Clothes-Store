@@ -1,13 +1,10 @@
 import { onBeforeUnmount } from "vue";
-
 import { useSendMessageFormStore } from "@/features/send-message";
 
 export const MAX_PHOTOS = 100;
 
 export const useAttachments = () => {
   const store = useSendMessageFormStore()
-
-  const openImageFiles = () => store.fileInput?.click();
 
   const onSelected = (event: Event) => {
     const input = event.target as HTMLInputElement;
@@ -35,7 +32,6 @@ export const useAttachments = () => {
   onBeforeUnmount(reset);
 
   return {
-    openImageFiles,
     onSelected,
     remove,
     reset,

@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col gap-2">
     <div class="flex gap-3">
-      <select v-model="selectedCountryCode" :class="props.selectClass">
+      <select v-model="store.selectedCountryCode" :class="props.selectClass">
         <option v-for="country in COUNTRIES" :key="country.code" :value="country.code">
           {{ country.name }}
         </option>
@@ -9,7 +9,7 @@
       <IMask
         v-model:value="model"
         :mask="currentMask.mask"
-        :key="selectedCountryCode"
+        :key="store.selectedCountryCode"
         :class="[props.inputClass, props.errorMessage ? PHONE_INPUT_ERROR_CLASS : '']"
         :placeholder="currentCountry?.placeholder"
         v-bind="$attrs"
@@ -27,7 +27,7 @@ import { useI18n } from "vue-i18n";
 import { IMaskComponent as IMask } from "vue-imask";
 import { usePhoneInput } from "@/shared/ui/phone-input/use-phone-input";
 import { PHONE_INPUT_ERROR_CLASS } from "@/shared/ui/phone-input/phone-input.variants";
-import { COUNTRIES, selectedCountryCode } from "@/shared/ui/phone-input/phone-input.values";
+import { COUNTRIES, usePhoneInputStore } from "@/shared/ui/phone-input/phone-input.values";
 import type { PhoneInputProps } from "@/shared/ui/phone-input";
 
 const props = defineProps<PhoneInputProps>();
@@ -35,9 +35,10 @@ const props = defineProps<PhoneInputProps>();
 const model = defineModel<string | number>();
 
 const { t } = useI18n();
+const store = usePhoneInputStore()
 const { currentCountry, currentMask } = usePhoneInput();
 
-watch(selectedCountryCode, () => {
+watch(store, () => {
   model.value = "";
 });
 </script>

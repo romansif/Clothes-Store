@@ -201,13 +201,13 @@
 import { useI18n } from "vue-i18n";
 import {
   useProductFormStore,
-  useProductStore,
+  useSizesStore,
 } from "@/shared/model";
 import { MODES, productFormHelper, clearErrorsOnChange, useProductForm } from "@/shared/lib";
 import { UiInput } from "@/shared/ui/input";
 
 const { t } = useI18n();
-const store = useProductStore()
+const store = useSizesStore()
 const form = useProductFormStore()
 const { toggleAllVariants, toggleQuantity, toggleSize, toggleColor, countMode } = productFormHelper();
 const { indicatorStyle } = useProductForm(countMode);

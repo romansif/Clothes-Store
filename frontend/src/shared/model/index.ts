@@ -22,11 +22,12 @@ export { useProductFormStore } from "./product-form/product-forms.store";
 export { baseSelectClass, PRODUCT_FORM_ERROR_CLASS, SKU_CLASS } from "./product-form/product-form.variants";
 export { createProductSchema, moreCreateItemsSchema } from "./product-form/product-schemas";
 export { productSpecific } from "./product-form/product-specific";
-export { useSlideStore } from "./slides/active-slide";
+export { useSlideStore } from "./slides/active-slide.store";
 export { useActiveFilterStore } from "./filter-products/active-filter.store";
 export { useOrderStore } from "./order/order.store";
 export { useReviewStore } from "./review/reviews.store";
-export { cartStore } from "./cart/cart.store";
+export { useSizesStore } from "./sizes/sizes.store"
+export { useCartStore } from "./cart/cart.store";
 export {
   paymentMethodClass,
   baseCardInputClass,
@@ -37,5 +38,5 @@ export {
 } from "./payment/payment-form.variants";
 export { useCheckoutSessionStore  } from "./checkout/checkout-session";
 export { productPreviewClass } from "./product/product-preview.variants";
-export { useSearchProductStore } from "./product/search-form.store";
+export { useSearchProductStore } from "./product/search.store";
 export { getSavedClass, checkClass, checkoutClass } from "./checkout/saved-checkout-info.variants";

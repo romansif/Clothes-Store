@@ -71,7 +71,7 @@ import {
   MAIN_LINKS,
   useSideBarStore
 } from "@/widgets/navigation";
-import { cartStore } from "@/shared/model";
+import { useCartStore } from "@/shared/model";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 
 import liked from "@/assets/icons/nav/favorite.webp";
@@ -81,7 +81,7 @@ import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
 const route = useRoute();
 
 const { t } = useI18n();
-const cart = cartStore();
+const cart = useCartStore();
 const store = useSideBarStore()
 const { user } = useUserData();
 const { isNotCart, isFavorite } = useNavBar(route);

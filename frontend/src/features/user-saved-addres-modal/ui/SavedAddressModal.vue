@@ -27,7 +27,7 @@
       </div>
     </div>
     <Transition name="modal">
-      <DeleteModal v-if="state.open" />
+      <DeleteModal v-if="baseDelete.state.open" />
     </Transition>
   </div>
 </template>
@@ -37,12 +37,12 @@ import { useI18n } from "vue-i18n";
 import { useProfileModalStore } from "@/shared/lib";
 import { useSavedAddressesData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
-import { DeleteModal, useConfirmDelete } from "@/shared/ui/base-delete";
+import { DeleteModal, useBaseDeleteStore } from "@/shared/ui/base-delete";
 import { AddressesList } from "@/features/user-saved-addres-modal";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
 
 const { t } = useI18n();
 const store = useProfileModalStore();
-const { state } = useConfirmDelete();
+const baseDelete = useBaseDeleteStore()
 const { userAddresses, isLoading, isFetching, isError, refetch } = useSavedAddressesData();
 </script>

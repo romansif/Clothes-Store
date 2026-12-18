@@ -7,20 +7,18 @@ const emptyForm = (): SendMessageFormType => ({
 });
 
 export const useSendMessageFormStore = defineStore("sendMessageForm", () => {
- const previews = ref<string[]>([]);
- const files = ref<File[]>([]);
- const fileInput = ref<HTMLInputElement | null>(null);
+    const previews = ref<string[]>([]);
+    const files = ref<File[]>([]);
 
-  const form = ref<SendMessageFormType>(emptyForm())
+    const form = ref<SendMessageFormType>(emptyForm())
 
-  const reset = () => {
-    form.value = emptyForm()
-  }
+    const reset = () => {
+        form.value = emptyForm()
+    }
 
   return {
     previews,
     files,
-    fileInput,
     form,
     reset
   }

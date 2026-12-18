@@ -35,14 +35,14 @@ import {
   baseInfoRouteClass,
   useSideBarStore
 } from "@/widgets/navigation";
-import { cartStore } from "@/shared/model";
+import { useCartStore } from "@/shared/model";
 
 import right_arrow from "@/assets/icons/arrows/arrow-right-white.svg";
 
 const route = useRoute();
 
 const { t } = useI18n();
-const cart = cartStore();
+const cart = useCartStore();
 const store = useSideBarStore()
 
 onMounted(cart.reset);

@@ -1,7 +1,7 @@
 import { handler } from "@/shared/api";
 import { computed, toValue, type MaybeRefOrGetter } from "vue";
 import { keepPreviousData, useQuery } from "@tanstack/vue-query";
-import { useActiveFilterStore, useProductStore } from "@/shared/model";
+import { useActiveFilterStore, useSearchProductStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 
 const getAllProducts = async () => {
@@ -62,7 +62,7 @@ export const useFilteredProductData = (
 };
 
 export const useProductListData = () => {
-  const store = useProductStore()
+  const store = useSearchProductStore()
 
   const activeFilter = useActiveFilterStore()
 

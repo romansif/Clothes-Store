@@ -1,7 +1,7 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
 
-export const cartStore = defineStore("cartStore", () => {
+export const useCartStore = defineStore("cartStore", () => {
   const unreadCount = ref(0);
 
   const increment = () => {

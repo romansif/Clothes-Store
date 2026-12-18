@@ -174,7 +174,7 @@ import {
   selectedFilterAndSizeClass,
   filterClass,
 } from "@/widgets/filter-product";
-import { useProductStore } from "@/shared/model";
+import { useSizesStore } from "@/shared/model";
 
 import square from "@/assets/icons/squares/square.webp";
 import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
@@ -184,7 +184,7 @@ import arrow_down from "@/assets/icons/arrows/arrow-down.svg";
 const route = useRoute();
 
 const { t } = useI18n();
-const store = useProductStore()
+const store = useSizesStore()
 const filter = useFilterStore()
 const { products } = useProductsData();
 const {

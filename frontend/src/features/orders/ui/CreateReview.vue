@@ -24,18 +24,7 @@
       <div class="mt-4 flex justify-end">
         <UiButton type="submit" :name="t('reviews.create')" variant="replaceAndReview" />
       </div>
-      <input
-        type="file"
-        @change="onFilesSelected"
-        class="hidden"
-        :ref="
-          (el) => {
-            product.fileInput = el as HTMLInputElement;
-          }
-        "
-        multiple
-        accept="image/*"
-      />
+      <ImageUploads @change="onFilesSelected" />
     </form>
   </div>
 </template>
@@ -52,12 +41,12 @@ import {
   AddReview,
   AddPhotos,
 } from "@/features/orders";
-import {useProductStore, useReviewStore} from "@/shared/model";
+import { useReviewStore } from "@/shared/model";
 import { UiButton } from "@/shared/ui/button";
 import { Loading } from "@/shared/ui/state";
+import { ImageUploads } from "@/shared/ui/image-uploads";
 
 const { t } = useI18n();
-const product = useProductStore()
 const store = useReviewFormStore()
 const review = useReviewStore();
 const actions = useReviewFormModalStore()

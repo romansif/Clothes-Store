@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 import { addToCartSchema, useCartFormStore } from "@/entities/product-info";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
-import { cartStore } from "@/shared/model";
+import { useCartStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
@@ -12,7 +12,7 @@ const { openNotify } = useBaseModals();
 
 export const useAddToCart = () => {
   const cartForm = useCartFormStore()
-  const store = cartStore();
+  const store = useCartStore();
 
   const queryClient = useQueryClient();
 

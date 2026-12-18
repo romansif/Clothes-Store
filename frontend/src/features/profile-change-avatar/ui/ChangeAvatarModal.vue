@@ -10,35 +10,30 @@
           :src="avatar()"
           alt=""
           class="h-45 w-45 rounded-full bg-white object-cover transition duration-300 group-hover:scale-110 sm:h-35 sm:w-35"
-          @click="profileModal.openSelectAvatar()"
+          @click="onPickImage()"
         />
         <UiButton :name="t('common.confirm')" variant="toggleAvatar" @click="profileModal.toggleAvatar()" />
-        <input
-          type="file"
-          @change="(e) => changeAvatar(e)"
-          class="hidden"
-          :ref="
-            (el) => {
-              store.fileInput = el as HTMLInputElement;
-            }
-          "
-          accept="image/*"
-        />
+        <ImageUploads @change="(e) => changeAvatar(e)" />
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { userAvatar, useProfileModalStore } from "@/shared/lib";
 import { useChangeAvatar } from "@/features/profile-change-avatar";
-import { useProductStore } from "@/shared/model";
 import { UiButton } from "@/shared/ui/button";
+import { ImageUploads } from "@/shared/ui/image-uploads";
 
 const { t } = useI18n();
-const store = useProductStore()
 const profileModal = useProfileModalStore()
 const { avatar } = userAvatar();
 const { changeAvatar } = useChangeAvatar();
+
+const uploader = useTemplateRef("uploader")
+const onPickImage = () => {
+  uploader.value?.open();
+}
 </script>

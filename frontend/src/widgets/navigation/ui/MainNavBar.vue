@@ -81,7 +81,7 @@ import { useRoute } from "vue-router";
 import { userAvatar } from "@/shared/lib";
 import { useUserData } from "@/shared/lib";
 import { useNavBar, useSideBarStore, MAIN_LINKS } from "@/widgets/navigation";
-import { cartStore } from "@/shared/model";
+import { useCartStore } from "@/shared/model";
 import { routeClass, selectRouteClass } from "@/widgets/navigation";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 import { ProfileMenu } from "@/features/profile-menu";
@@ -94,7 +94,7 @@ import profile from "@/assets/icons/profile/default-avatar.webp";
 const route = useRoute();
 
 const { t } = useI18n();
-const cart = cartStore();
+const cart = useCartStore();
 const store = useSideBarStore()
 const { user } = useUserData();
 const { avatar } = userAvatar();

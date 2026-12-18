@@ -131,7 +131,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useProductStore } from "@/shared/model";
+import { useSizesStore } from "@/shared/model";
 import { filterLabelKey, filterProduct } from "@/shared/lib";
 import { useProductsData } from "@/shared/lib";
 import { filterSizeClass, filterClass, selectedFilterAndSizeClass } from "@/widgets/filter-product";
@@ -142,7 +142,7 @@ import checked from "@/assets/icons/squares/check-square.webp";
 import arrow_down from "@/assets/icons/arrows/arrow-down.svg";
 
 const { t } = useI18n();
-const store = useProductStore()
+const store = useSizesStore()
 const filter = useFilterStore()
 const { products } = useProductsData();
 const { priceLabel, toggleFilter, getStackCount, toggleSize, stackProducts, genders, colors, prices } = filterProduct();

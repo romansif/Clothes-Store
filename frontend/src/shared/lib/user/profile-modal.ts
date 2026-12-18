@@ -1,10 +1,8 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
-import { useProductStore } from "@/shared/model";
 import { useUpdateUserFormStore } from "@/shared/model";
 
 export const useProfileModalStore = defineStore("profileModal", () => {
-  const store = useProductStore()
   const form = useUpdateUserFormStore()
 
   const avatarModal = ref(false);
@@ -29,10 +27,6 @@ export const useProfileModalStore = defineStore("profileModal", () => {
     avatarModal.value = !avatarModal.value;
   };
 
-  const openSelectAvatar = () => {
-    store.fileInput?.click();
-  };
-
   return {
     avatarModal,
     savedAddresses,
@@ -42,6 +36,5 @@ export const useProfileModalStore = defineStore("profileModal", () => {
     toggleSavedPaymentCard,
     toggleConfidentialityData,
     toggleAvatar,
-    openSelectAvatar
   }
 })

@@ -9,17 +9,9 @@ import {
   updateUserSurNameSchema,
 } from "@/features/profile-data";
 import { handler } from "@/shared/api";
-import { applyErrors, applyZodErrors, clearUsersForms } from "@/shared/lib";
+import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useUpdateUserFormStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
-
-const {
-  clearUpdateUserFormPhone,
-  clearUpdateUserFormEmail,
-  clearUpdateUserFormName,
-  clearUpdateUserFormSurName,
-  clearUpdateUserFormPassword,
-} = clearUsersForms();
 
 const FIELDS = [
   { key: "name", type: "name", schema: updateUserNameSchema },
@@ -29,7 +21,8 @@ const FIELDS = [
 ] as const;
 
 export const useEditUser = () => {
-  const store = useUpdateUserFormStore()
+  const store = useUpdateUserFormStore();
+  const form = useUpdateUserFormStore();
 
   const queryClient = useQueryClient();
   const { openNotify } = useBaseModals();
@@ -71,10 +64,7 @@ export const useEditUser = () => {
     onSuccess: async (updated) => {
       if (!updated) return;
 
-      clearUpdateUserFormName();
-      clearUpdateUserFormSurName();
-      clearUpdateUserFormPhone();
-      clearUpdateUserFormEmail();
+      form.reset()
 
       await queryClient.invalidateQueries({ queryKey: ["user"] });
 
@@ -95,6 +85,7 @@ export const useEditUser = () => {
 
 export const useEditUserPassword = () => {
   const store = useUpdateUserFormStore()
+  const form = useUpdateUserFormStore();
 
   const queryClient = useQueryClient();
   const { openNotify } = useBaseModals();
@@ -123,7 +114,7 @@ export const useEditUserPassword = () => {
     },
 
     onSuccess: async () => {
-      clearUpdateUserFormPassword();
+      form.resetPassword();
 
       await queryClient.invalidateQueries({ queryKey: ["user"] });
 

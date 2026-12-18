@@ -93,7 +93,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useProductStore } from "@/shared/model";
+import { useSizesStore } from "@/shared/model";
 import { vHorizontalScroll } from "@/shared/lib";
 import { formatterSizeGuide, shoesSizes, toggleSizeGuide, unit } from "@/features/product-info";
 import type { Product } from "@/shared/model";
@@ -105,5 +105,5 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const store = useProductStore()
+const store = useSizesStore()
 </script>

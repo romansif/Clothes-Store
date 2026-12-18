@@ -1,26 +1,22 @@
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { useProductStore } from "@/shared/model";
+import { useProductStore, useSizesStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 
 export const productHelper = () => {
   const store = useProductStore()
+  const sizes = useSizesStore()
   const { t } = useI18n();
-
-  const openSelectImage = (index: number) => {
-    store.currentFile = index;
-    store.fileInput?.click();
-  };
 
   const onFilesSelected = (event: Event) => {
     const target = event.target as HTMLInputElement;
-    if (!target.files || target.files.length === 0 || store.currentFile === null) {
+    if (!target.files || target.files.length === 0 || store.currentIndex === null) {
       return;
     }
 
     const file = target.files[0];
-    const index = store.currentFile;
+    const index = store.currentIndex;
 
     if (store.imageFiles) {
       store.imageFiles[index] = file;
@@ -140,7 +136,7 @@ export const productHelper = () => {
     if (!product.sizes) {
       return [];
     }
-    return store.SIZES.filter((size) => product.sizes.includes(size.name));
+    return sizes.SIZES.filter((size) => product.sizes.includes(size.name));
   };
 
   const variantsInfo = (
@@ -187,7 +183,6 @@ export const productHelper = () => {
   };
 
   return {
-    openSelectImage,
     onFilesSelected,
 
     productInfoPreview,

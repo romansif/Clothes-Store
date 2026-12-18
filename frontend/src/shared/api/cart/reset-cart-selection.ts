@@ -3,9 +3,9 @@ import { useMutation } from "@tanstack/vue-query";
 import { handler } from "@/shared/api";
 import { useOrderStore } from "@/shared/model";
 
-const store = useOrderStore();
-
 export const useResetCartSelection = () => {
+  const store = useOrderStore();
+
   const { mutate: resetSelection, isPending } = useMutation({
     mutationKey: ["resetSelection"],
     mutationFn: async () => {
