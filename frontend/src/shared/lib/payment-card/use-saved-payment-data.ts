@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
 import { usePaymentEditStore } from "@/shared/lib";
-import { useCheckoutSessionStore  } from "@/shared/model";
+import { useAuthStore, useCheckoutSessionStore } from "@/shared/model";
 import type { UserPayment } from "@/shared/model";
 
 const getPayments = async (userId: string) => {
@@ -19,7 +19,8 @@ const getPayment = async (paymentId: string) => {
 };
 
 export const useSavedPaymentsData = () => {
-  const userId = localStorage.getItem("userId");
+  const auth = useAuthStore()
+  const userId = auth.userId
 
   const {
     data: userPaymentCards,

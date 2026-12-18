@@ -2,11 +2,13 @@ import { computed, toValue, type MaybeRefOrGetter } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
 import { useGetReviews } from "@/shared/api";
-import type { Review } from "@/shared/model";
+import { type Review, useAuthStore } from "@/shared/model";
 
 const { getReviews } = useGetReviews();
 
 export const useReviewButton = (productId: MaybeRefOrGetter<string | null | undefined>) => {
+  const auth = useAuthStore()
+
   const { data: reviews } = useQuery({
     queryKey: ["reviews"],
     queryFn: () => getReviews(),
@@ -14,7 +16,7 @@ export const useReviewButton = (productId: MaybeRefOrGetter<string | null | unde
 
   const hasReviewed = computed(() => {
     const id = toValue(productId);
-    const userId = localStorage.getItem("userId");
+    const userId = auth.userId
 
     return (reviews.value ?? []).some((review: Review) => review.productId === id && review.userId === userId);
   });

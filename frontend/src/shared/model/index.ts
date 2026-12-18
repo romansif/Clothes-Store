@@ -14,7 +14,7 @@ export type * from "./user/user-update-form.types";
 export type * from "./checkout/checkout-session";
 export type * from "./general-delete/delete-modal.types";
 
-export { useAuthPasswordStore } from "./auth/auth.password.store";
+export { useAuthStore } from "./auth/auth.store";
 export { useUpdateUserFormStore } from "./user/user-update-forms.store";
 export { useProductStore } from "./product/product.store";
 export { SEASONS_CATALOG } from "./product/seasons-specific";

@@ -56,7 +56,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useAuthPasswordStore } from "@/shared/model";
+import { useAuthStore } from "@/shared/model";
 import { clearErrorsOnChange } from "@/shared/lib";
 import { useLoginFormStore } from "@/entities/login";
 import { useLoginErrorMessage, useLoginAuthStore } from "@/features/login-auth";
@@ -71,7 +71,7 @@ import { UiButton } from "@/shared/ui/button";
 const { t } = useI18n();
 const store = useLoginAuthStore()
 const login = useLoginFormStore()
-const auth = useAuthPasswordStore()
+const auth = useAuthStore()
 
 clearErrorsOnChange(login.form, login.errors);
 </script>

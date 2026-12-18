@@ -5,12 +5,13 @@ import { loginSchema, useLoginFormStore } from "@/entities/login";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
+import { useAuthStore } from "@/shared/model";
 
 const { openNotify } = useBaseModals();
 
 export const signIn = () => {
   const store = useLoginFormStore()
-
+  const auth = useAuthStore()
   const router = useRouter();
 
   const {
@@ -42,7 +43,7 @@ export const signIn = () => {
     onSuccess: async (data) => {
       store.reset();
 
-      localStorage.setItem("userId", data.id);
+      auth.setUser(data.id);
 
       await openNotify({ variant: "login", state: "success" });
       await router.push({ path: `/profile/${data.id}` });

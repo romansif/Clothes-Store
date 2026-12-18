@@ -16,7 +16,6 @@ export const useResetCartSelection = () => {
 
     onSuccess: async () => {
       store.orderItems = [];
-      localStorage.removeItem("orderItems");
     },
   });
 

@@ -2,7 +2,7 @@ import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
-import type { User } from "@/shared/model";
+import { useAuthStore, type User } from "@/shared/model";
 
 const getUsers = async () => {
   return await handler<User[]>("/users", {
@@ -28,7 +28,8 @@ export const useUsersData = () => {
 };
 
 export const useUserData = () => {
-  const userId = localStorage.getItem("userId");
+  const auth = useAuthStore()
+  const userId = auth.userId
 
   const {
     data: user,

@@ -9,17 +9,17 @@ import router from "@/app/router";
 import { queryClient } from "@/shared/api";
 import { setUnauthorizedHandler } from "@/shared/api/http";
 import { i18n } from "@/shared/i18n";
-import { useCheckoutSessionStore } from "@/shared/model";
+import { useAuthStore, useCheckoutSessionStore, useOrderStore } from "@/shared/model";
 
 setUnauthorizedHandler(async () => {
-  const store = useCheckoutSessionStore()
+    useAuthStore().clear();
+    useOrderStore().orderItems = [];
+    useCheckoutSessionStore().reset();
 
-  store.reset();
-
-  const current = router.currentRoute.value;
-  if (current.name !== "signIn") {
-    await router.replace({ name: "signIn", query: { redirect: current.fullPath } });
-  }
+    const current = router.currentRoute.value;
+    if (current.name !== "signIn") {
+        await router.replace({ name: "signIn", query: { redirect: current.fullPath } });
+    }
 });
 
 const app = createApp(App);

@@ -4,7 +4,7 @@ import namer from "color-namer";
 
 import type { EditColorsPayload, EditImagesPayload, EditQuantityPayload } from "@/features/product-form";
 import { handler } from "@/shared/api";
-import { useProductFormStore, useProductStore } from "@/shared/model";
+import {useAuthStore, useProductFormStore, useProductStore} from "@/shared/model";
 import type { Product } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
@@ -62,9 +62,10 @@ export const useEditProductImages = () => {
 
 export const useEditProductInfo = () => {
   const form = useProductFormStore()
+  const auth = useAuthStore()
 
   const router = useRouter();
-  const userId = localStorage.getItem("userId");
+  const userId = auth.userId
   const { openNotify } = useBaseModals();
 
   const {

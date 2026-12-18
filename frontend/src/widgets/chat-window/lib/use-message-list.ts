@@ -1,26 +1,34 @@
-import { nextTick, ref } from "vue";
-
-const list = ref<{ $el: HTMLElement } | null>(null);
-export const showJump = ref(false);
+import { nextTick } from "vue";
+import { useMessagePhotosStore } from "@/widgets/chat-window";
 
 const THRESHOLD = 400;
 
-export const getEl = () => list.value?.$el;
+export const useMessageList = () => {
+  const store = useMessagePhotosStore()
 
-export const onScroll = () => {
-  const el = getEl();
-  if (!el) return;
+  const getEl = () => store.list?.$el;
 
-  const distanceToBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
-  showJump.value = distanceToBottom > THRESHOLD;
-};
+  const onScroll = () => {
+    const el = getEl();
+    if (!el) return;
 
-export const scrollToBottom = async () => {
-  await nextTick();
-  const el = getEl();
-  el?.scrollTo({ top: el.scrollHeight });
-};
+    const distanceToBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+    store.showJump = distanceToBottom > THRESHOLD;
+  };
 
-export const setList = (el: unknown) => {
-  list.value = el as { $el: HTMLElement } | null;
-};
+  const scrollToBottom = async () => {
+    await nextTick();
+    const el = getEl();
+    el?.scrollTo({ top: el.scrollHeight });
+  };
+
+  const setList = (el: unknown) => {
+    store.list = el as { $el: HTMLElement } | null;
+  };
+
+  return {
+    onScroll,
+    scrollToBottom,
+    setList
+  }
+}

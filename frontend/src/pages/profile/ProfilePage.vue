@@ -6,7 +6,7 @@
       <Loader v-if="isLoading" variant="user" />
       <ErrorState v-else-if="isError" variant="user" :loading="isFetching" @reload="refetch()" />
       <ProfileSettings v-else-if="user" :user="user" />
-      <ProfileNotLoggedIn v-else-if="!userId" />
+      <ProfileNotLoggedIn v-else-if="!auth.userId" />
     </div>
   </Transition>
 </template>
@@ -15,8 +15,8 @@
 import { useUserData } from "@/shared/lib";
 import { ProfileSettings, ProfileNotLoggedIn } from "@/widgets/profile";
 import { ErrorState, Loader } from "@/shared/ui/state";
+import {useAuthStore} from "@/shared/model";
 
-const userId = localStorage.getItem("userId");
-
+const auth = useAuthStore()
 const { user, isLoading, isFetching, isError, refetch } = useUserData();
 </script>

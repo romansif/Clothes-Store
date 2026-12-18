@@ -60,7 +60,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useAuthPasswordStore } from "@/shared/model";
+import { useAuthStore } from "@/shared/model";
 import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/shared/ui/auth-form";
 import { clearErrorsOnChange } from "@/shared/lib";
 import { useRegisterFormStore, registerPhoneInputVariants, registerSelectPhoneCode } from "@/features/register-auth";
@@ -72,7 +72,7 @@ import opened from "@/assets/icons/password/opened.webp";
 
 const { t } = useI18n();
 const store = useRegisterFormStore()
-const auth = useAuthPasswordStore()
+const auth = useAuthStore()
 
 clearErrorsOnChange(store.form, store.errors);
 </script>

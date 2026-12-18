@@ -2,6 +2,7 @@ import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
 
 import { useRegisterFormStore, registerSchema } from "@/features/register-auth";
+import { useAuthStore } from "@/shared/model";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
@@ -11,6 +12,7 @@ const { openNotify } = useBaseModals();
 
 export const signUp = () => {
   const store = useRegisterFormStore()
+  const auth = useAuthStore()
 
   const router = useRouter();
 
@@ -48,7 +50,7 @@ export const signUp = () => {
     onSuccess: async (data) => {
       store.reset();
 
-      localStorage.setItem("userId", data.id);
+      auth.setUser(data.id)
 
       await openNotify({ variant: "register", state: "success" });
       await router.push({ path: `/profile/${data.id}` });

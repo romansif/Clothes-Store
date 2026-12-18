@@ -1,4 +1,4 @@
-import type { ApiErrorResponse } from "@/shared/model";
+import {type ApiErrorResponse, useAuthStore} from "@/shared/model";
 
 let onUnauthorized: (() => void | Promise<void>) | null = null;
 
@@ -46,7 +46,9 @@ const refreshSession = () => {
 };
 
 const logout = async () => {
-  localStorage.clear();
+  const auth = useAuthStore()
+
+  auth.clear()
   await onUnauthorized?.();
 };
 

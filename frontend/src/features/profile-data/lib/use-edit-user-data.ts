@@ -10,7 +10,7 @@ import {
 } from "@/features/profile-data";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
-import { useUpdateUserFormStore } from "@/shared/model";
+import { useAuthStore, useUpdateUserFormStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const FIELDS = [
@@ -23,6 +23,7 @@ const FIELDS = [
 export const useEditUser = () => {
   const store = useUpdateUserFormStore();
   const form = useUpdateUserFormStore();
+  const auth = useAuthStore()
 
   const queryClient = useQueryClient();
   const { openNotify } = useBaseModals();
@@ -34,7 +35,7 @@ export const useEditUser = () => {
   } = useMutation({
     mutationKey: ["editUser"],
     mutationFn: async () => {
-      const userId = localStorage.getItem("userId");
+      const userId = auth.userId
       const form = store.form;
 
       const filled = FIELDS.filter(({ key }) => String(form[key] ?? "").trim());
@@ -86,10 +87,11 @@ export const useEditUser = () => {
 export const useEditUserPassword = () => {
   const store = useUpdateUserFormStore()
   const form = useUpdateUserFormStore();
+  const auth = useAuthStore()
 
   const queryClient = useQueryClient();
   const { openNotify } = useBaseModals();
-  const userId = localStorage.getItem("userId");
+  const userId = auth.userId
 
   const {
     mutate: editUserPassword,

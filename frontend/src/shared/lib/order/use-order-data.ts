@@ -2,7 +2,7 @@ import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
-import type { OrderPosition, OrderProps } from "@/shared/model";
+import { type OrderPosition, type OrderProps, useAuthStore } from "@/shared/model";
 
 const getAllOrder = () => {
   return handler<OrderProps[]>("/orders", {
@@ -40,7 +40,8 @@ export const useAllOrdersData = () => {
 };
 
 export const useOrderData = () => {
-  const userId = localStorage.getItem("userId");
+  const auth = useAuthStore()
+  const userId = auth.userId
 
   const {
     data: orders,
@@ -72,7 +73,8 @@ export const useOrderData = () => {
 };
 
 export const useActiveOrderData = () => {
-  const userId = localStorage.getItem("userId");
+  const auth = useAuthStore()
+  const userId = auth.userId
 
   const {
     data: activeOrders,

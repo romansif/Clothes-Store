@@ -12,5 +12,4 @@ export const saveOrderItems = (orderItems: NewOrderPosition[], product: CartItem
   } else {
     orderItems.splice(index, 1);
   }
-  localStorage.setItem("orderItems", JSON.stringify(orderItems));
 };

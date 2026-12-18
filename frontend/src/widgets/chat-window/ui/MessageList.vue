@@ -16,7 +16,7 @@
     </TransitionGroup>
     <Transition name="message">
       <button
-        v-if="showJump"
+        v-if="store.showJump"
         type="button"
         class="absolute right-6.5 bottom-2.5 cursor-pointer rounded-full bg-[#FAF9F7] p-3 shadow-md"
         @click="scrollToBottom()"
@@ -33,11 +33,8 @@
 <script setup lang="ts">
 import { onMounted } from "vue";
 import {
-  onScroll,
-  scrollToBottom,
   useMessageData,
-  setList,
-  showJump,
+  useMessageList,
   useMessagePhotosStore
 } from "@/widgets/chat-window";
 import { Message } from "@/entities/message";
@@ -46,6 +43,7 @@ import { MessagePhotos } from "@/widgets/chat-window";
 import down from "@/assets/icons/arrows/arrow-down.svg";
 
 const store = useMessagePhotosStore()
+const { setList, scrollToBottom, onScroll } = useMessageList()
 const { messages } = useMessageData();
 
 onMounted(async () => {

@@ -2,6 +2,8 @@ import { ref } from "vue";
 import { defineStore } from "pinia";
 
 export const useMessagePhotosStore = defineStore("messagePhotos", () => {
+  const list = ref<{ $el: HTMLElement } | null>(null);
+  const showJump = ref(false);
   const messagePhotoModal = ref(false);
   const messageImages = ref<string[]>([]);
   const currentIndex = ref(0);
@@ -15,6 +17,8 @@ export const useMessagePhotosStore = defineStore("messagePhotos", () => {
   };
 
   return {
+    list,
+    showJump,
     messagePhotoModal,
     messageImages,
     currentIndex,

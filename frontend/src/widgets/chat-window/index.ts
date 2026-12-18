@@ -5,7 +5,7 @@ export { default as MessagePhotos } from "./ui/MessagePhotos.vue";
 
 export { useMessageData } from "./lib/use-message-data";
 export { useChatConversation } from "./lib/use-chat-conversation";
-export { scrollToBottom, onScroll, getEl, setList, showJump } from "./lib/use-message-list";
+export { useMessageList } from "./lib/use-message-list";
 export { useMessagePhotosStore } from "./model/message-photo-modal.store";
 export { changeMessagePhoto, useMessagePhotos } from "./lib/use-message-photo"
 export { getMessages, getConversation } from "./api/get-message";
