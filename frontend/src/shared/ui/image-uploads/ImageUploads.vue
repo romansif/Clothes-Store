@@ -25,7 +25,7 @@ const store = useProductStore()
 
 const fileInput = ref<HTMLInputElement | null>(null);
 const open = (index?: number) => {
-  store.currentFile = index;
+  store.currentIndex = index;
   fileInput.value?.click();
 }
 

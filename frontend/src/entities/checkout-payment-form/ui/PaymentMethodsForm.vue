@@ -6,7 +6,7 @@
     v-model="store.form.paymentMethod"
     :payment="payment"
     :error="store.errors.paymentMethod"
-    @select="onSelect()"
+    @select="onSelect(payment.method)"
   />
   <span v-if="store.errors.paymentMethod" class="text-xs text-red-600">
     {{ t(store.errors.paymentMethod) }}

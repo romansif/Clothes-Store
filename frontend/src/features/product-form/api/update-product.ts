@@ -27,14 +27,14 @@ export const useEditProductImages = () => {
 
       const target = event.target as HTMLInputElement;
       const file = target.files?.[0];
-      if (!file || store.currentFile === null) {
+      if (!file || store.currentIndex === null) {
         return;
       }
 
       const formData = new FormData();
       formData.append(`images`, file);
 
-      return await handler(`/products/${product.id}/${store.currentFile}/images`, {
+      return await handler(`/products/${product.id}/${store.currentIndex}/images`, {
         method: "PATCH",
         body: formData,
       });
