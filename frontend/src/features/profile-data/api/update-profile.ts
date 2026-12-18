@@ -9,10 +9,10 @@ import { useBaseModals } from "@/shared/ui/notification";
 const { openNotify } = useBaseModals();
 
 export const useBaseEditUser = () => {
-  const store = useUpdateUserFormStore()
-  const auth = useAuthStore()
+  const store = useUpdateUserFormStore();
+  const auth = useAuthStore();
   const queryClient = useQueryClient();
-  const useId = auth.userId
+  const useId = auth.userId;
 
   const {
     mutate: baseEditUser,

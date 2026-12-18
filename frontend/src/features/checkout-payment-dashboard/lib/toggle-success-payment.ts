@@ -2,15 +2,14 @@ import { queryClient, useResetCartSelection } from "@/shared/api";
 import { useCheckoutSessionStore, useOrderStore } from "@/shared/model";
 
 export const closeSuccessFull = async () => {
-  const checkout = useCheckoutSessionStore()
-  const order = useOrderStore()
+  const checkout = useCheckoutSessionStore();
+  const order = useOrderStore();
 
   const { resetSelection } = useResetCartSelection();
 
   checkout.reset();
-  order.orderItems = []
+  order.orderItems = [];
   sessionStorage.clear();
-
 
   await Promise.all([
     resetSelection(),

@@ -1,13 +1,14 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
+
 import { handler } from "@/shared/api";
 import { useAuthStore, useOrderStore } from "@/shared/model";
 
 export const useUnCheckCartItem = () => {
   const store = useOrderStore();
-  const auth = useAuthStore()
+  const auth = useAuthStore();
 
   const queryClient = useQueryClient();
-  const userId = auth.userId
+  const userId = auth.userId;
 
   const { mutate: unCheckCartItem, isPending } = useMutation({
     mutationKey: ["unCheckCartItem"],

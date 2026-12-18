@@ -1,6 +1,7 @@
 import { ref } from "vue";
-import { defineStore } from "pinia";
 import { useLocalStorage } from "@vueuse/core";
+import { defineStore } from "pinia";
+
 import type { NewOrderPosition } from "@/shared/model";
 
 export const useOrderStore = defineStore("order", () => {

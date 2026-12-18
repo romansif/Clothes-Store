@@ -34,8 +34,8 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const reviewActions = useReviewFormModalStore()
-const orderActions = useOrderModalStore()
+const reviewActions = useReviewFormModalStore();
+const orderActions = useOrderModalStore();
 const { hasReplace } = useOrder();
 const { startConversation } = useStartConversation();
 const { hasReviewed } = useReviewButton(() => props.item.productId);

@@ -1,17 +1,18 @@
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
+
 import { addPaymentSchema, usePaymentFormStore } from "@/entities/checkout-payment-form";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
-import { useCheckoutSessionStore  } from "@/shared/model";
+import { useCheckoutSessionStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 
 export const usePlaceOrder = () => {
-  const store = usePaymentFormStore()
-  const checkoutStore = useCheckoutSessionStore()
+  const store = usePaymentFormStore();
+  const checkoutStore = useCheckoutSessionStore();
 
   const router = useRouter();
 

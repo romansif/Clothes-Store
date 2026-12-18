@@ -28,8 +28,8 @@ export const useUsersData = () => {
 };
 
 export const useUserData = () => {
-  const auth = useAuthStore()
-  const userId = auth.userId
+  const auth = useAuthStore();
+  const userId = auth.userId;
 
   const {
     data: user,

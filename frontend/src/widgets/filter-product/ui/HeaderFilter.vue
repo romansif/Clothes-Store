@@ -67,7 +67,7 @@ import search from "@/assets/icons/nav/search.webp";
 import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
 
 const { t } = useI18n();
-const filter = useFilterStore()
-const searchForm = useSearchProductStore()
+const filter = useFilterStore();
+const searchForm = useSearchProductStore();
 const { toggleFilter, categories, category } = filterProduct();
 </script>

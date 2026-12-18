@@ -56,7 +56,7 @@ import { cardNumberClass, expiryDateClass, paymentCardErrorClass } from "@/share
 import { cardNumberMask, expiryDateMask } from "@/entities/checkout-payment-form";
 
 const { t } = useI18n();
-const store = usePaymentFormStore()
+const store = usePaymentFormStore();
 const { updateCard } = useUpdateCard();
 const { userPaymentCard } = useSavedPaymentData();
 </script>

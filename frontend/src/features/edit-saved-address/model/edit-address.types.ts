@@ -7,4 +7,4 @@ export const EDITABLE_ADDRESS: (keyof Information)[] = [
   "address",
   "city",
   "postalCode",
-] satisfies readonly (keyof Information)[]
+] satisfies readonly (keyof Information)[];

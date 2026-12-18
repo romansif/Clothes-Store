@@ -9,7 +9,7 @@ import { useBaseModals } from "@/shared/ui/notification";
 const { openNotify } = useBaseModals();
 
 const buildPatch = () => {
-  const store = useInformationFormStore()
+  const store = useInformationFormStore();
 
   const patch: Record<string, string> = {};
   for (const field of EDITABLE_ADDRESS) {
@@ -20,7 +20,7 @@ const buildPatch = () => {
 };
 
 export const useUpdateAddress = () => {
-  const addressModal = useAddressEditStore()
+  const addressModal = useAddressEditStore();
 
   const queryClient = useQueryClient();
 

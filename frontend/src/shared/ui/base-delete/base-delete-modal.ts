@@ -1,8 +1,8 @@
-import { useBaseDeleteStore } from "@/shared/ui/base-delete/base-delete.store";
 import type { DeleteModalTypes } from "@/shared/model";
+import { useBaseDeleteStore } from "@/shared/ui/base-delete/base-delete.store";
 
 export const useConfirmDelete = () => {
-  const store = useBaseDeleteStore()
+  const store = useBaseDeleteStore();
 
   const askDelete = (type: DeleteModalTypes, onConfirm: () => void) => {
     store.state.open = true;

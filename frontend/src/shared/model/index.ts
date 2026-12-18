@@ -26,7 +26,7 @@ export { useSlideStore } from "./slides/active-slide.store";
 export { useActiveFilterStore } from "./filter-products/active-filter.store";
 export { useOrderStore } from "./order/order.store";
 export { useReviewStore } from "./review/reviews.store";
-export { useSizesStore } from "./sizes/sizes.store"
+export { useSizesStore } from "./sizes/sizes.store";
 export { useCartStore } from "./cart/cart.store";
 export {
   paymentMethodClass,
@@ -36,7 +36,7 @@ export {
   cardCvvClass,
   paymentCardErrorClass,
 } from "./payment/payment-form.variants";
-export { useCheckoutSessionStore  } from "./checkout/checkout-session";
+export { useCheckoutSessionStore } from "./checkout/checkout-session";
 export { productPreviewClass } from "./product/product-preview.variants";
 export { useSearchProductStore } from "./product/search.store";
 export { getSavedClass, checkClass, checkoutClass } from "./checkout/saved-checkout-info.variants";

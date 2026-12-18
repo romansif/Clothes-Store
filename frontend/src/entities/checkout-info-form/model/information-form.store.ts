@@ -45,6 +45,6 @@ export const useInformationFormStore = defineStore("informationForm", () => {
     form,
     errors,
     reset,
-    resetErrors
+    resetErrors,
   };
 });

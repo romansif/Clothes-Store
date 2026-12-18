@@ -1,16 +1,17 @@
 import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
+
 import { addContactInfoSchema, useInformationFormStore } from "@/entities/checkout-info-form";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
-import { useCheckoutSessionStore  } from "@/shared/model";
+import { useCheckoutSessionStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 
 export const useConfirmInformation = () => {
   const store = useInformationFormStore();
-  const checkoutStore = useCheckoutSessionStore()
+  const checkoutStore = useCheckoutSessionStore();
 
   const router = useRouter();
 
@@ -32,7 +33,7 @@ export const useConfirmInformation = () => {
 
 export const useCreateInformation = () => {
   const store = useInformationFormStore();
-  const checkoutStore = useCheckoutSessionStore()
+  const checkoutStore = useCheckoutSessionStore();
 
   const router = useRouter();
 

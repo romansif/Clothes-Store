@@ -45,7 +45,7 @@ import { useCheckoutSessionStore } from "@/shared/model";
 import { CheckoutOrderList } from "@/features/checkout-order-info";
 
 const { t } = useI18n();
-const store = useCheckoutSessionStore()
+const store = useCheckoutSessionStore();
 const { checkoutItems } = useCheckoutItems();
 const { price, totalPrice, commissionPrice, ship } = orderPriceInfo();
 </script>

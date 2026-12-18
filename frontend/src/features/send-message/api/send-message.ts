@@ -5,7 +5,7 @@ import { handler } from "@/shared/api";
 import { useConversationId } from "@/shared/lib";
 
 export const useSendMessage = () => {
-  const store = useSendMessageFormStore()
+  const store = useSendMessageFormStore();
 
   const queryClient = useQueryClient();
   const conversationId = useConversationId();

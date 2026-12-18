@@ -1,4 +1,4 @@
-import { type PaymentMethods, usePaymentFormStore } from "@/entities/checkout-payment-form";
+import { usePaymentFormStore, type PaymentMethods } from "@/entities/checkout-payment-form";
 
 export interface PaymentForm {
   cardName: string;

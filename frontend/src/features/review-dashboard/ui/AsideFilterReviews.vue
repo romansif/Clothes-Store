@@ -30,6 +30,6 @@ import { useReviewDashboardStore } from "@/features/review-dashboard";
 import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
 
 const { t } = useI18n();
-const store = useReviewDashboardStore()
+const store = useReviewDashboardStore();
 const { reviewsType, toggleFilter } = filterReviews();
 </script>

@@ -1,1 +1,1 @@
-export { default as ImageUploads } from "./ImageUploads.vue"
+export { default as ImageUploads } from "./ImageUploads.vue";

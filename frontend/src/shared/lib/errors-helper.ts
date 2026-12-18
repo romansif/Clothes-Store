@@ -1,6 +1,7 @@
-import type { ZodError } from "zod";
-import { ApiError } from "@/shared/api";
 import { unref, watch, type MaybeRef } from "vue";
+import type { ZodError } from "zod";
+
+import { ApiError } from "@/shared/api";
 
 type Messages = Record<string, string | undefined>;
 
@@ -14,7 +15,7 @@ export const applyErrors = <T extends object>(err: unknown, formErrorMessages: M
 
   Object.keys(messages).forEach((field) => {
     const errorEntry = Object.entries(errors).find(
-        ([key]) => key === field || key.startsWith(`${field}[`) || key.startsWith(`${field}.`),
+      ([key]) => key === field || key.startsWith(`${field}[`) || key.startsWith(`${field}.`),
     );
 
     messages[field] = errorEntry?.[1] || "";
@@ -35,8 +36,8 @@ export const applyZodErrors = <T extends object>(errors: ZodError, formErrorMess
 };
 
 export const clearErrorsOnChange = <F extends object, E extends object>(
-    form: MaybeRef<F>,
-    formErrorMessages: MaybeRef<E>,
+  form: MaybeRef<F>,
+  formErrorMessages: MaybeRef<E>,
 ) => {
   const messages = unref(formErrorMessages) as Messages;
 
@@ -44,11 +45,11 @@ export const clearErrorsOnChange = <F extends object, E extends object>(
     if (!(field in messages)) return;
 
     watch(
-        () => (unref(form) as Record<string, unknown>)[field],
-        () => {
-          messages[field] = "";
-        },
-        { deep: true },
+      () => (unref(form) as Record<string, unknown>)[field],
+      () => {
+        messages[field] = "";
+      },
+      { deep: true },
     );
   });
 };

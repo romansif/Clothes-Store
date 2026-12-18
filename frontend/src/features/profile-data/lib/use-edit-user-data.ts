@@ -23,7 +23,7 @@ const FIELDS = [
 export const useEditUser = () => {
   const store = useUpdateUserFormStore();
   const form = useUpdateUserFormStore();
-  const auth = useAuthStore()
+  const auth = useAuthStore();
 
   const queryClient = useQueryClient();
   const { openNotify } = useBaseModals();
@@ -35,7 +35,7 @@ export const useEditUser = () => {
   } = useMutation({
     mutationKey: ["editUser"],
     mutationFn: async () => {
-      const userId = auth.userId
+      const userId = auth.userId;
       const form = store.form;
 
       const filled = FIELDS.filter(({ key }) => String(form[key] ?? "").trim());
@@ -65,7 +65,7 @@ export const useEditUser = () => {
     onSuccess: async (updated) => {
       if (!updated) return;
 
-      form.reset()
+      form.reset();
 
       await queryClient.invalidateQueries({ queryKey: ["user"] });
 
@@ -85,13 +85,13 @@ export const useEditUser = () => {
 };
 
 export const useEditUserPassword = () => {
-  const store = useUpdateUserFormStore()
+  const store = useUpdateUserFormStore();
   const form = useUpdateUserFormStore();
-  const auth = useAuthStore()
+  const auth = useAuthStore();
 
   const queryClient = useQueryClient();
   const { openNotify } = useBaseModals();
-  const userId = auth.userId
+  const userId = auth.userId;
 
   const {
     mutate: editUserPassword,

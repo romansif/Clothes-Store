@@ -31,7 +31,7 @@ import { addCode } from "@/features/login-auth/lib/add-code";
 import { useResetPasswordFormStore } from "@/entities/login";
 
 const { t } = useI18n();
-const store = useResetPasswordFormStore()
+const store = useResetPasswordFormStore();
 const { onKeydown, onPaste, onFocus, onInput, focusAt, inputs, otpCode } = addCode();
 
 defineExpose({ focus: () => focusAt(store.verifyCodeForm.otpCode.length) });

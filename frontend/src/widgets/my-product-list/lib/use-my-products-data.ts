@@ -1,11 +1,12 @@
 import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
+
 import { getMyProducts } from "@/widgets/my-product-list/api/get-my-product";
 import { useAuthStore } from "@/shared/model";
 
 export const useMyProductsData = () => {
-  const auth = useAuthStore()
-  const userId = auth.userId
+  const auth = useAuthStore();
+  const userId = auth.userId;
 
   const {
     data: myProducts,

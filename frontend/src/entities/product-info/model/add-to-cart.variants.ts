@@ -2,22 +2,17 @@ import { useCartFormStore } from "@/entities/product-info";
 import type { ColorItem, Product, Size } from "@/shared/model";
 
 export const addToCartVariants = () => {
-  const store = useCartFormStore()
+  const store = useCartFormStore();
 
   const isColorAvailable = (color: ColorItem, product: Product) =>
     product.variants.some(
-      (v) =>
-        v.hex === color.hex &&
-        (!store.form.sizes || v.size === store.form.sizes) &&
-        Number(v.count) > 0,
+      (v) => v.hex === color.hex && (!store.form.sizes || v.size === store.form.sizes) && Number(v.count) > 0,
     );
 
   const isSizeAvailable = (size: Size, product: Product) =>
     product.variants.some(
       (p) =>
-        p.size === size.name &&
-        (!store.form.colors?.hex || p.hex === store.form.colors.hex) &&
-        Number(p.count) > 0,
+        p.size === size.name && (!store.form.colors?.hex || p.hex === store.form.colors.hex) && Number(p.count) > 0,
     );
 
   const selectedColorClass = (color: ColorItem, product: Product, role: string) => {

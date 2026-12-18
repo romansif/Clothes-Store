@@ -27,5 +27,5 @@ import { UiButton } from "@/shared/ui/button";
 import { EditCardForm } from "@/features/edit-saved-card";
 
 const { t } = useI18n();
-const paymentModal = usePaymentEditStore()
+const paymentModal = usePaymentEditStore();
 </script>

@@ -3,14 +3,14 @@ import { useMutation } from "@tanstack/vue-query";
 
 import { useLoginFormStore } from "@/entities/login";
 import { handler } from "@/shared/api";
-import { useBaseModals } from "@/shared/ui/notification";
 import { useAuthStore } from "@/shared/model";
+import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 
 export const signGoogleAuth = () => {
-  const store = useLoginFormStore()
-  const auth = useAuthStore()
+  const store = useLoginFormStore();
+  const auth = useAuthStore();
 
   const router = useRouter();
 

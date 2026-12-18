@@ -184,8 +184,8 @@ import arrow_down from "@/assets/icons/arrows/arrow-down.svg";
 const route = useRoute();
 
 const { t } = useI18n();
-const store = useSizesStore()
-const filter = useFilterStore()
+const store = useSizesStore();
+const filter = useFilterStore();
 const { products } = useProductsData();
 const {
   priceLabel,

@@ -63,6 +63,6 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const store = useProfileModalStore()
+const store = useProfileModalStore();
 const { avatar } = userAvatar();
 </script>

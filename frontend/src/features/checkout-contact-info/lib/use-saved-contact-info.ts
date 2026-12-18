@@ -1,10 +1,10 @@
 import { useInformationItemStore } from "@/entities/checkout-info-item";
-import { useCheckoutSessionStore  } from "@/shared/model";
+import { useCheckoutSessionStore } from "@/shared/model";
 import type { UserContactInfo } from "@/shared/model";
 
 export const useSavedInfo = () => {
   const store = useInformationItemStore();
-  const checkoutStore = useCheckoutSessionStore()
+  const checkoutStore = useCheckoutSessionStore();
 
   const useSavedContactInfo = (info: UserContactInfo) => {
     checkoutStore.session.contactId = info.id;
@@ -18,6 +18,6 @@ export const useSavedInfo = () => {
 
   return {
     useSavedContactInfo,
-    useSavedAddress
-  }
-}
+    useSavedAddress,
+  };
+};

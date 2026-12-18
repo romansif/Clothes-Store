@@ -1,5 +1,6 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
+
 import type { UserForm, UserFormErrorMessages } from "@/shared/model";
 
 const emptyForm = (): UserForm => ({
@@ -21,27 +22,27 @@ const emptyErrors = (): UserFormErrorMessages => ({
 });
 
 export const useUpdateUserFormStore = defineStore("updateUserForm", () => {
-  const form = ref<UserForm>(emptyForm())
-  const errors = ref<UserFormErrorMessages>(emptyErrors())
+  const form = ref<UserForm>(emptyForm());
+  const errors = ref<UserFormErrorMessages>(emptyErrors());
 
   const reset = () => {
-    form.value = emptyForm()
-    errors.value = emptyErrors()
-  }
+    form.value = emptyForm();
+    errors.value = emptyErrors();
+  };
 
   const resetPassword = () => {
-    form.value.oldPassword = emptyForm().oldPassword
-    form.value.newPassword = emptyForm().newPassword
-  }
+    form.value.oldPassword = emptyForm().oldPassword;
+    form.value.newPassword = emptyForm().newPassword;
+  };
 
   const resetErrors = () => {
-    errors.value = emptyErrors()
-  }
+    errors.value = emptyErrors();
+  };
 
   const resetPasswordErrors = () => {
-    errors.value.oldPassword = emptyForm().oldPassword
-    errors.value.newPassword = emptyForm().newPassword
-  }
+    errors.value.oldPassword = emptyForm().oldPassword;
+    errors.value.newPassword = emptyForm().newPassword;
+  };
 
   return {
     form,
@@ -49,6 +50,6 @@ export const useUpdateUserFormStore = defineStore("updateUserForm", () => {
     reset,
     resetPassword,
     resetErrors,
-    resetPasswordErrors
-  }
-})
+    resetPasswordErrors,
+  };
+});

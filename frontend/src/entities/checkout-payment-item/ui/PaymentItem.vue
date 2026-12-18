@@ -36,5 +36,5 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const store = usePaymentItemStore()
+const store = usePaymentItemStore();
 </script>

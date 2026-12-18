@@ -21,5 +21,5 @@ import { useReviewFormStore } from "@/features/orders";
 import { UiProductTextarea } from "@/shared/ui/product-textarea";
 
 const { t } = useI18n();
-const store = useReviewFormStore()
+const store = useReviewFormStore();
 </script>

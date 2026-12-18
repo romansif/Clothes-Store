@@ -52,7 +52,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-const store = useCartFormStore()
+const store = useCartFormStore();
 const { pureInfoColors, isAvailableSizes } = productHelper();
 const { selectedColorClass, selectedSizesClass } = addToCartVariants();
 </script>

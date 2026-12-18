@@ -42,6 +42,6 @@ import { ReplacementInput } from "@/shared/ui/replacement-input";
 import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();
-const store = useCancelOrderFormStore()
+const store = useCancelOrderFormStore();
 clearErrorsOnChange(store.form, store.errors);
 </script>

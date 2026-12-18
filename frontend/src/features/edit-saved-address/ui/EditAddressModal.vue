@@ -27,5 +27,5 @@ import { UiButton } from "@/shared/ui/button";
 import { EditAddressForm } from "@/features/edit-saved-address";
 
 const { t } = useI18n();
-const addressModal = useAddressEditStore()
+const addressModal = useAddressEditStore();
 </script>

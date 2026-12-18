@@ -45,6 +45,6 @@ export const useFilterStore = defineStore("filter", () => {
     toggleCategoryFilter,
     toggleColorFilter,
     togglePriceFilter,
-    toggleGenderFilter
-  }
-})
+    toggleGenderFilter,
+  };
+});

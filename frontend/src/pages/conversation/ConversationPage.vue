@@ -20,6 +20,6 @@ import { ConversationWindow } from "@/widgets/conversation";
 import { MainNavBar, SideBar } from "@/widgets/navigation";
 import { ChatWindow } from "@/widgets/chat-window";
 
-const store = useSideBarStore()
+const store = useSideBarStore();
 const conversationId = useConversationId();
 </script>

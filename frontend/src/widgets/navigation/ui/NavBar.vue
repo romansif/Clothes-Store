@@ -84,6 +84,6 @@ const props = defineProps<{
 const route = useRoute();
 
 const { t } = useI18n();
-const store = useSideBarStore()
+const store = useSideBarStore();
 const { avatar } = userAvatar();
 </script>

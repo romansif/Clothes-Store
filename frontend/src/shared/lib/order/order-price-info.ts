@@ -1,7 +1,7 @@
 import { computed } from "vue";
 
 import { useCheckoutItems } from "@/shared/lib";
-import { useCheckoutSessionStore  } from "@/shared/model";
+import { useCheckoutSessionStore } from "@/shared/model";
 import type { CartItem } from "@/shared/model";
 
 const COMMISSION_RATE = 0.08;
@@ -10,7 +10,7 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export const orderPriceInfo = () => {
   const { checkoutItems } = useCheckoutItems();
-  const store = useCheckoutSessionStore()
+  const store = useCheckoutSessionStore();
 
   const price = computed(() =>
     round2(

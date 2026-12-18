@@ -1,5 +1,5 @@
-import { defineStore } from "pinia";
 import { reactive, watch } from "vue";
+import { defineStore } from "pinia";
 
 export type DeliveryMethod = "standard" | "express";
 
@@ -7,7 +7,7 @@ const emptySession = () => ({
   contactId: "",
   addressId: "",
   delivery: "",
-  paymentId: ""
+  paymentId: "",
 });
 
 export const useCheckoutSessionStore = defineStore("checkoutSession", () => {
@@ -15,21 +15,17 @@ export const useCheckoutSessionStore = defineStore("checkoutSession", () => {
 
   const load = () => {
     if (typeof window === "undefined") return;
-    try{
+    try {
       const saved = sessionStorage.getItem("checkoutSession");
       if (saved) Object.assign(session, JSON.parse(saved));
-    } catch{
-
-    }
-  }
+    } catch {}
+  };
 
   const save = () => {
     if (typeof window === "undefined") return;
-    try{
+    try {
       sessionStorage.setItem("checkoutSession", JSON.stringify(session));
-    } catch{
-
-    }
+    } catch {}
   };
 
   const reset = () => {
@@ -44,6 +40,6 @@ export const useCheckoutSessionStore = defineStore("checkoutSession", () => {
   return {
     session,
     load,
-    reset
-  }
-})
+    reset,
+  };
+});

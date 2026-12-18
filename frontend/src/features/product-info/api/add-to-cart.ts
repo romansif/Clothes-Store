@@ -9,9 +9,8 @@ import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 
-
 export const useAddToCart = () => {
-  const cartForm = useCartFormStore()
+  const cartForm = useCartFormStore();
   const store = useCartStore();
 
   const queryClient = useQueryClient();
@@ -52,7 +51,7 @@ export const useAddToCart = () => {
 
     onSuccess: async () => {
       store.increment();
-      store.reset()
+      store.reset();
 
       await openNotify({ variant: "add-to-cart", state: "success" });
 

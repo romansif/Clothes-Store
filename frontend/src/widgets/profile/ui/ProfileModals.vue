@@ -34,7 +34,7 @@ import { EditAddressModal } from "@/features/edit-saved-address";
 import { EditCardModal } from "@/features/edit-saved-card";
 
 const baseDelete = useBaseDeleteStore();
-const addressModal = useAddressEditStore()
-const paymentModal = usePaymentEditStore()
-const profileModal = useProfileModalStore()
+const addressModal = useAddressEditStore();
+const paymentModal = usePaymentEditStore();
+const profileModal = useProfileModalStore();
 </script>

@@ -47,7 +47,7 @@ import { HOME_SLIDES } from "@/widgets/home";
 import { useSlideStore } from "@/shared/model";
 
 const { t } = useI18n();
-const store = useSlideStore()
+const store = useSlideStore();
 
 const current = computed(() => HOME_SLIDES[store.activeSlide]);
 

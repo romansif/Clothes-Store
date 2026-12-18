@@ -216,7 +216,7 @@ import {
   productSpecific,
   SKU_CLASS,
   PRODUCT_FORM_ERROR_CLASS,
-  useProductFormStore
+  useProductFormStore,
 } from "@/shared/model";
 import { clearErrorsOnChange, isCreate } from "@/shared/lib";
 import { UiInput } from "@/shared/ui/input";
@@ -229,7 +229,7 @@ const props = defineProps<{
 
 const route = useRoute();
 const { t } = useI18n();
-const store = useProductFormStore()
+const store = useProductFormStore();
 const { COLLECTIONS, CATEGORIES, MATERIALS, GENDERS, SKU_MASK } = productSpecific();
 
 clearErrorsOnChange(store.productForm, store.productErrors);

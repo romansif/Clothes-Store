@@ -1,15 +1,16 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
-import { useCartData } from "@/shared/lib";
+
 import { useAgreeFormStore } from "@/features/cart-item-action";
+import { useCartData } from "@/shared/lib";
 import type { CartItem } from "@/shared/model";
 
 const COMMISSION_RATE = 0.08;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export const useCartOrderInfo = () => {
-  const store = useAgreeFormStore()
+  const store = useAgreeFormStore();
 
   const { t } = useI18n();
   const { cart } = useCartData();

@@ -23,6 +23,6 @@ import { ReplacementForm } from "@/features/orders";
 import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();
-const actions = useOrderModalStore()
+const actions = useOrderModalStore();
 const { replaceOrder } = useReplaceOrder();
 </script>

@@ -59,7 +59,7 @@ const props = defineProps<{
   favorite: FavoriteItem[];
 }>();
 
-const store = useCartFormStore()
+const store = useCartFormStore();
 const { isFavorite } = previewHelper();
 const { variantsInfo } = productHelper();
 const { toggleFavorite } = useToggleFavorite();

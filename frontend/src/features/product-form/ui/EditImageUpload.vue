@@ -64,13 +64,13 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const store = useProductStore()
+const store = useProductStore();
 const { pureCards, productInfoPreview } = productHelper();
 
-const uploader = useTemplateRef("uploader")
+const uploader = useTemplateRef("uploader");
 const onPickImage = (index?: number) => {
   uploader.value?.open(index);
-}
+};
 
 onMounted(async () => {
   if (props.product && Array.isArray(props.product.images) && props.product.images[0]) {

@@ -2,8 +2,8 @@ import { useReviewFormStore } from "@/features/orders";
 import { useReviewStore } from "@/shared/model";
 
 export const addRating = (rating: number) => {
-  const store = useReviewFormStore()
-  const review = useReviewStore()
+  const store = useReviewFormStore();
+  const review = useReviewStore();
 
   const half = rating - 0.5;
   const current = store.form.rating;

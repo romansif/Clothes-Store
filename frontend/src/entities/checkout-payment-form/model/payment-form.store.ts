@@ -1,5 +1,6 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
+
 import type { PaymentForm, PaymentFormErrorMessage } from "@/entities/checkout-payment-form";
 
 export const emptyForm = (): PaymentForm => ({
@@ -18,22 +19,22 @@ export const emptyErrors = (): PaymentFormErrorMessage => ({
 });
 
 export const usePaymentFormStore = defineStore("paymentForm", () => {
-  const form = ref<PaymentForm>(emptyForm())
-  const errors = ref<PaymentFormErrorMessage>(emptyErrors())
+  const form = ref<PaymentForm>(emptyForm());
+  const errors = ref<PaymentFormErrorMessage>(emptyErrors());
 
   const reset = () => {
-    form.value = emptyForm()
-    errors.value = emptyForm()
-  }
+    form.value = emptyForm();
+    errors.value = emptyForm();
+  };
 
   const resetErrors = () => {
-    errors.value = emptyForm()
-  }
+    errors.value = emptyForm();
+  };
 
   return {
     form,
     errors,
     reset,
-    resetErrors
-  }
-})
+    resetErrors,
+  };
+});

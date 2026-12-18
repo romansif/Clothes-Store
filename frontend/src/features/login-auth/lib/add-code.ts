@@ -11,7 +11,7 @@ const otpCode = {
 const inputs = ref<HTMLInputElement[]>([]);
 
 export const addCode = () => {
-  const store = useResetPasswordFormStore()
+  const store = useResetPasswordFormStore();
 
   const { verifyCode } = useVerifyCode();
 

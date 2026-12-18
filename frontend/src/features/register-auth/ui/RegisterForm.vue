@@ -71,8 +71,8 @@ import closed from "@/assets/icons/password/closed.webp";
 import opened from "@/assets/icons/password/opened.webp";
 
 const { t } = useI18n();
-const store = useRegisterFormStore()
-const auth = useAuthStore()
+const store = useRegisterFormStore();
+const auth = useAuthStore();
 
 clearErrorsOnChange(store.form, store.errors);
 </script>

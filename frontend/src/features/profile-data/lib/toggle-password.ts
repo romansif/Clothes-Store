@@ -20,4 +20,4 @@ export const useChangePasswordStore = defineStore("changePassword", () => {
     toggleOldPassword,
     toggleNewPassword,
   };
-})
+});

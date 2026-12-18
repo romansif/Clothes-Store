@@ -25,7 +25,7 @@ import { ErrorState, Loader } from "@/shared/ui/state";
 import { AsideFilterReviews } from "@/features/review-dashboard";
 
 const route = useRoute();
-const store = useReviewDashboardStore()
+const store = useReviewDashboardStore();
 const { cart } = useCartData();
 const { user } = useUserData();
 const { favorite } = useFavoriteData();

@@ -27,6 +27,6 @@ export const useSideBarStore = defineStore("sideBar", () => {
     openSideBar,
     closeSideBar,
     openInfoSideBar,
-    closeInfoSideBar
-  }
-})
+    closeInfoSideBar,
+  };
+});

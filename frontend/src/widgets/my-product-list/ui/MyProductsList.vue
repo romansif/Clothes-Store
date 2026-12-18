@@ -39,7 +39,7 @@ const props = defineProps<{
   user: User | undefined;
 }>();
 
-const store = useMyProductItemStore()
+const store = useMyProductItemStore();
 const { favorite } = useFavoriteData();
 const { myProducts, isLoading, isFetching, isError, refetch } = useMyProductsData();
 </script>

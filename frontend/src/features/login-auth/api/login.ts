@@ -4,14 +4,14 @@ import { useMutation } from "@tanstack/vue-query";
 import { loginSchema, useLoginFormStore } from "@/entities/login";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
-import { useBaseModals } from "@/shared/ui/notification";
 import { useAuthStore } from "@/shared/model";
+import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 
 export const signIn = () => {
-  const store = useLoginFormStore()
-  const auth = useAuthStore()
+  const store = useLoginFormStore();
+  const auth = useAuthStore();
   const router = useRouter();
 
   const {

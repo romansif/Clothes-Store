@@ -16,7 +16,7 @@ import { useSavedPaymentsData, usePaymentEditStore } from "@/shared/lib";
 import { PaymentItem } from "@/entities/user-payment";
 import { useDeletePayment } from "@/features/user-saved-payment-cards-modal";
 
-const paymentModal = usePaymentEditStore()
+const paymentModal = usePaymentEditStore();
 const { userPaymentCards } = useSavedPaymentsData();
 const { askDelete } = useConfirmDelete();
 const { deletePaymentCard } = useDeletePayment();

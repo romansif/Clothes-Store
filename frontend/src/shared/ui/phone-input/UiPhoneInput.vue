@@ -35,7 +35,7 @@ const props = defineProps<PhoneInputProps>();
 const model = defineModel<string | number>();
 
 const { t } = useI18n();
-const store = usePhoneInputStore()
+const store = usePhoneInputStore();
 const { currentCountry, currentMask } = usePhoneInput();
 
 watch(store, () => {

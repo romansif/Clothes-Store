@@ -1,9 +1,10 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
+
 import { useUpdateUserFormStore } from "@/shared/model";
 
 export const useProfileModalStore = defineStore("profileModal", () => {
-  const form = useUpdateUserFormStore()
+  const form = useUpdateUserFormStore();
 
   const avatarModal = ref(false);
   const savedAddresses = ref(false);
@@ -36,5 +37,5 @@ export const useProfileModalStore = defineStore("profileModal", () => {
     toggleSavedPaymentCard,
     toggleConfidentialityData,
     toggleAvatar,
-  }
-})
+  };
+});

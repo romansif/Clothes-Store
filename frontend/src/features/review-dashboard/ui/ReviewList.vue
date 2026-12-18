@@ -28,8 +28,8 @@ const props = defineProps<{
   reviews: Review[];
 }>();
 
-const store = useReviewStore()
-const dashboard = useReviewDashboardStore()
+const store = useReviewStore();
+const dashboard = useReviewDashboardStore();
 const { avatar } = userAvatar();
 
 const visibleReviews = computed(() => (props.reviews ?? []).slice(0, store.visibleReviewsCount));

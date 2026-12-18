@@ -1,11 +1,11 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
+
 import { useCancelOrderFormStore } from "@/features/orders";
 import { useOrderStore } from "@/shared/model";
 
-
 export const useOrderModalStore = defineStore("orderModal", () => {
-  const store = useCancelOrderFormStore()
+  const store = useCancelOrderFormStore();
   const order = useOrderStore();
 
   const replaceOrder = ref(false);
@@ -45,6 +45,6 @@ export const useOrderModalStore = defineStore("orderModal", () => {
     openReplaceOrder,
     closeReplaceOrder,
     openReplaceItem,
-    closeReplaceItem
-  }
-})
+    closeReplaceItem,
+  };
+});

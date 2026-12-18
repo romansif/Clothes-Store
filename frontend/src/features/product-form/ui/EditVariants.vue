@@ -188,7 +188,7 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const store = useProductFormStore()
+const store = useProductFormStore();
 const { editProductColors } = useEditProductColors();
 const { editProductQuantity } = useEditProductQuantity();
 const { toggleAllVariants, variantCount, countMode } = productFormHelper();

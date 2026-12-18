@@ -5,8 +5,8 @@ import { useProductStore, useSizesStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 
 export const productHelper = () => {
-  const store = useProductStore()
-  const sizes = useSizesStore()
+  const store = useProductStore();
+  const sizes = useSizesStore();
   const { t } = useI18n();
 
   const onFilesSelected = (event?: Event) => {

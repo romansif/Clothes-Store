@@ -41,12 +41,12 @@ import paperclip from "@/assets/icons/my-products/paperclip.svg";
 const conversationId = useConversationId();
 
 const { t } = useI18n();
-const store = useSendMessageFormStore()
+const store = useSendMessageFormStore();
 const { sendMessage } = useSendMessage();
 const { onSelected, remove } = useAttachments();
 
-const uploader = useTemplateRef("uploader")
+const uploader = useTemplateRef("uploader");
 const onPickImage = () => {
   uploader.value?.open();
-}
+};
 </script>

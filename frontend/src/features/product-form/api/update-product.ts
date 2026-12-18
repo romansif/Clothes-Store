@@ -4,12 +4,12 @@ import namer from "color-namer";
 
 import type { EditColorsPayload, EditImagesPayload, EditQuantityPayload } from "@/features/product-form";
 import { handler } from "@/shared/api";
-import {useAuthStore, useProductFormStore, useProductStore} from "@/shared/model";
+import { useAuthStore, useProductFormStore, useProductStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 export const useEditProductImages = () => {
-  const store = useProductStore()
+  const store = useProductStore();
 
   const queryClient = useQueryClient();
   const { openNotify } = useBaseModals();
@@ -61,11 +61,11 @@ export const useEditProductImages = () => {
 };
 
 export const useEditProductInfo = () => {
-  const form = useProductFormStore()
-  const auth = useAuthStore()
+  const form = useProductFormStore();
+  const auth = useAuthStore();
 
   const router = useRouter();
-  const userId = auth.userId
+  const userId = auth.userId;
   const { openNotify } = useBaseModals();
 
   const {

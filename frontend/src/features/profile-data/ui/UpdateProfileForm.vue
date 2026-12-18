@@ -107,7 +107,7 @@ import opened from "@/assets/icons/password/opened.webp";
 import closed from "@/assets/icons/password/closed.webp";
 
 const { t } = useI18n();
-const store = useUpdateUserFormStore()
+const store = useUpdateUserFormStore();
 const changePassword = useChangePasswordStore();
 const { editUser } = useEditUser();
 const { editUserPassword } = useEditUserPassword();

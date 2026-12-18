@@ -29,7 +29,7 @@ import { Footer } from "@/widgets/footer";
 import { NfcModal } from "@/shared/ui/nfc-modal";
 import { nfcModal } from "@/shared/ui/nfc-modal/toggle-nfc";
 
-const filter = useFilterStore()
-const store = useSideBarStore()
+const filter = useFilterStore();
+const store = useSideBarStore();
 const { user } = useUserData();
 </script>

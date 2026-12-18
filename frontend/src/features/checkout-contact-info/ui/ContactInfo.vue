@@ -18,7 +18,10 @@
         <img :src="arrow" alt="" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
       </div>
     </form>
-    <div v-if="info.isSavedAddress" class="relative mt-5 ml-auto w-full transition duration-400 hover:scale-110 md:w-fit">
+    <div
+      v-if="info.isSavedAddress"
+      class="relative mt-5 ml-auto w-full transition duration-400 hover:scale-110 md:w-fit"
+    >
       <UiButton :name="t('checkout.shipping')" variant="checkOut" @click="confirmInformation()" />
       <img :src="arrow" alt="" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
     </div>
@@ -27,11 +30,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import {
-  useCreateInformation,
-  useConfirmInformation,
-  SavedCheckoutInfo,
-} from "@/features/checkout-contact-info";
+import { useCreateInformation, useConfirmInformation, SavedCheckoutInfo } from "@/features/checkout-contact-info";
 import { clearErrorsOnChange } from "@/shared/lib";
 import { useSavedAddressesData } from "@/shared/lib";
 import { ContactForm, AddressForm, useInformationFormStore } from "@/entities/checkout-info-form";
@@ -45,8 +44,8 @@ const { userAddresses } = useSavedAddressesData();
 const { confirmInformation } = useConfirmInformation();
 const { createInformation } = useCreateInformation();
 
-const store = useInformationFormStore()
-const info = useInformationItemStore()
+const store = useInformationFormStore();
+const info = useInformationItemStore();
 
 clearErrorsOnChange(store.form, store.errors);
 </script>

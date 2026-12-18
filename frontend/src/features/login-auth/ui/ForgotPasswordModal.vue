@@ -32,5 +32,5 @@ import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();
 
-const store = useLoginAuthStore()
+const store = useLoginAuthStore();
 </script>

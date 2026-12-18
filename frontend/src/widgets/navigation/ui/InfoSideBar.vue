@@ -33,7 +33,7 @@ import {
   infoSelectRouteClass,
   INFO_LINKS,
   baseInfoRouteClass,
-  useSideBarStore
+  useSideBarStore,
 } from "@/widgets/navigation";
 import { useCartStore } from "@/shared/model";
 
@@ -43,7 +43,7 @@ const route = useRoute();
 
 const { t } = useI18n();
 const cart = useCartStore();
-const store = useSideBarStore()
+const store = useSideBarStore();
 
 onMounted(cart.reset);
 </script>

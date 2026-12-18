@@ -46,6 +46,6 @@ import { changeMessagePhoto, useMessagePhotos, useMessagePhotosStore } from "@/w
 
 import arrow from "@/assets/icons/arrows/arrow-gray.svg";
 
-const store = useMessagePhotosStore()
+const store = useMessagePhotosStore();
 const { images, thumbnails } = useMessagePhotos();
 </script>

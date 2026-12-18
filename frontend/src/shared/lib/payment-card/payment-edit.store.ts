@@ -1,5 +1,6 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
+
 import { useProfileModalStore } from "@/shared/lib";
 
 export const usePaymentEditStore = defineStore("paymentEdit", () => {
@@ -24,5 +25,5 @@ export const usePaymentEditStore = defineStore("paymentEdit", () => {
     editCardModal,
     openEditCard,
     closeEditCard,
-  }
-})
+  };
+});

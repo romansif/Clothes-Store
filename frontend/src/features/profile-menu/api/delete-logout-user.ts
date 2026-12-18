@@ -2,15 +2,15 @@ import { useRouter } from "vue-router";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
+import { useAuthStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
-import {useAuthStore} from "@/shared/model";
 
 const { openNotify } = useBaseModals();
 
 export const useDeleteAccount = () => {
-  const auth = useAuthStore()
+  const auth = useAuthStore();
   const queryClient = useQueryClient();
-  const userId = auth.userId
+  const userId = auth.userId;
   const router = useRouter();
 
   const {
@@ -45,7 +45,7 @@ export const useDeleteAccount = () => {
 };
 
 export const useLogout = () => {
-  const auth = useAuthStore()
+  const auth = useAuthStore();
 
   const queryClient = useQueryClient();
   const router = useRouter();
@@ -63,7 +63,7 @@ export const useLogout = () => {
     },
 
     onSuccess: async () => {
-      auth.clear()
+      auth.clear();
 
       queryClient.clear();
 

@@ -23,7 +23,7 @@ import check_square from "@/assets/icons/squares/check-square.webp";
 import square from "@/assets/icons/squares/square.webp";
 
 const { t } = useI18n();
-const store = useAgreeFormStore()
+const store = useAgreeFormStore();
 const { toggleAgree, continueToOrder } = useCartOrderInfo();
 
 watch(

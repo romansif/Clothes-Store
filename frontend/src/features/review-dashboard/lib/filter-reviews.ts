@@ -13,7 +13,7 @@ const reviewLabelKeys: Record<string, string> = {
 export const reviewLabelKey = (name: string) => reviewLabelKeys[name] ?? name;
 
 export const filterReviews = () => {
-  const store = useReviewDashboardStore()
+  const store = useReviewDashboardStore();
 
   const reviewsType = ref<Record<string, boolean>>({
     "All reviews": true,

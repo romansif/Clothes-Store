@@ -114,7 +114,7 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const store = useMyProductItemStore()
+const store = useMyProductItemStore();
 const { getProductId } = previewHelper();
 const { toggleFavorite } = useToggleFavorite();
 const { soldItemQuantity, soldItemTotalPrice, inOrdersItemQuantity } = useSoldItem(props.product.id);

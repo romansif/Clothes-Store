@@ -1,12 +1,13 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
+
 import { useReviewFormStore } from "@/features/orders";
 import { queryClient } from "@/shared/api";
 import { useReviewStore } from "@/shared/model";
 
-export const useReviewFormModalStore = defineStore("reviewsFormModal", ()=> {
-  const store = useReviewFormStore()
-  const review = useReviewStore()
+export const useReviewFormModalStore = defineStore("reviewsFormModal", () => {
+  const store = useReviewFormStore();
+  const review = useReviewStore();
 
   const reviewFormModal = ref(false);
 
@@ -35,5 +36,5 @@ export const useReviewFormModalStore = defineStore("reviewsFormModal", ()=> {
     reviewFormModal,
     openReviewModal,
     closeReviewModal,
-  }
-})
+  };
+});

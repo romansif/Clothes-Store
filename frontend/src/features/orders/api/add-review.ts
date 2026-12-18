@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/vue-query";
 
-import { useReviewFormModalStore, reviewFormSchema, useReviewFormStore } from "@/features/orders";
+import { reviewFormSchema, useReviewFormModalStore, useReviewFormStore } from "@/features/orders";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useProductStore, useReviewStore } from "@/shared/model";
@@ -9,12 +9,11 @@ import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 
-
 export const useCreateReview = () => {
-  const product = useProductStore()
+  const product = useProductStore();
   const review = useReviewStore();
-  const store = useReviewFormStore()
-  const actions = useReviewFormModalStore()
+  const store = useReviewFormStore();
+  const actions = useReviewFormModalStore();
 
   const {
     mutate: createReview,

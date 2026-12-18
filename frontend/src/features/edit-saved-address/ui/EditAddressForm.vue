@@ -92,12 +92,12 @@
 import { useI18n } from "vue-i18n";
 import { useUpdateAddress } from "@/features/edit-saved-address";
 import { useSavedAddressData } from "@/shared/lib";
-import { useInformationFormStore} from "@/entities/checkout-info-form";
+import { useInformationFormStore } from "@/entities/checkout-info-form";
 import { UiButton } from "@/shared/ui/button";
 import { UiInput } from "@/shared/ui/input";
 
 const { t } = useI18n();
-const store = useInformationFormStore()
+const store = useInformationFormStore();
 const { updateAddress } = useUpdateAddress();
 const { userAddress } = useSavedAddressData();
 </script>

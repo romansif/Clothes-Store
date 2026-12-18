@@ -46,6 +46,6 @@ import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
 const route = useRoute();
 
 const { t } = useI18n();
-const store = useReviewDashboardStore()
+const store = useReviewDashboardStore();
 const { filteredReviews, isLoading, isFetching, isError, refetch } = useFilteredReviewsData(route);
 </script>

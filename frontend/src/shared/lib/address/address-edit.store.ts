@@ -1,5 +1,6 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
+
 import { useProfileModalStore } from "@/shared/lib";
 
 export const useAddressEditStore = defineStore("addressEdit", () => {
@@ -24,6 +25,5 @@ export const useAddressEditStore = defineStore("addressEdit", () => {
     editAddressModal,
     openEditAddress,
     closeEditAddress,
-  }
-})
-
+  };
+});

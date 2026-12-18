@@ -3,7 +3,7 @@ import { computed } from "vue";
 import { COUNTRIES, usePhoneInputStore } from "@/shared/ui/phone-input/phone-input.values";
 
 export const usePhoneInput = () => {
-  const store = usePhoneInputStore()
+  const store = usePhoneInputStore();
 
   const currentCountry = computed(() => {
     return COUNTRIES.find((c) => c.code === store.selectedCountryCode);

@@ -1,10 +1,11 @@
 import { nextTick } from "vue";
+
 import { useMessagePhotosStore } from "@/widgets/chat-window";
 
 const THRESHOLD = 400;
 
 export const useMessageList = () => {
-  const store = useMessagePhotosStore()
+  const store = useMessagePhotosStore();
 
   const getEl = () => store.list?.$el;
 
@@ -29,6 +30,6 @@ export const useMessageList = () => {
   return {
     onScroll,
     scrollToBottom,
-    setList
-  }
-}
+    setList,
+  };
+};

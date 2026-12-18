@@ -22,5 +22,5 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const store = useInformationItemStore()
+const store = useInformationItemStore();
 </script>

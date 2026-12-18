@@ -19,8 +19,8 @@ const getPayment = async (paymentId: string) => {
 };
 
 export const useSavedPaymentsData = () => {
-  const auth = useAuthStore()
-  const userId = auth.userId
+  const auth = useAuthStore();
+  const userId = auth.userId;
 
   const {
     data: userPaymentCards,
@@ -52,8 +52,8 @@ export const useSavedPaymentsData = () => {
 };
 
 export const useSavedPaymentData = () => {
-  const store = useCheckoutSessionStore()
-  const paymentModal = usePaymentEditStore()
+  const store = useCheckoutSessionStore();
+  const paymentModal = usePaymentEditStore();
 
   const id = computed(() => toValue(paymentModal.card_id) || store.session.addressId || null);
 

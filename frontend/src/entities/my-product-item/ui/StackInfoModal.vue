@@ -4,8 +4,11 @@
     class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
     @click="store.closeStackInfo()"
   >
-    <div @click.stop class="no-scrollbar w-full h-full flex flex-col gap-5 bg-[#111111] p-5 overflow-y-auto md:h-fit md:w-fit md:rounded-xl ">
-      <div class="flex  items-start justify-between">
+    <div
+      @click.stop
+      class="no-scrollbar flex h-full w-full flex-col gap-5 overflow-y-auto bg-[#111111] p-5 md:h-fit md:w-fit md:rounded-xl"
+    >
+      <div class="flex items-start justify-between">
         <div class="flex flex-col gap-5">
           <div class="flex flex-col gap-2.5">
             <h3 class="font-semibold text-[#A3A3A3]">
@@ -62,5 +65,5 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const store = useMyProductItemStore()
+const store = useMyProductItemStore();
 </script>

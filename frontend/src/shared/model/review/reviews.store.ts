@@ -16,4 +16,4 @@ export const useReviewStore = defineStore("reviewStore", () => {
     productId,
     visibleReviewsCount,
   };
-})
+});

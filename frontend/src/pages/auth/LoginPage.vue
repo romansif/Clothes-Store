@@ -27,6 +27,6 @@ import { GoogleAuth, LoginForm, ForgotPasswordModal } from "@/features/login-aut
 import { Loading } from "@/shared/ui/state";
 
 const { t } = useI18n();
-const store = useLoginAuthStore()
+const store = useLoginAuthStore();
 const { login, isPending } = signIn();
 </script>

@@ -95,7 +95,7 @@ const route = useRoute();
 
 const { t } = useI18n();
 const cart = useCartStore();
-const store = useSideBarStore()
+const store = useSideBarStore();
 const { user } = useUserData();
 const { avatar } = userAvatar();
 const { isNotCart, isNotFavorite, isNotProfile } = useNavBar(route);

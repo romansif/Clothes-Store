@@ -14,6 +14,6 @@ import { useSavedInfo } from "@/features/checkout-contact-info";
 import { useSavedAddressesData } from "@/shared/lib";
 import { CheckoutInfoItem } from "@/entities/checkout-info-item";
 
-const { useSavedContactInfo } = useSavedInfo()
+const { useSavedContactInfo } = useSavedInfo();
 const { userAddresses } = useSavedAddressesData();
 </script>

@@ -1,5 +1,5 @@
 import { ref } from "vue";
-import {defineStore} from "pinia";
+import { defineStore } from "pinia";
 
 export const COUNTRIES = [
   {
@@ -32,11 +32,10 @@ export const COUNTRIES = [
   },
 ];
 
-
 export const usePhoneInputStore = defineStore("phoneInput", () => {
   const selectedCountryCode = ref("UZ");
 
   return {
-    selectedCountryCode
-  }
-})
+    selectedCountryCode,
+  };
+});

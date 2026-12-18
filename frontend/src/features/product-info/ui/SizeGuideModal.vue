@@ -105,5 +105,5 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const store = useSizesStore()
+const store = useSizesStore();
 </script>

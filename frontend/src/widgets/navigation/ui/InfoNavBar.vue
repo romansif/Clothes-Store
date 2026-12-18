@@ -32,5 +32,5 @@ import catalog from "@/assets/icons/nav/info-catalog.svg";
 const route = useRoute();
 
 const { t } = useI18n();
-const store = useSideBarStore()
+const store = useSideBarStore();
 </script>

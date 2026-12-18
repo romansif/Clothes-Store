@@ -73,11 +73,7 @@
               <thead class="border-b-2">
                 <tr>
                   <th class="pb-4 font-medium">{{ t("productForm.colors") }}</th>
-                  <th
-                    v-for="size in form.moreItemForm.sizes"
-                    :key="size"
-                    class="min-w-16 pb-4 text-center font-medium"
-                  >
+                  <th v-for="size in form.moreItemForm.sizes" :key="size" class="min-w-16 pb-4 text-center font-medium">
                     {{ size }}
                   </th>
                 </tr>
@@ -199,16 +195,13 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import {
-  useProductFormStore,
-  useSizesStore,
-} from "@/shared/model";
+import { useProductFormStore, useSizesStore } from "@/shared/model";
 import { MODES, productFormHelper, clearErrorsOnChange, useProductForm } from "@/shared/lib";
 import { UiInput } from "@/shared/ui/input";
 
 const { t } = useI18n();
-const store = useSizesStore()
-const form = useProductFormStore()
+const store = useSizesStore();
+const form = useProductFormStore();
 const { toggleAllVariants, toggleQuantity, toggleSize, toggleColor, countMode } = productFormHelper();
 const { indicatorStyle } = useProductForm(countMode);
 

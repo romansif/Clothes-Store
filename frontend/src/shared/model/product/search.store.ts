@@ -1,13 +1,13 @@
-import {computed, ref} from "vue";
-import { defineStore } from "pinia";
+import { computed, ref } from "vue";
 import { refDebounced } from "@vueuse/core";
+import { defineStore } from "pinia";
 
 export const useSearchProductStore = defineStore("searchProduct", () => {
-  const form = ref("")
+  const form = ref("");
 
   const reset = () => {
-    form.value = ""
-  }
+    form.value = "";
+  };
 
   const search = computed(() => form.value);
   const debouncedSearch = refDebounced(search, 700);
@@ -17,6 +17,6 @@ export const useSearchProductStore = defineStore("searchProduct", () => {
   return {
     form,
     reset,
-    activeSearch
-  }
-})
+    activeSearch,
+  };
+});

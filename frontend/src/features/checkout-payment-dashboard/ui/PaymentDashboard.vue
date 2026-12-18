@@ -32,7 +32,10 @@
         </form>
       </div>
     </div>
-    <div v-if="payment.isSavedPayment" class="relative mt-5 w-full transition duration-400 hover:scale-110 sm:ml-auto md:w-fit">
+    <div
+      v-if="payment.isSavedPayment"
+      class="relative mt-5 w-full transition duration-400 hover:scale-110 sm:ml-auto md:w-fit"
+    >
       <UiButton :name="t('checkout.pay')" variant="checkOut" @click="placeOrder({ useSaved: false })" />
       <img :src="arrow" alt="" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
     </div>
@@ -54,8 +57,8 @@ import { Loading } from "@/shared/ui/state";
 import arrow from "@/assets/icons/arrows/right-shop.svg";
 
 const { t } = useI18n();
-const store = usePaymentFormStore()
-const payment = usePaymentItemStore()
+const store = usePaymentFormStore();
+const payment = usePaymentItemStore();
 const { placeOrder, isPending } = usePlaceOrder();
 const { userPaymentCard } = useSavedPaymentData();
 const { userPaymentCards } = useSavedPaymentsData();

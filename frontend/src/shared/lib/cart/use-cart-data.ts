@@ -2,7 +2,7 @@ import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
-import { type CartItem, useAuthStore} from "@/shared/model";
+import { useAuthStore, type CartItem } from "@/shared/model";
 
 const getCartProducts = async (userId: string | null) => {
   return await handler<CartItem[]>(`/cart/${userId}`, {
@@ -11,8 +11,8 @@ const getCartProducts = async (userId: string | null) => {
 };
 
 export const useCartData = () => {
-  const auth = useAuthStore()
-  const userId = auth.userId
+  const auth = useAuthStore();
+  const userId = auth.userId;
 
   const {
     data: cart,

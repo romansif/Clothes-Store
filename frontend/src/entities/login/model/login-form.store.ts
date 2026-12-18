@@ -1,5 +1,6 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
+
 import type { LoginForm, LoginFormErrorMessage } from "@/entities/login";
 
 const emptyForm = (): LoginForm => ({
@@ -17,22 +18,22 @@ const emptyErrors = (): LoginFormErrorMessage => ({
 });
 
 export const useLoginFormStore = defineStore("loginForm", () => {
-  const form = ref<LoginForm>(emptyForm())
-  const errors = ref<LoginForm>(emptyErrors())
+  const form = ref<LoginForm>(emptyForm());
+  const errors = ref<LoginForm>(emptyErrors());
 
   const reset = () => {
-    form.value = emptyForm()
-    errors.value = emptyErrors()
-  }
+    form.value = emptyForm();
+    errors.value = emptyErrors();
+  };
 
   const resetErrors = () => {
-    errors.value = emptyErrors()
-  }
+    errors.value = emptyErrors();
+  };
 
   return {
     form,
     errors,
     reset,
-    resetErrors
-  }
-})
+    resetErrors,
+  };
+});

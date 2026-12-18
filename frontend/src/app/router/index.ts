@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 
 import { getCheckoutItems } from "@/shared/lib";
-import { useCheckoutSessionStore  } from "@/shared/model";
+import { useCheckoutSessionStore } from "@/shared/model";
 import { routes } from "@/shared/routes";
 
 declare module "vue-router" {
@@ -19,7 +19,7 @@ const router = createRouter({
 const isLoggedIn = () => Boolean(localStorage.getItem("userId"));
 
 router.beforeEach((to, from) => {
-  const store = useCheckoutSessionStore()
+  const store = useCheckoutSessionStore();
 
   if (to.meta.requiresAuth && !isLoggedIn()) {
     return {

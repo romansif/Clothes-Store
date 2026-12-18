@@ -9,7 +9,7 @@ import { useBaseModals } from "@/shared/ui/notification";
 const { openNotify } = useBaseModals();
 
 const buildPatch = () => {
-  const store = usePaymentFormStore()
+  const store = usePaymentFormStore();
 
   const patch: Record<string, string> = {};
   for (const field of EDITABLE_CARD) {
@@ -20,7 +20,7 @@ const buildPatch = () => {
 };
 
 export const useUpdateCard = () => {
-  const paymentModal = usePaymentEditStore()
+  const paymentModal = usePaymentEditStore();
 
   const queryClient = useQueryClient();
 

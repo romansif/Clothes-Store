@@ -1,10 +1,12 @@
 import { reactive, ref } from "vue";
 import { defineStore } from "pinia";
+
 import {
+  useProductStore,
   type ColorItem,
   type MoreCreateItemFormErrorMessage,
   type ProductForm,
-  type ProductFormErrorMessage, useProductStore,
+  type ProductFormErrorMessage,
   type Variant,
 } from "@/shared/model";
 
@@ -45,7 +47,7 @@ export const moreEmptyErrors = (): MoreCreateItemFormErrorMessage => ({
 });
 
 export const useProductFormStore = defineStore("productForm", () => {
-  const product = useProductStore()
+  const product = useProductStore();
 
   const productForm = ref<ProductForm>(emptyForm());
   const moreItemForm = reactive(emptyMoreForm());
@@ -53,14 +55,14 @@ export const useProductFormStore = defineStore("productForm", () => {
   const moreItemErrors = ref<MoreCreateItemFormErrorMessage>(moreEmptyErrors());
 
   const reset = () => {
-    product.imageFiles = []
-    productForm.value = emptyForm()
+    product.imageFiles = [];
+    productForm.value = emptyForm();
     Object.assign(moreItemForm, emptyMoreForm());
     resetErrors();
   };
 
   const resetErrors = () => {
-    productErrors.value = emptyErrors()
+    productErrors.value = emptyErrors();
     Object.assign(moreItemErrors.value, moreEmptyErrors());
   };
 
@@ -70,5 +72,6 @@ export const useProductFormStore = defineStore("productForm", () => {
     productErrors,
     moreItemErrors,
     reset,
-    resetErrors };
+    resetErrors,
+  };
 });

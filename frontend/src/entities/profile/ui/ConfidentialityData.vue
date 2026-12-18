@@ -27,5 +27,5 @@ const props = defineProps<{
   user: User | undefined;
 }>();
 
-const { items } = confidentialData(props.user)
+const { items } = confidentialData(props.user);
 </script>

@@ -142,8 +142,8 @@ import checked from "@/assets/icons/squares/check-square.webp";
 import arrow_down from "@/assets/icons/arrows/arrow-down.svg";
 
 const { t } = useI18n();
-const store = useSizesStore()
-const filter = useFilterStore()
+const store = useSizesStore();
+const filter = useFilterStore();
 const { products } = useProductsData();
 const { priceLabel, toggleFilter, getStackCount, toggleSize, stackProducts, genders, colors, prices } = filterProduct();
 </script>

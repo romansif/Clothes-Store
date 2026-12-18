@@ -4,22 +4,22 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import {
-  useProductStore,
-  useProductFormStore,
   createProductSchema,
   moreCreateItemsSchema,
-  useAuthStore
+  useAuthStore,
+  useProductFormStore,
+  useProductStore,
 } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 export const useCreateProduct = () => {
-  const store = useProductStore()
-  const form = useProductFormStore()
-  const auth = useAuthStore()
+  const store = useProductStore();
+  const form = useProductFormStore();
+  const auth = useAuthStore();
 
   const router = useRouter();
   const queryClient = useQueryClient();
-  const userId = auth.userId
+  const userId = auth.userId;
   const { openNotify } = useBaseModals();
 
   const {

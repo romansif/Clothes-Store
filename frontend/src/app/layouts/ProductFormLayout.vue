@@ -25,6 +25,6 @@ import { useUserData } from "@/shared/lib";
 import { useProductFormStore } from "@/shared/model";
 
 const { t } = useI18n();
-const store = useProductFormStore()
+const store = useProductFormStore();
 const { user } = useUserData();
 </script>

@@ -32,18 +32,14 @@
 
 <script setup lang="ts">
 import { onMounted } from "vue";
-import {
-  useMessageData,
-  useMessageList,
-  useMessagePhotosStore
-} from "@/widgets/chat-window";
+import { useMessageData, useMessageList, useMessagePhotosStore } from "@/widgets/chat-window";
 import { Message } from "@/entities/message";
 import { MessagePhotos } from "@/widgets/chat-window";
 
 import down from "@/assets/icons/arrows/arrow-down.svg";
 
-const store = useMessagePhotosStore()
-const { setList, scrollToBottom, onScroll } = useMessageList()
+const store = useMessagePhotosStore();
+const { setList, scrollToBottom, onScroll } = useMessageList();
 const { messages } = useMessageData();
 
 onMounted(async () => {

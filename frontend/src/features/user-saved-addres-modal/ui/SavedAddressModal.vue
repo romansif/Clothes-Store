@@ -43,6 +43,6 @@ import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
 
 const { t } = useI18n();
 const store = useProfileModalStore();
-const baseDelete = useBaseDeleteStore()
+const baseDelete = useBaseDeleteStore();
 const { userAddresses, isLoading, isFetching, isError, refetch } = useSavedAddressesData();
 </script>

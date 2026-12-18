@@ -14,6 +14,6 @@ import { UiButton } from "@/shared/ui/button";
 import { Loading } from "@/shared/ui/state";
 
 const { t } = useI18n();
-const store = useRegisterFormStore()
+const store = useRegisterFormStore();
 const { register, isPending } = signUp();
 </script>

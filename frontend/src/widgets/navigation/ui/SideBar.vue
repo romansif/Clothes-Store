@@ -64,13 +64,7 @@ import { onMounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { useUserData } from "@/shared/lib";
-import {
-  useNavBar,
-  sideRouteClass,
-  sideSelectRouteClass,
-  MAIN_LINKS,
-  useSideBarStore
-} from "@/widgets/navigation";
+import { useNavBar, sideRouteClass, sideSelectRouteClass, MAIN_LINKS, useSideBarStore } from "@/widgets/navigation";
 import { useCartStore } from "@/shared/model";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 
@@ -82,7 +76,7 @@ const route = useRoute();
 
 const { t } = useI18n();
 const cart = useCartStore();
-const store = useSideBarStore()
+const store = useSideBarStore();
 const { user } = useUserData();
 const { isNotCart, isFavorite } = useNavBar(route);
 

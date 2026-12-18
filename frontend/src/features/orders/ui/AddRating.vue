@@ -17,9 +17,7 @@
       </div>
       <span class="ml-auto hidden text-sm text-[#A3A3A3] sm:flex">{{ t("reviews.tapToRate") }}</span>
     </div>
-    <span v-if="store.errors.rating" class="mt-4 text-xs font-semibold text-red-600">{{
-      t(store.errors.rating)
-    }}</span>
+    <span v-if="store.errors.rating" class="mt-4 text-xs font-semibold text-red-600">{{ t(store.errors.rating) }}</span>
   </div>
 </template>
 
@@ -36,5 +34,5 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-const store = useReviewFormStore()
+const store = useReviewFormStore();
 </script>

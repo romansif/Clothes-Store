@@ -63,6 +63,6 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-const actions = useOrderModalStore()
+const actions = useOrderModalStore();
 const { clipboard } = useOrder();
 </script>

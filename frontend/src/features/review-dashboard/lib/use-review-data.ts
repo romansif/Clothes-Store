@@ -29,7 +29,7 @@ export const useReviewsData = () => {
 };
 
 export const useFilteredReviewsData = (route: RouteLocationNormalizedLoaded) => {
-  const store = useReviewDashboardStore()
+  const store = useReviewDashboardStore();
 
   const {
     data: filteredReviews,

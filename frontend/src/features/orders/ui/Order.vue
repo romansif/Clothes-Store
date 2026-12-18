@@ -80,7 +80,7 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const actions = useOrderModalStore()
+const actions = useOrderModalStore();
 const { orderItems } = useOrderItemsData(props.order.id);
 const { orderItemsPrice, orderCommission, hasReplace } = useOrder();
 </script>

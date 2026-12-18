@@ -12,5 +12,5 @@ export const useProductStore = defineStore("productStore", () => {
     activeProductImg,
     currentIndex,
     imageFiles,
-  }
-})
+  };
+});

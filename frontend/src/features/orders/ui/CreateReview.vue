@@ -47,9 +47,9 @@ import { Loading } from "@/shared/ui/state";
 import { ImageUploads } from "@/shared/ui/image-uploads";
 
 const { t } = useI18n();
-const store = useReviewFormStore()
+const store = useReviewFormStore();
 const review = useReviewStore();
-const actions = useReviewFormModalStore()
+const actions = useReviewFormModalStore();
 const { user } = useUserData();
 const { onFilesSelected } = productHelper();
 const { createReview, isPending } = useCreateReview();

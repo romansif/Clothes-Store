@@ -15,8 +15,8 @@
 import { useUserData } from "@/shared/lib";
 import { ProfileSettings, ProfileNotLoggedIn } from "@/widgets/profile";
 import { ErrorState, Loader } from "@/shared/ui/state";
-import {useAuthStore} from "@/shared/model";
+import { useAuthStore } from "@/shared/model";
 
-const auth = useAuthStore()
+const auth = useAuthStore();
 const { user, isLoading, isFetching, isError, refetch } = useUserData();
 </script>

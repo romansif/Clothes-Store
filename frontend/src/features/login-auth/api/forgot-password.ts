@@ -1,16 +1,16 @@
 import { useMutation } from "@tanstack/vue-query";
 
+import { useLoginAuthStore } from "@/features/login-auth";
 import { resetPasswordSchema, sendCodeSchema, useResetPasswordFormStore } from "@/entities/login";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
-import { useLoginAuthStore } from "@/features/login-auth";
 
 const { openNotify } = useBaseModals();
 
 export const useSendCode = () => {
-  const store = useResetPasswordFormStore()
-  const login = useLoginAuthStore()
+  const store = useResetPasswordFormStore();
+  const login = useLoginAuthStore();
 
   const {
     mutate: sendCode,
@@ -60,8 +60,8 @@ export const useSendCode = () => {
 };
 
 export const useVerifyCode = () => {
-  const store = useResetPasswordFormStore()
-  const login = useLoginAuthStore()
+  const store = useResetPasswordFormStore();
+  const login = useLoginAuthStore();
 
   const {
     mutate: verifyCode,
@@ -105,8 +105,8 @@ export const useVerifyCode = () => {
 };
 
 export const useResetPassword = () => {
-  const store = useResetPasswordFormStore()
-  const login = useLoginAuthStore()
+  const store = useResetPasswordFormStore();
+  const login = useLoginAuthStore();
 
   const {
     mutate: resetPassword,

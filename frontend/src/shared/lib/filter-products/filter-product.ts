@@ -1,10 +1,8 @@
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { useActiveFilterStore, useSizesStore } from "@/shared/model";
+import { useActiveFilterStore, useSearchProductStore, useSizesStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
-
-import { useSearchProductStore } from "@/shared/model";
 
 const FILTER_LABEL_KEYS: Record<string, string> = {
   Man: "genders.man",
@@ -37,9 +35,9 @@ const PRICE_RANGES: Record<string, { min?: number; max?: number }> = {
 export const filterLabelKey = (name: string) => FILTER_LABEL_KEYS[name] ?? name;
 
 export const filterProduct = () => {
-  const activeFilter = useActiveFilterStore()
-  const sizes = useSizesStore()
-  const search = useSearchProductStore()
+  const activeFilter = useActiveFilterStore();
+  const sizes = useSizesStore();
+  const search = useSearchProductStore();
 
   const { t } = useI18n();
 

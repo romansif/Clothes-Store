@@ -17,7 +17,7 @@ import { useSavedAddressesData } from "@/shared/lib";
 import { AddressItem } from "@/entities/user-address";
 import { useDeleteAddress } from "@/features/user-saved-addres-modal";
 
-const addressModal = useAddressEditStore()
+const addressModal = useAddressEditStore();
 const { askDelete } = useConfirmDelete();
 const { userAddresses } = useSavedAddressesData();
 const { deleteAddressItem } = useDeleteAddress();

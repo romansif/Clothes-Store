@@ -2,8 +2,8 @@ import { computed, toValue } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
-import { useAuthStore, useCheckoutSessionStore } from "@/shared/model";
 import { useAddressEditStore } from "@/shared/lib";
+import { useAuthStore, useCheckoutSessionStore } from "@/shared/model";
 import type { UserContactInfo } from "@/shared/model";
 
 const getAddresses = async (userId: string) => {
@@ -19,8 +19,8 @@ const getAddress = async (addressId: string) => {
 };
 
 export const useSavedAddressesData = () => {
-  const auth = useAuthStore()
-  const userId = auth.userId
+  const auth = useAuthStore();
+  const userId = auth.userId;
 
   const {
     data: userAddresses,
@@ -52,8 +52,8 @@ export const useSavedAddressesData = () => {
 };
 
 export const useSavedAddressData = () => {
-  const store = useCheckoutSessionStore()
-  const addressModal = useAddressEditStore()
+  const store = useCheckoutSessionStore();
+  const addressModal = useAddressEditStore();
 
   const id = computed(() => toValue(addressModal.address_id) || store.session.addressId || null);
 

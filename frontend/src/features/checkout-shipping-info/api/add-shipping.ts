@@ -1,4 +1,5 @@
 import { useRouter } from "vue-router";
+
 import { addShippingSchema, useShippingFormStore } from "@/entities/checkout-shipping";
 import { applyZodErrors } from "@/shared/lib";
 import { useCheckoutSessionStore, type DeliveryMethod } from "@/shared/model";
@@ -7,8 +8,8 @@ import { useBaseModals } from "@/shared/ui/notification";
 const { openNotify } = useBaseModals();
 
 export const useSelectShipping = () => {
-  const store = useShippingFormStore()
-  const checkoutStore = useCheckoutSessionStore()
+  const store = useShippingFormStore();
+  const checkoutStore = useCheckoutSessionStore();
 
   const router = useRouter();
 

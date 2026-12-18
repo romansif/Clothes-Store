@@ -24,7 +24,11 @@
       </div>
       <div class="grid gap-10 py-10 xl:grid-cols-[minmax(22rem,3fr)_6fr]">
         <div class="font-montserrat flex flex-col gap-10 text-lg font-semibold">
-          <button type="button" class="group relative hidden w-full overflow-hidden xl:flex" @click="store.toggleAvatar()">
+          <button
+            type="button"
+            class="group relative hidden w-full overflow-hidden xl:flex"
+            @click="store.toggleAvatar()"
+          >
             <img
               :src="user ? avatar() : not_avatar"
               alt=""

@@ -69,9 +69,9 @@ import opened from "@/assets/icons/password/opened.webp";
 import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();
-const store = useLoginAuthStore()
-const login = useLoginFormStore()
-const auth = useAuthStore()
+const store = useLoginAuthStore();
+const login = useLoginFormStore();
+const auth = useAuthStore();
 
 clearErrorsOnChange(login.form, login.errors);
 </script>

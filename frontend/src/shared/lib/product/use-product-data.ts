@@ -1,6 +1,7 @@
-import { handler } from "@/shared/api";
 import { computed, toValue, type MaybeRefOrGetter } from "vue";
 import { keepPreviousData, useQuery } from "@tanstack/vue-query";
+
+import { handler } from "@/shared/api";
 import { useActiveFilterStore, useSearchProductStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 
@@ -62,13 +63,13 @@ export const useFilteredProductData = (
 };
 
 export const useProductListData = () => {
-  const store = useSearchProductStore()
+  const store = useSearchProductStore();
 
-  const activeFilter = useActiveFilterStore()
+  const activeFilter = useActiveFilterStore();
 
   return useFilteredProductData(
     () => activeFilter.activeFilter.type,
     () => activeFilter.activeFilter.value,
-      store.activeSearch,
+    store.activeSearch,
   );
 };

@@ -6,7 +6,7 @@ import { useProductFormStore, type Product } from "@/shared/model";
 const countMode = ref<string>("SAME");
 
 export const productFormHelper = () => {
-  const store = useProductFormStore()
+  const store = useProductFormStore();
 
   const toggleAllVariants = () => {
     const quantity = Number(store.productForm.quantity);

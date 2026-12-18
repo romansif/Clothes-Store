@@ -28,12 +28,12 @@ import { UiButton } from "@/shared/ui/button";
 import { ImageUploads } from "@/shared/ui/image-uploads";
 
 const { t } = useI18n();
-const profileModal = useProfileModalStore()
+const profileModal = useProfileModalStore();
 const { avatar } = userAvatar();
 const { changeAvatar } = useChangeAvatar();
 
-const uploader = useTemplateRef("uploader")
+const uploader = useTemplateRef("uploader");
 const onPickImage = () => {
   uploader.value?.open();
-}
+};
 </script>

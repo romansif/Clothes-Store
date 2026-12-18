@@ -18,6 +18,6 @@ import { AsideFilterProducts, HeaderFilter } from "@/widgets/filter-product";
 import { FilterProducts } from "@/widgets/filter-product";
 import { ProductList } from "@/widgets/product-list";
 
-const filter = useFilterStore()
+const filter = useFilterStore();
 const { user } = useUserData();
 </script>

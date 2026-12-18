@@ -6,15 +6,15 @@ export const useCartStore = defineStore("cartStore", () => {
 
   const increment = () => {
     unreadCount.value++;
-  }
+  };
 
   const reset = () => {
     unreadCount.value = 0;
-  }
+  };
 
   return {
     unreadCount,
     increment,
-    reset
-  }
-})
+    reset,
+  };
+});

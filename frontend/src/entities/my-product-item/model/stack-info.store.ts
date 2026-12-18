@@ -1,5 +1,6 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
+
 import type { Product } from "@/shared/model";
 
 export const useMyProductItemStore = defineStore("myProductItem", () => {
@@ -23,5 +24,5 @@ export const useMyProductItemStore = defineStore("myProductItem", () => {
     stackInfoProduct,
     openStackInfo,
     closeStackInfo,
-  }
-})
+  };
+});

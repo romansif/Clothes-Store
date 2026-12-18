@@ -43,5 +43,5 @@ const onSelect = (method: PaymentMethods) => {
 };
 
 const { t } = useI18n();
-const store = usePaymentFormStore()
+const store = usePaymentFormStore();
 </script>

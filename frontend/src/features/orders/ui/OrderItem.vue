@@ -113,9 +113,8 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const actions = useReviewFormModalStore()
+const actions = useReviewFormModalStore();
 const { orderPreview, copyText } = useOrder();
-
 
 const chips = computed(() => [
   { key: "size", label: t("orders.size"), value: props.item.size },

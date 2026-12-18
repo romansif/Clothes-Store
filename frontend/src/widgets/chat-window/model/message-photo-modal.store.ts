@@ -22,6 +22,6 @@ export const useMessagePhotosStore = defineStore("messagePhotos", () => {
     messagePhotoModal,
     messageImages,
     currentIndex,
-    toggleMessagePhotos
-  }
-})
+    toggleMessagePhotos,
+  };
+});

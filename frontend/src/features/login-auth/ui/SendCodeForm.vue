@@ -40,7 +40,7 @@ import { UiButton } from "@/shared/ui/button";
 import maki_arrow from "@/assets/icons/arrows/right-short-arrow.svg";
 
 const { t } = useI18n();
-const store = useResetPasswordFormStore()
+const store = useResetPasswordFormStore();
 const { sendCode } = useSendCode();
 
 clearErrorsOnChange(store.sendCodeForm, store.sendCodeErrors);

@@ -19,7 +19,7 @@ import { useRegisterFormStore } from "@/features/register-auth";
 const route = useRoute();
 
 const { t } = useI18n();
-const login = useLoginFormStore()
-const register = useRegisterFormStore()
+const login = useLoginFormStore();
+const register = useRegisterFormStore();
 const { isLogin, isRegister } = useAuthHeader(route);
 </script>
