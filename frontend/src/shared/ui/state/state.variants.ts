@@ -2,7 +2,7 @@ import type {LoaderVariant, StateVariant} from "@/shared/ui/state";
 
 export const stateSectionClass = "flex justify-center item-center w-full";
 
-export const stateBoxClass = `flex flex-col items-center text-center gap-8 py-8 
+export const stateBoxClass = `flex flex-col items-center text-center gap-8 p-8 
     font-montserrat bg-white border w-full sm:py-12`;
 
 export const stateBoxVariantClass: Record<StateVariant, string> = {
@@ -24,7 +24,7 @@ export const stateBoxVariantClass: Record<StateVariant, string> = {
 
 export const stateBoxMessageClass = "flex flex-col items-center gap-6";
 
-export const stateTitleClass = "font-semibold text-xl";
+export const stateTitleClass = "font-semibold text-lg sm:text-xl";
 
 export const stateTextClass = "font-medium";
 

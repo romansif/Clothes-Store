@@ -12,11 +12,11 @@
           <span>{{ t("common.reload") }}</span>
         </UiButton>
         <router-link
-          v-if="stateRoute[props.variant]"
-          :to="{ name: stateRoute[props.variant] }"
+          v-if="link"
+          :to="{ name: link.name }"
           :class="stateRouteClass[props.variant]"
         >
-          <UiButton :name="t(stateRouteMessage[props.variant])" variant="catalog" />
+          <UiButton :name="t(link.label)" variant="catalog" />
         </router-link>
       </div>
     </div>
@@ -24,6 +24,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import {
   buttonBoxClass,
@@ -34,7 +35,11 @@ import {
   stateTextClass,
   stateTitleClass,
 } from "@/shared/ui/state/state.variants";
-import { errorImage, errorStateMessage, stateRoute, stateRouteMessage } from "@/shared/ui/state/state-messages";
+import {
+  errorImage,
+  errorStateMessage,
+  stateLink,
+} from "@/shared/ui/state/state-messages";
 import { UiButton } from "@/shared/ui/button";
 import type { StateVariant } from "@/shared/ui/state";
 
@@ -48,4 +53,5 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const link = computed(() => stateLink[props.variant]);
 </script>

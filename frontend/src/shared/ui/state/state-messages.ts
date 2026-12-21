@@ -6,38 +6,14 @@ import type { EmptyStateMessageProps, StateVariant } from "@/shared/ui/state";
 export const errorImage = error_state;
 export const emptyImage = empty_state;
 
-export const stateRouteMessage: Record<StateVariant, string> = {
-  product: "",
-  user: "",
-  "my-products": "state.route.myProducts",
-  "season-list": "state.route.seasonList",
-  "week-list": "state.route.weekList",
-  "year-list": "state.route.yearList",
-  products: "",
-  cart: "state.route.cart",
-  favorite: "state.route.favorite",
-  reviews: "",
-  orders: "state.route.orders",
-  addresses: "",
-  payments: "",
-  "seller-orders": "",
-};
-
-export const stateRoute: Record<StateVariant, string> = {
-  product: "",
-  user: "",
-  "my-products": "create/product",
-  "season-list": "shop",
-  "week-list": "shop",
-  "year-list": "shop",
-  products: "",
-  cart: "shop",
-  favorite: "shop",
-  reviews: "",
-  orders: "shop",
-  addresses: "",
-  payments: "",
-  "seller-orders": "",
+export const stateLink: Partial<Record<StateVariant, { name: string; label: string }>> = {
+  "my-products": { name: "create/product", label: "state.route.myProducts" },
+  "season-list": { name: "shop", label: "state.route.seasonList" },
+  "week-list": { name: "shop", label: "state.route.weekList" },
+  "year-list": { name: "shop", label: "state.route.yearList"},
+  cart: { name: "shop", label: "state.route.cart" },
+  favorite: { name: "shop", label: "state.route.favorite" },
+  orders: { name: "shop", label: "state.route.orders"}
 };
 
 export const errorStateMessage: Record<StateVariant, EmptyStateMessageProps> = {
@@ -54,7 +30,7 @@ export const errorStateMessage: Record<StateVariant, EmptyStateMessageProps> = {
   orders: { title: "state.error.orders.title", text: "state.error.orders.text" },
   addresses: { title: "state.error.addresses.title", text: "state.error.addresses.text" },
   payments: { title: "state.error.payments.title", text: "state.error.payments.text" },
-  "seller-orders": { title: "state.error.sellerOrders.title", text: "state.error.sellerOrders.title" },
+  "seller-orders": { title: "state.error.sellerOrders.title", text: "state.error.sellerOrders.text" },
 };
 
 export const emptyStateMessage: Record<StateVariant, EmptyStateMessageProps> = {
