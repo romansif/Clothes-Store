@@ -37,7 +37,7 @@
           :src="img"
           alt=""
           @click="emit('toggleReview', props.review.images, index)"
-          class="h-full w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 transition duration-400 hover:scale-110 md:h-60 md:w-45 lg:h-70 lg:w-55"
+          class="h-full w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 md:h-60 md:w-45 lg:h-70 lg:w-55"
         />
       </div>
     </div>

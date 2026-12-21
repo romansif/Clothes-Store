@@ -2,7 +2,7 @@
   <div class="mt-10 flex items-center justify-center">
     <main class="flex flex-col gap-35 lg:w-300">
       <div class="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
-        <Loader v-if="isLoading" variant="product" />
+        <ProductInfoSkeleton v-if="isLoading" />
         <ErrorState v-else-if="isError" variant="product" :loading="isFetching" @reload="refetch()" />
         <ProductInfo v-else-if="product" :user="user" :product="product" :cart="cart" :favorite="favorite" />
       </div>
@@ -17,12 +17,12 @@
 <script setup lang="ts">
 import { useRoute } from "vue-router";
 import { useProductData } from "@/features/product-info";
-import { useReviewDashboardStore } from "@/features/review-dashboard";
+import { ProductReviews, useReviewDashboardStore } from "@/features/review-dashboard";
 import { useCartData, useFavoriteData, useUserData } from "@/shared/lib";
 import { ProductInfo } from "@/features/product-info";
-import { ProductReviews } from "@/features/review-dashboard";
-import { ErrorState, Loader } from "@/shared/ui/state";
+import { ErrorState } from "@/shared/ui/state";
 import { AsideFilterReviews } from "@/features/review-dashboard";
+import { ProductInfoSkeleton } from "@/entities/product-info";
 
 const route = useRoute();
 const store = useReviewDashboardStore();

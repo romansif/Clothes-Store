@@ -1,7 +1,12 @@
 <template>
   <Transition name="view" mode="out-in">
     <div>
-      <Loader v-if="isLoading" variant="reviews" />
+      <div v-if="isLoading" class="font-montserrat mb-5 flex flex-col gap-10 md:gap-20">
+        <div class="flex flex-col gap-10 md:gap-15">
+          <SkeletonProductRating />
+        </div>
+        <ReviewSkeleton />
+      </div>
       <ErrorState v-else-if="isError" variant="reviews" :loading="isFetching" @reload="refetch()" />
       <div v-else-if="filteredReviews" class="font-montserrat mb-5 flex flex-col gap-10 md:gap-20">
         <div v-if="filteredReviews.length" class="flex flex-col gap-10 md:gap-15">
@@ -39,9 +44,9 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { useFilteredReviewsData } from "@/features/review-dashboard";
 import { useReviewDashboardStore } from "@/features/review-dashboard";
-import { ProductRating, ReviewPhotos } from "@/entities/product-review";
+import { ProductRating, ReviewPhotos, ReviewSkeleton, SkeletonProductRating } from "@/entities/product-review";
 import { ReviewList, ReviewsFilter } from "@/features/review-dashboard";
-import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
+import { EmptyState, ErrorState } from "@/shared/ui/state";
 
 const route = useRoute();
 
