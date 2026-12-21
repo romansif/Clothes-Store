@@ -1,10 +1,12 @@
 <template>
   <main class="flex justify-center xl:gap-21.5">
     <FilterProducts />
-    <div class="flex flex-col">
+    <div class="flex flex-col gap-5">
       <HeaderFilter />
-      <ProductList :user="user" />
-      <Pagination :total-pages="totalPages" />
+      <div class="flex flex-col gap-2.5">
+        <ProductList :user="user" />
+        <Pagination :total-pages="totalPages" />
+      </div>
     </div>
   </main>
   <Transition name="sidebar">

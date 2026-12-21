@@ -3,7 +3,7 @@
     <Loader v-if="isLoading" variant="year-list" />
     <ErrorState v-else-if="isError" variant="year-list" :loading="isFetching" @reload="refetch()" />
     <TransitionGroup
-      name="list"
+      name="page"
       tag="ul"
       v-else-if="yearProducts.length"
       v-horizontal-scroll

@@ -1,10 +1,12 @@
 import { handler } from "@/shared/api";
-import { computed } from "vue";
+import { computed, watch } from "vue";
 import { useQuery } from "@tanstack/vue-query";
-import { type Product, useAuthStore } from "@/shared/model";
+import { type Paged, type Product, useAuthStore, usePaginationStore } from "@/shared/model";
 
 export const getMyProducts = async (userId: string) => {
-  return await handler<Product[]>(`/my/products/${userId}`, {
+  const pagination = usePaginationStore()
+
+  return await handler<Paged<Product>>(`/my/products/${userId}?page=${pagination.page}&limit=${pagination.LIMIT}`, {
     method: "GET",
   });
 };
@@ -12,15 +14,22 @@ export const getMyProducts = async (userId: string) => {
 export const useMyProductsData = () => {
   const auth = useAuthStore();
   const userId = auth.userId;
+  const pagination = usePaginationStore()
+
+  watch(
+      () => [userId],
+      () => pagination.reset(),
+      { flush: "sync" },
+  );
 
   const {
-    data: myProducts,
+    data,
     isLoading,
     isFetching,
     isError,
     refetch,
   } = useQuery({
-    queryKey: computed(() => ["myProducts", userId]),
+    queryKey: computed(() => ["myProducts", userId, pagination.page]),
 
     queryFn: () => {
       if (!userId) {
@@ -34,7 +43,8 @@ export const useMyProductsData = () => {
   });
 
   return {
-    myProducts: computed(() => myProducts.value ?? []),
+    myProducts: computed(() => data.value?.items ?? []),
+    totalPages: computed(() => data.value?.totalPages ?? 1),
     isLoading,
     isFetching,
     isError,

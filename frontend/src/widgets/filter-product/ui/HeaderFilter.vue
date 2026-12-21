@@ -13,13 +13,14 @@
           <h1 class="text-4xl font-extrabold">{{ t("nav.shopAll") }}</h1>
         </div>
       </div>
-      <div class="relative mt-15 w-full xl:w-92.5">
+      <div class="relative mt-8 w-full xl:w-92.5">
         <img :src="search" alt="" class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2" />
         <input
           v-model="searchForm.form"
           type="text"
           :placeholder="t('nav.searchPlaceholder')"
-          class="font-montserrat h-12.5 w-full border-b-2 border-[#D9D9D9] px-11 transition duration-400 outline-none placeholder:text-right"
+          class="font-montserrat h-12.5 w-full border-b-2 border-[#D9D9D9] px-11 transition duration-400 outline-none
+          placeholder:text-right"
         />
         <img
           v-if="searchForm.form"
@@ -30,8 +31,8 @@
         />
       </div>
     </div>
-    <div class="mt-12 flex h-10 flex-col gap-5 sm:h-35 xl:mt-5 xl:h-53.75">
-      <div class="hidden gap-x-5 gap-y-2 font-medium sm:grid sm:grid-cols-4 xl:mt-19">
+    <div class="mt-8 flex flex-col gap-5 xl:mt-0">
+      <div class="hidden gap-x-5 gap-y-2 font-medium sm:grid sm:grid-cols-4 xl:mt-16">
         <button
           v-for="(isActive, categoryName) in category"
           :class="[categoryAndCollectionClass, isActive ? selectedCategoryAndCollectionClass : '']"

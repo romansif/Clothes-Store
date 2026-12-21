@@ -1,6 +1,6 @@
 <template>
   <TransitionGroup
-    name="list"
+    name="page"
     tag="ul"
     v-horizontal-scroll
     class="no-scrollbar mt-5 flex w-full gap-16.5 overflow-x-auto pt-5 whitespace-nowrap"

@@ -6,9 +6,11 @@ export const usePaginationStore = defineStore("pagination", () => {
     const direction = ref<"next" | "prev">("next");
     const LIMIT = 12
 
-    const setPage = (n: number) => {
-        direction.value = n > page.value ? "next" : "prev";
-        page.value = n;
+    const setPage = (n: number | string) => {
+        if(typeof(n) === "number"){
+            direction.value = n > page.value ? "next" : "prev";
+            page.value = n;
+        } else return
     };
 
     const prevPage = () => {

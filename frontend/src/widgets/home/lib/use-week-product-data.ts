@@ -1,18 +1,17 @@
 import { handler } from "@/shared/api";
 import { computed, toValue, type MaybeRefOrGetter } from "vue";
-import { useQuery } from "@tanstack/vue-query";;
-import type { Product } from "@/shared/model";
+import { useQuery } from "@tanstack/vue-query";
+import { type Paged, type Product } from "@/shared/model";
 
 export const getWeekProducts = async (type: string, filter: string) => {
-  return await handler<Product[]>(`/products/week/${type}/${filter}`, {
+  return await handler<Paged<Product>>(`/products/week/${type}/${filter}`, {
     method: "GET",
   });
 };
 
-
 export const useWeekProductData = (type: MaybeRefOrGetter<string>, filter: MaybeRefOrGetter<string>) => {
   const {
-    data: weekProducts,
+    data,
     isLoading,
     isFetching,
     isError,
@@ -23,7 +22,8 @@ export const useWeekProductData = (type: MaybeRefOrGetter<string>, filter: Maybe
   });
 
   return {
-    weekProducts: computed(() => weekProducts.value ?? []),
+    weekProducts: computed(() => data.value?.items ?? []),
+    totalWeekPages: computed(() => data.value?.totalPages ?? 1),
     isLoading,
     isFetching,
     isError,

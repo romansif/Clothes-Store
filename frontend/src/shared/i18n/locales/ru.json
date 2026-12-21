@@ -126,7 +126,8 @@
     "viewCollection": "Смотреть коллекцию",
     "login": "Вход",
     "registration": "Регистрация",
-    "favorites": "Избранное"
+    "favorites": "Избранное",
+    "from": "из"
   },
   "profile": {
     "account": "Аккаунт",

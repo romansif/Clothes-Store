@@ -24,8 +24,9 @@
         <span class="font-montserrat">25-26</span>
       </div>
       <FilterGender />
-      <div class="flex flex-col">
+      <div class="flex flex-col gap-5">
         <YearList :user="user" />
+        <Pagination :total-pages="totalYearPages" />
       </div>
     </div>
     <div class="mt-25 flex flex-col">
@@ -59,14 +60,16 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useUserData } from "@/shared/lib";
-import { WeekList } from "@/widgets/home";
-import { YearList } from "@/widgets/home";
+import { useYearProductData } from "@/widgets/home";
+import { WeekList, YearList } from "@/widgets/home";
 import { FilterGender } from "@/widgets/home";
+import { Pagination } from "@/widgets/pagination";
 
 import photo_1 from "@/assets/photos/8.webp";
 import photo_2 from "@/assets/photos/9.webp";
 import photo_3 from "@/assets/photos/pants.webp";
 
 const { t } = useI18n();
-const { user } = useUserData();
+const { user } = useUserData()
+const { totalYearPages } = useYearProductData("ALL", "ALL")
 </script>

@@ -126,7 +126,8 @@
     "viewCollection": "View Collection",
     "login": "Login",
     "registration": "Registration",
-    "favorites": "Favorites"
+    "favorites": "Favorites",
+    "from": "из"
   },
   "profile": {
     "account": "Account",

@@ -54,7 +54,7 @@ export const loaderItemsClass = "flex flex-col items-center text-center gap-8";
 export const loaderBoxVariantClass: Record<PageVariant, string> = {
   product: `my-55`,
   user: ``,
-  "season-list": `mt-45`,
+  "season-list": `my-40`,
   "week-list": `my-40`,
   "year-list": `my-40`,
   products: `my-45`,

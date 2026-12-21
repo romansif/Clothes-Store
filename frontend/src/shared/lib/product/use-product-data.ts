@@ -52,7 +52,6 @@ export const useProductsData = () => {
   return {
     products: computed(() => data.value?.items ?? []),
     totalPages: computed(() => data.value?.totalPages ?? 1),
-    loadedPage: computed(() => data.value?.page),
     isLoading,
     isError,
   };
@@ -85,7 +84,6 @@ export const useFilteredProductData = (
   return {
     filteredProducts: computed(() => data.value?.items ?? []),
     totalPages: computed(() => data.value?.totalPages ?? 1),
-    loadedPage: computed(() => data.value?.page),
     isLoading,
     isFetching,
     isError,

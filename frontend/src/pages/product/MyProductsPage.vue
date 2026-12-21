@@ -1,6 +1,7 @@
 <template>
   <main class="flex flex-col">
     <MyProductList :user="user" />
+    <Pagination :total-pages="totalPages" />
   </main>
   <Transition name="modal">
     <DeleteModal v-if="baseDelete.state.open" />
@@ -10,9 +11,11 @@
 <script setup lang="ts">
 import { useUserData } from "@/shared/lib";
 import { useBaseDeleteStore } from "@/shared/ui/base-delete";
-import { MyProductList } from "@/widgets/my-product-list";
+import { MyProductList, useMyProductsData } from "@/widgets/my-product-list";
 import { DeleteModal } from "@/shared/ui/base-delete";
+import { Pagination } from "@/widgets/pagination";
 
-const { user } = useUserData();
 const baseDelete = useBaseDeleteStore();
+const { user } = useUserData();
+const { totalPages } = useMyProductsData();
 </script>

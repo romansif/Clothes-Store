@@ -1,17 +1,45 @@
 <template>
-  <nav class="grid grid-cols-[1fr_auto_1fr]">
-    <button @click="pagination.prevPage()">←</button>
-    <button v-for="n in totalPages" :key="n" @click="pagination.setPage(n)">{{ n }}</button>
-    <button @click="pagination.nextPage()">→</button>
+  <nav v-if="props.totalPages > 1" class="grid grid-cols-[1fr_auto_1fr] items-center text-xl">
+    <button class="w-10 h-10 flex items-center justify-center bg-white border border-[#dedede] rounded-lg"
+            :class="pagination.page > 1 ? 'cursor-pointer' : 'invisible'"
+            @click="pagination.prevPage()">
+      <img :src="left" alt="" class="w-5" />
+    </button>
+    <div class="hidden items-center sm:flex sm:gap-5 md:gap-10">
+      <template v-for="(item, index) in items" :key="`${item}-${index}`">
+        <span v-if="item === '...'" class="px-1 text-gray-400 select-none">...</span>
+        <button v-else type="button" :class="['w-10 h-10 rounded-lg font-medium transition duration-300',
+                pagination.page === item ? 'bg-black text-white' : 'text-black cursor-pointer hover:bg-[#858585]']"
+                @click="pagination.setPage(item)">
+          {{ item }}
+        </button>
+      </template>
+    </div>
+    <div class="flex items-center sm:hidden">
+      <span>{{ pagination.page }} {{ t("nav.from") }} {{ props.totalPages }}</span>
+    </div>
+    <button class="justify-self-end w-10 h-10 flex items-center justify-center bg-white border border-[#dedede] rounded-lg"
+            :class="pagination.page < props.totalPages ? 'cursor-pointer' : 'invisible'"
+            @click="pagination.nextPage()">
+      <img :src="right" alt="" class="w-5" />
+    </button>
   </nav>
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
+import { useI18n } from "vue-i18n";
 import { usePaginationStore } from "@/shared/model";
+import { usePagination } from "@/widgets/pagination";
+
+import right from "@/assets/icons/arrows/arrow-right.svg"
+import left from "@/assets/icons/arrows/arrow-left.svg"
 
 const props = defineProps<{
   totalPages: number
 }>()
 
+const { t } = useI18n()
 const pagination = usePaginationStore()
+const items = computed(() => usePagination(pagination.page, props.totalPages));
 </script>

@@ -4,11 +4,9 @@
     <Transition name="view" mode="out-in">
       <Loader v-if="isLoading" variant="season-list" />
       <ErrorState v-else-if="isError" variant="season-list" :loading="isFetching" @reload="refetch()" />
-      <div
-        v-else-if="seasonCatalog.length"
-        :class="['flex min-w-0 gap-10', seasonCatalog.length ? '' : 'justify-center']"
-      >
+      <div v-else-if="seasonCatalog.length" class="flex flex-col gap-5">
         <SeasonList :user="user" :array="seasonCatalog" variant="season" />
+        <Pagination :total-pages="totalPages" />
       </div>
       <EmptyState v-else variant="season-list" :loading="isFetching" @reload="refetch()" />
     </Transition>
@@ -21,7 +19,8 @@ import { useSeasonProductData } from "@/widgets/season-list";
 import { SeasonsHeader } from "@/widgets/navigation";
 import { SeasonList } from "@/widgets/season-list";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
+import { Pagination } from "@/widgets/pagination";
 
 const { user } = useUserData();
-const { seasonCatalog, isLoading, isFetching, isError, refetch } = useSeasonProductData("Spring");
+const { seasonCatalog, totalPages, isLoading, isFetching, isError, refetch } = useSeasonProductData("Spring");
 </script>

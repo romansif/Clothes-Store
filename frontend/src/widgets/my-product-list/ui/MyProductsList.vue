@@ -3,7 +3,7 @@
     <Loader v-if="isLoading" variant="my-products" />
     <ErrorState v-else-if="isError" variant="my-products" :loading="isFetching" @reload="refetch()" />
     <TransitionGroup
-      name="list"
+      name="page"
       tag="ul"
       v-else-if="myProducts.length"
       class="font-montserrat flex w-full flex-col items-center gap-12 px-4 sm:gap-16 sm:px-0 lg:gap-20"
