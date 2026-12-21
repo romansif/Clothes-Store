@@ -25,12 +25,12 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { previewHelper } from "@/shared/ui/product-card/index";
+import { previewHelper } from "@/shared/ui/product-card";
 import { productPreviewClass } from "@/shared/model";
 import { PRODUCT_CARD_VARIANTS } from "./product-card.variants";
 import type { Product } from "@/shared/model";
 import type { User } from "@/shared/model";
-import type { ProductCardVariant } from "@/shared/ui/product-card/index";
+import type { ProductCardVariant } from "@/shared/ui/product-card";
 import type { FavoriteItem } from "@/shared/model";
 
 import liked from "@/assets/icons/nav/liked.webp";

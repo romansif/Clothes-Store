@@ -1,8 +1,8 @@
 <template>
-  <div class="flex flex-col border transition duration-400 hover:scale-120">
+  <div class="flex flex-col border">
     <button
       @click="updateCartItemQuantity({ type: 'add', cartItem: props.product })"
-      class="cursor-pointer border-b transition duration-400 hover:bg-zinc-300"
+      class="cursor-pointer border-b transition duration-400 hover:bg-gray-100"
     >
       +
     </button>
@@ -11,7 +11,7 @@
     </span>
     <button
       @click="updateCartItemQuantity({ type: 'remove', cartItem: props.product })"
-      class="cursor-pointer border-b transition duration-400 hover:bg-zinc-300"
+      class="cursor-pointer transition duration-400 hover:bg-gray-100"
     >
       -
     </button>

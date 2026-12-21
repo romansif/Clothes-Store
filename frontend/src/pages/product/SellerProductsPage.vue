@@ -1,6 +1,6 @@
 <template>
   <main class="flex flex-col">
-    <MyProductList :user="user" />
+    <SellerList :user="user" />
     <Pagination :total-pages="totalPages" />
   </main>
   <Transition name="modal">
@@ -11,11 +11,11 @@
 <script setup lang="ts">
 import { useUserData } from "@/shared/lib";
 import { useBaseDeleteStore } from "@/shared/ui/base-delete";
-import { MyProductList, useMyProductsData } from "@/widgets/my-product-list";
+import { SellerList, useSellerData } from "@/widgets/seller-list";
 import { DeleteModal } from "@/shared/ui/base-delete";
 import { Pagination } from "@/widgets/pagination";
 
 const baseDelete = useBaseDeleteStore();
 const { user } = useUserData();
-const { totalPages } = useMyProductsData();
+const { totalPages } = useSellerData();
 </script>

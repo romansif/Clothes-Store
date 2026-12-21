@@ -1,6 +1,6 @@
 <template>
   <Transition name="view" mode="out-in">
-    <Loader v-if="isLoading" variant="year-list" />
+    <GridSkeleton v-if="isLoading" variant="year" />
     <ErrorState v-else-if="isError" variant="year-list" :loading="isFetching" @reload="refetch()" />
     <TransitionGroup
       name="page"
@@ -30,7 +30,8 @@ import { useYearProductData } from "@/widgets/home";
 import { useFavoriteData } from "@/shared/lib";
 import { vHorizontalScroll } from "@/shared/lib";
 import { ProductCard } from "@/shared/ui/product-card";
-import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
+import { EmptyState, ErrorState } from "@/shared/ui/state";
+import { GridSkeleton } from "@/widgets/grid-skeleton";
 import type { User } from "@/shared/model";
 
 const { favorite } = useFavoriteData();

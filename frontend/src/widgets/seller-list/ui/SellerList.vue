@@ -1,6 +1,6 @@
 <template>
   <Transition name="view" mode="out-in">
-    <Loader v-if="isLoading" variant="my-products" />
+    <GridSkeleton v-if="isLoading" variant="myProduct" />
     <ErrorState v-else-if="isError" variant="my-products" :loading="isFetching" @reload="refetch()" />
     <TransitionGroup
       name="page"
@@ -27,12 +27,13 @@
 </template>
 
 <script setup lang="ts">
-import { useMyProductsData } from "@/widgets/my-product-list";
+import { useSellerData } from "@/widgets/seller-list";
 import { useFavoriteData } from "@/shared/lib";
 import { useMyProductItemStore } from "@/entities/my-product-item";
 import { MyProductItem, StackInfoModal } from "@/entities/my-product-item";
 import { DeleteMyProductButton } from "@/features/delete-my-product";
-import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
+import { EmptyState, ErrorState } from "@/shared/ui/state";
+import { GridSkeleton } from "@/widgets/grid-skeleton";
 import type { User } from "@/shared/model";
 
 const props = defineProps<{
@@ -41,5 +42,5 @@ const props = defineProps<{
 
 const store = useMyProductItemStore();
 const { favorite } = useFavoriteData();
-const { myProducts, isLoading, isFetching, isError, refetch } = useMyProductsData();
+const { myProducts, isLoading, isFetching, isError, refetch } = useSellerData();
 </script>

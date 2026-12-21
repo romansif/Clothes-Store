@@ -12,7 +12,7 @@ export const getMyProducts = async (userId: string) => {
   });
 };
 
-export const useMyProductsData = () => {
+export const useSellerData = () => {
   const auth = useAuthStore();
   const userId = auth.userId;
   const pagination = usePaginationStore();

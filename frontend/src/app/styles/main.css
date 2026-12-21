@@ -30,3 +30,7 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@theme {
+  --breakpoint-laptop: 90rem;
+}

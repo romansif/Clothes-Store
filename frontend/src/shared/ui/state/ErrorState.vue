@@ -36,10 +36,10 @@ import {
 } from "@/shared/ui/state/state.variants";
 import { errorImage, errorStateMessage, stateRoute, stateRouteMessage } from "@/shared/ui/state/state-messages";
 import { UiButton } from "@/shared/ui/button";
-import type { PageVariant } from "@/shared/ui/state";
+import type { StateVariant } from "@/shared/ui/state";
 
 const props = defineProps<{
-  variant: PageVariant;
+  variant: StateVariant;
   loading: boolean;
 }>();
 

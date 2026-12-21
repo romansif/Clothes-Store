@@ -14,14 +14,14 @@ export const PRODUCT_CARD_VARIANTS = {
 
   favorite: {
     root: "w-full min-w-0 shrink-0",
-    size: "w-full h-60 sm:h-72 md:h-88 xl:h-100",
+    size: "w-full h-78 sm:h-72 xl:h-110",
     stack: `${STACK_BASE} -rotate-50 text-sm min-[400px]:text-base sm:text-3xl lg:text-4xl xl:text-5xl`,
     button: BUTTON,
   },
 
   cart: {
-    root: "w-36 min-w-0 shrink-0",
-    size: "w-full h-60 sm:h-72 md:h-88 xl:h-100",
+    root: "w-full min-w-0 shrink-0",
+    size: "w-full h-78 sm:h-72 lg:h-100 xl:h-90 laptop:h-100",
     stack: `${STACK_BASE} -rotate-50 text-sm sm:text-2xl lg:text-3xl`,
     button: BUTTON,
   },
@@ -52,7 +52,8 @@ export const PRODUCT_CARD_VARIANTS = {
     size: "w-full h-60 sm:h-70 lg:h-105",
     stack: `${STACK_BASE} -rotate-50 text-2xl lg:text-4xl xl:text-6xl`,
     button: BUTTON,
-  },
+  }
+
 } satisfies Record<
   ProductCardVariant,
   {
@@ -61,4 +62,47 @@ export const PRODUCT_CARD_VARIANTS = {
     stack: string;
     button: string;
   }
+>;
+
+export const SKELETON_CARD_VARIANTS = {
+  main: {
+    root: "w-full min-w-0",
+    size: "w-full h-45 sm:h-82 md:h-88 xl:h-100",
+  },
+
+  favorite: {
+    root: "w-full min-w-0 shrink-0",
+    size: "w-full h-78 sm:h-72 xl:h-110",
+  },
+
+  cart: {
+    root: "w-full min-w-0 shrink-0",
+    size: "w-full h-78 sm:h-72 lg:h-100 xl:h-90 laptop:h-100",
+  },
+
+  myProduct: {
+    root: "w-full shrink-0 sm:w-72 xl:w-90",
+    size: "w-90 h-78.5 md:h-110 xl:h-110",
+  },
+
+  season: {
+    root: "w-50 shrink-0 sm:w-67 xl:w-75",
+    size: "w-full h-60 sm:h-83 md:h-78.5 xl:h-95",
+  },
+
+  week: {
+    root: "w-50 shrink-0 sm:w-71 xl:w-75",
+    size: "w-full h-60 sm:h-83 md:h-78.5 xl:h-95",
+  },
+
+  year: {
+    root: "w-50 shrink-0 sm:w-71 xl:w-96",
+    size: "w-full h-60 sm:h-70 lg:h-105",
+  }
+} satisfies Record<
+    ProductCardVariant,
+    {
+      root: string;
+      size: string;
+    }
 >;

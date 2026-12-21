@@ -1,5 +1,5 @@
 <template>
-  <nav v-if="props.totalPages > 1" class="grid grid-cols-[1fr_auto_1fr] items-center text-xl">
+  <nav v-if="props.totalPages > 1" class="grid grid-cols-[1fr_auto_1fr] items-center">
     <button
       class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#dedede] bg-white"
       :class="pagination.page > 1 ? 'cursor-pointer' : 'invisible'"
@@ -7,17 +7,16 @@
     >
       <img :src="left" alt="" class="w-5" />
     </button>
-    <div class="hidden items-center sm:flex sm:gap-5 md:gap-10">
+    <div class="hidden items-center gap-2 sm:flex">
       <template v-for="(item, index) in items" :key="`${item}-${index}`">
-        <span v-if="item === '...'" class="px-1 text-gray-400 select-none">...</span>
+        <span v-if="item === '...'" class="px-1 text-gray-400 select-none">…</span>
         <button
-          v-else
-          type="button"
-          :class="[
-            'h-10 w-10 rounded-lg font-medium transition duration-300',
-            pagination.page === item ? 'bg-black text-white' : 'cursor-pointer text-black hover:bg-[#858585]',
-          ]"
-          @click="pagination.setPage(item)"
+            v-else
+            type="button"
+            :aria-current="pagination.page === item ? 'page' : undefined"
+            :class="['h-10 min-w-10 rounded-lg px-3  font-medium tabular-nums transition duration-300',
+            pagination.page === item ? 'bg-black text-white' : 'cursor-pointer text-black hover:bg-neutral-200']"
+            @click="pagination.setPage(item)"
         >
           {{ item }}
         </button>

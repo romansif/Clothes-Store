@@ -12,12 +12,12 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { loaderBoxVariantClass, loaderItemsClass, loaderSectionClass } from "@/shared/ui/state/state.variants";
-import type { PageVariant } from "@/shared/ui/state";
+import type { LoaderVariant } from "@/shared/ui/state";
 
 import spinner from "@/assets/icons/loading/spinner.svg";
 
 const props = defineProps<{
-  variant: PageVariant;
+  variant: LoaderVariant;
 }>();
 
 const { t } = useI18n();

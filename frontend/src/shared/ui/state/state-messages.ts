@@ -1,12 +1,12 @@
 import empty_state from "@/assets/icons/list-state/empty-state.svg";
 import error_state from "@/assets/icons/list-state/error-state.svg";
 
-import type { EmptyStateMessageProps, PageVariant } from "@/shared/ui/state";
+import type { EmptyStateMessageProps, StateVariant } from "@/shared/ui/state";
 
 export const errorImage = error_state;
 export const emptyImage = empty_state;
 
-export const stateRouteMessage: Record<PageVariant, string> = {
+export const stateRouteMessage: Record<StateVariant, string> = {
   product: "",
   user: "",
   "my-products": "state.route.myProducts",
@@ -23,7 +23,7 @@ export const stateRouteMessage: Record<PageVariant, string> = {
   "seller-orders": "",
 };
 
-export const stateRoute: Record<PageVariant, string> = {
+export const stateRoute: Record<StateVariant, string> = {
   product: "",
   user: "",
   "my-products": "create/product",
@@ -40,7 +40,7 @@ export const stateRoute: Record<PageVariant, string> = {
   "seller-orders": "",
 };
 
-export const errorStateMessage: Record<PageVariant, EmptyStateMessageProps> = {
+export const errorStateMessage: Record<StateVariant, EmptyStateMessageProps> = {
   product: { title: "", text: "" },
   user: { title: "state.error.user.title", text: "state.error.user.text" },
   "my-products": { title: "state.error.myProducts.title", text: "state.error.myProducts.text" },
@@ -57,7 +57,7 @@ export const errorStateMessage: Record<PageVariant, EmptyStateMessageProps> = {
   "seller-orders": { title: "state.error.sellerOrders.title", text: "state.error.sellerOrders.title" },
 };
 
-export const emptyStateMessage: Record<PageVariant, EmptyStateMessageProps> = {
+export const emptyStateMessage: Record<StateVariant, EmptyStateMessageProps> = {
   product: { title: "", text: "" },
   user: { title: "state.empty.user.title", text: "state.empty.user.text" },
   "my-products": { title: "state.empty.myProducts.title", text: "state.empty.myProducts.text" },

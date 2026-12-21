@@ -35,11 +35,11 @@ import {
   stateTitleClass,
 } from "./state.variants";
 import { stateRoute, emptyStateMessage, emptyImage, stateRouteMessage } from "./state-messages";
-import type { PageVariant } from "@/shared/ui/state/index";
+import type { StateVariant } from "@/shared/ui/state/index";
 import { UiButton } from "@/shared/ui/button";
 
 const props = defineProps<{
-  variant: PageVariant;
+  variant: StateVariant;
   loading: boolean;
 }>();
 

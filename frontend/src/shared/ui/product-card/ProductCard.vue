@@ -21,10 +21,10 @@
 </template>
 
 <script setup lang="ts">
-import { PRODUCT_CARD_VARIANTS, ProductPreview } from "@/shared/ui/product-card/index";
+import { PRODUCT_CARD_VARIANTS, ProductPreview } from "@/shared/ui/product-card";
 import type { Product } from "@/shared/model";
 import type { User } from "@/shared/model";
-import type { ProductCardVariant } from "@/shared/ui/product-card/index";
+import type { ProductCardVariant } from "@/shared/ui/product-card";
 import type { FavoriteItem } from "@/shared/model";
 
 const props = defineProps<{
