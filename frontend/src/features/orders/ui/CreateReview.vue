@@ -24,14 +24,13 @@
       <div class="mt-4 flex justify-end">
         <UiButton type="submit" :name="t('reviews.create')" variant="replaceAndReview" />
       </div>
-      <ImageUploads @change="onFilesSelected" />
     </form>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useUserData, clearErrorsOnChange, productHelper } from "@/shared/lib";
+import { useUserData, clearErrorsOnChange } from "@/shared/lib";
 import {
   addRating,
   useCreateReview,
@@ -44,14 +43,12 @@ import {
 import { useReviewStore } from "@/shared/model";
 import { UiButton } from "@/shared/ui/button";
 import { Loading } from "@/shared/ui/state";
-import { ImageUploads } from "@/shared/ui/image-uploads";
 
 const { t } = useI18n();
 const store = useReviewFormStore();
 const review = useReviewStore();
 const actions = useReviewFormModalStore();
 const { user } = useUserData();
-const { onFilesSelected } = productHelper();
 const { createReview, isPending } = useCreateReview();
 
 clearErrorsOnChange(store.form, store.errors);

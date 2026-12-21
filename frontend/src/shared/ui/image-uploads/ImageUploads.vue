@@ -24,9 +24,12 @@ const emit = defineEmits<{
 const store = useProductStore();
 
 const fileInput = ref<HTMLInputElement | null>(null);
+
 const open = (index?: number) => {
+  if (!fileInput.value) return;
   store.currentIndex = index;
-  fileInput.value?.click();
+  fileInput.value.value = "";
+  fileInput.value.click();
 };
 
 defineExpose({ open });

@@ -50,13 +50,16 @@
         {{ t("productForm.formats") }}
       </h2>
     </div>
+    <ImageUploads ref="uploader" @change="(e) => editProductImages({ product, event: e })" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { onMounted, useTemplateRef } from "vue";
+import { useEditProductImages } from "@/features/product-form";
 import { productHelper } from "@/shared/lib";
+import { ImageUploads } from "@/shared/ui/image-uploads";
 import { type Product, useProductStore } from "@/shared/model";
 
 const props = defineProps<{
@@ -65,8 +68,8 @@ const props = defineProps<{
 
 const { t } = useI18n();
 const store = useProductStore();
+const { editProductImages } = useEditProductImages();
 const { pureCards, productInfoPreview } = productHelper();
-
 const uploader = useTemplateRef("uploader");
 const onPickImage = (index?: number) => {
   uploader.value?.open(index);

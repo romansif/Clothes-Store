@@ -13,7 +13,7 @@
           @click="onPickImage()"
         />
         <UiButton :name="t('common.confirm')" variant="toggleAvatar" @click="profileModal.toggleAvatar()" />
-        <ImageUploads @change="(e) => changeAvatar(e)" />
+        <ImageUploads ref="uploader" @change="(e) => changeAvatar(e)" />
       </div>
     </div>
   </div>

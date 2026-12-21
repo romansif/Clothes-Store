@@ -12,7 +12,7 @@
       >
         <img :src="paperclip" alt="" class="h-9 w-9 sm:h-10 sm:w-10" />
       </button>
-      <ImageUploads @change="onSelected" />
+      <ImageUploads ref="uploader" @change="onSelected" />
       <textarea
         v-model="store.form.body"
         :placeholder="t('conversation.messagePh')"
