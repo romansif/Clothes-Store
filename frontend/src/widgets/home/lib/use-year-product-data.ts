@@ -1,7 +1,13 @@
+import { handler } from "@/shared/api";
 import { computed, toValue, type MaybeRefOrGetter } from "vue";
 import { useQuery } from "@tanstack/vue-query";
+import type { Product } from "@/shared/model";
 
-import { getYearProducts } from "../api/get-year-product";
+export const getYearProducts = async (type: string, filter: string) => {
+  return await handler<Product[]>(`/products/year/${type}/${filter}`, {
+    method: "GET",
+  });
+};
 
 export const useYearProductData = (type: MaybeRefOrGetter<string>, filter: MaybeRefOrGetter<string>) => {
   const {

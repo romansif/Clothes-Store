@@ -13,6 +13,7 @@ export type * from "./user/user.types";
 export type * from "./user/user-update-form.types";
 export type * from "./checkout/checkout-session";
 export type * from "./general-delete/delete-modal.types";
+export type * from "./pagination/pagination.types"
 
 export { useAuthStore } from "./auth/auth.store";
 export { useUpdateUserFormStore } from "./user/user-update-forms.store";
@@ -25,6 +26,7 @@ export { productSpecific } from "./product-form/product-specific";
 export { useSlideStore } from "./slides/active-slide.store";
 export { useActiveFilterStore } from "./filter-products/active-filter.store";
 export { useOrderStore } from "./order/order.store";
+export { usePaginationStore } from "./pagination/pagination.store"
 export { useReviewStore } from "./review/reviews.store";
 export { useSizesStore } from "./sizes/sizes.store";
 export { useCartStore } from "./cart/cart.store";

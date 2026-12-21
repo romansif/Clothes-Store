@@ -3,7 +3,7 @@ import { defineStore } from "pinia";
 
 export const useProductStore = defineStore("productStore", () => {
   const itemPreview = ref<string[]>([]);
-  const activeProductImg = ref<string>("");
+  const activeProductImg = ref("");
   const currentIndex = ref<number | undefined>(undefined);
   const imageFiles = ref<(File | null)[]>([null, null, null, null, null]);
 

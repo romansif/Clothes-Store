@@ -6,7 +6,7 @@ import { OAuth2Client } from 'google-auth-library';
 import { type Request, type Response } from 'express';
 import { supabase } from '#db/supabase.ts';
 import { unwrap, unwrapOrConflict, isUuid } from '#db/query.ts';
-import { type JwtCustomPayload, type TokenPayload } from '#config/interfaces.ts';
+import { type JwtCustomPayload, type TokenPayload } from "#config/request.types";
 import {
     ACCESS_SECRET, REFRESH_SECRET, ACCESS_TTL_MS, REFRESH_TTL_MS,
     accessCookieOptions, refreshCookieOptions, clearCookieOptions,

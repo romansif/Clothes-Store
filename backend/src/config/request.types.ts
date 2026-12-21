@@ -1,5 +1,6 @@
 import { type Request } from "express";
 import { type JwtPayload } from "jsonwebtoken";
+import type {Row} from "#middleware/security";
 
 export interface AuthenticatedRequest extends Request {
     user?: CustomJwtPayload;
@@ -76,3 +77,9 @@ export interface ProductCustomPayload extends Request {
         }>;
     };
 }
+
+export type ProductsPage = {
+    items: Row[];
+    page: number;
+    hasMore: boolean
+};

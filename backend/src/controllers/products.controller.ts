@@ -9,7 +9,8 @@ import {
 
 const MAX_PRODUCT_IMAGES = 5;
 const MAX_SEARCH_LENGTH = 100;
-const PAGE_MAX = 500;
+const PAGE_DEFAULT = 12;
+const PAGE_MAX = 100;
 const PRODUCT_IMAGES_DIR = 'uploads/products/';
 
 const PRODUCT_FIELDS = [
@@ -33,7 +34,8 @@ const TEXT_LIMITS: Record<string, number> = {
     status: 50,
 };
 
-const productsQuery = () => supabase.from('products').select('*');
+const productsQuery = () => supabase.from('products').select('*', { count: 'exact' });
+
 type ProductsQuery = ReturnType<typeof productsQuery>;
 
 const applyFilter = (query: ProductsQuery, type: string, filter: string, stock: boolean): ProductsQuery => {
@@ -62,21 +64,24 @@ const applyFilter = (query: ProductsQuery, type: string, filter: string, stock: 
     }
 };
 
-const pageOf = (req: Request): { from: number; to: number } => {
-    const limit = Math.min(Math.max(Math.trunc(Number(req.query.limit)) || PAGE_MAX, 1), PAGE_MAX);
-    const offset = Math.max(Math.trunc(Number(req.query.offset)) || 0, 0);
-    return { from: offset, to: offset + limit - 1 };
+const pageOf = (req: Request): { page: number; limit: number; from: number } => {
+    const limit = Math.min(Math.max(Math.trunc(Number(req.query.limit)) || PAGE_DEFAULT, 1), PAGE_MAX);
+    const page = Math.max(Math.trunc(Number(req.query.page)) || 1, 1);
+    return { page, limit, from: (page - 1) * limit };
 };
 
-const listProducts = async (query: ProductsQuery, req: Request, ascending = false): Promise<Row[]> => {
-    const { from, to } = pageOf(req);
+const listProducts = async (query: ProductsQuery, req: Request, ascending = false) => {
+    const { page, limit, from } = pageOf(req);
 
-    return unwrap(
-        await query
-            .order('created_at', { ascending })
-            .order('id', { ascending: true })
-            .range(from, to),
-    );
+    const result = await query
+        .order('created_at', { ascending })
+        .order('id', { ascending: true })
+        .range(from, from + limit - 1);
+
+    const items = unwrap(result);
+    const total = result.count ?? 0;
+
+    return { items, page, limit, total, totalPages: Math.max(Math.ceil(total / limit), 1) };
 };
 
 const daysAgo = (days: number): Date => {
@@ -158,6 +163,7 @@ const requireSeller = async (req: Request) => {
     return account;
 };
 
+
 export const productsController = {
     getAllProducts: handle('Failed to get the product list', async (req, res) => {
         res.json(await listProducts(productsQuery(), req, true));
@@ -228,7 +234,7 @@ export const productsController = {
         const id = param(req, 'id');
 
         if (!isUuid(id)) {
-            res.json([]);
+            res.json({ items: [], page: 1, hasMore: false });
             return;
         }
 

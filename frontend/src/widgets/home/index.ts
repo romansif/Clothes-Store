@@ -6,5 +6,5 @@ export { default as YearList } from "./ui/YearList.vue";
 
 export { filterGenderClass, selectedFilterGenderClass } from "./model/filter-gender.variants";
 export { HOME_SLIDES } from "./model/home-slides";
-export { useWeekProductData } from "./lib/use-week-product-data";
-export { useYearProductData } from "./lib/use-year-product-data";
+export { getWeekProducts, useWeekProductData } from "./lib/use-week-product-data";
+export { getYearProducts, useYearProductData } from "./lib/use-year-product-data";

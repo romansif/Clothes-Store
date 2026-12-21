@@ -1,8 +1,13 @@
+import { handler } from "@/shared/api";
 import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
+import { type Product, useAuthStore } from "@/shared/model";
 
-import { getMyProducts } from "@/widgets/my-product-list/api/get-my-product";
-import { useAuthStore } from "@/shared/model";
+export const getMyProducts = async (userId: string) => {
+  return await handler<Product[]>(`/my/products/${userId}`, {
+    method: "GET",
+  });
+};
 
 export const useMyProductsData = () => {
   const auth = useAuthStore();
