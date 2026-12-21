@@ -14,7 +14,6 @@
   position: absolute;
 }
 
-
 .page-leave-active {
   display: none;
   transition: none;
@@ -22,8 +21,8 @@
 
 .page-enter-active {
   transition:
-          opacity 350ms ease,
-          transform 350ms ease;
+    opacity 350ms ease,
+    transform 350ms ease;
   transition-delay: calc(var(--i, 0) * 30ms);
 }
 

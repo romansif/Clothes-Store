@@ -19,7 +19,7 @@ import { useSeasonProductData } from "@/widgets/season-list";
 import { SeasonsHeader } from "@/widgets/navigation";
 import { SeasonList } from "@/widgets/season-list";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
-import {Pagination} from "@/widgets/pagination";
+import { Pagination } from "@/widgets/pagination";
 
 const { user } = useUserData();
 const { seasonCatalog, totalPages, isLoading, isFetching, isError, refetch } = useSeasonProductData("Winter");

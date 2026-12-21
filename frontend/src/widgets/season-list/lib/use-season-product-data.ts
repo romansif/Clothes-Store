@@ -1,32 +1,30 @@
-import { handler } from "@/shared/api";
-import { computed, toValue, type MaybeRefOrGetter, watch } from "vue";
+import { computed, toValue, watch, type MaybeRefOrGetter } from "vue";
 import { useQuery } from "@tanstack/vue-query";
-import { type Paged, type Product, usePaginationStore } from "@/shared/model";
+
+import { handler } from "@/shared/api";
+import { usePaginationStore, type Paged, type Product } from "@/shared/model";
 
 export const getSeasonal = async (filter: string) => {
-  const pagination = usePaginationStore()
+  const pagination = usePaginationStore();
 
-  return await handler<Paged<Product>>(`/products/collections/${filter}?page=${pagination.page}&limit=${pagination.LIMIT}`, {
-    method: "GET",
-  });
+  return await handler<Paged<Product>>(
+    `/products/collections/${filter}?page=${pagination.page}&limit=${pagination.LIMIT}`,
+    {
+      method: "GET",
+    },
+  );
 };
 
 export const useSeasonProductData = (season: MaybeRefOrGetter<string>) => {
-  const pagination = usePaginationStore()
+  const pagination = usePaginationStore();
 
   watch(
-      () => [season],
-      () => pagination.reset(),
-      { flush: "sync" },
+    () => [season],
+    () => pagination.reset(),
+    { flush: "sync" },
   );
 
-  const {
-    data,
-    isLoading,
-    isFetching,
-    isError,
-    refetch,
-  } = useQuery({
+  const { data, isLoading, isFetching, isError, refetch } = useQuery({
     queryKey: computed(() => ["seasonCatalog", season, pagination.page]),
     queryFn: () => getSeasonal(toValue(season)),
     enabled: computed(() => Boolean(toValue(season))),

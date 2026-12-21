@@ -19,8 +19,7 @@
           v-model="searchForm.form"
           type="text"
           :placeholder="t('nav.searchPlaceholder')"
-          class="font-montserrat h-12.5 w-full border-b-2 border-[#D9D9D9] px-11 transition duration-400 outline-none
-          placeholder:text-right"
+          class="font-montserrat h-12.5 w-full border-b-2 border-[#D9D9D9] px-11 transition duration-400 outline-none placeholder:text-right"
         />
         <img
           v-if="searchForm.form"

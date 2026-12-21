@@ -70,6 +70,6 @@ import photo_2 from "@/assets/photos/9.webp";
 import photo_3 from "@/assets/photos/pants.webp";
 
 const { t } = useI18n();
-const { user } = useUserData()
-const { totalYearPages } = useYearProductData("ALL", "ALL")
+const { user } = useUserData();
+const { totalYearPages } = useYearProductData("ALL", "ALL");
 </script>

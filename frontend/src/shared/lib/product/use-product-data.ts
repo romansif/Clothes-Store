@@ -1,12 +1,12 @@
-import {computed, toValue, type MaybeRefOrGetter, watch} from "vue";
+import { computed, toValue, watch, type MaybeRefOrGetter } from "vue";
 import { keepPreviousData, useQuery } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
-import {type Paged, useActiveFilterStore, usePaginationStore, useSearchProductStore} from "@/shared/model";
+import { useActiveFilterStore, usePaginationStore, useSearchProductStore, type Paged } from "@/shared/model";
 import type { Product } from "@/shared/model";
 
 export const getProducts = () => {
-  const pagination = usePaginationStore()
+  const pagination = usePaginationStore();
 
   const getAllProducts = async () => {
     return await handler<Paged<Product>>(`/products?page=${pagination.page}&limit=${pagination.LIMIT}`, {
@@ -15,35 +15,36 @@ export const getProducts = () => {
   };
 
   const getFilteredProducts = async (type: string, filter: string) => {
-    return await handler<Paged<Product>>(`/filtered/${type}/${filter}?page=${pagination.page}&limit=${pagination.LIMIT}`, {
-      method: "GET",
-    });
+    return await handler<Paged<Product>>(
+      `/filtered/${type}/${filter}?page=${pagination.page}&limit=${pagination.LIMIT}`,
+      {
+        method: "GET",
+      },
+    );
   };
 
   const getSearchedProducts = async (search: string) => {
-    return await handler<Paged<Product>>(`/searched?search=${encodeURIComponent(search)}?page=${pagination.page}&limit=${pagination.LIMIT}`, {
-      method: "GET",
-    });
+    return await handler<Paged<Product>>(
+      `/searched?search=${encodeURIComponent(search)}?page=${pagination.page}&limit=${pagination.LIMIT}`,
+      {
+        method: "GET",
+      },
+    );
   };
 
   return {
     getAllProducts,
     getFilteredProducts,
-    getSearchedProducts
-  }
-}
-
+    getSearchedProducts,
+  };
+};
 
 export const useProductsData = () => {
-  const pagination = usePaginationStore()
+  const pagination = usePaginationStore();
 
-  const { getAllProducts } = getProducts()
+  const { getAllProducts } = getProducts();
 
-  const {
-    data,
-    isLoading,
-    isError,
-  } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: ["products", pagination.page],
     queryFn: () => getAllProducts(),
     placeholderData: keepPreviousData,
@@ -62,16 +63,16 @@ export const useFilteredProductData = (
   filter: MaybeRefOrGetter<string>,
   search: MaybeRefOrGetter<string> = "",
 ) => {
-  const pagination = usePaginationStore()
+  const pagination = usePaginationStore();
 
-  const { getFilteredProducts, getSearchedProducts } = getProducts()
+  const { getFilteredProducts, getSearchedProducts } = getProducts();
 
   const term = computed(() => toValue(search).trim());
 
   watch(
-      () => [toValue(type), toValue(filter), term.value],
-      () => pagination.reset(),
-      { flush: "sync" },
+    () => [toValue(type), toValue(filter), term.value],
+    () => pagination.reset(),
+    { flush: "sync" },
   );
 
   const { data, isLoading, isFetching, isError, refetch } = useQuery({
