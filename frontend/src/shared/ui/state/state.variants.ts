@@ -11,7 +11,7 @@ export const stateBoxVariantClass: Record<StateVariant, string> = {
   "season-list": `${stateBoxClass} mt-10`,
   "week-list": `${stateBoxClass} mt-15`,
   "year-list": `${stateBoxClass} mt-20`,
-  products: `${stateBoxClass} mt-15`,
+  products: `${stateBoxClass} mt-10`,
   "my-products": `${stateBoxClass} mt-35`,
   cart: `${stateBoxClass} mt-15`,
   favorite: `${stateBoxClass} mt-15`,
@@ -53,6 +53,7 @@ export const loaderItemsClass = "flex flex-col items-center text-center gap-8";
 
 export const loaderBoxVariantClass: Record<LoaderVariant, string> = {
   product: `my-55`,
+  user: ``,
   reviews: `my-55`,
   orders: `mt-65`,
   addresses: `my-33`,

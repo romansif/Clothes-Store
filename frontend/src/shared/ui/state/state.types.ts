@@ -16,6 +16,7 @@ export type StateVariant =
 
 export type LoaderVariant =
     | "product"
+    | "user"
     | "reviews"
     | "orders"
     | "addresses"
