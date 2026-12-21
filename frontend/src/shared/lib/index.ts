@@ -16,8 +16,8 @@ export { useActiveOrderData, useAllOrdersData, useOrderData, useOrderItemsData }
 export { getCheckoutItems, useCheckoutItems } from "./order/use-checkout-items";
 export { orderPriceInfo } from "./order/order-price-info";
 export { havePayments, paymentCards } from "./payment-card/use-payment-card";
-export { useSoldItem, useSoldItems } from "./my-pproduct/use-sold-item";
-export { useSoldStatsData } from "./my-pproduct/use-sold-stats-data";
+export { useSoldItem, useSoldItems } from "./seller-product/use-sold-item";
+export { useSoldStatsData } from "./seller-product/use-sold-stats-data";
 export { userAvatar } from "./user/profile-avatar";
 export { useUserData } from "./user/use-user-data";
 export { useConversationId } from "./conversation/use-conversation";

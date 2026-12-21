@@ -7,7 +7,7 @@ export const errorImage = error_state;
 export const emptyImage = empty_state;
 
 export const stateLink: Partial<Record<StateVariant, { name: string; label: string }>> = {
-  "my-products": { name: "create/product", label: "state.route.myProducts" },
+  "seller-products": { name: "create/product", label: "state.route.myProducts" },
   "season-list": { name: "shop", label: "state.route.seasonList" },
   "week-list": { name: "shop", label: "state.route.weekList" },
   "year-list": { name: "shop", label: "state.route.yearList"},
@@ -19,7 +19,7 @@ export const stateLink: Partial<Record<StateVariant, { name: string; label: stri
 export const errorStateMessage: Record<StateVariant, EmptyStateMessageProps> = {
   product: { title: "", text: "" },
   user: { title: "state.error.user.title", text: "state.error.user.text" },
-  "my-products": { title: "state.error.myProducts.title", text: "state.error.myProducts.text" },
+  "seller-products": { title: "state.error.myProducts.title", text: "state.error.myProducts.text" },
   "season-list": { title: "state.error.seasonList.title", text: "state.error.seasonList.text" },
   "week-list": { title: "state.error.weekList.title", text: "state.error.weekList.text" },
   "year-list": { title: "state.error.yearList.title", text: "state.error.yearList.text" },
@@ -36,7 +36,7 @@ export const errorStateMessage: Record<StateVariant, EmptyStateMessageProps> = {
 export const emptyStateMessage: Record<StateVariant, EmptyStateMessageProps> = {
   product: { title: "", text: "" },
   user: { title: "state.empty.user.title", text: "state.empty.user.text" },
-  "my-products": { title: "state.empty.myProducts.title", text: "state.empty.myProducts.text" },
+  "seller-products": { title: "state.empty.myProducts.title", text: "state.empty.myProducts.text" },
   "season-list": { title: "state.empty.seasonList.title", text: "state.empty.seasonList.text" },
   "week-list": { title: "state.empty.weekList.title", text: "state.empty.weekList.text" },
   "year-list": { title: "state.empty.yearList.title", text: "state.empty.yearList.text" },

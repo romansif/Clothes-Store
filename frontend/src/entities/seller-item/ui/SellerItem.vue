@@ -99,7 +99,7 @@ import { useI18n } from "vue-i18n";
 import { previewHelper } from "@/shared/ui/product-card";
 import { useToggleFavorite } from "@/shared/api";
 import { useSoldItem } from "@/shared/lib";
-import { useMyProductItemStore } from "@/entities/my-product-item";
+import { useMyProductItemStore } from "@/entities/seller-item";
 import { UiButton } from "@/shared/ui/button";
 import { ProductPreview } from "@/shared/ui/product-card";
 import type { FavoriteItem, Product, User } from "@/shared/model";

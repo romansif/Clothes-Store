@@ -8,7 +8,7 @@
 </template>
 
 <script setup lang="ts">
-import { useDeleteProduct } from "@/features/delete-my-product";
+import { useDeleteProduct } from "@/features/delete-seller-product";
 import { useConfirmDelete } from "@/shared/ui/base-delete";
 import type { Product } from "@/shared/model";
 

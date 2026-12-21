@@ -55,7 +55,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useAllStackInfo, useColorStackInfo, groupedVariants, useMyProductItemStore } from "@/entities/my-product-item";
+import { useAllStackInfo, useColorStackInfo, groupedVariants, useMyProductItemStore } from "@/entities/seller-item";
 import type { Product } from "@/shared/model";
 
 import close from "@/assets/icons/delete-close/delete.svg";

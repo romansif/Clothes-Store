@@ -5,7 +5,7 @@ export type StateVariant =
   | "week-list"
   | "year-list"
   | "products"
-  | "my-products"
+  | "seller-products"
   | "cart"
   | "favorite"
   | "reviews"
