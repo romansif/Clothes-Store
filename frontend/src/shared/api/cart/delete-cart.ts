@@ -1,10 +1,8 @@
-import { useMutation, useQueryClient } from "@tanstack/vue-query";
+import { useMutation } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import { handler, queryClient } from "@/shared/api";
 
 export const useDeleteCartItem = () => {
-  const queryClient = useQueryClient();
-
   const {
     mutate: deleteCartItem,
     isPending,

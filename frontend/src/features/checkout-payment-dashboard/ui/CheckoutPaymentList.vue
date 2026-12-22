@@ -13,7 +13,7 @@
 import { paymentCards } from "@/shared/lib";
 import { useSavedPaymentsData } from "@/shared/lib";
 import { useSavedCard } from "@/features/checkout-payment-dashboard";
-import { PaymentItem } from "@/entities/checkout-payment-item";
+import { PaymentItem } from "@/entities/checkout-payment";
 
 const { userPaymentCards } = useSavedPaymentsData();
 </script>

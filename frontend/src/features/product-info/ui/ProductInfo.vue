@@ -13,10 +13,13 @@
               {{ props.product.collection?.name }} / {{ props.product.category }}
             </h2>
           </div>
-          <button class="ml-auto w-8 shrink-0 cursor-pointer md:w-8.75"
-                   @click="toggleFavorite({ favorite, product })">
-            <img v-if="props.user.role === 'Buyer'"
-                 :src="isFavorite(props.favorite, props.product, props.user.id) ? liked : like" alt="" loading="lazy" />
+          <button class="ml-auto w-8 shrink-0 cursor-pointer md:w-8.75" @click="toggleFavorite({ favorite, product })">
+            <img
+              v-if="props.user.role === 'Buyer'"
+              :src="isFavorite(props.favorite, props.product, props.user.id) ? liked : like"
+              alt=""
+              loading="lazy"
+            />
           </button>
         </div>
         <div class="font-montserrat mt-1 flex items-start gap-4 text-sm font-medium text-[#A3A3A3]">

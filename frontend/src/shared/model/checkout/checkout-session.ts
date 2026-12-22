@@ -11,8 +11,8 @@ const emptySession = () => ({
   receipt: {
     price: 0,
     commissionPrice: 0,
-    totalPrice: 0
-  }
+    totalPrice: 0,
+  },
 });
 
 export const useCheckoutSessionStore = defineStore("checkoutSession", () => {

@@ -1,7 +1,7 @@
 import { useRouter } from "vue-router";
-import { useMutation, useQueryClient } from "@tanstack/vue-query";
+import { useMutation } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import { handler, queryClient } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import {
   createProductSchema,
@@ -18,7 +18,7 @@ export const useCreateProduct = () => {
   const auth = useAuthStore();
 
   const router = useRouter();
-  const queryClient = useQueryClient();
+
   const userId = auth.userId;
   const { openNotify } = useBaseModals();
 

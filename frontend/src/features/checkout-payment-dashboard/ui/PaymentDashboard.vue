@@ -48,9 +48,9 @@ import { havePayments, useSavedPaymentData, useSavedPaymentsData } from "@/share
 import { usePlaceOrder } from "@/features/checkout-payment-dashboard";
 import { clearErrorsOnChange } from "@/shared/lib";
 import { usePaymentItemStore } from "@/entities/checkout-payment-item";
-import { usePaymentFormStore } from "@/entities/checkout-payment-form";
+import { usePaymentFormStore } from "@/entities/checkout-payment";
 import { UiButton } from "@/shared/ui/button";
-import { PaymentMethodsForm } from "@/entities/checkout-payment-form";
+import { PaymentMethodsForm } from "@/entities/checkout-payment";
 import { SavedCheckoutPayment } from "@/features/checkout-payment-dashboard";
 import { Loading } from "@/shared/ui/state";
 

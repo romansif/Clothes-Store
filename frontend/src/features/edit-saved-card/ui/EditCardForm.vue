@@ -49,11 +49,11 @@ import { useI18n } from "vue-i18n";
 import { IMaskComponent as IMask } from "vue-imask";
 import { useSavedPaymentData } from "@/shared/lib";
 import { useUpdateCard } from "@/features/edit-saved-card";
-import { usePaymentFormStore } from "@/entities/checkout-payment-form";
+import { usePaymentFormStore } from "@/entities/checkout-payment";
 import { UiButton } from "@/shared/ui/button";
 import { UiInput } from "@/shared/ui/input";
 import { cardNumberClass, expiryDateClass, paymentCardErrorClass } from "@/shared/model";
-import { cardNumberMask, expiryDateMask } from "@/entities/checkout-payment-form";
+import { cardNumberMask, expiryDateMask } from "@/entities/checkout-payment";
 
 const { t } = useI18n();
 const store = usePaymentFormStore();

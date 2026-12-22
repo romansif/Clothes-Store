@@ -8,7 +8,7 @@
         <ReviewSkeleton />
       </div>
       <ErrorState v-else-if="isError" variant="reviews" :loading="isFetching" @reload="refetch()" />
-      <div v-else-if="filteredReviews" class="font-montserrat p-4 mb-5 flex flex-col gap-10 md:gap-20">
+      <div v-else-if="filteredReviews" class="font-montserrat mb-5 flex flex-col gap-10 p-4 md:gap-20">
         <div v-if="filteredReviews.length" class="flex flex-col gap-10 md:gap-15">
           <div class="flex flex-col gap-2">
             <h1 class="text-5xl font-bold">{{ t("reviews.title") }}</h1>

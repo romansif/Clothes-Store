@@ -2,7 +2,7 @@ import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
 
-import { addPaymentSchema, usePaymentFormStore } from "@/entities/checkout-payment-form";
+import { addPaymentSchema, usePaymentFormStore } from "@/entities/checkout-payment";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors, orderPriceInfo } from "@/shared/lib";
 import { useCheckoutSessionStore } from "@/shared/model";
@@ -20,11 +20,7 @@ export const usePlaceOrder = () => {
 
   const idempotencyKey = ref(crypto.randomUUID());
 
-  const {
-    mutate,
-    isPending,
-    isError
-  } = useMutation({
+  const { mutate, isPending, isError } = useMutation({
     mutationKey: ["placeOrder"],
     mutationFn: async ({ useSaved }: { useSaved: boolean }) => {
       const { contactId, addressId, delivery } = checkoutStore.session;

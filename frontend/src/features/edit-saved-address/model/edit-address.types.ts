@@ -1,4 +1,4 @@
-import type { Information } from "@/entities/checkout-info-form";
+import type { Information } from "@/entities/checkout-information";
 
 export const EDITABLE_ADDRESS: (keyof Information)[] = [
   "addressName",

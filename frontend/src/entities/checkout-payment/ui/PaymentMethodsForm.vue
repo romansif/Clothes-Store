@@ -1,0 +1,47 @@
+<template>
+  <PaymentCardForm v-if="props.isDebitCard" />
+  <PaymentMethod
+    v-for="payment in visibleMethods"
+    :key="payment.method"
+    v-model="store.form.paymentMethod"
+    :payment="payment"
+    :error="store.errors.paymentMethod"
+    @select="onSelect(payment.method)"
+  />
+  <span v-if="store.errors.paymentMethod" class="text-xs text-red-600">
+    {{ t(store.errors.paymentMethod) }}
+  </span>
+</template>
+
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { computed } from "vue";
+import {
+  PaymentCardForm,
+  PaymentMethod,
+  usePaymentFormStore,
+  allPaymentMethods,
+} from "@/entities/checkout-payment";
+import type { PaymentMethods } from "@/entities/checkout-payment";
+import type { UserPayment } from "@/shared/model";
+
+const props = defineProps<{
+  userPayment: UserPayment | undefined;
+  isDebitCard: boolean;
+}>();
+
+const emit = defineEmits<{
+  openCardForm: [method: PaymentMethods];
+  closeCardForm: [method: PaymentMethods];
+}>();
+
+const visibleMethods = computed(() => allPaymentMethods.filter((p) => !(p.method === "card" && props.isDebitCard)));
+
+const onSelect = (method: PaymentMethods) => {
+  if (method === "card") emit("openCardForm", method);
+  else emit("closeCardForm", method);
+};
+
+const { t } = useI18n();
+const store = usePaymentFormStore();
+</script>

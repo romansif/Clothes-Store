@@ -19,8 +19,8 @@ import { useSeasonProductData } from "@/widgets/season-list";
 import { SeasonsHeader } from "@/widgets/navigation";
 import { SeasonList } from "@/widgets/season-list";
 import { EmptyState, ErrorState } from "@/shared/ui/state";
-import { GridSkeleton } from "@/widgets/grid-skeleton";
-import { Pagination } from "@/widgets/pagination";
+import { GridSkeleton } from "@/shared/ui/grid-skeleton";
+import { Pagination } from "@/shared/ui/pagination";
 
 const { user } = useUserData();
 const { seasonCatalog, totalPages, isLoading, isFetching, isError, refetch } = useSeasonProductData("Autumn");

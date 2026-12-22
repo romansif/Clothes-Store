@@ -12,8 +12,7 @@
   </div>
   <div class="flex items-center gap-5 xl:hidden">
     <span class="font-bold">{{ t("reviews.filter.reviewsFilter") }}</span>
-    <button @click="dashboard.openFilterReviews()"
-            class="w-5">
+    <button @click="dashboard.openFilterReviews()" class="w-5">
       <img :src="right_arrow" alt="" loading="lazy" />
     </button>
   </div>

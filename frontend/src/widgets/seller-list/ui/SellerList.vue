@@ -33,7 +33,7 @@ import { useMyProductItemStore } from "@/entities/seller-item";
 import { SellerItem, StackInfoModal } from "@/entities/seller-item";
 import { DeleteSellerProduct } from "@/features/delete-seller-product";
 import { EmptyState, ErrorState } from "@/shared/ui/state";
-import { GridSkeleton } from "@/widgets/grid-skeleton";
+import { GridSkeleton } from "@/shared/ui/grid-skeleton";
 import type { User } from "@/shared/model";
 
 const props = defineProps<{

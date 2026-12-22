@@ -391,5 +391,3 @@ export const ordersController = {
         res.json(deleted);
     }),
 };
-
-export default ordersController;

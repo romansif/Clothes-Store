@@ -52,8 +52,7 @@ export const PRODUCT_CARD_VARIANTS = {
     size: "w-full h-60 sm:h-70 lg:h-105",
     stack: `${STACK_BASE} -rotate-50 text-2xl lg:text-4xl xl:text-6xl`,
     button: BUTTON,
-  }
-
+  },
 } satisfies Record<
   ProductCardVariant,
   {

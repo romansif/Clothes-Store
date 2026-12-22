@@ -59,7 +59,7 @@ import { useI18n } from "vue-i18n";
 import { useTemplateRef } from "vue";
 import { useProductStore } from "@/shared/model";
 import { ImageUploads } from "@/shared/ui/image-uploads";
-import {productHelper} from "@/shared/lib";
+import { productHelper } from "@/shared/lib";
 
 const { t } = useI18n();
 const store = useProductStore();

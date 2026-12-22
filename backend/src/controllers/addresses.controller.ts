@@ -168,4 +168,3 @@ export const addressesController = {
     }),
 };
 
-export default addressesController;

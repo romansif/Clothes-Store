@@ -33,7 +33,7 @@ import { useI18n } from "vue-i18n";
 import { useCreateInformation, useConfirmInformation, SavedCheckoutInfo } from "@/features/checkout-contact-info";
 import { clearErrorsOnChange } from "@/shared/lib";
 import { useSavedAddressesData } from "@/shared/lib";
-import { ContactForm, AddressForm, useInformationFormStore } from "@/entities/checkout-info-form";
+import { ContactForm, AddressForm, useInformationFormStore } from "@/entities/checkout-information";
 import { useInformationItemStore } from "@/entities/checkout-info-item";
 import { UiButton } from "@/shared/ui/button";
 

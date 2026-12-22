@@ -16,11 +16,13 @@
     <div class="flex flex-col gap-3">
       <span class="font-medium text-[#A3A3A3]">{{ t("product.sizes") }}</span>
       <div class="flex flex-wrap items-center gap-3 sm:gap-5">
-        <button v-for="size in isAvailableSizes(props.product)" :key="size.name"
-                :class="selectedSizesClass(size, props.product, props.user.role)"
-                @click="emit('addSize', size, props.user, props.product)">
-          <img :src="size.url" alt=""
-               loading="lazy" />
+        <button
+          v-for="size in isAvailableSizes(props.product)"
+          :key="size.name"
+          :class="selectedSizesClass(size, props.product, props.user.role)"
+          @click="emit('addSize', size, props.user, props.product)"
+        >
+          <img :src="size.url" alt="" loading="lazy" />
         </button>
       </div>
       <div class="flex flex-wrap items-center gap-1 text-xs text-red-600">

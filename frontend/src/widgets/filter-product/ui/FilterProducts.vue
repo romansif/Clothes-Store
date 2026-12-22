@@ -4,11 +4,13 @@
     <div class="mt-6 flex flex-col">
       <span class="font-medium">{{ t("filters.size") }}</span>
       <div class="mt-2 flex items-center gap-2">
-        <button v-for="size in store.SIZES" :key="size.name"
-                :class="[filterSizeClass(size.class), size.isActive ? selectedFilterAndSizeClass : '']"
-                @click="toggleSize('SIZE', `${size.name}`)">
-          <img :src="size.url" alt=""
-            loading="lazy" />
+        <button
+          v-for="size in store.SIZES"
+          :key="size.name"
+          :class="[filterSizeClass(size.class), size.isActive ? selectedFilterAndSizeClass : '']"
+          @click="toggleSize('SIZE', `${size.name}`)"
+        >
+          <img :src="size.url" alt="" loading="lazy" />
         </button>
       </div>
     </div>
@@ -16,14 +18,22 @@
     <div class="flex flex-col gap-2 filter">
       <div class="flex cursor-pointer items-center font-medium" @click="filter.toggleAvailabilityFilter()">
         <span class="font-bold">{{ t("filters.availability") }}</span>
-        <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showAvailability }" />
+        <img
+          :src="arrow_down"
+          alt=""
+          loading="lazy"
+          class="arrow ml-auto w-5"
+          :class="{ rotated: filter.showAvailability }"
+        />
       </div>
       <div class="filter-body" :class="{ open: filter.showAvailability }">
         <div class="filter-inner">
           <div class="flex flex-col gap-2">
             <div v-for="(isActive, stackName) in stackProducts" :key="stackName" class="flex gap-3">
               <button @click="toggleFilter('STATUS', stackName)">
-                <img :src="isActive ? checked : square" alt=""
+                <img
+                  :src="isActive ? checked : square"
+                  alt=""
                   loading="lazy"
                   :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
                 />
@@ -45,14 +55,22 @@
     <div class="flex flex-col gap-2 filter">
       <div class="flex items-center font-medium" @click="filter.toggleGenderFilter()">
         <span class="font-bold">{{ t("filters.gender") }}</span>
-        <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showGender }" />
+        <img
+          :src="arrow_down"
+          alt=""
+          loading="lazy"
+          class="arrow ml-auto w-5"
+          :class="{ rotated: filter.showGender }"
+        />
       </div>
       <div class="filter-body" :class="{ open: filter.showGender }">
         <div class="filter-inner">
           <div class="grid grid-cols-2 gap-x-6 gap-y-2">
             <div v-for="(isActive, genderName) in genders" class="flex gap-3">
               <button @click="toggleFilter('GENDER', genderName)">
-                <img :src="isActive ? checked : square" alt=""
+                <img
+                  :src="isActive ? checked : square"
+                  alt=""
                   loading="lazy"
                   :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
                 />
@@ -81,7 +99,9 @@
           <div class="grid grid-cols-2 gap-x-6 gap-y-2">
             <div v-for="(isActive, colorName) in colors" :key="colorName" class="flex gap-3">
               <button @click="toggleFilter('COLOR', colorName)">
-                <img :src="isActive ? checked : square" alt=""
+                <img
+                  :src="isActive ? checked : square"
+                  alt=""
                   loading="lazy"
                   :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
                 />
@@ -105,7 +125,9 @@
           <div class="flex flex-col gap-2">
             <div v-for="(isActive, priceName) in prices" :key="priceName" class="flex gap-3">
               <button @click="toggleFilter('PRICE', priceName)">
-                <img :src="isActive ? checked : square" alt=""
+                <img
+                  :src="isActive ? checked : square"
+                  alt=""
                   loading="lazy"
                   :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
                 />

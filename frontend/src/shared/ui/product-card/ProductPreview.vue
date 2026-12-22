@@ -2,28 +2,43 @@
   <template v-if="product">
     <div class="relative">
       <router-link
-          :to="{ name: 'product.details', params: { id: getProductId(props.product) } }"
-          class="group grid overflow-hidden"
+        :to="{ name: 'product.details', params: { id: getProductId(props.product) } }"
+        class="group grid overflow-hidden"
       >
-        <img :src="productPreview(product)" alt=""
-             loading="lazy"
-             :class="[productPreviewClass(PRODUCT_CARD_VARIANTS[props.variant].size, props.product),
-             'col-start-1 row-start-1 object-cover transition-opacity duration-400',
-             hoverSrc(product) ? 'group-hover:opacity-0' : '']"
+        <img
+          :src="productPreview(product)"
+          alt=""
+          loading="lazy"
+          :class="[
+            productPreviewClass(PRODUCT_CARD_VARIANTS[props.variant].size, props.product),
+            'col-start-1 row-start-1 object-cover transition-opacity duration-400',
+            hoverSrc(product) ? 'group-hover:opacity-0' : '',
+          ]"
         />
-        <img v-if="hoverSrc" :src="hoverSrc(product)" alt=""
-            loading="lazy"
-            :class="[PRODUCT_CARD_VARIANTS[props.variant].size,
-            'col-start-1 row-start-1 object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100']"
+        <img
+          v-if="hoverSrc"
+          :src="hoverSrc(product)"
+          alt=""
+          loading="lazy"
+          :class="[
+            PRODUCT_CARD_VARIANTS[props.variant].size,
+            'col-start-1 row-start-1 object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100',
+          ]"
         />
         <span v-if="isOutOfStack(props.product)" :class="[PRODUCT_CARD_VARIANTS[props.variant].stack, 'z-10']">
           {{ t("product.outOfStock") }}
         </span>
       </router-link>
-      <button @click="emit('toggleToFavorite', props.favorite, props.product)"
-              :class="[PRODUCT_CARD_VARIANTS[props.variant].button, 'z-10']">
-        <img v-if="user?.role === 'Buyer'" :src="isFavorite(props.favorite, props.product, props.user?.id) ? liked : like" alt=""
-            loading="lazy" />
+      <button
+        @click="emit('toggleToFavorite', props.favorite, props.product)"
+        :class="[PRODUCT_CARD_VARIANTS[props.variant].button, 'z-10']"
+      >
+        <img
+          v-if="user?.role === 'Buyer'"
+          :src="isFavorite(props.favorite, props.product, props.user?.id) ? liked : like"
+          alt=""
+          loading="lazy"
+        />
       </button>
     </div>
   </template>

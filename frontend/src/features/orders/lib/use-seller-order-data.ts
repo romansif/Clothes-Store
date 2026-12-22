@@ -1,28 +1,26 @@
-import { handler } from "@/shared/api";
 import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
-import { type Paged, type SellerOrderProps, usePaginationStore } from "@/shared/model";
+
+import { handler } from "@/shared/api";
+import { usePaginationStore, type Paged, type SellerOrderProps } from "@/shared/model";
 
 export const getSellerOrders = async () => {
-  const pagination = usePaginationStore()
+  const pagination = usePaginationStore();
 
-  return await handler<Paged<SellerOrderProps>>(`/orders/seller/items?page=${pagination.page}&limit=${pagination.LIMIT}`, {
-    method: "GET",
-  });
+  return await handler<Paged<SellerOrderProps>>(
+    `/orders/seller/items?page=${pagination.page}&limit=${pagination.LIMIT}`,
+    {
+      method: "GET",
+    },
+  );
 };
 
 export const useSellerOrderData = () => {
-  const pagination = usePaginationStore()
+  const pagination = usePaginationStore();
 
-  pagination.reset()
+  pagination.reset();
 
-  const {
-    data,
-    isLoading,
-    isFetching,
-    isError,
-    refetch,
-  } = useQuery({
+  const { data, isLoading, isFetching, isError, refetch } = useQuery({
     queryKey: ["sellerItems", pagination.page],
 
     queryFn: () => {

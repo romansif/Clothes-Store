@@ -13,7 +13,7 @@ import { useUserData } from "@/shared/lib";
 import { useBaseDeleteStore } from "@/shared/ui/base-delete";
 import { SellerList, useSellerData } from "@/widgets/seller-list";
 import { DeleteModal } from "@/shared/ui/base-delete";
-import { Pagination } from "@/widgets/pagination";
+import { Pagination } from "@/shared/ui/pagination";
 
 const baseDelete = useBaseDeleteStore();
 const { user } = useUserData();

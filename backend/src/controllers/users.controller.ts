@@ -215,5 +215,3 @@ export const usersController = {
         res.json({ message: 'User and all related data have been deleted', user: stripUserSecrets(deletedUser) });
     }),
 };
-
-export default usersController;

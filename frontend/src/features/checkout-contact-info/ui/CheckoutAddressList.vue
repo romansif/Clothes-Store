@@ -12,7 +12,7 @@
 <script setup lang="ts">
 import { useSavedInfo } from "@/features/checkout-contact-info";
 import { useSavedAddressesData } from "@/shared/lib";
-import { CheckoutAddressItem } from "@/entities/checkout-info-item";
+import { CheckoutAddressItem } from "@/entities/checkout-information";
 
 const { useSavedAddress } = useSavedInfo();
 const { userAddresses } = useSavedAddressesData();

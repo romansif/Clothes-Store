@@ -1,7 +1,7 @@
 import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
 
-import { addContactInfoSchema, useInformationFormStore } from "@/entities/checkout-info-form";
+import { addContactInfoSchema, useInformationFormStore } from "@/entities/checkout-information";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useCheckoutSessionStore } from "@/shared/model";
@@ -23,7 +23,7 @@ export const useConfirmInformation = () => {
     store.reset();
 
     await openNotify({ variant: "information", state: "success" });
-    await router.push({ name: 'checkout.shipping' });
+    await router.push({ name: "checkout.shipping" });
   };
 
   return {
@@ -59,7 +59,7 @@ export const useCreateInformation = () => {
       store.reset();
 
       await openNotify({ variant: "information", state: "success" });
-      await router.push({ name: 'checkout.shipping' });
+      await router.push({ name: "checkout.shipping" });
     },
 
     onError: (err) => {

@@ -1,5 +1,5 @@
 import express from 'express';
-import contactController from '#controllers/contact.controller.ts';
+import { contactController } from '#controllers/contact.controller.ts';
 import { validation } from "#middleware/validation";
 
 const router = express.Router();

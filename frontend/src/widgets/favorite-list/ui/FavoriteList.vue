@@ -6,9 +6,7 @@
       name="list"
       tag="ul"
       v-else-if="favorite.length"
-      class="no-scrollbar grid h-145 gap-x-6 gap-y-10 overflow-y-auto sm:h-145 sm:grid-cols-2 sm:gap-5
-      md:grid md:w-full md:grid-cols-2 md:gap-x-30 md:gap-y-15 lg:h-142.5 lg:grid-cols-3 lg:gap-15
-      xl:h-125 xl:w-full xl:grid-cols-3 xl:gap-x-30"
+      class="no-scrollbar grid h-145 gap-x-6 gap-y-10 overflow-y-auto sm:h-145 sm:grid-cols-2 sm:gap-5 md:grid md:w-full md:grid-cols-2 md:gap-x-30 md:gap-y-15 lg:h-142.5 lg:grid-cols-3 lg:gap-15 xl:h-125 xl:w-full xl:grid-cols-3 xl:gap-x-30"
     >
       <ProductCard
         v-for="product in favorite"
@@ -30,7 +28,7 @@ import { useFavoriteData } from "@/shared/lib";
 import { useToggleFavorite } from "@/shared/api";
 import { ProductCard } from "@/shared/ui/product-card";
 import { EmptyState, ErrorState } from "@/shared/ui/state";
-import { GridSkeleton } from "@/widgets/grid-skeleton";
+import { GridSkeleton } from "@/shared/ui/grid-skeleton";
 import type { User } from "@/shared/model";
 
 const { toggleFavorite } = useToggleFavorite();

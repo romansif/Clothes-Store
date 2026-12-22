@@ -1,12 +1,12 @@
 import { computed } from "vue";
 import type { RouteLocationNormalizedLoaded } from "vue-router";
-import { useQuery, useQueryClient } from "@tanstack/vue-query";
+import { useQuery } from "@tanstack/vue-query";
 
 import { getProduct } from "@/features/product-info";
+import { queryClient } from "@/shared/api";
 import type { Product } from "@/shared/model";
 
 export const useProductData = (route: RouteLocationNormalizedLoaded) => {
-  const queryClient = useQueryClient();
   const queryKey = computed(() => ["product", route.params.id]);
 
   const { data, isLoading, isFetching, isError, refetch } = useQuery({

@@ -10,10 +10,10 @@ export const stateLink: Partial<Record<StateVariant, { name: string; label: stri
   "seller-products": { name: "product.create", label: "state.route.myProducts" },
   "season-list": { name: "shop", label: "state.route.seasonList" },
   "week-list": { name: "shop", label: "state.route.weekList" },
-  "year-list": { name: "shop", label: "state.route.yearList"},
+  "year-list": { name: "shop", label: "state.route.yearList" },
   cart: { name: "shop", label: "state.route.cart" },
   favorite: { name: "shop", label: "state.route.favorite" },
-  orders: { name: "shop", label: "state.route.orders"}
+  orders: { name: "shop", label: "state.route.orders" },
 };
 
 export const errorStateMessage: Record<StateVariant, EmptyStateMessageProps> = {

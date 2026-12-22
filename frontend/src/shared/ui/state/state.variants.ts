@@ -1,4 +1,4 @@
-import type {LoaderVariant, StateVariant} from "@/shared/ui/state";
+import type { LoaderVariant, StateVariant } from "@/shared/ui/state";
 
 export const stateSectionClass = "flex justify-center item-center w-full";
 

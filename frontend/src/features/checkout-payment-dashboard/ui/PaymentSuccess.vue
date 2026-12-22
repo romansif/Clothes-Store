@@ -60,10 +60,10 @@ import { useUserData, useSavedAddressData, useSavedPaymentData } from "@/shared/
 import { UiButton } from "@/shared/ui/button";
 
 import success from "@/assets/icons/checkout/payment/success.svg";
-import {computed} from "vue";
+import { computed } from "vue";
 
 const { t } = useI18n();
-const store = useCheckoutSessionStore()
+const store = useCheckoutSessionStore();
 const { user } = useUserData();
 const { userAddress } = useSavedAddressData();
 const { userPaymentCard } = useSavedPaymentData();

@@ -11,11 +11,7 @@
           <span :class="{ 'animate-[spin_0.5s_linear_infinite]': props.loading }">↻</span>
           <span>{{ t("common.reload") }}</span>
         </UiButton>
-        <router-link
-          v-if="link"
-          :to="{ name: link.name }"
-          :class="stateRouteClass[props.variant]"
-        >
+        <router-link v-if="link" :to="{ name: link.name }" :class="stateRouteClass[props.variant]">
           <UiButton :name="t(link.label)" variant="catalog" />
         </router-link>
       </div>
@@ -35,11 +31,7 @@ import {
   stateTextClass,
   stateTitleClass,
 } from "@/shared/ui/state/state.variants";
-import {
-  errorImage,
-  errorStateMessage,
-  stateLink,
-} from "@/shared/ui/state/state-messages";
+import { errorImage, errorStateMessage, stateLink } from "@/shared/ui/state/state-messages";
 import { UiButton } from "@/shared/ui/button";
 import type { StateVariant } from "@/shared/ui/state";
 

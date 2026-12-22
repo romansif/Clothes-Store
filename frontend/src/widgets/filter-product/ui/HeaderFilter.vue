@@ -21,8 +21,7 @@
           :placeholder="t('nav.searchPlaceholder')"
           class="font-montserrat h-12.5 w-full border-b-2 border-[#D9D9D9] px-11 transition duration-400 outline-none placeholder:text-right"
         />
-        <button class="absolute top-1/2 right-4 w-6 -translate-y-1/2 cursor-pointer"
-                @click="searchForm.reset()">
+        <button class="absolute top-1/2 right-4 w-6 -translate-y-1/2 cursor-pointer" @click="searchForm.reset()">
           <img v-if="searchForm.form" :src="del" alt="" />
         </button>
       </div>

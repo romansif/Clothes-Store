@@ -192,5 +192,3 @@ export const paymentsController = {
         res.json(toApiPayment(deleted));
     }),
 };
-
-export default paymentsController;

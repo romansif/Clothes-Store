@@ -92,7 +92,7 @@
 import { useI18n } from "vue-i18n";
 import { useUpdateAddress } from "@/features/edit-saved-address";
 import { useSavedAddressData } from "@/shared/lib";
-import { useInformationFormStore } from "@/entities/checkout-info-form";
+import { useInformationFormStore } from "@/entities/checkout-information";
 import { UiButton } from "@/shared/ui/button";
 import { UiInput } from "@/shared/ui/input";
 

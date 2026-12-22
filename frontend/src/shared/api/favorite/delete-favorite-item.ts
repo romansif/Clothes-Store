@@ -1,10 +1,8 @@
-import { useMutation, useQueryClient } from "@tanstack/vue-query";
+import { useMutation } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import { handler, queryClient } from "@/shared/api";
 
 export const useDeleteFavoriteProduct = () => {
-  const queryClient = useQueryClient();
-
   const {
     mutate: deleteFavoriteItem,
     isPending,

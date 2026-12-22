@@ -1,12 +1,11 @@
-import { useMutation, useQueryClient } from "@tanstack/vue-query";
+import { useMutation } from "@tanstack/vue-query";
 
-import { handler, useDeleteCartItem } from "@/shared/api";
+import { handler, queryClient, useDeleteCartItem } from "@/shared/api";
 import { useProductsData } from "@/shared/lib";
 import type { UpdateCartItemPayload } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 export const useUpdateCartItem = () => {
-  const queryClient = useQueryClient();
   const { openNotify } = useBaseModals();
   const { deleteCartItem } = useDeleteCartItem();
   const { products } = useProductsData();
@@ -36,7 +35,7 @@ export const useUpdateCartItem = () => {
       const stock = Number(stockItem.count);
 
       if (type === "remove" && currentQuantity <= 1) {
-        return await deleteCartItem(cartItem.id);
+        return deleteCartItem(cartItem.id);
       }
 
       if (type === "add" && currentQuantity >= stock) {

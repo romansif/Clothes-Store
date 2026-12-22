@@ -137,16 +137,18 @@
         </span>
       </div>
       <div class="flex flex-wrap gap-6">
-        <button v-for="size in store.SIZES" :key="size.name"
-                :class="[
-                size.class,
-                form.moreItemForm.sizes.includes(size.name)
-                  ? 'w-13 scale-110 rounded-full transition duration-400 sm:w-15'
-                  : 'w-13 rounded-full transition duration-400 hover:scale-110 sm:w-15',
-            ]"
-                @click="toggleSize(size.name)">
-          <img :src="size.url" alt=""
-               loading="lazy" />
+        <button
+          v-for="size in store.SIZES"
+          :key="size.name"
+          :class="[
+            size.class,
+            form.moreItemForm.sizes.includes(size.name)
+              ? 'w-13 scale-110 rounded-full transition duration-400 sm:w-15'
+              : 'w-13 rounded-full transition duration-400 hover:scale-110 sm:w-15',
+          ]"
+          @click="toggleSize(size.name)"
+        >
+          <img :src="size.url" alt="" loading="lazy" />
         </button>
       </div>
       <span v-if="form.moreItemErrors.sizes" class="text-xs text-red-600">

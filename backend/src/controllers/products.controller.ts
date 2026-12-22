@@ -407,5 +407,3 @@ export const productsController = {
         res.json(deleted);
     }),
 };
-
-export default productsController;

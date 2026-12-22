@@ -16,12 +16,16 @@
       </button>
       <div class="flex flex-col items-center gap-10">
         <img :src="images[store.currentIndex]" alt="" class="max-h-[85vh] max-w-[85vw] rounded-xl object-contain" />
-        <div class="fixed bottom-5 left-1/2 flex max-w-[90vw] -translate-x-1/2 items-center gap-2.5 overflow-x-auto p-1">
-          <button v-for="thumb in thumbnails" :key="thumb.index"
-                  class="h-30 w-25 cursor-pointer rounded object-cover opacity-60"
-                  @click="changeMessagePhoto('select', thumb.index)">
-            <img :src="thumb.src" alt=""
-                 loading="lazy" />
+        <div
+          class="fixed bottom-5 left-1/2 flex max-w-[90vw] -translate-x-1/2 items-center gap-2.5 overflow-x-auto p-1"
+        >
+          <button
+            v-for="thumb in thumbnails"
+            :key="thumb.index"
+            class="h-30 w-25 cursor-pointer rounded object-cover opacity-60"
+            @click="changeMessagePhoto('select', thumb.index)"
+          >
+            <img :src="thumb.src" alt="" loading="lazy" />
           </button>
         </div>
       </div>

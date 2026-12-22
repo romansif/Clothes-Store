@@ -1,9 +1,11 @@
 <template>
-  <div class="mx-auto mt-6 flex w-full max-w-7xl animate-pulse flex-col items-center gap-8 px-4 motion-reduce:animate-none md:mt-12 md:px-6 lg:flex-row lg:justify-between">
+  <div
+    class="mx-auto mt-6 flex w-full max-w-7xl animate-pulse flex-col items-center gap-8 px-4 motion-reduce:animate-none md:mt-12 md:px-6 lg:flex-row lg:justify-between"
+  >
     <div class="w-full lg:flex-1">
       <div class="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:justify-center sm:gap-8 lg:gap-12">
         <div class="aspect-4/5 w-full min-w-0 bg-neutral-200 md:w-97" />
-        <div  class="flex gap-3 p-1 sm:flex-col sm:gap-4 sm:p-0">
+        <div class="flex gap-3 p-1 sm:flex-col sm:gap-4 sm:p-0">
           <div v-for="img in 4" :key="img" class="h-22 w-18 shrink-0 bg-neutral-200" />
         </div>
       </div>
@@ -37,13 +39,10 @@
           <div class="h-5 w-32 bg-neutral-200" />
           <div class="h-5 w-40 bg-neutral-200" />
         </div>
-        <div class="h-13 rounded-full w-full bg-neutral-200" />
+        <div class="h-13 w-full rounded-full bg-neutral-200" />
       </div>
     </div>
   </div>
 </template>
 
-<script setup lang="ts">
-
-</script>
-
+<script setup lang="ts"></script>

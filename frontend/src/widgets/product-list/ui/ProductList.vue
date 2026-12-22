@@ -6,9 +6,8 @@
       name="page"
       tag="ul"
       v-else-if="filteredProducts.length"
-      class="font-montserrat no-scrollbar mt-5 grid max-h-132.5 w-full grid-cols-2 gap-5
-        overflow-y-auto sm:max-h-197.5 sm:grid-cols-2 sm:gap-8 md:max-h-200 md:gap-10 lg:grid-cols-3
-        xl:mt-0 xl:max-h-116 xl:max-[1440px]:grid-cols-4">
+      class="font-montserrat no-scrollbar mt-5 grid max-h-132.5 w-full grid-cols-2 gap-5 overflow-y-auto sm:max-h-197.5 sm:grid-cols-2 sm:gap-8 md:max-h-200 md:gap-10 lg:grid-cols-3 xl:mt-0 xl:max-h-116 xl:max-[1440px]:grid-cols-4"
+    >
       <ProductCard
         v-for="product in filteredProducts"
         :key="product.id"
@@ -30,7 +29,7 @@ import { useFavoriteData } from "@/shared/lib";
 import { useToggleFavorite } from "@/shared/api";
 import { ProductCard } from "@/shared/ui/product-card";
 import { EmptyState, ErrorState } from "@/shared/ui/state";
-import { GridSkeleton } from "@/widgets/grid-skeleton";
+import { GridSkeleton } from "@/shared/ui/grid-skeleton";
 import { type User } from "@/shared/model";
 
 const { favorite } = useFavoriteData();

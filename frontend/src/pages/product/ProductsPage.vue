@@ -20,7 +20,7 @@ import { useFilterStore } from "@/widgets/filter-product";
 import { AsideFilterProducts, HeaderFilter } from "@/widgets/filter-product";
 import { FilterProducts } from "@/widgets/filter-product";
 import { ProductList } from "@/widgets/product-list";
-import { Pagination } from "@/widgets/pagination";
+import { Pagination } from "@/shared/ui/pagination";
 
 const filter = useFilterStore();
 const { user } = useUserData();

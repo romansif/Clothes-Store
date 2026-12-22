@@ -1,11 +1,11 @@
-import { useMutation, useQueryClient } from "@tanstack/vue-query";
+import { useMutation } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import { handler, queryClient } from "@/shared/api";
 import { useAuthStore } from "@/shared/model";
 
 export const useChangeAvatar = () => {
   const auth = useAuthStore();
-  const queryClient = useQueryClient();
+
   const userId = auth.userId;
 
   const {

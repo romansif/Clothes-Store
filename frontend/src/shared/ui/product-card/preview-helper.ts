@@ -16,7 +16,7 @@ export const previewHelper = () => {
   };
 
   const hoverSrc = (product: Product) => {
-    return isOutOfStack(product) ? undefined : productPreview(product, 1)
+    return isOutOfStack(product) ? undefined : productPreview(product, 1);
   };
 
   const isOutOfStack = (product: Product) => {

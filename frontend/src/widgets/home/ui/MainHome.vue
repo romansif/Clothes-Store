@@ -63,7 +63,7 @@ import { useUserData } from "@/shared/lib";
 import { useYearProductData } from "@/widgets/home";
 import { WeekList, YearList } from "@/widgets/home";
 import { FilterGender } from "@/widgets/home";
-import { Pagination } from "@/widgets/pagination";
+import { Pagination } from "@/shared/ui/pagination";
 
 import photo_1 from "@/assets/photos/8.webp";
 import photo_2 from "@/assets/photos/9.webp";

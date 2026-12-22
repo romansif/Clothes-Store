@@ -96,7 +96,7 @@ const readRefreshCookie = (req: Request): string | null => {
     return typeof token === 'string' && token ? token : null;
 };
 
-const authController = {
+export const authController = {
     register: handle('Failed to register the new user', async (req, res) => {
         rateLimit(`register:${clientKey(req)}`, 20, 60 * 60 * 1000);
 
@@ -521,5 +521,3 @@ const authController = {
         res.json({ success: true, accessToken: tokens.accessToken });
     }),
 };
-
-export default authController;

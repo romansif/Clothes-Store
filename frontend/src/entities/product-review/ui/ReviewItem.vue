@@ -32,10 +32,15 @@
     <div class="mt-2.5 flex flex-col gap-5">
       <p class="flex sm:hidden">{{ props.review.comment }}</p>
       <div class="grid grid-cols-2 gap-5 gap-y-2.5 md:grid-cols-4 lg:gap-0">
-        <button v-for="(img, index) in reviewAngel(props.review.images)" :key="index"
-                @click="emit('toggleReview', props.review.images, index)">
-          <img :src="img" alt=""
-               loading="lazy"
+        <button
+          v-for="(img, index) in reviewAngel(props.review.images)"
+          :key="index"
+          @click="emit('toggleReview', props.review.images, index)"
+        >
+          <img
+            :src="img"
+            alt=""
+            loading="lazy"
             class="h-full w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 md:h-60 md:w-45 lg:h-70 lg:w-55"
           />
         </button>

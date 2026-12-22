@@ -9,6 +9,11 @@ if (SECRET.length < 32) {
 const KEY = SECRET || 'dev-only-reset-secret';
 const STEP_MS = 10 * 60 * 1000;
 
+const hits = new Map<string, {
+    count: number;
+    resetAt: number
+}>();
+
 const make = (user: Row, bucket: number): string => {
     const digest = crypto.createHmac('sha256', KEY)
         .update(`${String(user.id)}|${String(user.password ?? '')}|${bucket}`)
@@ -29,7 +34,6 @@ export const verifyResetCode = (user: Row, code: string): boolean => {
     });
 };
 
-const hits = new Map<string, { count: number; resetAt: number }>();
 export const tooMany = (key: string, max: number, windowMs: number): boolean => {
     const now = Date.now();
     const entry = hits.get(key);

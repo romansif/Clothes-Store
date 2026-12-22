@@ -1,6 +1,6 @@
-import { useMutation, useQueryClient } from "@tanstack/vue-query";
+import { useMutation } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import { handler, queryClient } from "@/shared/api";
 import type { SellerOrderProps } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
@@ -14,8 +14,6 @@ const NEXT_STATUS: Record<string, string> = {
 };
 
 export const useUpdateOrderStatus = () => {
-  const queryClient = useQueryClient();
-
   const {
     mutate: updateOrderStatus,
     isPending,

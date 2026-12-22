@@ -5,8 +5,7 @@
     name="list"
     tag="ul"
     v-else-if="cart.length"
-    class="no-scrollbar grid w-full grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-x-8 lg:gap-x-10
-    xl:max-h-117.5 xl:max-w-210 xl:grid-cols-2 xl:gap-x-20 xl:overflow-y-auto"
+    class="no-scrollbar grid w-full grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-x-8 lg:gap-x-10 xl:max-h-117.5 xl:max-w-210 xl:grid-cols-2 xl:gap-x-20 xl:overflow-y-auto"
   >
     <CartProduct
       v-for="product in cart"
@@ -30,7 +29,7 @@ import { useFavoriteData } from "@/shared/lib";
 import { CartProduct } from "@/entities/cart-item";
 import { UseCartItemActions } from "@/features/cart-item-action";
 import { EmptyState, ErrorState } from "@/shared/ui/state";
-import { GridSkeleton } from "@/widgets/grid-skeleton";
+import { GridSkeleton } from "@/shared/ui/grid-skeleton";
 import type { User } from "@/shared/model";
 
 const { favorite } = useFavoriteData();

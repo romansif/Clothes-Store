@@ -10,7 +10,7 @@ const escapeHtml = (value: string) =>
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 
-const contactController = {
+export const contactController = {
     send: handle('Failed to send the message', async (req, res) => {
         // не больше 5 сообщений в час с одного адреса
         rateLimit(`contact:${clientKey(req)}`, 5, 60 * 60 * 1000);
@@ -129,5 +129,3 @@ const contactController = {
         res.json({ ok: true });
     }),
 };
-
-export default contactController;

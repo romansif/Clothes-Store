@@ -1,6 +1,8 @@
 <template>
-  <button class="w-6 cursor-pointer md:w-7.5"
-          @click="askDelete('DELETE_CART_ITEM', () => deleteCartItem(props.product.id))" >
+  <button
+    class="w-6 cursor-pointer md:w-7.5"
+    @click="askDelete('DELETE_CART_ITEM', () => deleteCartItem(props.product.id))"
+  >
     <img :src="del" alt="" loading="lazy" />
   </button>
 </template>

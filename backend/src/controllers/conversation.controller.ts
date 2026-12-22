@@ -384,5 +384,3 @@ export const conversationController = {
         res.json({ ok: true });
     }),
 };
-
-export default conversationController;

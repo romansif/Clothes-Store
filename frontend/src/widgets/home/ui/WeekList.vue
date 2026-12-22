@@ -31,7 +31,7 @@ import { useToggleFavorite } from "@/shared/api";
 import { vHorizontalScroll } from "@/shared/lib";
 import { ProductCard } from "@/shared/ui/product-card";
 import { EmptyState, ErrorState } from "@/shared/ui/state";
-import { GridSkeleton } from "@/widgets/grid-skeleton";
+import { GridSkeleton } from "@/shared/ui/grid-skeleton";
 import type { User } from "@/shared/model";
 
 const { favorite } = useFavoriteData();

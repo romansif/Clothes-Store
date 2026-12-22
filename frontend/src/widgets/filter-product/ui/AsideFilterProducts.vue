@@ -8,11 +8,13 @@
       <div class="mt-6 flex flex-col sm:mt-7.5">
         <span class="font-medium">{{ t("filters.size") }}</span>
         <div class="mt-3.5 flex gap-1.5 sm:gap-1 md:gap-2">
-          <button v-for="size in store.SIZES" :key="size.name"
-                  :class="[filterSizeClass(size.class), size.isActive ? selectedFilterAndSizeClass : '']"
-                  @click="toggleSize('SIZE', `${size.name}`)">
-            <img :src="size.url" alt=""
-                 loading="lazy" />
+          <button
+            v-for="size in store.SIZES"
+            :key="size.name"
+            :class="[filterSizeClass(size.class), size.isActive ? selectedFilterAndSizeClass : '']"
+            @click="toggleSize('SIZE', `${size.name}`)"
+          >
+            <img :src="size.url" alt="" loading="lazy" />
           </button>
         </div>
       </div>
@@ -20,7 +22,13 @@
       <div class="flex flex-col gap-2">
         <div class="flex items-center font-medium" @click="filter.toggleAvailabilityFilter()">
           <span class="font-bold">{{ t("filters.availability") }}</span>
-          <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showAvailability }" />
+          <img
+            :src="arrow_down"
+            alt=""
+            loading="lazy"
+            class="arrow ml-auto w-5"
+            :class="{ rotated: filter.showAvailability }"
+          />
         </div>
         <div class="filter-body" :class="{ open: filter.showAvailability }">
           <div class="filter-inner">
@@ -51,7 +59,13 @@
       <div class="flex flex-col gap-2">
         <div class="flex items-center font-medium" @click="filter.toggleGenderFilter()">
           <span class="font-bold">{{ t("filters.gender") }}</span>
-          <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showGender }" />
+          <img
+            :src="arrow_down"
+            alt=""
+            loading="lazy"
+            class="arrow ml-auto w-5"
+            :class="{ rotated: filter.showGender }"
+          />
         </div>
         <div class="filter-body" :class="{ open: filter.showGender }">
           <div class="filter-inner">
@@ -82,7 +96,13 @@
       <div class="flex flex-col gap-2">
         <div class="flex items-center font-medium" @click="filter.toggleColorFilter()">
           <span class="font-bold">{{ t("filters.color") }}</span>
-          <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showColor }" />
+          <img
+            :src="arrow_down"
+            alt=""
+            loading="lazy"
+            class="arrow ml-auto w-5"
+            :class="{ rotated: filter.showColor }"
+          />
         </div>
         <div class="filter-body" :class="{ open: filter.showColor }">
           <div class="filter-inner">
@@ -108,7 +128,13 @@
       <div class="flex flex-col gap-2 sm:hidden">
         <div class="flex items-center font-medium" @click="filter.toggleCategoryFilter()">
           <span class="font-bold">{{ t("filters.category") }}</span>
-          <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showCategory }" />
+          <img
+            :src="arrow_down"
+            alt=""
+            loading="lazy"
+            class="arrow ml-auto w-5"
+            :class="{ rotated: filter.showCategory }"
+          />
         </div>
         <div class="filter-body" :class="{ open: filter.showCategory }">
           <div class="filter-inner">
@@ -135,14 +161,22 @@
       <div class="flex flex-col gap-2 filter">
         <div class="flex items-center font-medium" @click="filter.togglePriceFilter()">
           <span class="font-bold">{{ t("filters.price") }}</span>
-          <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showPrice }" />
+          <img
+            :src="arrow_down"
+            alt=""
+            loading="lazy"
+            class="arrow ml-auto w-5"
+            :class="{ rotated: filter.showPrice }"
+          />
         </div>
         <div class="filter-body" :class="{ open: filter.showPrice }">
           <div class="filter-inner font-montserrat">
             <div class="flex flex-col gap-2">
               <div v-for="(isActive, priceName) in prices" :key="priceName" class="flex gap-3">
                 <button @click="toggleFilter('PRICE', priceName)">
-                  <img :src="isActive ? checked : square" alt=""
+                  <img
+                    :src="isActive ? checked : square"
+                    alt=""
                     loading="lazy"
                     :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
                   />

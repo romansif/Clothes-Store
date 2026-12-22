@@ -8,11 +8,13 @@
           isMine ? 'justify-end' : 'justify-start',
         ]"
       >
-        <button v-for="(image, index) in props.message.images" :key="`${image}-${index}`"
-                class="h-28 w-24 cursor-pointer rounded-xl object-cover sm:h-35 sm:w-30"
-                @click="emit('toggleMessagePhotos', props.message.images, index)">
-          <img :src="messageImages(image)" alt=""
-               loading="lazy" />
+        <button
+          v-for="(image, index) in props.message.images"
+          :key="`${image}-${index}`"
+          class="h-28 w-24 cursor-pointer rounded-xl object-cover sm:h-35 sm:w-30"
+          @click="emit('toggleMessagePhotos', props.message.images, index)"
+        >
+          <img :src="messageImages(image)" alt="" loading="lazy" />
         </button>
       </div>
       <span v-if="props.message.body.length" :class="[messageBody, variant]">

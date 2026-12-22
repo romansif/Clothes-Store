@@ -24,7 +24,7 @@ export const useSelectShipping = () => {
 
     await openNotify({ variant: "shipping", state: "success" });
 
-    await router.push({ name: 'checkout.payment' });
+    await router.push({ name: "checkout.payment" });
   };
 
   return {
