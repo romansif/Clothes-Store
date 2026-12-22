@@ -8,7 +8,7 @@
         <img :src="productPreview(product)" alt=""
              loading="lazy"
              :class="[productPreviewClass(PRODUCT_CARD_VARIANTS[props.variant].size, props.product),
-             'col-start-1 row-start-1 object-cover transition-opacity duration-500',
+             'col-start-1 row-start-1 object-cover transition-opacity duration-400',
              hoverSrc(product) ? 'group-hover:opacity-0' : '']"
         />
         <img v-if="hoverSrc" :src="hoverSrc(product)" alt=""

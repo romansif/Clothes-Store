@@ -1,7 +1,7 @@
 <template>
   <main class="flex justify-center xl:gap-21.5">
     <FilterProducts />
-    <div class="flex flex-col gap-5">
+    <div class="flex flex-col gap-7">
       <HeaderFilter />
       <div class="flex flex-col gap-2.5">
         <ProductList :user="user" />

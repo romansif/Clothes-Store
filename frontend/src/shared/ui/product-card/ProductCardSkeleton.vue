@@ -20,9 +20,9 @@
       </div>
     </li>
   </template>
-  <li v-else :class="['flex flex-col', SKELETON_CARD_VARIANTS[variant].root]" aria-hidden="true">
+  <li v-else :class="['flex flex-col', PRODUCT_CARD_VARIANTS[props.variant].root]" aria-hidden="true">
     <div class="animate-pulse motion-reduce:animate-none">
-      <div :class="['bg-neutral-200', SKELETON_CARD_VARIANTS[variant].size]" />
+      <div :class="['bg-neutral-200', PRODUCT_CARD_VARIANTS[props.variant].size]" />
       <div class="mt-2 flex h-7 items-center">
         <div class="h-4 w-1/2 bg-neutral-200" />
       </div>
@@ -35,7 +35,7 @@
 </template>
 
 <script setup lang="ts">
-import { SKELETON_CARD_VARIANTS } from "@/shared/ui/product-card";
+import { PRODUCT_CARD_VARIANTS } from "@/shared/ui/product-card";
 import type { ProductCardVariant } from "@/shared/ui/product-card";
 
 const props = defineProps<{
