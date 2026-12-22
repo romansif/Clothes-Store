@@ -1,5 +1,5 @@
 <template>
-  <li class="flex h-fit flex-col gap-4 rounded-xl border-b border-gray-300 bg-white p-3 sm:gap-5">
+  <li class="flex h-fit flex-col gap-4 border border-[#A3A3A3] rounded-xl bg-white p-3 sm:gap-5">
     <div class="flex items-center justify-between gap-3">
       <div class="flex min-w-0 flex-col gap-2">
         <h4 class="text-base text-[#A3A3A3] sm:text-lg">{{ t("orders.order") }}</h4>

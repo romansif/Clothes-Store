@@ -9,7 +9,7 @@
         <router-link :to="{ name: 'checkout.information' }">
           <span :class="isInfo ? 'text-black' : 'text-gray-400'">{{ t("checkout.stepInformation") }}</span>
         </router-link>
-        <router-link :to="{ name: 'checkput.shipping' }">
+        <router-link :to="{ name: 'checkout.shipping' }">
           <span :class="isShipping ? 'text-black' : 'text-gray-400'">{{ t("checkout.stepShipping") }}</span>
         </router-link>
         <router-link :to="{ name: 'checkout.payment' }">

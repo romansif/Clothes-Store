@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/vue-query";
 
 import { addPaymentSchema, usePaymentFormStore } from "@/entities/checkout-payment-form";
 import { handler } from "@/shared/api";
-import { applyErrors, applyZodErrors } from "@/shared/lib";
+import { applyErrors, applyZodErrors, orderPriceInfo } from "@/shared/lib";
 import { useCheckoutSessionStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
@@ -14,11 +14,17 @@ export const usePlaceOrder = () => {
   const store = usePaymentFormStore();
   const checkoutStore = useCheckoutSessionStore();
 
+  const { price, commissionPrice, totalPrice } = orderPriceInfo();
+
   const router = useRouter();
 
   const idempotencyKey = ref(crypto.randomUUID());
 
-  const { mutate, isPending, isError } = useMutation({
+  const {
+    mutate,
+    isPending,
+    isError
+  } = useMutation({
     mutationKey: ["placeOrder"],
     mutationFn: async ({ useSaved }: { useSaved: boolean }) => {
       const { contactId, addressId, delivery } = checkoutStore.session;
@@ -34,7 +40,7 @@ export const usePlaceOrder = () => {
         const result = addPaymentSchema.safeParse(store.form);
         if (!result.success) {
           applyZodErrors(result.error, store.errors);
-          return;
+          return null;
         }
 
         const isCard = store.form.paymentMethod === "card";
@@ -68,7 +74,15 @@ export const usePlaceOrder = () => {
       });
     },
 
-    onSuccess: async () => {
+    onSuccess: async (order) => {
+      if (!order) return;
+
+      checkoutStore.session.receipt = {
+        price: price.value,
+        commissionPrice: commissionPrice.value,
+        totalPrice: totalPrice.value,
+      };
+
       idempotencyKey.value = crypto.randomUUID();
       store.reset();
 

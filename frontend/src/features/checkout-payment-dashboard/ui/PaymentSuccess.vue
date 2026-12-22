@@ -11,7 +11,7 @@
       <div class="flex flex-col gap-4 border-b-2 border-[#ccc] pb-5 sm:gap-7 sm:pb-7">
         <div class="flex items-center justify-between gap-4">
           <h3 class="text-lg font-semibold sm:text-xl">{{ t("paymentSuccess.orderSummary") }}</h3>
-          <span class="font-montserrat shrink-0 text-[#555]">$ {{ price }}</span>
+          <span class="font-montserrat shrink-0 text-[#555]">$ {{ receipt.price }}</span>
         </div>
         <div class="flex items-start justify-between gap-4 text-sm text-[#555] sm:text-base">
           <span class="shrink-0">{{ t("paymentSuccess.date") }}</span>
@@ -33,11 +33,11 @@
       <div class="flex flex-col gap-3.5">
         <div class="flex items-center justify-between gap-3.5 text-sm text-[#555]">
           <span>{{ t("paymentSuccess.commission") }}</span>
-          <span class="font-montserrat">$ {{ commissionPrice }}</span>
+          <span class="font-montserrat">$ {{ receipt.commissionPrice }}</span>
         </div>
         <div class="flex items-center justify-between gap-4">
           <h2 class="text-lg font-semibold sm:text-xl">{{ t("paymentSuccess.totalPaid") }}</h2>
-          <span class="font-montserrat text-lg font-semibold sm:text-xl">$ {{ totalPrice }}</span>
+          <span class="font-montserrat text-lg font-semibold sm:text-xl">$ {{ receipt.totalPrice }}</span>
         </div>
       </div>
     </div>
@@ -54,15 +54,18 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import { useCheckoutSessionStore } from "@/shared/model";
 import { closeSuccessFull } from "@/features/checkout-payment-dashboard";
-import { useUserData, useSavedAddressData, useSavedPaymentData, orderPriceInfo } from "@/shared/lib";
+import { useUserData, useSavedAddressData, useSavedPaymentData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 
 import success from "@/assets/icons/checkout/payment/success.svg";
+import {computed} from "vue";
 
 const { t } = useI18n();
+const store = useCheckoutSessionStore()
 const { user } = useUserData();
 const { userAddress } = useSavedAddressData();
 const { userPaymentCard } = useSavedPaymentData();
-const { price, commissionPrice, totalPrice } = orderPriceInfo();
+const receipt = computed(() => store.session.receipt);
 </script>

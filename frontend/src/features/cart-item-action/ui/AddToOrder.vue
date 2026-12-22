@@ -1,7 +1,7 @@
 <template>
-  <button class="w-6 cursor-pointer md:w-7.5"
-          @click="addToOrder({ product: props.product, orderItems: store.orderItems })">
-    <img :src="product.checked ? check_square : square" alt="" />
+  <button @click="addToOrder({ product: props.product, orderItems: store.orderItems })">
+    <img :src="product.checked ? check_square : square" alt="" loading="lazy"
+         class="w-6 cursor-pointer md:w-7.5" />
   </button>
 </template>
 

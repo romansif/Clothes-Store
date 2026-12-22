@@ -55,7 +55,7 @@ export const useSavedPaymentData = () => {
   const store = useCheckoutSessionStore();
   const paymentModal = usePaymentEditStore();
 
-  const id = computed(() => toValue(paymentModal.card_id) || store.session.addressId || null);
+  const id = computed(() => toValue(paymentModal.card_id) || store.session.paymentId || null);
 
   const {
     data: userPaymentCard,

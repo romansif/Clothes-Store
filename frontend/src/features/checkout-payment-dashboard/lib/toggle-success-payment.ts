@@ -18,7 +18,5 @@ export const closeSuccessFull = async () => {
     queryClient.invalidateQueries({ queryKey: ["products"] }),
     queryClient.invalidateQueries({ queryKey: ["orders"] }),
     queryClient.invalidateQueries({ queryKey: ["activeOrders"] }),
-    queryClient.invalidateQueries({ queryKey: ["payments"] }),
-    queryClient.invalidateQueries({ queryKey: ["userAddresses"] }),
   ]);
 };

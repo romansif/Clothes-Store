@@ -1,7 +1,6 @@
 <template>
-  <li
-    class="grid w-full grid-cols-1 items-start gap-6 rounded-xl bg-white p-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-6 md:grid-rows-[auto_1fr] md:gap-x-10 md:gap-y-5"
-  >
+  <li class="grid w-full grid-cols-1 items-start gap-6 rounded-xl border border-[#A3A3A3] bg-white p-4 sm:grid-cols-[auto_minmax(0,1fr)]
+    sm:gap-x-6 md:grid-rows-[auto_1fr] md:gap-x-10 md:gap-y-5">
     <div class="md:row-span-2">
       <ProductPreview
         :user="props.user"

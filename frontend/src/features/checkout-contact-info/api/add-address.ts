@@ -43,7 +43,7 @@ export const useCreateInformation = () => {
       const result = addContactInfoSchema.safeParse(store.form);
       if (!result.success) {
         applyZodErrors(result.error, store.errors);
-        return;
+        return null;
       }
 
       return await handler(`/address`, {

@@ -17,7 +17,7 @@ export const useSelectShipping = () => {
     const result = addShippingSchema.safeParse(store.form);
     if (!result.success) {
       applyZodErrors(result.error, store.errors);
-      return;
+      return null;
     }
 
     checkoutStore.session.delivery = store.form.delivery as DeliveryMethod;
