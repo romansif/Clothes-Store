@@ -1,7 +1,7 @@
 import { v4 as uuidv4 } from 'uuid';
 import { type NextFunction, type Request, type Response } from 'express';
 import { supabase } from '#db/supabase.ts';
-import { unwrap, isUuid, updateOwned, deleteOwned } from '#db/query.ts';
+import {unwrap, isUuid, updateOwned, deleteOwned, pageOf} from '#db/query.ts';
 import {
     type Row, HttpError, handle, param, requireUser, cleanText, parseJsonField,
     pickKeys, getUploadedFiles, assertImages, removeUploadedFiles, deleteUploadedFile,
@@ -9,8 +9,6 @@ import {
 
 const MAX_PRODUCT_IMAGES = 5;
 const MAX_SEARCH_LENGTH = 100;
-const PAGE_DEFAULT = 12;
-const PAGE_MAX = 100;
 const PRODUCT_IMAGES_DIR = 'uploads/products/';
 
 const PRODUCT_FIELDS = [
@@ -62,12 +60,6 @@ const applyFilter = (query: ProductsQuery, type: string, filter: string, stock: 
         default:
             return query;
     }
-};
-
-const pageOf = (req: Request): { page: number; limit: number; from: number } => {
-    const limit = Math.min(Math.max(Math.trunc(Number(req.query.limit)) || PAGE_DEFAULT, 1), PAGE_MAX);
-    const page = Math.max(Math.trunc(Number(req.query.page)) || 1, 1);
-    return { page, limit, from: (page - 1) * limit };
 };
 
 const listProducts = async (query: ProductsQuery, req: Request, ascending = false) => {

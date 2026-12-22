@@ -1,10 +1,14 @@
 import type { PostgrestError } from '@supabase/supabase-js';
 import { type Row, HttpError, sameId } from '#middleware/security';
 import { supabase } from './supabase.ts';
+import type { Request } from 'express';
 
 type DbResult = { data: unknown; error: PostgrestError | null };
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export const PAGE_DEFAULT = 12;
+export const PAGE_MAX = 100;
 
 export const isUuid = (value: unknown): value is string =>
     typeof value === 'string' && UUID_RE.test(value);
@@ -70,4 +74,11 @@ export const deleteOwned = async (table: string, id: string, userId: string): Pr
         await supabase.from(table).delete().eq('id', id).eq('userId', userId).select(),
     );
     return rows[0] ?? null;
+};
+
+
+export const pageOf = (req: Request): { page: number; limit: number; from: number } => {
+    const limit = Math.min(Math.max(Math.trunc(Number(req.query.limit)) || PAGE_DEFAULT, 1), PAGE_MAX);
+    const page = Math.max(Math.trunc(Number(req.query.page)) || 1, 1);
+    return { page, limit, from: (page - 1) * limit };
 };

@@ -1,6 +1,6 @@
 <template>
   <ul :class="SKELETON_GRID_VARIANTS[props.variant]">
-    <ProductCardSkeleton v-for="i in 6" :key="i"
+    <ProductCardSkeleton v-for="i in 12" :key="i"
                          :variant="props.variant" />
   </ul>
 </template>

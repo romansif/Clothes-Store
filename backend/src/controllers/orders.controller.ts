@@ -1,5 +1,5 @@
 import { supabase } from '#db/supabase.ts';
-import { unwrap, isUuid } from '#db/query.ts';
+import {unwrap, isUuid, pageOf} from '#db/query.ts';
 import {
     HttpError, handle, param, requireUser, requireSelf, pickKeys, isPlainObject, cleanText, type Row,
 } from '#middleware/security';
@@ -345,11 +345,24 @@ export const ordersController = {
     // GET /orders/seller/items — позиции заказов с товарами текущего продавца (что нужно отправить)
     getSellerOrderItems: handle('Failed to get the seller order items', async (req, res) => {
         const user = requireUser(req);
+        const { page, limit, from } = pageOf(req);
 
-        const { data, error } = await supabase.rpc('seller_order_items', { p_user_id: user.id });
+        const { data, error, count } = await supabase
+            .rpc('seller_order_items', { p_user_id: user.id }, { count: 'exact' })
+            .order('created_at', { ascending: false })
+            .range(from, from + limit - 1);
+
         if (error) throw error;
 
-        res.json(data ?? []);
+        const total = count ?? 0;
+
+        res.json({
+            items: data ?? [],
+            page,
+            limit,
+            total,
+            totalPages: Math.max(Math.ceil(total / limit), 1),
+        });
     }),
 
     // Удаление завершённого заказа (бывший deleteOrderItems — он удаляет заказ, а не позиции)
