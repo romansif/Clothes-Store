@@ -16,7 +16,7 @@
     <router-link :to="{ path: `/seller/orders/${props.user.id}` }">
       <ProfileTab :name="t('profile.menu.sellerOrders')" />
     </router-link>
-    <router-link :to="{ name: 'create/product' }">
+    <router-link :to="{ name: 'product.create' }">
       <ProfileTab :name="t('profile.menu.createProductCover')" />
     </router-link>
   </template>

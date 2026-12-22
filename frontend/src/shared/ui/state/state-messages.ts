@@ -7,7 +7,7 @@ export const errorImage = error_state;
 export const emptyImage = empty_state;
 
 export const stateLink: Partial<Record<StateVariant, { name: string; label: string }>> = {
-  "seller-products": { name: "create/product", label: "state.route.myProducts" },
+  "seller-products": { name: "product.create", label: "state.route.myProducts" },
   "season-list": { name: "shop", label: "state.route.seasonList" },
   "week-list": { name: "shop", label: "state.route.weekList" },
   "year-list": { name: "shop", label: "state.route.yearList"},

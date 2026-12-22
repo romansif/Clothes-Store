@@ -8,7 +8,7 @@
         <span class="font-montserrat">({{ cartCount }})</span>
       </router-link>
 
-      <router-link :to="{ name: 'favorite' }" class="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
+      <router-link :to="{ name: 'favorites' }" class="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
         <img :src="liked" alt="" class="w-6 shrink-0 sm:w-8.75" />
         <span :class="isFavorite ? 'text-black' : 'text-[#A3A3A3]'">{{ t("cart.favorites") }}</span>
         <span class="font-montserrat">({{ favoritesCount }})</span>

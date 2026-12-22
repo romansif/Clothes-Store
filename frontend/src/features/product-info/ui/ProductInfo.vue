@@ -3,7 +3,7 @@
     v-if="props.user && props.product"
     class="mx-auto mt-6 flex w-full max-w-7xl flex-col items-center gap-8 px-4 md:mt-12 md:px-6 lg:flex-row lg:justify-between"
   >
-    <ProductPhotos :product="props.product" class="w-full lg:flex-1" />
+    <ProductPhotos :product="props.product" />
     <div class="flex w-full flex-col md:w-125 lg:shrink-0">
       <div class="flex flex-col gap-2">
         <div class="flex items-start gap-4">
@@ -13,13 +13,11 @@
               {{ props.product.collection?.name }} / {{ props.product.category }}
             </h2>
           </div>
-          <img
-            v-if="props.user.role === 'Buyer'"
-            :src="isFavorite(props.favorite, props.product, props.user.id) ? liked : like"
-            alt=""
-            class="ml-auto w-8 shrink-0 cursor-pointer md:w-8.75"
-            @click="toggleFavorite({ favorite, product })"
-          />
+          <button class="ml-auto w-8 shrink-0 cursor-pointer md:w-8.75"
+                   @click="toggleFavorite({ favorite, product })">
+            <img v-if="props.user.role === 'Buyer'"
+                 :src="isFavorite(props.favorite, props.product, props.user.id) ? liked : like" alt="" loading="lazy" />
+          </button>
         </div>
         <div class="font-montserrat mt-1 flex items-start gap-4 text-sm font-medium text-[#A3A3A3]">
           <span class="min-w-0">{{ variantsInfo(store.form, props.product) }}</span>

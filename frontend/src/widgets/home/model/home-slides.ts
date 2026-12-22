@@ -11,7 +11,7 @@ export const HOME_SLIDES: Slide[] = [
     title1: "home.slides.autumn.title1",
     text: "home.slides.autumn.text",
     routeText: "home.slides.autumn.route",
-    routeName: "shop/autumn-catalog",
+    routeName: "seasons.autumn",
     url: autumn_slide,
   },
   {
@@ -20,7 +20,7 @@ export const HOME_SLIDES: Slide[] = [
     title1: "home.slides.classic.title1",
     text: "home.slides.classic.text",
     routeText: "home.slides.classic.route",
-    routeName: "shop/new-collections",
+    routeName: "collections.new",
     url: classic_slide,
   },
   {

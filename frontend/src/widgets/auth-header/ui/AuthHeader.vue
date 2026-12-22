@@ -1,9 +1,9 @@
 <template>
   <div class="flex items-center justify-between font-medium">
-    <router-link :to="{ name: 'signIn' }" class="transition duration-400 hover:scale-120" @click="register.reset()">
+    <router-link :to="{ name: 'auth.sign-in' }" class="transition duration-400 hover:scale-120" @click="register.reset()">
       <span :class="[isLogin ? 'text-black' : 'text-[#A3A3A3]']">{{ t("auth.signIn") }}</span>
     </router-link>
-    <router-link :to="{ name: 'signUp' }" class="transition duration-400 hover:scale-110" @click="login.reset()">
+    <router-link :to="{ name: 'auth.sign-up' }" class="transition duration-400 hover:scale-110" @click="login.reset()">
       <span :class="[isRegister ? 'text-black' : 'text-[#A3A3A3]']">{{ t("auth.signUp") }}</span>
     </router-link>
   </div>

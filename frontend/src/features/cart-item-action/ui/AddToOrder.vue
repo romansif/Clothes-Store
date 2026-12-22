@@ -1,10 +1,8 @@
 <template>
-  <img
-    :src="product.checked ? check_square : square"
-    alt=""
-    @click="addToOrder({ product: props.product, orderItems: store.orderItems })"
-    class="w-6 cursor-pointer md:w-7.5"
-  />
+  <button class="w-6 cursor-pointer md:w-7.5"
+          @click="addToOrder({ product: props.product, orderItems: store.orderItems })">
+    <img :src="product.checked ? check_square : square" alt="" />
+  </button>
 </template>
 
 <script setup lang="ts">

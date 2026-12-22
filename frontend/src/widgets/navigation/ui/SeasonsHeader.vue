@@ -5,7 +5,7 @@
         <div class="flex flex-col items-center xl:items-start">
           <div class="flex flex-col items-center gap-2 xl:items-start">
             <div class="flex gap-2 font-semibold">
-              <router-link :to="{ name: 'shop/seasons-catalog' }" class="text-[#A3A3A3]">
+              <router-link :to="{ name: 'seasons' }" class="text-[#A3A3A3]">
                 {{ t("nav.seasonal") }}
               </router-link>
               <span>/</span>

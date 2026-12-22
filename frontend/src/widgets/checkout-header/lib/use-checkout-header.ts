@@ -6,17 +6,17 @@ import { useUnCheckCartItem } from "@/widgets/checkout-header";
 export const useCheckoutHeader = (route: RouteLocationNormalizedLoaded, router: Router) => {
   const { unCheckCartItem } = useUnCheckCartItem();
 
-  const goBack = async () => {
-    if (route.name === "information") {
-      await unCheckCartItem();
+  const goBack = () => {
+    if (route.name === "checkout.information") {
+      unCheckCartItem();
     }
 
     router.back();
   };
 
-  const isInfo = computed(() => route.name === "information");
-  const isShipping = computed(() => route.name === "shipping");
-  const isPayment = computed(() => route.name === "payment");
+  const isInfo = computed(() => route.name === "checkout.information");
+  const isShipping = computed(() => route.name === "checkout.shipping");
+  const isPayment = computed(() => route.name === "checkout.payment");
 
   return {
     goBack,

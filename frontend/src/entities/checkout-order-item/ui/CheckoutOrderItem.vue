@@ -1,7 +1,7 @@
 <template>
   <li class="flex w-full gap-3 text-xs font-medium">
-    <router-link :to="{ name: 'product/info', params: { id: getProductId(props.product) } }" class="shrink-0">
-      <img :src="preview" alt="" class="w-24 cursor-pointer sm:w-28.25" />
+    <router-link :to="{ name: 'product.details', params: { id: getProductId(props.product) } }" class="shrink-0">
+      <img :src="preview" alt="" loading="lazy" class="w-24 cursor-pointer sm:w-28.25" />
     </router-link>
     <div class="flex min-w-0 flex-1 flex-col gap-2 pt-1">
       <div class="flex items-start justify-between gap-3">

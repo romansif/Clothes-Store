@@ -6,14 +6,12 @@
     </div>
     <div class="mt-4 flex items-center">
       <div class="flex items-center gap-2 sm:gap-4">
-        <img
-          v-for="rating in props.ratings"
-          :key="rating"
-          :src="ratingSrc(rating)"
-          alt=""
-          :class="ratingStar(store.form.rating, rating)"
-          @click="emit('addRating', rating)"
-        />
+        <button v-for="rating in props.ratings" :key="rating"
+                :class="ratingStar(store.form.rating, rating)"
+                @click="emit('addRating', rating)">
+          <img :src="ratingSrc(rating)" alt=""
+            loading="lazy" />
+        </button>
       </div>
       <span class="ml-auto hidden text-sm text-[#A3A3A3] sm:flex">{{ t("reviews.tapToRate") }}</span>
     </div>

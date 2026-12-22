@@ -12,7 +12,7 @@ export const SEASONS_CATALOG: Catalog[] = [
     title: "seasons.spring.title",
     text: "seasons.spring.text",
     slogan: "seasons.spring.slogan",
-    route: "shop/spring-catalog",
+    route: "seasons.spring",
     url: spring_catalog,
   },
   {
@@ -21,7 +21,7 @@ export const SEASONS_CATALOG: Catalog[] = [
     title: "seasons.summer.title",
     text: "seasons.summer.text",
     slogan: "seasons.summer.slogan",
-    route: "shop/summer-catalog",
+    route: "seasons.summer",
     url: summer_catalog,
   },
   {
@@ -30,7 +30,7 @@ export const SEASONS_CATALOG: Catalog[] = [
     title: "seasons.autumn.title",
     text: "seasons.autumn.text",
     slogan: "seasons.autumn.slogan",
-    route: "shop/autumn-catalog",
+    route: "seasons.autumn",
     url: autumn_catalog,
   },
   {
@@ -39,7 +39,7 @@ export const SEASONS_CATALOG: Catalog[] = [
     title: "seasons.winter.title",
     text: "seasons.winter.text",
     slogan: "seasons.winter.slogan",
-    route: "shop/winter-catalog",
+    route: "seasons.winter",
     url: winter_catalog,
   },
 ];

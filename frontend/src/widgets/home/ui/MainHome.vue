@@ -8,7 +8,7 @@
       <div class="mt-5 flex flex-col">
         <div class="mb-3 flex w-full border-b border-gray-300 pb-3">
           <router-link
-            :to="{ name: 'shop/new-collections' }"
+            :to="{ name: 'collections.new' }"
             class="ml-auto cursor-pointer text-[#722f37] transition duration-400 hover:scale-120 hover:text-[#5a252c]"
           >
             {{ t("home.seeAll") }}

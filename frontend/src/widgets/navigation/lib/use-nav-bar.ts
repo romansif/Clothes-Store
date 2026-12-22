@@ -2,11 +2,11 @@ import { computed } from "vue";
 import type { RouteLocationNormalizedLoaded } from "vue-router";
 
 export const useNavBar = (route: RouteLocationNormalizedLoaded) => {
-  const isFavorite = computed(() => route.name === "favorite");
+  const isFavorite = computed(() => route.name === "favorites");
 
   const isNotProfile = computed(() => route.name !== "profile");
-  const isNotCart = computed(() => route.name !== "cart" && route.name !== "favorite");
-  const isNotFavorite = computed(() => route.name !== "favorite" && route.name !== "cart");
+  const isNotCart = computed(() => route.name !== "cart" && route.name !== "favorites");
+  const isNotFavorite = computed(() => route.name !== "favorites" && route.name !== "cart");
 
   return {
     isFavorite,
@@ -18,9 +18,9 @@ export const useNavBar = (route: RouteLocationNormalizedLoaded) => {
 
 export const MAIN_LINKS = computed(() => [
   { link: "home", name: "nav.home" },
-  { link: "shop/seasons-catalog", name: "nav.seasonal" },
+  { link: "seasons", name: "nav.seasonal" },
   { link: "shop", name: "nav.shop" },
-  { link: "shop/new-collections", name: "nav.new" },
+  { link: "collections.new", name: "nav.new" },
   { link: "conversations", name: "nav.conversation" },
 ]);
 

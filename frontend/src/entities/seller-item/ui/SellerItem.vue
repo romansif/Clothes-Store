@@ -6,7 +6,6 @@
       <ProductPreview
         :user="props.user"
         :product="props.product"
-        :array="props.myProducts"
         :favorite="props.favorite"
         :variant="'myProduct'"
         @toggle-to-favorite="toggleFavorite({ favorite: props.favorite, product: props.product })"
@@ -16,10 +15,11 @@
       <div class="flex items-start justify-between gap-4">
         <h1 class="min-w-0 text-2xl font-bold lg:text-3xl">{{ props.product.title }}</h1>
         <div class="flex shrink-0 items-center gap-5">
-          <router-link :to="{ name: 'edit/product', params: { id: getProductId(props.product) } }">
+          <router-link :to="{ name: 'product.edit', params: { id: getProductId(props.product) } }">
             <img
               :src="pencil"
               alt=""
+              loading="lazy"
               class="w-7 cursor-pointer text-[#838383] transition duration-400 hover:scale-120"
             />
           </router-link>

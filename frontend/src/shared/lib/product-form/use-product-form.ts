@@ -27,5 +27,5 @@ export const useProductForm = (countMode: MaybeRefOrGetter<string>) => {
 };
 
 export const isCreate = (route: RouteLocationNormalizedLoaded) => {
-  return computed(() => route.name === "create/product");
+  return computed(() => route.name === "product.create");
 };

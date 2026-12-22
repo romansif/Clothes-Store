@@ -1,5 +1,37 @@
 import type { RouteRecordRaw } from "vue-router";
 
+export const ROUTES = {
+  signUp: "auth.sign-up",
+  signIn: "auth.sign-in",
+  home: "home",
+  shop: "shop",
+  newCollections: "collections.new",
+  seasons: "seasons",
+  winter: "seasons.winter",
+  spring: "seasons.spring",
+  summer: "seasons.summer",
+  autumn: "seasons.autumn",
+  productDetails: "product.details",
+  cart: "cart",
+  favorites: "favorites",
+  profile: "profile",
+  sellerProducts: "seller.products",
+  orders: "orders",
+  activeOrders: "orders.active",
+  sellerOrders: "seller.orders",
+  productCreate: "product.create",
+  productEdit: "product.edit",
+  checkoutInformation: "checkout.information",
+  checkoutShipping: "checkout.shipping",
+  checkoutPayment: "checkout.payment",
+  checkoutSuccess: "checkout.success",
+  about: "about",
+  prices: "prices",
+  contacts: "contacts",
+  conversations: "conversations",
+  notFound: "not-found",
+} as const;
+
 export const routes: RouteRecordRaw[] = [
   {
     path: "/auth",
@@ -8,19 +40,19 @@ export const routes: RouteRecordRaw[] = [
     children: [
       {
         path: "signUp",
-        name: "signUp",
+        name: ROUTES.signUp,
         component: () => import("@/pages/auth/RegisterPage.vue"),
       },
       {
         path: "signIn",
-        name: "signIn",
+        name: ROUTES.signIn,
         component: () => import("@/pages/auth/LoginPage.vue"),
       },
     ],
   },
   {
     path: "/",
-    name: "home",
+    name: ROUTES.home,
     component: () => import("@/pages/home/HomePage.vue"),
   },
   {
@@ -29,54 +61,54 @@ export const routes: RouteRecordRaw[] = [
     children: [
       {
         path: "shop",
-        name: "shop",
+        name: ROUTES.shop,
         component: () => import("@/pages/product/ProductsPage.vue"),
       },
       {
         path: "shop/new-collections",
-        name: "shop/new-collections",
+        name: ROUTES.newCollections,
         component: () => import("@/pages/collection/CollectionPage.vue"),
       },
       {
         path: "shop/seasons-catalog",
-        name: "shop/seasons-catalog",
+        name: ROUTES.seasons,
         component: () => import("@/pages/collection/SeasonsCatalogPage.vue"),
       },
       {
         path: "shop/winter-catalog",
-        name: "shop/winter-catalog",
+        name: ROUTES.winter,
         component: () => import("@/pages/collection/WinterSeasonPage.vue"),
       },
       {
         path: "shop/spring-catalog",
-        name: "shop/spring-catalog",
+        name: ROUTES.spring,
         component: () => import("@/pages/collection/SpringSeasonPage.vue"),
       },
       {
         path: "shop/summer-catalog",
-        name: "shop/summer-catalog",
+        name: ROUTES.summer,
         component: () => import("@/pages/collection/SummerSeasonPage.vue"),
       },
       {
         path: "shop/autumn-catalog",
-        name: "shop/autumn-catalog",
+        name: ROUTES.autumn,
         component: () => import("@/pages/collection/AutumnSeasonPage.vue"),
       },
       {
         path: "shop/product/info/:id",
-        name: "product/info",
+        name: ROUTES.productDetails,
         component: () => import("@/pages/product/ProductDetailPage.vue"),
       },
       {
         path: "shop/my-cart/:id",
         meta: { requiresAuth: true },
-        name: "cart",
+        name: ROUTES.cart,
         component: () => import("@/pages/cart/CartPage.vue"),
       },
       {
         path: "shop/my-favorite/:id",
         meta: { requiresAuth: true },
-        name: "favorite",
+        name: ROUTES.favorites,
         component: () => import("@/pages/favorite/FavoritePage.vue"),
       },
     ],
@@ -88,27 +120,27 @@ export const routes: RouteRecordRaw[] = [
     children: [
       {
         path: "profile/:id",
-        name: "profile",
+        name: ROUTES.profile,
         component: () => import("@/pages/profile/ProfilePage.vue"),
       },
       {
         path: "seller/products/:id",
-        name: "seller/products",
+        name: ROUTES.sellerProducts,
         component: () => import("@/pages/product/SellerProductsPage.vue"),
       },
       {
         path: "orders/:id",
-        name: "orders",
+        name: ROUTES.orders,
         component: () => import("@/pages/order/AllOrdersPage.vue"),
       },
       {
         path: "active/orders/:id",
-        name: "active/orders",
+        name: ROUTES.activeOrders,
         component: () => import("@/pages/order/ActiveOrdersPage.vue"),
       },
       {
         path: "seller/orders/:id",
-        name: "seller/orders",
+        name: ROUTES.sellerOrders,
         component: () => import("@/pages/order/SellerOrders.vue"),
       },
     ],
@@ -120,12 +152,12 @@ export const routes: RouteRecordRaw[] = [
     children: [
       {
         path: "create/product",
-        name: "create/product",
+        name: ROUTES.productCreate,
         component: () => import("@/pages/product-form/CreateProductPage.vue"),
       },
       {
         path: "edit/product/:id",
-        name: "edit/product",
+        name: ROUTES.productEdit,
         component: () => import("@/pages/product-form/EditProductPage.vue"),
       },
     ],
@@ -137,20 +169,32 @@ export const routes: RouteRecordRaw[] = [
     children: [
       {
         path: "information",
-        name: "information",
+        name: ROUTES.checkoutInformation,
         component: () => import("@/pages/checkout/InformationPage.vue"),
       },
       {
         path: "shipping",
-        name: "shipping",
+        name: ROUTES.checkoutShipping,
         component: () => import("@/pages/checkout/ShippingPage.vue"),
       },
       {
         path: "payment",
-        name: "payment",
+        name: ROUTES.checkoutPayment,
         component: () => import("@/pages/checkout/PaymentPage.vue"),
       },
     ],
+  },
+  {
+    path: "/payment-success",
+    meta: { requiresAuth: true },
+    name: ROUTES.checkoutSuccess,
+    component: () => import("@/pages/checkout/PaymentSuccessPage.vue"),
+  },
+  {
+    path: "/conversations/:id?",
+    meta: { requiresAuth: true },
+    name: ROUTES.conversations,
+    component: () => import("@/pages/conversation/ConversationPage.vue"),
   },
   {
     path: "/info",
@@ -158,36 +202,24 @@ export const routes: RouteRecordRaw[] = [
     children: [
       {
         path: "about",
-        name: "about",
+        name: ROUTES.about,
         component: () => import("@/pages/info/AboutPage.vue"),
       },
       {
         path: "prices",
-        name: "prices",
+        name: ROUTES.prices,
         component: () => import("@/pages/info/PricesPage.vue"),
       },
       {
         path: "contacts",
-        name: "contacts",
+        name: ROUTES.contacts,
         component: () => import("@/pages/info/ContactsPage.vue"),
       },
     ],
   },
   {
     path: "/:pathMatch(.*)*",
-    name: "NotFound",
+    name: ROUTES.notFound,
     component: () => import("@/pages/NotFound.vue"),
-  },
-  {
-    path: "/payment-success",
-    meta: { requiresAuth: true },
-    name: "payment-success",
-    component: () => import("@/pages/checkout/PaymentSuccessPage.vue"),
-  },
-  {
-    path: "/conversations/:id?",
-    meta: { requiresAuth: true },
-    name: "conversations",
-    component: () => import("@/pages/conversation/ConversationPage.vue"),
   },
 ];

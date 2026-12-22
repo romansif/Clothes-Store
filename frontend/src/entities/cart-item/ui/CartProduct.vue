@@ -4,7 +4,6 @@
       <ProductPreview
         :user="props.user"
         :product="props.product"
-        :array="props.cart"
         :favorite="props.favorite"
         variant="cart"
         @toggle-to-favorite="emit('toggleToFavorite', props.favorite, props.product)"
@@ -23,12 +22,11 @@
 
 <script setup lang="ts">
 import { ProductPreview } from "@/shared/ui/product-card";
-import type { CartItem, FavoriteItem, Product, User } from "@/shared/model";
+import type { FavoriteItem, Product, User } from "@/shared/model";
 
 const props = defineProps<{
   user: User | undefined;
   product: Product;
-  cart: CartItem[];
   favorite: FavoriteItem[];
 }>();
 

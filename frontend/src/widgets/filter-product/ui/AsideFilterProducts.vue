@@ -3,37 +3,37 @@
     <div class="font-montserrat flex h-screen flex-col overflow-y-auto bg-white px-6 py-6 sm:w-76.25 md:w-82.5">
       <div class="flex items-center gap-5" @click="filter.toggleFilterAside()">
         <span class="cursor-pointer text-xl font-bold">{{ t("filters.title") }}</span>
-        <img :src="right_arrow" alt="" class="arrow w-5" :class="{ rotated: filter.filterAside }" />
+        <img :src="right_arrow" alt="" loading="lazy" class="arrow w-5" :class="{ rotated: filter.filterAside }" />
       </div>
       <div class="mt-6 flex flex-col sm:mt-7.5">
         <span class="font-medium">{{ t("filters.size") }}</span>
         <div class="mt-3.5 flex gap-1.5 sm:gap-1 md:gap-2">
-          <img
-            v-for="size in store.SIZES"
-            :key="size.name"
-            :src="size.url"
-            alt=""
-            :class="[filterSizeClass(size.class), size.isActive ? selectedFilterAndSizeClass : '']"
-            @click="toggleSize('SIZE', `${size.name}`)"
-          />
+          <button v-for="size in store.SIZES" :key="size.name"
+                  :class="[filterSizeClass(size.class), size.isActive ? selectedFilterAndSizeClass : '']"
+                  @click="toggleSize('SIZE', `${size.name}`)">
+            <img :src="size.url" alt=""
+                 loading="lazy" />
+          </button>
         </div>
       </div>
       <div class="my-3.5 border-b border-gray-400 sm:mt-5"></div>
       <div class="flex flex-col gap-2">
         <div class="flex items-center font-medium" @click="filter.toggleAvailabilityFilter()">
           <span class="font-bold">{{ t("filters.availability") }}</span>
-          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: filter.showAvailability }" />
+          <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showAvailability }" />
         </div>
         <div class="filter-body" :class="{ open: filter.showAvailability }">
           <div class="filter-inner">
             <div class="flex flex-col gap-2">
               <div v-for="(isActive, stackName) in stackProducts" class="flex gap-3">
-                <img
-                  alt=""
-                  :src="isActive ? checked : square"
-                  :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
-                  @click="toggleFilter('STATUS', stackName)"
-                />
+                <button @click="toggleFilter('STATUS', stackName)">
+                  <img
+                    alt=""
+                    :src="isActive ? checked : square"
+                    loading="lazy"
+                    :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
+                  />
+                </button>
                 <div class="flex gap-1">
                   <span>{{ t(filterLabelKey(stackName)) }}</span>
                   <span>
@@ -51,18 +51,20 @@
       <div class="flex flex-col gap-2">
         <div class="flex items-center font-medium" @click="filter.toggleGenderFilter()">
           <span class="font-bold">{{ t("filters.gender") }}</span>
-          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: filter.showGender }" />
+          <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showGender }" />
         </div>
         <div class="filter-body" :class="{ open: filter.showGender }">
           <div class="filter-inner">
             <div class="flex flex-col gap-2">
               <div v-for="(isActive, genderName) in genders" class="flex gap-3">
-                <img
-                  alt=""
-                  :src="isActive ? checked : square"
-                  :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
-                  @click="toggleFilter('GENDER', genderName)"
-                />
+                <button @click="toggleFilter('GENDER', genderName)">
+                  <img
+                    alt=""
+                    :src="isActive ? checked : square"
+                    loading="lazy"
+                    :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
+                  />
+                </button>
                 <div class="flex gap-1">
                   <span>{{ t(filterLabelKey(genderName)) }}</span>
                   <span>
@@ -80,18 +82,20 @@
       <div class="flex flex-col gap-2">
         <div class="flex items-center font-medium" @click="filter.toggleColorFilter()">
           <span class="font-bold">{{ t("filters.color") }}</span>
-          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: filter.showColor }" />
+          <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showColor }" />
         </div>
         <div class="filter-body" :class="{ open: filter.showColor }">
           <div class="filter-inner">
             <div class="grid grid-cols-2 gap-x-6 gap-y-2">
               <div v-for="(isActive, colorName) in colors" :key="colorName" class="flex gap-3">
-                <img
-                  alt=""
-                  :src="isActive ? checked : square"
-                  :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
-                  @click="toggleFilter('COLOR', colorName)"
-                />
+                <button @click="toggleFilter('COLOR', colorName)">
+                  <img
+                    alt=""
+                    :src="isActive ? checked : square"
+                    loading="lazy"
+                    :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
+                  />
+                </button>
                 <div class="flex gap-1">
                   <span>{{ t(filterLabelKey(colorName)) }}</span>
                 </div>
@@ -104,7 +108,7 @@
       <div class="flex flex-col gap-2 sm:hidden">
         <div class="flex items-center font-medium" @click="filter.toggleCategoryFilter()">
           <span class="font-bold">{{ t("filters.category") }}</span>
-          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: filter.showCategory }" />
+          <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showCategory }" />
         </div>
         <div class="filter-body" :class="{ open: filter.showCategory }">
           <div class="filter-inner">
@@ -131,18 +135,18 @@
       <div class="flex flex-col gap-2 filter">
         <div class="flex items-center font-medium" @click="filter.togglePriceFilter()">
           <span class="font-bold">{{ t("filters.price") }}</span>
-          <img :src="arrow_down" alt="" class="arrow ml-auto w-5" :class="{ rotated: filter.showPrice }" />
+          <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showPrice }" />
         </div>
         <div class="filter-body" :class="{ open: filter.showPrice }">
           <div class="filter-inner font-montserrat">
             <div class="flex flex-col gap-2">
               <div v-for="(isActive, priceName) in prices" :key="priceName" class="flex gap-3">
-                <img
-                  :src="isActive ? checked : square"
-                  alt=""
-                  :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
-                  @click="toggleFilter('PRICE', priceName)"
-                />
+                <button @click="toggleFilter('PRICE', priceName)">
+                  <img :src="isActive ? checked : square" alt=""
+                    loading="lazy"
+                    :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
+                  />
+                </button>
                 <div class="flex gap-1">
                   <span>{{ priceLabel(priceName) }}</span>
                   <span>

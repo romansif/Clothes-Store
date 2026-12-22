@@ -32,12 +32,12 @@
         </div>
         <div class="py-1">
           <MenuItem v-if="props.user.role === 'Seller'">
-            <router-link :to="{ name: 'signUp' }">
+            <router-link :to="{ name: 'auth.sign-up' }">
               <UiButton variant="profileMenu" :name="t('profile.becomeBuyer')" />
             </router-link>
           </MenuItem>
           <MenuItem v-if="props.user.role === 'Buyer'">
-            <router-link :to="{ name: 'signUp' }">
+            <router-link :to="{ name: 'auth.sign-up' }">
               <UiButton variant="profileMenu" :name="t('profile.becomeSeller')" />
             </router-link>
           </MenuItem>

@@ -81,7 +81,7 @@
           @click="emit('updateOrderStatus', sellerItem)"
         />
       </div>
-      <router-link :to="{ name: 'seller/products' }" class="flex shrink-0">
+      <router-link :to="{ name: 'seller.products' }" class="flex shrink-0">
         <UiButton :name="t('orders.details')" variant="sellerItemDetails" />
       </router-link>
     </div>
@@ -91,7 +91,7 @@
         <span class="break-after-all text-base sm:text-lg">{{ sellerItem.cause_replace }}</span>
         <OrderStatus :item="sellerItem" />
       </div>
-      <router-link :to="{ name: 'seller/products' }" class="flex">
+      <router-link :to="{ name: 'seller.products' }" class="flex">
         <UiButton :name="t('orders.details')" variant="sellerItemDetails" />
       </router-link>
     </div>

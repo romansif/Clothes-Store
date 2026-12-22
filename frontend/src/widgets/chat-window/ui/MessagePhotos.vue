@@ -12,20 +12,18 @@
         ]"
         @click.stop="changeMessagePhoto('prev')"
       >
-        <img :src="arrow" alt="" class="w-10 rotate-180" />
+        <img :src="arrow" alt="" loading="lazy" class="w-10 rotate-180" />
       </button>
       <div class="flex flex-col items-center gap-10">
         <img :src="images[store.currentIndex]" alt="" class="max-h-[85vh] max-w-[85vw] rounded-xl object-contain" />
-        <ul class="fixed bottom-5 left-1/2 flex max-w-[90vw] -translate-x-1/2 items-center gap-2.5 overflow-x-auto p-1">
-          <li v-for="thumb in thumbnails" :key="thumb.index">
-            <img
-              :src="thumb.src"
-              alt=""
-              class="h-30 w-25 cursor-pointer rounded object-cover opacity-60"
-              @click="changeMessagePhoto('select', thumb.index)"
-            />
-          </li>
-        </ul>
+        <div class="fixed bottom-5 left-1/2 flex max-w-[90vw] -translate-x-1/2 items-center gap-2.5 overflow-x-auto p-1">
+          <button v-for="thumb in thumbnails" :key="thumb.index"
+                  class="h-30 w-25 cursor-pointer rounded object-cover opacity-60"
+                  @click="changeMessagePhoto('select', thumb.index)">
+            <img :src="thumb.src" alt=""
+                 loading="lazy" />
+          </button>
+        </div>
       </div>
       <button
         type="button"
@@ -35,7 +33,7 @@
         ]"
         @click.stop="changeMessagePhoto('next')"
       >
-        <img :src="arrow" alt="" class="w-10" />
+        <img :src="arrow" alt="" loading="lazy" class="w-10" />
       </button>
     </div>
   </div>

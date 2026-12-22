@@ -6,18 +6,14 @@
           {{ t("checkout.item.address") }} <span class="font-normal">{{ props.address.address }}</span>
         </span>
         <div class="flex items-center gap-2.5">
-          <img
-            @click="emit('updateAddress', props.address.id)"
-            :src="edit"
-            alt=""
-            class="w-5 cursor-pointer transition duration-400 hover:scale-110"
-          />
-          <img
-            @click="emit('deleteAddress', props.address.id)"
-            :src="del"
-            alt=""
-            class="w-6 cursor-pointer transition duration-400 hover:scale-110"
-          />
+          <button class="w-5 cursor-pointer transition duration-400 hover:scale-110"
+                  @click="emit('updateAddress', props.address.id)">
+            <img :src="edit" alt="" loading="lazy" />
+          </button>
+          <button class="w-6 cursor-pointer transition duration-400 hover:scale-110"
+                  @click="emit('deleteAddress', props.address.id)">
+            <img :src="del" alt="" loading="lazy" />
+          </button>
         </div>
       </div>
       <div class="flex gap-5">

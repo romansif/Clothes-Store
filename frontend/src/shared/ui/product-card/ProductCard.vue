@@ -3,7 +3,6 @@
     <ProductPreview
       :user="props.user"
       :product="props.product"
-      :array="props.array"
       :favorite="props.favorite"
       :variant="props.variant"
       @toggle-to-favorite="emit('toggleToFavorite', props.favorite, props.product)"
@@ -15,7 +14,7 @@
       <span class="whitespace-normal">
         {{ props.product.title }}
       </span>
-      <span class="font-montserrat"> $ {{ props.product.price }} </span>
+      <span class="font-montserrat">$ {{ props.product.price }}</span>
     </div>
   </li>
 </template>
@@ -30,7 +29,6 @@ import type { FavoriteItem } from "@/shared/model";
 const props = defineProps<{
   user: User | undefined;
   product: Product;
-  array: Product[];
   favorite: FavoriteItem[];
   variant: ProductCardVariant;
 }>();

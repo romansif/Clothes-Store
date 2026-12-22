@@ -29,7 +29,7 @@ export const useDeleteAccount = () => {
       queryClient.clear();
 
       await openNotify({ variant: "delete-user", state: "success" });
-      await router.push({ name: "signIn" });
+      await router.push({ name: "auth.sign-in" });
     },
 
     onError: async () => {
@@ -68,7 +68,7 @@ export const useLogout = () => {
       queryClient.clear();
 
       await openNotify({ variant: "logout", state: "success" });
-      await router.push({ name: "signIn" });
+      await router.push({ name: "auth.sign-in" });
     },
 
     onError: async () => {

@@ -23,7 +23,7 @@ router.beforeEach((to, from) => {
 
   if (to.meta.requiresAuth && !isLoggedIn()) {
     return {
-      name: "signIn",
+      name: "auth.sign-in",
       query: { redirect: to.fullPath },
     };
   }
@@ -34,7 +34,7 @@ router.beforeEach((to, from) => {
     };
   }
 
-  const isCheckoutStep = ["information", "shipping", "payment"].includes(String(to.name));
+  const isCheckoutStep = ["checkout.information", "checkout.shipping", "checkout.payment"].includes(String(to.name));
 
   if (isCheckoutStep) {
     const items = getCheckoutItems();
@@ -49,14 +49,14 @@ router.beforeEach((to, from) => {
     return { ...to, query: { ...to.query, reset: "1" } };
   }
 
-  if (to.name === "shipping" || to.name === "payment") {
+  if (to.name === "checkout.shipping" || to.name === "checkout.payment") {
     if (!store.session.contactId || !store.session.addressId) {
-      return { name: "information" };
+      return { name: "checkout.information" };
     }
   }
 
-  if (to.name === "payment" && !store.session.delivery) {
-    return { name: "shipping" };
+  if (to.name === "checkout.payment" && !store.session.delivery) {
+    return { name: "checkout.shipping" };
   }
 });
 

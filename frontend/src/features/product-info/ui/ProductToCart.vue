@@ -15,7 +15,7 @@
     </div>
     <router-link
       v-if="!props.user.id"
-      :to="{ name: 'signIn' }"
+      :to="{ name: 'auth.sign-in' }"
       class="font-montserrat block w-full bg-black py-4 text-center text-sm font-semibold text-white"
     >
       {{ t("product.addToCart") }}

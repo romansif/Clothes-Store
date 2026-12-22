@@ -8,11 +8,11 @@
           {{ t("nav.shop") }}
         </router-link>
         <span>/</span>
-        <span v-if="route.name === 'shop/seasons-catalog'">{{ t("nav.seasonal") }}</span>
+        <span v-if="route.name === 'seasons'">{{ t("nav.seasonal") }}</span>
         <span v-else>New</span>
       </div>
       <h1 class="text-3xl font-extrabold md:text-4xl">
-        {{ route.name === "shop/seasons-catalog" ? t("nav.inSeasons") : t("nav.newArrivals") }}
+        {{ route.name === "seasons" ? t("nav.inSeasons") : t("nav.newArrivals") }}
       </h1>
       <span class="mt-4 max-w-90 text-base text-[#A3A3A3] md:text-lg xl:mt-13">
         {{ t("nav.discoverSeasons") }}

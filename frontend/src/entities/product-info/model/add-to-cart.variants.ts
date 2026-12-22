@@ -19,7 +19,7 @@ export const addToCartVariants = () => {
     const available = role !== "Seller" && isColorAvailable(color, product);
 
     return [
-      "w-[62px] h-[62px] transition duration-500 border-2 border-dashed border-[#A3A3A3]",
+      "w-13.5 h-13.5 transition duration-500 border-2 border-dashed border-[#A3A3A3] sm:w-15.5 sm:h-15.5",
       {
         "scale-110": store.form.colors?.hex === color.hex,
         "hover:scale-110 cursor-pointer": available,
@@ -34,7 +34,7 @@ export const addToCartVariants = () => {
 
     return [
       size.class,
-      "w-[61px] h-[61px] transition duration-500 border-dashed",
+      "w-13 h-13 transition duration-500 border-dashed sm:w-15 sm:h-15",
       {
         "scale-110": store.form.sizes === size.name,
         "hover:scale-110 cursor-pointer": available,

@@ -23,7 +23,7 @@ export const useConfirmInformation = () => {
     store.reset();
 
     await openNotify({ variant: "information", state: "success" });
-    await router.push({ name: "shipping" });
+    await router.push({ name: 'checkout.shipping' });
   };
 
   return {
@@ -59,7 +59,7 @@ export const useCreateInformation = () => {
       store.reset();
 
       await openNotify({ variant: "information", state: "success" });
-      await router.push({ name: "shipping" });
+      await router.push({ name: 'checkout.shipping' });
     },
 
     onError: (err) => {

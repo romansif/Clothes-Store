@@ -18,8 +18,8 @@ setUnauthorizedHandler(async () => {
   useCheckoutSessionStore().reset();
 
   const current = router.currentRoute.value;
-  if (current.name !== "signIn") {
-    await router.replace({ name: "signIn", query: { redirect: current.fullPath } });
+  if (current.name !== "auth.sign-in") {
+    await router.replace({ name: "auth.sign-in", query: { redirect: current.fullPath } });
   }
 });
 

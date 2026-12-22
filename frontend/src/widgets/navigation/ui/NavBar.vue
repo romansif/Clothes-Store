@@ -7,7 +7,7 @@
         </button>
         <router-link
           v-if="!props.user"
-          :to="{ name: `signUp` }"
+          :to="{ name: `auth.sign-up` }"
           class="group hidden items-center gap-2.5 transition duration-400 hover:scale-110 md:flex"
         >
           <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
@@ -49,7 +49,7 @@
         </router-link>
         <router-link
           v-if="!props.user"
-          :to="{ name: `signUp` }"
+          :to="{ name: `auth.sign-up` }"
           class="group flex items-center gap-2.5 transition duration-400 hover:scale-110 md:hidden"
         >
           <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />

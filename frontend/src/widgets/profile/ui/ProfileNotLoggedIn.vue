@@ -7,10 +7,10 @@
         <img :src="not_avatar" alt="" class="w-20 rounded-full" />
       </div>
       <div class="flex gap-10 font-medium">
-        <router-link :to="{ name: 'signIn' }" class="transition duration-400 hover:scale-108">
+        <router-link :to="{ name: 'auth.sign-in' }" class="transition duration-400 hover:scale-108">
           <span class="rounded-xl border border-gray-300 px-12 py-3">{{ t("nav.login") }}</span>
         </router-link>
-        <router-link :to="{ name: 'signUp' }" class="transition duration-400 hover:scale-108">
+        <router-link :to="{ name: 'auth.sign-up' }" class="transition duration-400 hover:scale-108">
           <span class="rounded-xl border border-gray-300 px-5 py-3">{{ t("nav.registration") }}</span>
         </router-link>
       </div>

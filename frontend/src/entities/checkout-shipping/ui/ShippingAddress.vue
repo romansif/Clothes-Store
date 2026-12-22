@@ -1,6 +1,6 @@
 <template>
   <div class="mt-4 flex flex-col gap-2 sm:gap-0 lg:mt-8">
-    <router-link :to="{ name: 'information' }" class="ml-auto text-xs text-gray-500 sm:hidden">
+    <router-link :to="{ name: 'checkout.information' }" class="ml-auto text-xs text-gray-500 sm:hidden">
       {{ t("common.change") }}
     </router-link>
     <div
@@ -8,7 +8,7 @@
     >
       <div class="flex justify-between">
         <span class="font-semibold">{{ t("checkout.shipTo") }}</span>
-        <router-link :to="{ name: 'information' }" class="hidden text-xs text-gray-500 sm:flex">
+        <router-link :to="{ name: 'checkout.information' }" class="hidden text-xs text-gray-500 sm:flex">
           {{ t("common.change") }}
         </router-link>
       </div>

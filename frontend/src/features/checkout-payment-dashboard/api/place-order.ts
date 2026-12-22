@@ -73,7 +73,7 @@ export const usePlaceOrder = () => {
       store.reset();
 
       await openNotify({ variant: "payment", state: "success" });
-      await router.push({ name: "payment-success" });
+      await router.push({ name: "checkout.success" });
     },
 
     onError: async (err) => {

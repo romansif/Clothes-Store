@@ -1,7 +1,7 @@
 <template>
   <li class="flex flex-col gap-2 border-t border-[#D9D9D9] py-5">
     <div class="flex w-full gap-10 font-medium">
-      <img :src="props.userAvatar()" alt="" class="h-15.5 rounded-full bg-[#D9D9D9]" />
+      <img :src="props.userAvatar()" alt="" loading="lazy" class="h-15.5 rounded-full bg-[#D9D9D9]" />
       <div class="flex flex-1 flex-col gap-2.5">
         <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div class="flex flex-col gap-2.5">
@@ -21,6 +21,7 @@
                 :key="index"
                 :src="starCountSrc(index, props.review.rating)"
                 alt=""
+                loading="lazy"
                 class="w-8"
               />
             </div>
@@ -31,14 +32,13 @@
     <div class="mt-2.5 flex flex-col gap-5">
       <p class="flex sm:hidden">{{ props.review.comment }}</p>
       <div class="grid grid-cols-2 gap-5 gap-y-2.5 md:grid-cols-4 lg:gap-0">
-        <img
-          v-for="(img, index) in reviewAngel(props.review.images)"
-          :key="index"
-          :src="img"
-          alt=""
-          @click="emit('toggleReview', props.review.images, index)"
-          class="h-full w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 md:h-60 md:w-45 lg:h-70 lg:w-55"
-        />
+        <button v-for="(img, index) in reviewAngel(props.review.images)" :key="index"
+                @click="emit('toggleReview', props.review.images, index)">
+          <img :src="img" alt=""
+               loading="lazy"
+            class="h-full w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 md:h-60 md:w-45 lg:h-70 lg:w-55"
+          />
+        </button>
       </div>
     </div>
   </li>

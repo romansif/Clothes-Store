@@ -16,7 +16,7 @@ export const useFavoriteCartHeader = (route: RouteLocationNormalizedLoaded) => {
   });
 
   const isCart = computed(() => route.name === "cart");
-  const isFavorite = computed(() => route.name === "favorite");
+  const isFavorite = computed(() => route.name === "favorites");
 
   return {
     isCart,

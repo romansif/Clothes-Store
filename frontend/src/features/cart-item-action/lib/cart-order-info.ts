@@ -56,7 +56,7 @@ export const useCartOrderInfo = () => {
         store.errors.agree = "";
         store.form.agree = false;
 
-        await router.push({ name: "information" });
+        await router.push({ name: "chekckout.information" });
       }
     } catch (err) {
       console.error(`Failed to go the create order:`, err);
