@@ -9,6 +9,8 @@ import router from "@/app/router";
 import { setUnauthorizedHandler } from "@/shared/api/http";
 import { i18n } from "@/shared/i18n";
 import { useAuthStore, useCheckoutSessionStore, useOrderStore } from "@/shared/model";
+import { VueQueryPlugin } from "@tanstack/vue-query";
+import { queryClient } from "@/shared/api";
 
 setUnauthorizedHandler(async () => {
   useAuthStore().clear();
@@ -25,4 +27,4 @@ const app = createApp(App);
 
 app.directive("mask", IMaskDirective as Directive);
 
-app.use(createPinia()).use(i18n).use(router).mount("#app");
+app.use(createPinia()).use(i18n).use(VueQueryPlugin, { queryClient }).use(router).mount("#app");
