@@ -5,10 +5,10 @@ export const previewHelper = () => {
     return product.productId ?? product.id ?? "";
   };
 
-  const productPreview = (product: Product | undefined, index: number) => {
+  const productPreview = (product: Product | undefined, index?: number) => {
     if (!product) {
       throw new Error("Product not found");
-    } else if (index !== undefined || null) {
+    } else if (index) {
       return `${import.meta.env.VITE_SERVER_URL}/${product.images[index]}`;
     } else {
       return `${import.meta.env.VITE_SERVER_URL}/${product.images[0]}`;
