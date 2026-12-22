@@ -12,7 +12,7 @@
         <div v-if="filteredReviews.length" class="flex flex-col gap-10 md:gap-15">
           <div class="flex flex-col gap-2">
             <h1 class="text-5xl font-bold">{{ t("reviews.title") }}</h1>
-            <h2 class="text-xl text-[#A3A3A3]">
+            <h2 class="text-xl text-[#6B6B6B]">
               {{ t("reviews.basedOn") }}
               <span class="font-montserrat">{{ filteredReviews.length }}</span>
               {{ t("reviews.title") }}

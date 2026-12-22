@@ -17,6 +17,7 @@
           :src="current.url"
           alt=""
           loading="eager"
+          fetchpriority="high"
           class="absolute inset-0 h-full w-full object-cover opacity-40 md:static md:w-1/2 md:rounded-r-2xl md:opacity-90 lg:w-130"
         />
       </div>

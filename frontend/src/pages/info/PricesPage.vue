@@ -2,7 +2,7 @@
   <div class="flex flex-col gap-15 px-10 py-10 md:px-11 lg:px-12">
     <div class="flex flex-col gap-5">
       <h1 class="text-3xl font-extrabold md:text-6xl">{{ t("footer.pricing") }}</h1>
-      <p class="w-60 text-xl font-medium text-[#A3A3A3] sm:w-120 md:w-180">{{ t("info.aboutPrices.pricesHint") }}</p>
+      <p class="w-60 text-xl font-medium text-[#6B6B6B] sm:w-120 md:w-180">{{ t("info.aboutPrices.pricesHint") }}</p>
     </div>
     <div class="flex flex-col gap-10 pb-5 md:pb-10">
       <h2 class="border-b border-white/30 pb-5 text-2xl font-extrabold md:pb-10 md:text-4xl">
@@ -17,7 +17,7 @@
           <h3 class="text-xl font-bold md:text-2xl">
             {{ t(item.name) }}
           </h3>
-          <span class="font-montserrat text-xl text-[#A3A3A3] md:text-2xl">
+          <span class="font-montserrat text-xl text-[#6B6B6B] md:text-2xl">
             {{ t(item.price) }}
           </span>
         </li>
@@ -27,13 +27,13 @@
       <h2 class="text-2xl font-extrabold md:text-4xl">{{ t("info.aboutPrices.delivery") }}</h2>
       <ul class="flex flex-col items-center gap-15 border-b border-white/30 pb-15 md:flex-row md:justify-between">
         <li v-for="item in DELIVERY" :key="item.name" class="flex h-45 w-full flex-col gap-5 rounded-xl border border-white/30 p-5 lg:px-10">
-          <span class="text-lg font-semibold text-[#A3A3A3] lg:text-xl">
+          <span class="text-lg font-semibold text-[#6B6B6B] lg:text-xl">
             {{ t(item.name) }}
           </span>
           <h2 class="font-montserrat text-2xl lg:text-4xl">
             {{ t(item.price) }}
           </h2>
-          <span class="text-lg font-medium text-[#A3A3A3] lg:text-xl">
+          <span class="text-lg font-medium text-[#6B6B6B] lg:text-xl">
             {{ t(item.text) }}
           </span>
         </li>

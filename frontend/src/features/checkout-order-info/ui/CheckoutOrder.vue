@@ -26,7 +26,7 @@
       </div>
     </div>
     <div class="mt-3 mb-1 border-b border-gray-300"></div>
-    <span class="font-montserrat text-xs text-[#A3A3A3]">
+    <span class="font-montserrat text-xs text-[#6B6B6B]">
       {{ t("checkout.commission", { price: commissionPrice }) }}
     </span>
     <div class="mt-3 flex justify-between gap-4 text-sm font-medium">

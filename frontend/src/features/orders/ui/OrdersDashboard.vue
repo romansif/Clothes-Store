@@ -7,9 +7,9 @@
       <header class="mb-4 flex flex-col gap-3 border-b py-4">
         <h1 class="text-xl font-bold sm:text-2xl">{{ t("profile.modal.allOrders") }}</h1>
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <span class="text-sm text-[#A3A3A3]">{{ t("profile.modal.ordersHint") }}</span>
+          <span class="text-sm text-[#6B6B6B]">{{ t("profile.modal.ordersHint") }}</span>
           <div class="flex w-fit items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm">
-            <span class="text-[#A3A3A3]">{{ t("orders.ordersItem") }}</span>
+            <span class="text-[#6B6B6B]">{{ t("orders.ordersItem") }}</span>
             <span class="font-montserrat font-bold text-black">{{ props.orders.length }}</span>
           </div>
         </div>

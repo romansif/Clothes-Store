@@ -25,7 +25,7 @@
                 <span
                   :class="[
                     'text-base font-medium sm:text-lg',
-                    props.item.status === 'Cancelled' ? 'font-semibold text-[#A3A3A3] line-through' : 'text-black',
+                    props.item.status === 'Cancelled' ? 'font-semibold text-[#6B6B6B] line-through' : 'text-black',
                   ]"
                 >
                   {{ props.item.title }}
@@ -37,11 +37,11 @@
             </div>
             <span
               v-if="props.item.status !== 'Cancelled'"
-              class="no-scrollbar max-h-30 max-w-170 break-after-all overflow-y-auto text-sm text-[#A3A3A3]"
+              class="no-scrollbar max-h-30 max-w-170 break-after-all overflow-y-auto text-sm text-[#6B6B6B]"
             >
               {{ props.item.description }}
             </span>
-            <div v-else class="flex flex-col gap-2.5 text-sm font-normal text-[#A3A3A3]">
+            <div v-else class="flex flex-col gap-2.5 text-sm font-normal text-[#6B6B6B]">
               <OrderStatus :item="props.item" />
               <span>{{ t("orders.causeReplace") }} [ {{ props.item.cause_replace }} ]</span>
             </div>
@@ -51,12 +51,12 @@
             <div
               :class="[
                 'flex shrink-0 items-center gap-2.5 font-montserrat',
-                props.item.status === 'Cancelled' ? 'text-sm text-[#A3A3A3] line-through' : 'text-black',
+                props.item.status === 'Cancelled' ? 'text-sm text-[#6B6B6B] line-through' : 'text-black',
               ]"
             >
               <span :class="['font-bold', props.item.status === 'Cancelled' ? 'text-sm font-medium' : 'text-lg sm:text-xl']">
                 $ {{ props.item.price }}
-                <span class="text-sm text-[#A3A3A3]"> x {{ t("common.pcs", item.quantity) }} </span>
+                <span class="text-sm text-[#6B6B6B]"> x {{ t("common.pcs", item.quantity) }} </span>
               </span>
             </div>
           </div>
@@ -69,7 +69,7 @@
               <span v-if="chip.hex" class="h-5 w-5 rounded-full border border-[#A3A3A3]" :style="{ background: chip.hex }"></span>
             </div>
           </div>
-          <div v-else class="flex flex-wrap gap-x-3 gap-y-1 text-sm font-normal text-[#A3A3A3]">
+          <div v-else class="flex flex-wrap gap-x-3 gap-y-1 text-sm font-normal text-[#6B6B6B]">
             <span v-for="chip in chips" :key="chip.key">{{ chip.label }} {{ chip.value }}</span>
           </div>
           <OrderItemActions :order="props.order" :item="props.item" />

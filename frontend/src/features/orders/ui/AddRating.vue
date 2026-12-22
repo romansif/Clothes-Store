@@ -16,7 +16,7 @@
           <img :src="ratingSrc(rating)" alt="" loading="lazy" />
         </button>
       </div>
-      <span class="ml-auto hidden text-sm text-[#A3A3A3] sm:flex">{{ t("reviews.tapToRate") }}</span>
+      <span class="ml-auto hidden text-sm text-[#6B6B6B] sm:flex">{{ t("reviews.tapToRate") }}</span>
     </div>
     <span v-if="store.errors.rating" class="mt-4 text-xs font-semibold text-red-600">{{ t(store.errors.rating) }}</span>
   </div>

@@ -1,5 +1,5 @@
 export const baseSelectClass = (text: string | object) => [
-  "w-full border border-gray-300 rounded-sm outline-none px-5 py-5 text-sm bg-white appearance-none text-[#A3A3A3]",
+  "w-full border border-gray-300 rounded-sm outline-none px-5 py-5 text-sm bg-white appearance-none text-[#6B6B6B]",
   text ? "text-black" : "",
 ];
 

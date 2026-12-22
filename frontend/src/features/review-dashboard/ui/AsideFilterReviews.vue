@@ -11,7 +11,7 @@
         <div v-for="(isActive, filter) in reviewsType" :key="filter" class="w-fit">
           <button
             type="button"
-            :class="['cursor-pointer text-lg transition duration-400', isActive ? 'font-semibold' : 'text-[#A3A3A3]']"
+            :class="['cursor-pointer text-lg transition duration-400', isActive ? 'font-semibold' : 'text-[#6B6B6B]']"
             @click="toggleFilter(filter)"
           >
             {{ t(reviewLabelKey(filter)) }}

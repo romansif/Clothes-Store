@@ -12,7 +12,7 @@
           <span class="truncate text-base sm:text-lg">
             {{ conversation.interlocutor.companyName || conversation.interlocutor.name }}
           </span>
-          <span class="truncate text-sm text-[#A3A3A3] sm:text-base">{{ t("conversation.replyTime") }}</span>
+          <span class="truncate text-sm text-[#6B6B6B] sm:text-base">{{ t("conversation.replyTime") }}</span>
         </div>
         <button
           type="button"
@@ -27,7 +27,7 @@
       <div class="flex min-w-0 flex-1 items-center gap-3 font-semibold sm:gap-5">
         <div class="flex min-w-0 flex-col gap-1.5 sm:gap-2.5">
           <span class="truncate text-base sm:text-lg">{{ conversation.product.title }}</span>
-          <span class="truncate text-sm text-[#A3A3A3] sm:text-base"> {{ conversation.product.colors }} {{ conversation.product.sizes }} </span>
+          <span class="truncate text-sm text-[#6B6B6B] sm:text-base"> {{ conversation.product.colors }} {{ conversation.product.sizes }} </span>
         </div>
         <div class="ml-auto flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-5 sm:px-5 sm:py-2.5">
           <span class="text-lg font-medium sm:text-xl">$ {{ conversation.product.price }}</span>

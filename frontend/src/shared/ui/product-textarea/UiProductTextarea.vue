@@ -12,7 +12,7 @@
       <span v-if="props.errorMessage" role="alert" class="text-xs text-red-600">
         {{ t(props.errorMessage) }}
       </span>
-      <span class="ml-auto shrink-0 text-xs font-medium text-[#A3A3A3]">{{ length }} / {{ props.maxLength }}</span>
+      <span class="ml-auto shrink-0 text-xs font-medium text-[#6B6B6B]">{{ length }} / {{ props.maxLength }}</span>
     </div>
   </div>
 </template>

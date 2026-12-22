@@ -16,12 +16,12 @@
     <div class="border-b"></div>
     <div class="flex items-end justify-between gap-4 text-lg xl:text-xl">
       <div class="flex min-w-0 flex-col">
-        <span class="font-montserrat text-xs text-[#A3A3A3]">
+        <span class="font-montserrat text-xs text-[#6B6B6B]">
           {{ t("cart.commission", { price: commissionPrice }) }}
         </span>
         <div class="mt-3 flex flex-wrap items-baseline gap-x-2">
           <h1 class="font-medium">{{ t("cart.total") }}</h1>
-          <span class="text-sm text-[#A3A3A3] xl:text-lg">{{ t("cart.taxIncl") }}</span>
+          <span class="text-sm text-[#6B6B6B] xl:text-lg">{{ t("cart.taxIncl") }}</span>
         </div>
       </div>
       <span class="shrink-0 font-montserrat whitespace-nowrap">$ {{ totalPrice }}</span>

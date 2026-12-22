@@ -1,5 +1,5 @@
 const baseTransition = "transition duration-500";
-const baseRouteClass = "transition duration-500 text-[#A3A3A3]";
+const baseRouteClass = "transition duration-500 text-[#6B6B6B]";
 
 export const routeClass = `${baseRouteClass} hover:text-[#722f37] hover:scale-120`;
 

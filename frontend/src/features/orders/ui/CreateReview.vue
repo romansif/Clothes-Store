@@ -9,7 +9,7 @@
       <UiButton :name="t('common.exit')" variant="exitClose" @click="actions.closeReviewModal()" />
       <div class="flex flex-col gap-2 border-b pb-4">
         <h1 class="text-2xl font-bold">{{ t("reviews.create") }}</h1>
-        <span class="text-sm text-[#A3A3A3]">
+        <span class="text-sm text-[#6B6B6B]">
           {{ t("reviews.writeHint") }}
         </span>
       </div>

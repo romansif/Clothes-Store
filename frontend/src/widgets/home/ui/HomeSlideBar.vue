@@ -30,6 +30,7 @@
           :src="HOME_SLIDES[store.activeSlide].url"
           alt=""
           loading="eager"
+          fetchpriority="high"
           class="absolute inset-0 h-full w-full object-cover opacity-40 xl:static xl:w-3/5 xl:rounded-r-2xl xl:opacity-80"
         />
       </div>

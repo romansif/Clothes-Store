@@ -4,7 +4,7 @@
       <div class="flex flex-col gap-2.5">
         <div class="flex flex-col text-3xl font-bold">
           <h1 class="text-white">{{ t("auth.forgotPasswordForm.forgot") }}</h1>
-          <h2 class="text-[#A3A3A3]">{{ t("auth.forgotPasswordForm.password?") }}</h2>
+          <h2 class="text-[#6B6B6B]">{{ t("auth.forgotPasswordForm.password?") }}</h2>
         </div>
         <span class="text-[#b4bacb]">{{ t("auth.forgotPasswordForm.forgotPasswordHint") }}</span>
       </div>

@@ -8,7 +8,7 @@
     />
     <div v-if="props.errorMessage && props.maxLength" class="flex">
       <span class="text-xs text-red-600">{{ props.errorMessage }}</span>
-      <span class="ml-auto shrink-0 text-xs font-medium text-[#A3A3A3]"> {{ currentLength }} / {{ maxLength }} </span>
+      <span class="ml-auto shrink-0 text-xs font-medium text-[#6B6B6B]"> {{ currentLength }} / {{ maxLength }} </span>
     </div>
     <span v-else-if="props.errorMessage" class="text-xs text-red-600">{{ t(props.errorMessage) }}</span>
   </div>

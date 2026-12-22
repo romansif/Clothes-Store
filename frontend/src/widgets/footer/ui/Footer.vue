@@ -4,7 +4,7 @@
     <div class="pointer-events-none absolute -right-40 -bottom-40 h-112 w-md rounded-full bg-white/5 blur-3xl"></div>
     <div class="relative grid gap-14 px-8 py-14 sm:grid-cols-[5fr_1.5fr_0.5fr] md:px-14 md:py-16 lg:grid-cols-[1fr_1.5fr_0.5fr] lg:px-20">
       <div class="flex flex-col gap-8">
-        <span class="text-xs font-semibold tracking-[0.25em] text-white/40 uppercase">
+        <span class="text-xs font-semibold tracking-[0.25em] text-white/60 uppercase">
           {{ t("footer.info") }}
         </span>
         <ul class="flex flex-col gap-5">
@@ -25,7 +25,7 @@
         </ul>
       </div>
       <div class="hidden flex-col gap-6 lg:flex">
-        <span class="text-xs font-semibold tracking-[0.25em] text-white/40 uppercase">
+        <span class="text-xs font-semibold tracking-[0.25em] text-white/60 uppercase">
           {{ t("footer.technologies") }}
         </span>
         <div class="flex flex-col leading-[0.85]">
@@ -48,7 +48,7 @@
         </div>
       </div>
       <div class="flex flex-col gap-8">
-        <span class="text-xs font-semibold tracking-[0.25em] text-white/40 uppercase">
+        <span class="text-xs font-semibold tracking-[0.25em] text-white/60 uppercase">
           {{ t("footer.languages") }}
         </span>
         <LanguageSwitcher class="w-50" />

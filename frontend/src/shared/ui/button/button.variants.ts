@@ -20,7 +20,7 @@ export const ink = {
   solid: "bg-black text-white border border-black hover:bg-white hover:text-black",
   outline: "border border-[#A3A3A3] text-black hover:bg-black hover:text-white",
   soft: "border border-[#D9D9D9] hover:bg-white hover:border-[#722f37] hover:text-[#722f37]",
-  link: "text-[#A3A3A3] hover:text-[#722f37]",
+  link: "text-[#6B6B6B] hover:text-[#722f37]",
   disabled: "bg-[#A3A3A3] text-white disabled:cursor-not-allowed",
 };
 
@@ -92,6 +92,6 @@ export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   confirm: `${base} ${status.success} rounded-full text-center w-28 py-3.5 font-medium text-xs`,
 
   closeNotify: `absolute top-3 right-3 flex h-7 w-7 cursor-pointer items-center justify-center text-white/60`,
-  forgotPassword: `${base} ml-auto text-xs text-[#A3A3A3] hover:text-gray-700`,
+  forgotPassword: `${base} ml-auto text-xs text-[#6B6B6B] hover:text-gray-700`,
   backToSignIn: `${base} text-[#7f8696] text-sm border-b-2 border-[#7f8696] w-fit`,
 };

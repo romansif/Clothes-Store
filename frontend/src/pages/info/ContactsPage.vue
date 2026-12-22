@@ -3,7 +3,7 @@
     <div class="flex flex-col gap-5">
       <h1 class="text-3xl font-extrabold md:text-6xl">{{ t("footer.contacts") }}</h1>
       <div class="flex items-center justify-between">
-        <p class="w-60 text-xl font-medium text-[#A3A3A3] sm:w-120 md:w-180">{{ t("info.contacts.contactsHint") }}</p>
+        <p class="w-60 text-xl font-medium text-[#6B6B6B] sm:w-120 md:w-180">{{ t("info.contacts.contactsHint") }}</p>
         <UiButton v-if="user?.role !== 'Seller'" :name="t('footer.nfc')" variant="nearField" @click="openNfc()" class="hidden lg:flex" />
       </div>
     </div>
@@ -13,7 +13,7 @@
         :key="item.name"
         class="flex min-h-35 max-w-85 flex-col gap-2.5 rounded-xl border border-white/30 p-5 lg:px-10 lg:py-5"
       >
-        <span class="text-lg font-semibold text-[#A3A3A3]">
+        <span class="text-lg font-semibold text-[#6B6B6B]">
           {{ t(item.name) }}
         </span>
         <h2 class="w-50 font-montserrat text-xl">
@@ -22,7 +22,7 @@
       </li>
     </ul>
     <div class="flex flex-col items-center gap-10 sm:items-start lg:flex-row lg:items-center lg:justify-between">
-      <p class="w-60 text-xl font-medium text-[#A3A3A3] md:w-176">{{ t("info.contacts.socialMedia") }}</p>
+      <p class="w-60 text-xl font-medium text-[#6B6B6B] md:w-176">{{ t("info.contacts.socialMedia") }}</p>
       <ul class="flex flex-wrap items-center gap-5">
         <li v-for="item in SOCIAL_MEDIA" :key="item.name">
           <UiButton :name="t(item.name)" variant="socialMedia" />

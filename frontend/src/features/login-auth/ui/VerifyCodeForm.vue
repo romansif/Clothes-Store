@@ -14,7 +14,7 @@
         inputmode="numeric"
         maxlength="1"
         :autocomplete="i === 0 ? 'one-time-code' : 'off'"
-        class="w-11 rounded-sm bg-[#1f1f1f] px-2 py-4 text-center font-montserrat text-xl text-[#A3A3A3] transition duration-400 outline-none hover:bg-[#262626] focus:bg-[#262626] sm:w-15 sm:px-4 sm:py-5"
+        class="w-11 rounded-sm bg-[#1f1f1f] px-2 py-4 text-center font-montserrat text-xl text-[#6B6B6B] transition duration-400 outline-none hover:bg-[#262626] focus:bg-[#262626] sm:w-15 sm:px-4 sm:py-5"
         :class="{ 'ring-2 ring-red-500': store.verifyCodeErrors.otpCode }"
         @input="onInput(i, $event)"
         @keydown="onKeydown(i, $event)"

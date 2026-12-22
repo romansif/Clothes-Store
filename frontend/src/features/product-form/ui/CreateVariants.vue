@@ -36,7 +36,7 @@
           variant="createProduct"
           :error-message="form.productErrors.quantity ? form.productErrors.quantity : ''"
         />
-        <span class="w-85 text-sm font-medium text-[#A3A3A3] md:ml-auto">
+        <span class="w-85 text-sm font-medium text-[#6B6B6B] md:ml-auto">
           {{ t("productForm.sameHint") }}
         </span>
       </div>
@@ -50,7 +50,7 @@
               </div>
               <div class="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2 sm:gap-3">
                 <label v-for="size in form.moreItemForm.sizes" :key="size" class="flex flex-col items-center gap-1">
-                  <span class="text-xs font-medium text-[#A3A3A3]">{{ size }}</span>
+                  <span class="text-xs font-medium text-[#6B6B6B]">{{ size }}</span>
                   <input
                     v-model="toggleQuantity(color.hex, color.colorName, size).count"
                     type="number"
@@ -102,13 +102,13 @@
           </div>
         </template>
         <div class="flex justify-center">
-          <span v-if="!form.moreItemForm.colors?.length && !form.moreItemForm.sizes?.length" class="py-8 text-center text-[#A3A3A3]">
+          <span v-if="!form.moreItemForm.colors?.length && !form.moreItemForm.sizes?.length" class="py-8 text-center text-[#6B6B6B]">
             {{ t("productForm.selectBoth") }}
           </span>
-          <span v-else-if="!form.moreItemForm.colors?.length" class="py-8 text-center text-[#A3A3A3]">
+          <span v-else-if="!form.moreItemForm.colors?.length" class="py-8 text-center text-[#6B6B6B]">
             {{ t("productForm.selectColors") }}
           </span>
-          <span v-else-if="!form.moreItemForm.sizes?.length" class="py-8 text-center text-[#A3A3A3]">
+          <span v-else-if="!form.moreItemForm.sizes?.length" class="py-8 text-center text-[#6B6B6B]">
             {{ t("productForm.selectSizes") }}
           </span>
         </div>
@@ -123,7 +123,7 @@
           {{ t("productForm.sizesLabel") }}
           <span class="text-red-500">*</span>
         </span>
-        <span class="ml-auto text-xs font-medium text-[#A3A3A3]">
+        <span class="ml-auto text-xs font-medium text-[#6B6B6B]">
           {{ t("productForm.sizesCount", form.moreItemForm.sizes.length) }}
         </span>
       </div>
@@ -153,7 +153,7 @@
           {{ t("productForm.colorsLabel") }}
           <span class="text-red-500">*</span>
         </label>
-        <span class="ml-auto text-xs font-medium text-[#A3A3A3]">
+        <span class="ml-auto text-xs font-medium text-[#6B6B6B]">
           {{ t("productForm.colorsCount", form.moreItemForm.colors.length) }}
         </span>
       </div>

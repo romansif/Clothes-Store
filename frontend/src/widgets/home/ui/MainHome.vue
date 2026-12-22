@@ -35,7 +35,7 @@
           <h1 class="w-75 text-center text-5xl md:w-full">
             {{ t("home.approachTitle") }}
           </h1>
-          <i class="mt-13 w-75 text-center font-extralight text-[#A3A3A3] md:w-135">
+          <i class="mt-13 w-75 text-center font-extralight text-[#6B6B6B] md:w-135">
             {{ t("home.approachText") }}
           </i>
         </div>

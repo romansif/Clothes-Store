@@ -16,7 +16,7 @@
           class="w-12"
         />
       </div>
-      <span class="mt-5 text-xl text-[#A3A3A3]">{{ t("reviews.count", props.reviews.length) }}</span>
+      <span class="mt-5 text-xl text-[#6B6B6B]">{{ t("reviews.count", props.reviews.length) }}</span>
     </div>
     <div class="flex flex-col gap-4 font-semibold">
       <div v-for="rating in REVERSE_RATINGS" :key="rating" class="flex gap-4.5 text-left sm:gap-9">

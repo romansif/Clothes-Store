@@ -5,7 +5,7 @@
         <div class="flex flex-col items-center xl:items-start">
           <div class="flex flex-col items-center gap-2 xl:items-start">
             <div class="flex gap-2 font-semibold">
-              <router-link :to="{ name: 'seasons' }" class="text-[#A3A3A3]">
+              <router-link :to="{ name: 'seasons' }" class="text-[#6B6B6B]">
                 {{ t("nav.seasonal") }}
               </router-link>
               <span>/</span>
@@ -17,7 +17,7 @@
               {{ t(season.slogan) }}
             </h1>
           </div>
-          <span class="mt-4 max-w-108 text-[#A3A3A3] md:text-lg xl:mt-13">
+          <span class="mt-4 max-w-108 text-[#6B6B6B] md:text-lg xl:mt-13">
             {{ t(season.text) }}
           </span>
         </div>

@@ -9,11 +9,11 @@
               <span class="truncate text-base font-semibold sm:text-lg">
                 {{ props.conversation.interlocutor.companyName || props.conversation.interlocutor.name }}
               </span>
-              <span class="truncate text-sm text-[#A3A3A3] sm:text-base">{{ props.conversation.product.title }}</span>
+              <span class="truncate text-sm text-[#6B6B6B] sm:text-base">{{ props.conversation.product.title }}</span>
             </div>
-            <span class="ml-auto shrink-0 text-sm text-[#A3A3A3]">{{ props.conversation.time_last_message_at }}</span>
+            <span class="ml-auto shrink-0 text-sm text-[#6B6B6B]">{{ props.conversation.time_last_message_at }}</span>
           </div>
-          <div :class="['flex min-w-0 items-center gap-1 text-sm sm:text-base', isReadOrYour ? 'text-[#A3A3A3]' : 'text-black']">
+          <div :class="['flex min-w-0 items-center gap-1 text-sm sm:text-base', isReadOrYour ? 'text-[#6B6B6B]' : 'text-black']">
             <span v-if="isYour" class="shrink-0">{{ t("conversation.you") }}</span>
             <span class="truncate">{{ isMessageOrPhotos }}</span>
           </div>

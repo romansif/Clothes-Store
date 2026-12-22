@@ -4,7 +4,7 @@
       <UiButton :name="t('common.exit')" variant="exitClose" @click="actions.closeReplaceOrder()" />
       <div class="flex flex-col gap-4 border-b pb-4">
         <h1 class="text-2xl font-bold">{{ t("profile.modal.replacement") }}</h1>
-        <span class="text-sm text-[#A3A3A3]">
+        <span class="text-sm text-[#6B6B6B]">
           {{ t("profile.modal.replacementHint") }}
         </span>
       </div>

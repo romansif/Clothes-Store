@@ -21,12 +21,12 @@
   <li v-else :class="['flex flex-col', PRODUCT_CARD_VARIANTS[props.variant].root]" aria-hidden="true">
     <div class="animate-pulse motion-reduce:animate-none">
       <div :class="['bg-neutral-200', PRODUCT_CARD_VARIANTS[props.variant].size]" />
-      <div class="mt-2 flex h-7 items-center">
-        <div class="h-4 w-1/2 bg-neutral-200" />
+      <div class="mt-2 flex h-5 items-center sm:h-7">
+        <div class="h-3 w-1/2 bg-neutral-200 sm:h-4" />
       </div>
-      <div class="flex h-7 items-center justify-between">
-        <div class="h-4 w-2/3 bg-neutral-200" />
-        <div class="h-4 w-10 bg-neutral-200" />
+      <div class="flex h-5 items-center justify-between gap-2 sm:h-7">
+        <div class="h-3 w-2/3 bg-neutral-200 sm:h-4" />
+        <div class="h-3 w-10 bg-neutral-200 sm:h-4" />
       </div>
     </div>
   </li>

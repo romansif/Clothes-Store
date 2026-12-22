@@ -2,7 +2,7 @@
   <div class="mt-6 flex w-80 flex-col gap-6 rounded bg-white p-4.5 sm:w-160 md:w-full md:p-6.5 md:shadow-xl">
     <div class="flex flex-col gap-1">
       <h2 class="text-2xl font-semibold tracking-wider">{{ t("productForm.basicInfo") }}</h2>
-      <span class="text-sm font-medium text-[#A3A3A3]">{{ t("productForm.basicInfoHint") }}</span>
+      <span class="text-sm font-medium text-[#6B6B6B]">{{ t("productForm.basicInfoHint") }}</span>
     </div>
     <div class="mt-3 flex gap-6 border-b-2 pb-4">
       <div class="flex w-full flex-col gap-3">

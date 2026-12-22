@@ -35,7 +35,7 @@
           variant="createProduct"
           :error-message="store.productErrors.quantity ? store.productErrors.quantity : ''"
         />
-        <span class="w-85 text-sm font-medium text-[#A3A3A3] md:ml-auto">
+        <span class="w-85 text-sm font-medium text-[#6B6B6B] md:ml-auto">
           {{ t("productForm.sameHint") }}
         </span>
       </div>
@@ -48,7 +48,7 @@
             </div>
             <div class="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2 sm:gap-3">
               <label v-for="size in uniqueSizes(props.product)" :key="`${color.colorName}-${size}`" class="flex flex-col items-center gap-1">
-                <span class="text-xs font-medium text-[#A3A3A3]">{{ size }}</span>
+                <span class="text-xs font-medium text-[#6B6B6B]">{{ size }}</span>
                 <input
                   type="number"
                   inputmode="numeric"
@@ -107,7 +107,7 @@
           <span>/</span>
           <span class="text-black uppercase">{{ pureSizesName(props.product) }}</span>
         </span>
-        <span class="ml-auto text-xs font-medium text-[#A3A3A3]">
+        <span class="ml-auto text-xs font-medium text-[#6B6B6B]">
           {{ t("productForm.sizesCount", uniqueSizes(props.product).length) }}
         </span>
       </div>
@@ -132,7 +132,7 @@
           <span> / </span>
           <span class="text-black uppercase">{{ pureColorsName(props.product) }}</span>
         </label>
-        <span class="ml-auto text-xs font-medium text-[#A3A3A3]">
+        <span class="ml-auto text-xs font-medium text-[#6B6B6B]">
           {{ t("productForm.colorsCount", uniqueColors(props.product).length) }}
         </span>
       </div>

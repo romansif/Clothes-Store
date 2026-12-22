@@ -12,4 +12,4 @@ export const messageBodyVariant = {
   other: `bg-[#F3F1EC] text-black rounded-bl-xs`,
 };
 
-export const messageTime = `text-xs text-[#A3A3A3] font-medium`;
+export const messageTime = `text-xs text-[#6B6B6B] font-medium`;

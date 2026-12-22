@@ -9,7 +9,7 @@
         </div>
         <div class="mt-5 flex flex-col text-2xl font-bold transition duration-400 hover:scale-110 sm:mt-10 sm:text-3xl">
           <h1>{{ t("auth.welcomeTo") }}</h1>
-          <h2 class="text-[#A3A3A3]">{{ t("brand.name") }}</h2>
+          <h2 class="text-[#6B6B6B]">{{ t("brand.name") }}</h2>
         </div>
         <router-view />
       </div>

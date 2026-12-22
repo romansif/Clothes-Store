@@ -7,12 +7,12 @@
       :variant="props.variant"
       @toggle-to-favorite="emit('toggleToFavorite', props.favorite, props.product)"
     />
-    <span class="mt-2 text-lg whitespace-normal text-[#A3A3A3]"> {{ props.product.material }} {{ props.product.category }} </span>
-    <div class="flex items-center justify-between text-lg font-medium">
-      <span class="whitespace-normal">
-        {{ props.product.title }}
-      </span>
-      <span class="font-montserrat">$ {{ props.product.price }}</span>
+    <span class="mt-2 truncate text-sm text-[#6B6B6B] sm:text-lg">
+      {{ props.product.material }} {{ props.product.category }}
+    </span>
+    <div class="flex items-center justify-between gap-2 text-sm font-medium sm:text-lg">
+      <span class="min-w-0 truncate">{{ props.product.title }}</span>
+      <span class="shrink-0 font-montserrat whitespace-nowrap">$ {{ props.product.price }}</span>
     </div>
   </li>
 </template>

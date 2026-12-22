@@ -1,7 +1,7 @@
 <template>
   <div class="mt-3.5 flex flex-col gap-6 sm:gap-7">
     <div class="flex flex-col gap-3">
-      <span class="font-medium text-[#A3A3A3]">{{ t("product.colors") }}</span>
+      <span class="font-medium text-[#6B6B6B]">{{ t("product.colors") }}</span>
       <div class="flex flex-wrap items-center gap-3 sm:gap-5">
         <button
           type="button"
@@ -15,7 +15,7 @@
       </div>
     </div>
     <div class="flex flex-col gap-3">
-      <span class="font-medium text-[#A3A3A3]">{{ t("product.sizes") }}</span>
+      <span class="font-medium text-[#6B6B6B]">{{ t("product.sizes") }}</span>
       <div class="flex flex-wrap items-center gap-3 sm:gap-5">
         <button
           type="button"

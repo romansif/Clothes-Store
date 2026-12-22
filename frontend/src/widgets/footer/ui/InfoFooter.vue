@@ -1,5 +1,5 @@
 <template>
-  <footer class="flex items-center justify-between gap-2.5 border-t border-white/30 p-4 font-[Montserrat] text-[#A3A3A3] md:p-5 lg:p-6">
+  <footer class="flex items-center justify-between gap-2.5 border-t border-white/30 p-4 font-[Montserrat] text-[#6B6B6B] md:p-5 lg:p-6">
     <div class="flex items-center gap-2.5">
       <img :src="policy" alt="" loading="lazy" />
       <span>{{ t("brand.name") }}</span>

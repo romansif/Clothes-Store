@@ -1,13 +1,13 @@
 <template>
   <div class="mt-4 flex flex-col gap-6">
     <div class="flex flex-col gap-3">
-      <button type="button" class="w-fit cursor-pointer text-left text-[#A3A3A3] hover:text-black" @click="toggleSizeGuide">
+      <button type="button" class="w-fit cursor-pointer text-left text-[#6B6B6B] hover:text-black" @click="toggleSizeGuide">
         {{ t("product.whatsMySize") }}
       </button>
       <button
         v-if="user.role !== 'Seller'"
         type="button"
-        class="w-fit cursor-pointer text-left text-[#A3A3A3] hover:text-black"
+        class="w-fit cursor-pointer text-left text-[#6B6B6B] hover:text-black"
         @click="startConversation(props.product.id)"
       >
         {{ t("conversation.sendMessage") }}

@@ -3,9 +3,9 @@
     <div class="flex flex-col">
       <div class="flex items-center gap-1">
         <h2 class="text-lg">{{ t("reviews.addPhotos") }}</h2>
-        <span class="text-[#A3A3A3]">{{ t("common.optional") }}</span>
+        <span class="text-[#6B6B6B]">{{ t("common.optional") }}</span>
       </div>
-      <span class="text-sm text-[#A3A3A3]">{{ t("reviews.addPhotosHint") }}</span>
+      <span class="text-sm text-[#6B6B6B]">{{ t("reviews.addPhotosHint") }}</span>
     </div>
     <div class="flex gap-2">
       <div class="mt-auto flex flex-col gap-2">
@@ -19,7 +19,7 @@
           >
             <img v-if="store.itemPreview[index]" :src="store.itemPreview[index]" alt="" loading="eager" class="h-35 w-30 transition duration-400" />
             <div v-else class="flex justify-center py-12 font-extralight">
-              <span class="text-4xl text-[#A3A3A3]">+</span>
+              <span class="text-4xl text-[#6B6B6B]">+</span>
             </div>
           </button>
         </div>

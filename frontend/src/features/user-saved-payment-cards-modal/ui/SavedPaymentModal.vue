@@ -6,7 +6,7 @@
         <div class="flex flex-col gap-2 border-b py-4">
           <h1 class="text-2xl font-bold">{{ t("profile.modal.cards") }}</h1>
           <div class="flex">
-            <span class="text-sm text-[#A3A3A3]">
+            <span class="text-sm text-[#6B6B6B]">
               {{ t("profile.modal.cardsHint") }}
             </span>
           </div>

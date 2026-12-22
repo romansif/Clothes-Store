@@ -5,7 +5,6 @@
         <img
           :src="productPreview(product)"
           alt=""
-          loading="lazy"
           :class="[
             productPreviewClass(PRODUCT_CARD_VARIANTS[props.variant].size, props.product),
             'col-start-1 row-start-1 object-cover transition-opacity duration-400',
@@ -13,7 +12,7 @@
           ]"
         />
         <img
-          v-if="hoverSrc"
+          v-if="hoverSrc(product)"
           :src="hoverSrc(product)"
           alt=""
           loading="lazy"

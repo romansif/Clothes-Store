@@ -2,7 +2,7 @@
   <header class="flex flex-col items-center gap-6 font-montserrat xl:flex-row xl:items-start xl:justify-between xl:gap-10">
     <div class="flex flex-col items-center gap-2 text-center xl:items-start xl:text-left">
       <div class="flex gap-2 font-semibold">
-        <router-link :to="{ name: 'shop' }" class="text-[#A3A3A3]">
+        <router-link :to="{ name: 'shop' }" class="text-[#6B6B6B]">
           {{ t("nav.shop") }}
         </router-link>
         <span>/</span>
@@ -12,7 +12,7 @@
       <h1 class="text-3xl font-extrabold md:text-4xl">
         {{ route.name === "seasons" ? t("nav.inSeasons") : t("nav.newArrivals") }}
       </h1>
-      <span class="mt-4 max-w-90 text-base text-[#A3A3A3] md:text-lg xl:mt-13">
+      <span class="mt-4 max-w-90 text-base text-[#6B6B6B] md:text-lg xl:mt-13">
         {{ t("nav.discoverSeasons") }}
       </span>
     </div>

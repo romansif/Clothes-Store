@@ -2,7 +2,7 @@
   <div class="flex w-80 flex-col gap-6 rounded bg-white p-4.5 sm:w-160 md:w-full md:p-6.5 md:shadow-xl">
     <div class="flex flex-col gap-1">
       <h1 class="text-2xl font-semibold">{{ t("productForm.imageSlots") }}</h1>
-      <h2 class="text-sm font-medium text-[#A3A3A3]">
+      <h2 class="text-sm font-medium text-[#6B6B6B]">
         {{ t("productForm.imageSlotsHint") }}
       </h2>
     </div>
@@ -47,10 +47,10 @@
       </div>
     </div>
     <div class="flex flex-col gap-4">
-      <h2 class="text-sm font-medium text-[#A3A3A3]">
+      <h2 class="text-sm font-medium text-[#6B6B6B]">
         {{ t("productForm.firstPhotoHint") }}
       </h2>
-      <h2 class="text-sm font-medium text-[#A3A3A3]">
+      <h2 class="text-sm font-medium text-[#6B6B6B]">
         {{ t("productForm.formats") }}
       </h2>
     </div>

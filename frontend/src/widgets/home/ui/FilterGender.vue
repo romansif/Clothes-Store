@@ -2,28 +2,28 @@
   <div class="flex gap-5 border-b border-gray-300 py-3 text-sm sm:text-lg">
     <button
       type="button"
-      :class="[filterGenderClass, selectedGender === 'ALL' ? selectedFilterGenderClass : 'text-[#A3A3A3]']"
+      :class="[filterGenderClass, selectedGender === 'ALL' ? selectedFilterGenderClass : 'text-[#6B6B6B]']"
       @click="selectGender('ALL', 'ALL')"
     >
       {{ t("home.gender.all") }}
     </button>
     <button
       type="button"
-      :class="[filterGenderClass, selectedGender === 'Man' ? selectedFilterGenderClass : 'text-[#A3A3A3]']"
+      :class="[filterGenderClass, selectedGender === 'Man' ? selectedFilterGenderClass : 'text-[#6B6B6B]']"
       @click="selectGender('GENDER', 'Man')"
     >
       {{ t("home.gender.man") }}
     </button>
     <button
       type="button"
-      :class="[filterGenderClass, selectedGender === 'Woman' ? selectedFilterGenderClass : 'text-[#A3A3A3]']"
+      :class="[filterGenderClass, selectedGender === 'Woman' ? selectedFilterGenderClass : 'text-[#6B6B6B]']"
       @click="selectGender('GENDER', 'Woman')"
     >
       {{ t("home.gender.woman") }}
     </button>
     <button
       type="button"
-      :class="[filterGenderClass, selectedGender === 'Kids' ? selectedFilterGenderClass : 'text-[#A3A3A3]']"
+      :class="[filterGenderClass, selectedGender === 'Kids' ? selectedFilterGenderClass : 'text-[#6B6B6B]']"
       @click="selectGender('GENDER', 'Kids')"
     >
       {{ t("home.gender.kids") }}

@@ -7,7 +7,7 @@
           <h1 class="text-2xl font-bold">{{ t("profile.modal.confidentiality") }}</h1>
           <UiButton :name="t('common.exit')" variant="exitClose" @click="store.toggleConfidentialityData()" class="hidden sm:flex" />
         </div>
-        <span class="text-sm text-[#A3A3A3]">{{ t("profile.modal.confidentialityHint") }}</span>
+        <span class="text-sm text-[#6B6B6B]">{{ t("profile.modal.confidentialityHint") }}</span>
       </div>
       <div class="grid gap-10 py-10 xl:grid-cols-[minmax(22rem,3fr)_6fr]">
         <div class="flex flex-col gap-10 font-montserrat text-lg font-semibold">

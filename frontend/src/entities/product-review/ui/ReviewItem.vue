@@ -12,7 +12,7 @@
             <p class="hidden sm:flex">{{ props.review.comment }}</p>
           </div>
           <div class="flex flex-col gap-2.5">
-            <span class="font-montserrat text-[#A3A3A3] sm:ml-auto">
+            <span class="font-montserrat text-[#6B6B6B] sm:ml-auto">
               {{ props.review.created_at }}
             </span>
             <div class="flex gap-1.5 sm:justify-end md:gap-2.5">

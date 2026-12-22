@@ -5,7 +5,7 @@
         <img :src="item.icon" alt="" loading="lazy" class="h-5.5 w-5.5" />
       </div>
       <div class="flex min-w-0 flex-col gap-0.5">
-        <span class="text-sm font-normal text-[#A3A3A3]">{{ item.label }}</span>
+        <span class="text-sm font-normal text-[#6B6B6B]">{{ item.label }}</span>
         <span
           v-if="item.value"
           class="text-base font-semibold sm:text-lg"
