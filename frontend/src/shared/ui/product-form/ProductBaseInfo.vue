@@ -87,7 +87,7 @@
           ]"
         >
           <option disabled hidden value="">{{ t("productForm.categoryPh") }}</option>
-          <option v-for="category in CATEGORIES" :value="category.category" class="text-black">
+          <option v-for="category in CATEGORIES" :key="category.category" :value="category.category" class="text-black">
             {{ t(category.categoryLabel) }}
           </option>
         </select>
@@ -114,7 +114,7 @@
           ]"
         >
           <option disabled hidden value="">{{ t("productForm.materialPh") }}</option>
-          <option v-for="material in MATERIALS" :value="material.material" class="text-black">
+          <option v-for="material in MATERIALS" :key="material.material" :value="material.material" class="text-black">
             {{ t(material.materialLabel) }}
           </option>
         </select>
@@ -140,7 +140,8 @@
             ]"
           >
             <option disabled hidden value="">{{ t("productForm.genderPh") }}</option>
-            <option v-for="gender in GENDERS" :value="gender.gender" class="text-black">
+            <option v-for="gender in GENDERS" :key="gender.gender"
+                    :value="gender.gender" class="text-black">
               {{ t(gender.genderLabel) }}
             </option>
           </select>

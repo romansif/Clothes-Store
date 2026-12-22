@@ -66,7 +66,8 @@
       <div class="filter-body" :class="{ open: filter.showGender }">
         <div class="filter-inner">
           <div class="grid grid-cols-2 gap-x-6 gap-y-2">
-            <div v-for="(isActive, genderName) in genders" class="flex gap-3">
+            <div v-for="(isActive, genderName) in genders" :key="genderName"
+                 class="flex gap-3">
               <button @click="toggleFilter('GENDER', genderName)">
                 <img
                   :src="isActive ? checked : square"

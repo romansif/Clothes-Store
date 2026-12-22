@@ -1,6 +1,7 @@
 <template>
   <div class="font-montserrat hidden gap-30 xl:flex">
-    <div v-for="(isActive, filter) in reviewsType" :class="[REVIEW_FILTER_BLOCK, isActive ? 'font-semibold' : '']">
+    <div v-for="(isActive, filter) in reviewsType" :key="filter"
+         :class="[REVIEW_FILTER_BLOCK, isActive ? 'font-semibold' : '']">
       <span
         :class="[REVIEW_FILTER_NAME_CLASS, isActive ? SELECTED_FILTER_NAME_CLASS : '']"
         @click="toggleFilter(filter)"

@@ -52,8 +52,8 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useUserData, userAvatar, useProfileModalStore } from "@/shared/lib";
-
+import { useUserData, userAvatar } from "@/shared/lib";
+import { useProfileModalStore } from "@/shared/model";
 import { UiButton } from "@/shared/ui/button";
 import { ConfidentialityData } from "@/entities/profile";
 import { UpdateProfileForm } from "@/features/profile-data";

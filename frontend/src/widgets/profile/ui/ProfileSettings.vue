@@ -49,7 +49,8 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { userAvatar, useProfileModalStore } from "@/shared/lib";
+import { userAvatar } from "@/shared/lib";
+import { useProfileModalStore } from "@/shared/model";
 import { OpenProfileModals } from "@/widgets/profile";
 import { ProfileModals } from "@/widgets/profile";
 import { ProfileMenu } from "@/features/profile-menu";

@@ -1,5 +1,5 @@
 <template>
-  <li :key="product.id" :class="['flex flex-col', PRODUCT_CARD_VARIANTS[variant].root]">
+  <li :class="['flex flex-col', PRODUCT_CARD_VARIANTS[variant].root]">
     <ProductPreview
       :user="props.user"
       :product="props.product"

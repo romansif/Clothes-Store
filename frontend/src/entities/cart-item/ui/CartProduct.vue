@@ -1,5 +1,5 @@
 <template>
-  <li :key="props.product.id" class="flex w-full items-start gap-3 sm:gap-5">
+  <li class="flex w-full items-start gap-3 sm:gap-5">
     <div class="flex min-w-0 flex-1 flex-col">
       <ProductPreview
         :user="props.user"

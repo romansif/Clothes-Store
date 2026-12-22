@@ -30,8 +30,8 @@
         </span>
       </router-link>
       <button
-        @click="emit('toggleToFavorite', props.favorite, props.product)"
         :class="[PRODUCT_CARD_VARIANTS[props.variant].button, 'z-10']"
+        @click="emit('toggleToFavorite', props.favorite, props.product)"
       >
         <img
           v-if="user?.role === 'Buyer'"

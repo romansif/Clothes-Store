@@ -30,6 +30,7 @@
       <div class="hidden gap-x-5 gap-y-2 font-medium sm:grid sm:grid-cols-4 xl:mt-16">
         <button
           v-for="(isActive, categoryName) in category"
+          :key="categoryName"
           :class="[categoryAndCollectionClass, isActive ? selectedCategoryAndCollectionClass : '']"
           @click="toggleFilter('ALL', categoryName)"
         >
@@ -37,6 +38,7 @@
         </button>
         <button
           v-for="(isActive, categoryName) in categories"
+          :key="categoryName"
           :class="[categoryAndCollectionClass, isActive ? selectedCategoryAndCollectionClass : '']"
           @click="toggleFilter('CATEGORY', categoryName)"
         >

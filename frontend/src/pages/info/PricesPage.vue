@@ -11,6 +11,7 @@
       <ul class="flex flex-col gap-5 md:gap-15">
         <li
           v-for="item in CATALOG"
+          :key="item.name"
           class="flex flex-col gap-2.5 border-b border-white/30 pb-5 md:flex-row md:items-center md:justify-between md:pb-10"
         >
           <h3 class="text-xl font-bold md:text-2xl">
@@ -27,6 +28,7 @@
       <ul class="flex flex-col items-center gap-15 border-b border-white/30 pb-15 md:flex-row md:justify-between">
         <li
           v-for="item in DELIVERY"
+          :key="item.name"
           class="flex h-45 w-full flex-col gap-5 rounded-xl border border-white/30 p-5 lg:px-10"
         >
           <span class="text-lg font-semibold text-[#A3A3A3] lg:text-xl">

@@ -16,6 +16,7 @@
     <ul class="grid grid-cols-1 gap-5 border-b border-white/30 pb-15 sm:grid-cols-2 xl:grid-cols-4">
       <li
         v-for="item in INFO"
+        :key="item.name"
         class="flex min-h-35 max-w-85 flex-col gap-2.5 rounded-xl border border-white/30 p-5 lg:px-10 lg:py-5"
       >
         <span class="text-lg font-semibold text-[#A3A3A3]">
@@ -29,7 +30,7 @@
     <div class="flex flex-col items-center gap-10 sm:items-start lg:flex-row lg:items-center lg:justify-between">
       <p class="w-60 text-xl font-medium text-[#A3A3A3] md:w-176">{{ t("info.contacts.socialMedia") }}</p>
       <ul class="flex flex-wrap items-center gap-5">
-        <li v-for="item in SOCIAL_MEDIA">
+        <li v-for="item in SOCIAL_MEDIA" :key="item.name">
           <UiButton :name="t(item.name)" variant="socialMedia" />
         </li>
       </ul>

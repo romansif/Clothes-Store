@@ -1,7 +1,7 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
 
-import { useProfileModalStore } from "@/shared/lib";
+import { useProfileModalStore } from "@/shared/model";
 
 export const useAddressEditStore = defineStore("addressEdit", () => {
   const store = useProfileModalStore();

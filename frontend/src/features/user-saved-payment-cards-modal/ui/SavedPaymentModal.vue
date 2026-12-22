@@ -35,7 +35,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useBaseDeleteStore } from "@/shared/ui/base-delete";
-import { useProfileModalStore } from "@/shared/lib";
+import { useProfileModalStore } from "@/shared/model";
 import { useSavedPaymentsData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 import { DeleteModal } from "@/shared/ui/base-delete";

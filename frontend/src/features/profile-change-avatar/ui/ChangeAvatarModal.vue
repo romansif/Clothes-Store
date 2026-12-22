@@ -22,8 +22,9 @@
 <script setup lang="ts">
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
-import { userAvatar, useProfileModalStore } from "@/shared/lib";
+import { userAvatar } from "@/shared/lib";
 import { useChangeAvatar } from "@/features/profile-change-avatar";
+import { useProfileModalStore } from "@/shared/model";
 import { UiButton } from "@/shared/ui/button";
 import { ImageUploads } from "@/shared/ui/image-uploads";
 

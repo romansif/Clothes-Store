@@ -25,7 +25,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useProfileModalStore } from "@/shared/lib";
+import { useProfileModalStore } from "@/shared/model";
 import { ProfileTab } from "@/shared/ui/profile-tab";
 import type { User } from "@/shared/model";
 

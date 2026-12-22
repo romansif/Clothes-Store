@@ -33,7 +33,8 @@
         <div class="filter-body" :class="{ open: filter.showAvailability }">
           <div class="filter-inner">
             <div class="flex flex-col gap-2">
-              <div v-for="(isActive, stackName) in stackProducts" class="flex gap-3">
+              <div v-for="(isActive, stackName) in stackProducts" :key="stackName"
+                   class="flex gap-3">
                 <button @click="toggleFilter('STATUS', stackName)">
                   <img
                     alt=""
@@ -70,7 +71,8 @@
         <div class="filter-body" :class="{ open: filter.showGender }">
           <div class="filter-inner">
             <div class="flex flex-col gap-2">
-              <div v-for="(isActive, genderName) in genders" class="flex gap-3">
+              <div v-for="(isActive, genderName) in genders" :key="genderName"
+                   class="flex gap-3">
                 <button @click="toggleFilter('GENDER', genderName)">
                   <img
                     alt=""
@@ -141,6 +143,7 @@
             <div v-if="route.name !== 'home'" class="grid grid-cols-2 gap-x-6 gap-y-2 font-medium">
               <button
                 v-for="(isActive, categoryName) in category"
+                :key="categoryName"
                 :class="[sidebarCategoryClass, isActive ? selectedCategoryAndCollectionClass : '']"
                 @click="toggleFilter('ALL', categoryName)"
               >
@@ -148,6 +151,7 @@
               </button>
               <button
                 v-for="(isActive, categoryName) in categories"
+                :key="categoryName"
                 :class="[sidebarCategoryClass, isActive ? selectedCategoryAndCollectionClass : '']"
                 @click="toggleFilter('CATEGORY', categoryName)"
               >
