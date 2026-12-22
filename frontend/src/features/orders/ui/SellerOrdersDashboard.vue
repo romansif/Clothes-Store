@@ -9,7 +9,7 @@
     <ErrorState v-else-if="isError" variant="seller-orders" :loading="isFetching" @reload="refetch" />
     <SellerOrderList v-else-if="sellerItems.length" :seller-items="sellerItems" />
     <EmptyState v-else variant="seller-orders" :loading="isFetching" @reload="refetch" />
-    <Pagination :total-pages="totalPages" />
+    <Pagination :total-pages="totalPages" class="fixed inset-x-0 bottom-0 bg-white/90 px-4 py-3" />
   </main>
 </template>
 
