@@ -24,7 +24,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { getSavedClass, checkClass } from "@/shared/model";
-import { useInformationItemStore } from "@/entities/checkout-info-item";
+import { useInformationItemStore } from "@/entities/checkout-information";
 import type { UserContactInfo } from "@/shared/model";
 
 const props = defineProps<{

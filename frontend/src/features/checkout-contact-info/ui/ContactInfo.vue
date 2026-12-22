@@ -34,7 +34,7 @@ import { useCreateInformation, useConfirmInformation, SavedCheckoutInfo } from "
 import { clearErrorsOnChange } from "@/shared/lib";
 import { useSavedAddressesData } from "@/shared/lib";
 import { ContactForm, AddressForm, useInformationFormStore } from "@/entities/checkout-information";
-import { useInformationItemStore } from "@/entities/checkout-info-item";
+import { useInformationItemStore } from "@/entities/checkout-information";
 import { UiButton } from "@/shared/ui/button";
 
 import arrow from "@/assets/icons/arrows/right-shop.svg";

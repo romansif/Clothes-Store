@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useInformationItemStore } from "@/entities/checkout-info-item";
+import { useInformationItemStore } from "@/entities/checkout-information";
 import { CheckoutAddressList, CheckoutContactList } from "@/features/checkout-contact-info";
 
 const { t } = useI18n();

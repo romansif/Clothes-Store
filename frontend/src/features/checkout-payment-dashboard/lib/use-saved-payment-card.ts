@@ -1,4 +1,4 @@
-import { usePaymentItemStore } from "@/entities/checkout-payment-item";
+import { usePaymentItemStore } from "@/entities/checkout-payment";
 import { useCheckoutSessionStore } from "@/shared/model";
 import type { UserPayment } from "@/shared/model";
 

@@ -1,4 +1,4 @@
-import { useInformationItemStore } from "@/entities/checkout-info-item";
+import { useInformationItemStore } from "@/entities/checkout-information";
 import { useCheckoutSessionStore } from "@/shared/model";
 import type { UserContactInfo } from "@/shared/model";
 

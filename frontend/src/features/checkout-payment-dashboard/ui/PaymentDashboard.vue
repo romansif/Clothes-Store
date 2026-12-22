@@ -47,7 +47,7 @@ import { useI18n } from "vue-i18n";
 import { havePayments, useSavedPaymentData, useSavedPaymentsData } from "@/shared/lib";
 import { usePlaceOrder } from "@/features/checkout-payment-dashboard";
 import { clearErrorsOnChange } from "@/shared/lib";
-import { usePaymentItemStore } from "@/entities/checkout-payment-item";
+import { usePaymentItemStore } from "@/entities/checkout-payment";
 import { usePaymentFormStore } from "@/entities/checkout-payment";
 import { UiButton } from "@/shared/ui/button";
 import { PaymentMethodsForm } from "@/entities/checkout-payment";

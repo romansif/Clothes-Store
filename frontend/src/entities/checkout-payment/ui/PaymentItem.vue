@@ -28,7 +28,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { getSavedClass, checkClass } from "@/shared/model";
-import { usePaymentItemStore } from "@/entities/checkout-payment-item";
+import { usePaymentItemStore } from "@/entities/checkout-payment";
 import type { UserPayment } from "@/shared/model";
 
 const props = defineProps<{

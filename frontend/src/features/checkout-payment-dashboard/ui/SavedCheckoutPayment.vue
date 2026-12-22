@@ -14,7 +14,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { usePaymentItemStore } from "@/entities/checkout-payment-item";
+import { usePaymentItemStore } from "@/entities/checkout-payment";
 import { CheckoutPaymentList } from "@/features/checkout-payment-dashboard";
 
 const { t } = useI18n();
