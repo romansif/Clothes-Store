@@ -14,6 +14,8 @@ export const getSellerOrders = async () => {
 export const useSellerOrderData = () => {
   const pagination = usePaginationStore()
 
+  pagination.reset()
+
   const {
     data,
     isLoading,

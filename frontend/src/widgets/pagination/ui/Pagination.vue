@@ -1,5 +1,5 @@
 <template>
-  <nav v-if="props.totalPages > 1" class="grid grid-cols-[1fr_auto_1fr] items-center">
+  <nav v-if="props.totalPages > 1" class="grid grid-cols-[1fr_auto_1fr] items-center backdrop-blur">
     <button
       class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#dedede] bg-white"
       :class="pagination.page > 1 ? 'cursor-pointer' : 'invisible'"

@@ -347,17 +347,18 @@ export const ordersController = {
         const user = requireUser(req);
         const { page, limit, from } = pageOf(req);
 
-        const { data, error, count } = await supabase
-            .rpc('seller_order_items', { p_user_id: user.id }, { count: 'exact' })
-            .order('created_at', { ascending: false })
-            .range(from, from + limit - 1);
+        const { data, error } = await supabase.rpc('seller_order_items_page', {
+            p_user_id: user.id,
+            p_limit: limit,
+            p_offset: from,
+        });
 
         if (error) throw error;
 
-        const total = count ?? 0;
+        const total = Number(data?.total ?? 0);
 
         res.json({
-            items: data ?? [],
+            items: data?.items ?? [],
             page,
             limit,
             total,
