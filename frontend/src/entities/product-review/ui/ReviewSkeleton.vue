@@ -1,8 +1,5 @@
 <template>
-  <li
-    class="flex animate-pulse flex-col gap-2 border-t border-[#D9D9D9] py-5 motion-reduce:animate-none"
-    aria-hidden="true"
-  >
+  <li class="flex animate-pulse flex-col gap-2 border-t border-[#D9D9D9] py-5 motion-reduce:animate-none" aria-hidden="true">
     <div class="flex w-full gap-10">
       <div class="h-15.5 w-15.5 shrink-0 rounded-full bg-neutral-200" />
       <div class="flex min-w-0 flex-1 flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">

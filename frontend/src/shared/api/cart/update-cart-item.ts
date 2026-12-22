@@ -26,9 +26,7 @@ export const useUpdateCartItem = () => {
 
       if (!cartItem) throw new Error("Вариант товара в корзине не найден");
 
-      const stockItem = product.variants.find(
-        (v) => v.hex === cartItem.color.hex && String(v.size) === String(cartItem.size),
-      );
+      const stockItem = product.variants.find((v) => v.hex === cartItem.color.hex && String(v.size) === String(cartItem.size));
       if (!stockItem) throw new Error("Вариант товара не найден");
 
       const currentQuantity = Number(cartItem.quantity);

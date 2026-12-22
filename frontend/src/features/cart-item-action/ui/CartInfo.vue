@@ -24,7 +24,7 @@
           <span class="text-sm text-[#A3A3A3] xl:text-lg">{{ t("cart.taxIncl") }}</span>
         </div>
       </div>
-      <span class="font-montserrat shrink-0 whitespace-nowrap">$ {{ totalPrice }}</span>
+      <span class="shrink-0 font-montserrat whitespace-nowrap">$ {{ totalPrice }}</span>
     </div>
     <ContinueToOrder />
   </div>

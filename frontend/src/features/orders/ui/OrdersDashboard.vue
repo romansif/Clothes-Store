@@ -1,5 +1,5 @@
 <template>
-  <div class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)] font-montserrat">
     <main class="flex h-full w-full flex-col bg-white p-4 sm:p-5">
       <router-link :to="{ name: 'profile' }" class="ml-auto">
         <UiButton :name="t('common.exit')" variant="exitClose" />
@@ -17,12 +17,7 @@
       <Transition name="view" mode="out-in">
         <div class="no-scrollbar min-h-0 flex-1 overflow-y-auto">
           <Loader v-if="props.isLoading" variant="orders" />
-          <ErrorState
-            v-else-if="props.isError"
-            variant="orders"
-            :loading="props.isFetching"
-            @reload="emit('refetch')"
-          />
+          <ErrorState v-else-if="props.isError" variant="orders" :loading="props.isFetching" @reload="emit('refetch')" />
           <OrderList v-else-if="props.orders.length" :orders="props.orders" />
           <EmptyState v-else variant="orders" :loading="props.isFetching" @reload="emit('refetch')" />
         </div>

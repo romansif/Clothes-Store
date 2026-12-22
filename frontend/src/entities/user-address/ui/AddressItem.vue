@@ -1,21 +1,15 @@
 <template>
-  <li class="font-montserrat mt-5 flex h-fit flex-col rounded-xl border border-gray-200 p-2 shadow-lg">
+  <li class="mt-5 flex h-fit flex-col rounded-xl border border-gray-200 p-2 font-montserrat shadow-lg">
     <div class="flex flex-col gap-5">
       <div class="flex justify-between">
         <span class="text-sm font-semibold">
           {{ t("checkout.item.address") }} <span class="font-normal">{{ props.address.address }}</span>
         </span>
         <div class="flex items-center gap-2.5">
-          <button
-            class="w-5 cursor-pointer transition duration-400 hover:scale-110"
-            @click="emit('updateAddress', props.address.id)"
-          >
+          <button type="button" class="w-5 cursor-pointer transition duration-400 hover:scale-110" @click="emit('updateAddress', props.address.id)">
             <img :src="edit" alt="" loading="lazy" />
           </button>
-          <button
-            class="w-6 cursor-pointer transition duration-400 hover:scale-110"
-            @click="emit('deleteAddress', props.address.id)"
-          >
+          <button type="button" class="w-6 cursor-pointer transition duration-400 hover:scale-110" @click="emit('deleteAddress', props.address.id)">
             <img :src="del" alt="" loading="lazy" />
           </button>
         </div>

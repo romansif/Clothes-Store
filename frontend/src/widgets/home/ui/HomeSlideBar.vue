@@ -1,5 +1,5 @@
 <template>
-  <div class="font-montserrat relative mt-6 w-full overflow-hidden rounded-2xl md:mt-12">
+  <div class="relative mt-6 w-full overflow-hidden rounded-2xl font-montserrat md:mt-12">
     <Transition name="slide" mode="out-in">
       <div :key="current.id" class="relative flex min-h-80 bg-black md:h-96 md:justify-between">
         <div
@@ -19,11 +19,7 @@
             {{ t(current.text) }}
           </p>
           <div class="mt-5 flex md:mt-8">
-            <router-link
-              v-if="current.routeText"
-              :to="{ name: current.routeName }"
-              class="transition duration-500 hover:scale-108"
-            >
+            <router-link v-if="current.routeText" :to="{ name: current.routeName }" class="transition duration-500 hover:scale-108">
               <span class="border-b-2 pb-1.5 text-lg font-medium text-gray-200 lg:text-2xl">
                 {{ t(current.routeText) }}
               </span>
@@ -33,6 +29,7 @@
         <img
           :src="HOME_SLIDES[store.activeSlide].url"
           alt=""
+          loading="eager"
           class="absolute inset-0 h-full w-full object-cover opacity-40 xl:static xl:w-3/5 xl:rounded-r-2xl xl:opacity-80"
         />
       </div>

@@ -3,19 +3,11 @@
     <div class="flex gap-3">
       <div class="flex w-full flex-col gap-3">
         <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.name") }}</label>
-        <UiInput
-          v-model="store.form.name"
-          :placeholder="t('auth.placeholder.name')"
-          :error-message="store.errors.name"
-        />
+        <UiInput v-model="store.form.name" :placeholder="t('auth.placeholder.name')" :error-message="store.errors.name" />
       </div>
       <div class="flex w-full flex-col gap-3">
         <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.surname") }}</label>
-        <UiInput
-          v-model="store.form.surName"
-          :placeholder="t('auth.placeholder.surname')"
-          :error-message="store.errors.surName"
-        />
+        <UiInput v-model="store.form.surName" :placeholder="t('auth.placeholder.surname')" :error-message="store.errors.surName" />
       </div>
     </div>
     <div class="flex flex-col gap-3">
@@ -46,12 +38,13 @@
             placeholder="••••••••"
             :error-message="store.errors.password ? store.errors.password : ''"
           />
-          <img
-            @click="auth.togglePassword()"
-            :src="auth.password ? opened : closed"
-            alt=""
+          <button
+            type="button"
             :class="[SHOW_PASSWORD_CLASS.register, store.errors.password ? SHOW_PASSWORD_ERROR_CLASS : '']"
-          />
+            @click="auth.togglePassword()"
+          >
+            <img :src="auth.password ? opened : closed" alt="" loading="lazy" />
+          </button>
         </div>
       </div>
     </div>

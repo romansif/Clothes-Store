@@ -1,33 +1,23 @@
 <template>
   <aside class="fixed inset-0 z-50">
-    <div
-      class="font-montserrat flex h-screen flex-col items-start overflow-y-auto bg-white px-4 py-6 sm:w-76.25 md:w-82.5"
-    >
+    <div class="flex h-screen flex-col items-start overflow-y-auto bg-white px-4 py-6 font-montserrat sm:w-76.25 md:w-82.5">
       <div class="flex w-full flex-col gap-10">
         <div class="flex w-full items-start md:hidden">
           <ul class="flex flex-col gap-10 font-light">
-            <li
-              v-for="item in MAIN_LINKS"
-              :key="item.link"
-              :class="route.name === item.link ? sideSelectRouteClass : sideRouteClass"
-            >
+            <li v-for="item in MAIN_LINKS" :key="item.link" :class="route.name === item.link ? sideSelectRouteClass : sideRouteClass">
               <router-link :to="{ name: item.link }">
                 {{ t(item.name) }}
               </router-link>
             </li>
           </ul>
           <button type="button" @click="store.closeSideBar()" class="ml-auto">
-            <img :src="right_arrow" alt="" class="arrow w-5" :class="{ rotated: store.sideBar }" />
+            <img :src="right_arrow" alt="" loading="lazy" class="arrow w-5" :class="{ rotated: store.sideBar }" />
           </button>
         </div>
         <div class="flex w-full items-start">
           <div class="flex flex-col gap-10">
-            <router-link
-              v-if="user?.role === 'Buyer'"
-              :to="{ path: `/shop/my-favorite/${user.id}` }"
-              class="flex items-center gap-2"
-            >
-              <img :src="liked" alt="" class="h-12 w-12 rounded-full transition duration-400 hover:scale-110" />
+            <router-link v-if="user?.role === 'Buyer'" :to="{ path: `/shop/my-favorite/${user.id}` }" class="flex items-center gap-2">
+              <img :src="liked" alt="" loading="lazy" class="h-12 w-12 rounded-full transition duration-400 hover:scale-110" />
               <span :class="isFavorite ? sideSelectRouteClass : sideRouteClass">{{ t("nav.favorites") }}</span>
             </router-link>
             <router-link v-if="user?.role === 'Buyer'" :to="{ path: `/shop/my-cart/${user.id}` }">
@@ -36,11 +26,8 @@
                   {{ t("nav.cart") }}
                 </span>
                 <div class="relative">
-                  <img :src="bag" alt="" class="h-11.5 w-11.5 rounded-full" />
-                  <div
-                    v-if="cart.unreadCount > 0 && isNotCart"
-                    class="absolute bottom-7 left-7 rounded-full bg-black px-3 py-0.5"
-                  >
+                  <img :src="bag" alt="" loading="lazy" class="h-11.5 w-11.5 rounded-full" />
+                  <div v-if="cart.unreadCount > 0 && isNotCart" class="absolute bottom-7 left-7 rounded-full bg-black px-3 py-0.5">
                     <span class="font-montserrat text-white">{{ cart.unreadCount }}</span>
                   </div>
                 </div>
@@ -48,7 +35,7 @@
             </router-link>
           </div>
           <button type="button" class="hidden md:ml-auto md:block" @click="store.closeSideBar()">
-            <img :src="right_arrow" alt="" class="arrow w-5" :class="{ rotated: store.sideBar }" />
+            <img :src="right_arrow" alt="" loading="lazy" class="arrow w-5" :class="{ rotated: store.sideBar }" />
           </button>
         </div>
       </div>
@@ -64,7 +51,7 @@ import { onMounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { useUserData } from "@/shared/lib";
-import { useNavBar, sideRouteClass, sideSelectRouteClass, MAIN_LINKS, useSideBarStore } from "@/widgets/navigation";
+import { useNavBar, sideRouteClass, sideSelectRouteClass, useSideBarStore } from "@/widgets/navigation";
 import { useCartStore } from "@/shared/model";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 
@@ -78,7 +65,7 @@ const { t } = useI18n();
 const cart = useCartStore();
 const store = useSideBarStore();
 const { user } = useUserData();
-const { isNotCart, isFavorite } = useNavBar(route);
+const { isNotCart, isFavorite, MAIN_LINKS } = useNavBar(route);
 
 onMounted(cart.reset);
 </script>

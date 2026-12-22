@@ -3,20 +3,22 @@
     <div class="flex flex-col gap-3">
       <span class="font-medium text-[#A3A3A3]">{{ t("product.colors") }}</span>
       <div class="flex flex-wrap items-center gap-3 sm:gap-5">
-        <div
+        <button
+          type="button"
           v-for="color in pureInfoColors(props.product)"
           :key="color.hex"
           :style="{ background: color.hex }"
           :title="color.hex"
           :class="selectedColorClass(color, props.product, props.user.role)"
           @click="emit('addColor', color, props.user, props.product)"
-        ></div>
+        ></button>
       </div>
     </div>
     <div class="flex flex-col gap-3">
       <span class="font-medium text-[#A3A3A3]">{{ t("product.sizes") }}</span>
       <div class="flex flex-wrap items-center gap-3 sm:gap-5">
         <button
+          type="button"
           v-for="size in isAvailableSizes(props.product)"
           :key="size.name"
           :class="selectedSizesClass(size, props.product, props.user.role)"

@@ -36,10 +36,7 @@
         <div class="relative">
           <select
             v-model="store.productForm.collections"
-            :class="[
-              baseSelectClass(store.productForm.collections),
-              store.productErrors.collections ? PRODUCT_FORM_ERROR_CLASS : '',
-            ]"
+            :class="[baseSelectClass(store.productForm.collections), store.productErrors.collections ? PRODUCT_FORM_ERROR_CLASS : '']"
           >
             <option
               v-for="collection in COLLECTIONS"
@@ -59,10 +56,7 @@
               }}
             </option>
           </select>
-          <span
-            v-if="store.productForm.collections.name.length === 0"
-            class="absolute top-1/3 left-5 text-sm text-gray-400"
-          >
+          <span v-if="store.productForm.collections.name.length === 0" class="absolute top-1/3 left-5 text-sm text-gray-400">
             {{ t("productForm.collectionEmpty") }}
           </span>
         </div>
@@ -81,10 +75,7 @@
         </label>
         <select
           v-model="store.productForm.category"
-          :class="[
-            baseSelectClass(store.productForm.category),
-            store.productErrors.category ? PRODUCT_FORM_ERROR_CLASS : '',
-          ]"
+          :class="[baseSelectClass(store.productForm.category), store.productErrors.category ? PRODUCT_FORM_ERROR_CLASS : '']"
         >
           <option disabled hidden value="">{{ t("productForm.categoryPh") }}</option>
           <option v-for="category in CATEGORIES" :key="category.category" :value="category.category" class="text-black">
@@ -108,10 +99,7 @@
         </label>
         <select
           v-model="store.productForm.material"
-          :class="[
-            baseSelectClass(store.productForm.material),
-            store.productErrors.material ? PRODUCT_FORM_ERROR_CLASS : '',
-          ]"
+          :class="[baseSelectClass(store.productForm.material), store.productErrors.material ? PRODUCT_FORM_ERROR_CLASS : '']"
         >
           <option disabled hidden value="">{{ t("productForm.materialPh") }}</option>
           <option v-for="material in MATERIALS" :key="material.material" :value="material.material" class="text-black">
@@ -134,14 +122,10 @@
         <div class="flex flex-col gap-3">
           <select
             v-model="store.productForm.gender"
-            :class="[
-              baseSelectClass(store.productForm.gender),
-              store.productErrors.gender ? PRODUCT_FORM_ERROR_CLASS : '',
-            ]"
+            :class="[baseSelectClass(store.productForm.gender), store.productErrors.gender ? PRODUCT_FORM_ERROR_CLASS : '']"
           >
             <option disabled hidden value="">{{ t("productForm.genderPh") }}</option>
-            <option v-for="gender in GENDERS" :key="gender.gender"
-                    :value="gender.gender" class="text-black">
+            <option v-for="gender in GENDERS" :key="gender.gender" :value="gender.gender" class="text-black">
               {{ t(gender.genderLabel) }}
             </option>
           </select>
@@ -212,13 +196,7 @@
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { IMaskComponent as IMask } from "vue-imask";
-import {
-  baseSelectClass,
-  productSpecific,
-  SKU_CLASS,
-  PRODUCT_FORM_ERROR_CLASS,
-  useProductFormStore,
-} from "@/shared/model";
+import { baseSelectClass, productSpecific, SKU_CLASS, PRODUCT_FORM_ERROR_CLASS, useProductFormStore } from "@/shared/model";
 import { clearErrorsOnChange, isCreate } from "@/shared/lib";
 import { UiInput } from "@/shared/ui/input";
 import { UiProductTextarea } from "@/shared/ui/product-textarea";

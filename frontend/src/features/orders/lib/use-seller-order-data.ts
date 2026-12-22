@@ -7,12 +7,9 @@ import { usePaginationStore, type Paged, type SellerOrderProps } from "@/shared/
 export const getSellerOrders = async () => {
   const pagination = usePaginationStore();
 
-  return await handler<Paged<SellerOrderProps>>(
-    `/orders/seller/items?page=${pagination.page}&limit=${pagination.LIMIT}`,
-    {
-      method: "GET",
-    },
-  );
+  return await handler<Paged<SellerOrderProps>>(`/orders/seller/items?page=${pagination.page}&limit=${pagination.LIMIT}`, {
+    method: "GET",
+  });
 };
 
 export const useSellerOrderData = () => {

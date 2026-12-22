@@ -8,13 +8,7 @@
       ]"
     >
       <div class="flex items-center gap-3">
-        <input
-          v-model="model"
-          :value="methods.method"
-          type="radio"
-          class="h-4 w-4 accent-black"
-          name="shipping-method"
-        />
+        <input v-model="model" :value="methods.method" type="radio" class="h-4 w-4 accent-black" name="shipping-method" />
         <div class="flex flex-col gap-1">
           <span class="font-semibold">
             {{ t(methods.title) }}

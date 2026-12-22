@@ -1,5 +1,5 @@
 <template>
-  <div class="font-montserrat relative w-full max-w-230 overflow-hidden rounded-2xl">
+  <div class="relative w-full max-w-230 overflow-hidden rounded-2xl font-montserrat">
     <Transition name="slide" mode="out-in">
       <div :key="current.id" class="relative flex min-h-55 bg-black md:h-55 md:justify-between">
         <div
@@ -16,6 +16,7 @@
         <img
           :src="current.url"
           alt=""
+          loading="eager"
           class="absolute inset-0 h-full w-full object-cover opacity-40 md:static md:w-1/2 md:rounded-r-2xl md:opacity-90 lg:w-130"
         />
       </div>

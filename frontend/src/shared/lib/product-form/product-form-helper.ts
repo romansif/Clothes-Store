@@ -48,17 +48,11 @@ export const productFormHelper = () => {
       store.moreItemForm.colors = [];
     }
 
-    if (
-      eventOrColor instanceof Event &&
-      eventOrColor.target instanceof HTMLInputElement &&
-      eventOrColor.target.type === "color"
-    ) {
+    if (eventOrColor instanceof Event && eventOrColor.target instanceof HTMLInputElement && eventOrColor.target.type === "color") {
       const hexColor = eventOrColor.target.value;
       if (!hexColor) return;
 
-      const exists = store.moreItemForm.colors.some((c) =>
-        typeof c === "string" ? c === hexColor : c.hex === hexColor,
-      );
+      const exists = store.moreItemForm.colors.some((c) => (typeof c === "string" ? c === hexColor : c.hex === hexColor));
 
       if (!exists) {
         const names = namer(hexColor);

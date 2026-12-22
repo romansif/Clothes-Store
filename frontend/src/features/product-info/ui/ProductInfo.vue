@@ -9,11 +9,9 @@
         <div class="flex items-start gap-4">
           <div class="mt-1 flex min-w-0 flex-col gap-1 font-medium">
             <h1 class="text-xl md:text-2xl">{{ props.product.title }}</h1>
-            <h2 class="text-sm text-[#A3A3A3] md:text-base">
-              {{ props.product.collection?.name }} / {{ props.product.category }}
-            </h2>
+            <h2 class="text-sm text-[#A3A3A3] md:text-base">{{ props.product.collection?.name }} / {{ props.product.category }}</h2>
           </div>
-          <button class="ml-auto w-8 shrink-0 cursor-pointer md:w-8.75" @click="toggleFavorite({ favorite, product })">
+          <button type="button" class="ml-auto w-8 shrink-0 cursor-pointer md:w-8.75" @click="toggleFavorite({ favorite, product })">
             <img
               v-if="props.user.role === 'Buyer'"
               :src="isFavorite(props.favorite, props.product, props.user.id) ? liked : like"
@@ -22,17 +20,12 @@
             />
           </button>
         </div>
-        <div class="font-montserrat mt-1 flex items-start gap-4 text-sm font-medium text-[#A3A3A3]">
+        <div class="mt-1 flex items-start gap-4 font-montserrat text-sm font-medium text-[#A3A3A3]">
           <span class="min-w-0">{{ variantsInfo(store.form, props.product) }}</span>
-          <span class="ml-auto shrink-0 text-lg whitespace-nowrap text-black md:text-base">
-            $ {{ props.product.price }}
-          </span>
+          <span class="ml-auto shrink-0 text-lg whitespace-nowrap text-black md:text-base"> $ {{ props.product.price }} </span>
         </div>
       </div>
-      <p
-        @click="toggleReadMore"
-        :class="['mt-3 w-full cursor-pointer font-medium', fullDescription ? 'line-clamp-none' : 'line-clamp-2']"
-      >
+      <p @click="toggleReadMore" :class="['mt-3 w-full cursor-pointer font-medium', fullDescription ? 'line-clamp-none' : 'line-clamp-2']">
         {{ product.description }}
       </p>
       <ProductSpecific :user="props.user" :product="props.product" @add-color="addColor" @add-size="addSize" />

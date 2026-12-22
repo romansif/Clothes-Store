@@ -1,15 +1,6 @@
 <template>
-  <TransitionGroup
-    name="list"
-    tag="ul"
-    class="no-scrollbar mt-6 flex flex-col gap-6 sm:mt-10 sm:gap-8 lg:max-h-77.5 lg:overflow-y-auto"
-  >
-    <CheckoutOrderItem
-      v-for="product in props.orderItems"
-      :key="product.id"
-      :product="product"
-      :checkout-items="checkoutItems"
-    />
+  <TransitionGroup name="list" tag="ul" class="no-scrollbar mt-6 flex flex-col gap-6 sm:mt-10 sm:gap-8 lg:max-h-77.5 lg:overflow-y-auto">
+    <CheckoutOrderItem v-for="product in props.orderItems" :key="product.id" :product="product" :checkout-items="checkoutItems" />
   </TransitionGroup>
 </template>
 

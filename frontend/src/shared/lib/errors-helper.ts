@@ -14,9 +14,7 @@ export const applyErrors = <T extends object>(err: unknown, formErrorMessages: M
   const messages = unref(formErrorMessages) as Messages;
 
   Object.keys(messages).forEach((field) => {
-    const errorEntry = Object.entries(errors).find(
-      ([key]) => key === field || key.startsWith(`${field}[`) || key.startsWith(`${field}.`),
-    );
+    const errorEntry = Object.entries(errors).find(([key]) => key === field || key.startsWith(`${field}[`) || key.startsWith(`${field}.`));
 
     messages[field] = errorEntry?.[1] || "";
   });
@@ -35,10 +33,7 @@ export const applyZodErrors = <T extends object>(errors: ZodError, formErrorMess
   });
 };
 
-export const clearErrorsOnChange = <F extends object, E extends object>(
-  form: MaybeRef<F>,
-  formErrorMessages: MaybeRef<E>,
-) => {
+export const clearErrorsOnChange = <F extends object, E extends object>(form: MaybeRef<F>, formErrorMessages: MaybeRef<E>) => {
   const messages = unref(formErrorMessages) as Messages;
 
   Object.keys(unref(form)).forEach((field) => {

@@ -17,5 +17,5 @@ export {
   infoRouteClass,
   infoSelectRouteClass,
 } from "./model/route.variants";
-export { useNavBar, INFO_LINKS, MAIN_LINKS } from "./lib/use-nav-bar";
+export { useNavBar } from "./lib/use-nav-bar";
 export { useSideBarStore } from "./model/sidebar.store";

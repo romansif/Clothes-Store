@@ -21,10 +21,7 @@ export const useCartOrderInfo = () => {
   });
 
   const price = computed(() => {
-    return checkedItems.value.reduce(
-      (sum: number, item: CartItem) => sum + Number(item.price) * Number(item.quantity),
-      0,
-    );
+    return checkedItems.value.reduce((sum: number, item: CartItem) => sum + Number(item.price) * Number(item.quantity), 0);
   });
 
   const commissionPrice = computed(() => {

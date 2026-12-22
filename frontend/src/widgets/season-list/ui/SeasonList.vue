@@ -1,10 +1,5 @@
 <template>
-  <TransitionGroup
-    name="page"
-    tag="ul"
-    v-horizontal-scroll
-    class="no-scrollbar mt-5 flex w-full gap-16.5 overflow-x-auto pt-5 whitespace-nowrap"
-  >
+  <TransitionGroup name="page" tag="ul" v-horizontal-scroll class="no-scrollbar mt-5 flex w-full gap-16.5 overflow-x-auto pt-5 whitespace-nowrap">
     <ProductCard
       v-for="product in props.array"
       :key="product.id"

@@ -12,11 +12,7 @@
       variant="useItemOrder"
       @click="orderActions.openReplaceItem(props.item.orderId, props.item.id)"
     />
-    <UiButton
-      :name="t('conversation.sendMessage')"
-      variant="useItemOrder"
-      @click="startConversation(props.item.productId)"
-    />
+    <UiButton :name="t('conversation.sendMessage')" variant="useItemOrder" @click="startConversation(props.item.productId)" />
   </div>
 </template>
 

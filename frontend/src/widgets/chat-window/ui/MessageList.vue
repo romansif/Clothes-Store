@@ -7,12 +7,7 @@
       :ref="setList"
       @scroll.passive="onScroll()"
     >
-      <Message
-        v-for="message in messages"
-        :key="message.id"
-        :message="message"
-        @toggle-message-photos="store.toggleMessagePhotos"
-      />
+      <Message v-for="message in messages" :key="message.id" :message="message" @toggle-message-photos="store.toggleMessagePhotos" />
     </TransitionGroup>
     <Transition name="message">
       <button
@@ -21,7 +16,7 @@
         class="absolute right-6.5 bottom-2.5 cursor-pointer rounded-full bg-[#FAF9F7] p-3 shadow-md"
         @click="scrollToBottom()"
       >
-        <img :src="down" alt="" class="h-7 w-7" />
+        <img :src="down" alt="" loading="lazy" class="h-7 w-7" />
       </button>
     </Transition>
   </div>

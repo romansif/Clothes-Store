@@ -16,12 +16,7 @@
         <h1 class="min-w-0 text-2xl font-bold lg:text-3xl">{{ props.product.title }}</h1>
         <div class="flex shrink-0 items-center gap-5">
           <router-link :to="{ name: 'product.edit', params: { id: getProductId(props.product) } }">
-            <img
-              :src="pencil"
-              alt=""
-              loading="lazy"
-              class="w-7 cursor-pointer text-[#838383] transition duration-400 hover:scale-120"
-            />
+            <img :src="pencil" alt="" loading="lazy" class="w-7 cursor-pointer text-[#838383] transition duration-400 hover:scale-120" />
           </router-link>
           <slot />
         </div>
@@ -53,9 +48,7 @@
         </div>
         <div class="flex min-w-0 flex-col gap-2.5 border-r-2 border-gray-300 px-3 lg:px-5">
           <h4 class="text-sm text-[#A3A3A3] lg:text-base">{{ t("myProduct.revenue") }}</h4>
-          <span class="font-montserrat truncate text-xl font-bold text-[#8C6A3F] lg:text-3xl">
-            $ {{ soldItemTotalPrice }}
-          </span>
+          <span class="truncate font-montserrat text-xl font-bold text-[#8C6A3F] lg:text-3xl"> $ {{ soldItemTotalPrice }} </span>
         </div>
         <div class="flex min-w-0 flex-col gap-2.5 px-3 lg:px-5">
           <h4 class="text-sm text-[#A3A3A3] lg:text-base">{{ t("myProduct.inOrders") }}</h4>

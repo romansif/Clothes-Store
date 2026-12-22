@@ -5,20 +5,17 @@
     <div v-else class="mt-5 flex w-full flex-col gap-5">
       <div class="flex flex-col gap-2.5 md:flex-row md:justify-between">
         <label class="text-xs font-medium md:text-sm">{{ t("checkout.paymentMethods") }}</label>
-        <span
+        <button
+          type="button"
           v-if="havePayments(userPaymentCards)"
           class="cursor-pointer text-xs text-indigo-600 hover:text-violet-600"
           @click="payment.toggleShowPayment()"
         >
           {{ t("checkout.showSavedPayment") }}
-        </span>
+        </button>
       </div>
       <div class="flex gap-3">
-        <form
-          @submit.prevent="placeOrder({ useSaved: false })"
-          action=""
-          class="font-montserrat flex w-full flex-col gap-4"
-        >
+        <form @submit.prevent="placeOrder({ useSaved: false })" action="" class="flex w-full flex-col gap-4 font-montserrat">
           <PaymentMethodsForm
             :user-payment="userPaymentCard"
             :is-debit-card="payment.isDebitCard"
@@ -27,17 +24,14 @@
           />
           <div class="relative mt-5 w-full transition duration-400 hover:scale-110 sm:ml-auto md:w-fit">
             <UiButton v-if="!payment.isSavedPayment" type="submit" :name="t('checkout.pay')" variant="checkOut" />
-            <img :src="arrow" alt="" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
+            <img :src="arrow" alt="" loading="lazy" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
           </div>
         </form>
       </div>
     </div>
-    <div
-      v-if="payment.isSavedPayment"
-      class="relative mt-5 w-full transition duration-400 hover:scale-110 sm:ml-auto md:w-fit"
-    >
+    <div v-if="payment.isSavedPayment" class="relative mt-5 w-full transition duration-400 hover:scale-110 sm:ml-auto md:w-fit">
       <UiButton :name="t('checkout.pay')" variant="checkOut" @click="placeOrder({ useSaved: false })" />
-      <img :src="arrow" alt="" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
+      <img :src="arrow" alt="" loading="lazy" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
     </div>
   </div>
 </template>

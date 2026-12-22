@@ -1,6 +1,6 @@
 <template>
   <header class="flex flex-col">
-    <button @click="goBack">
+    <button type="button" @click="goBack">
       <img :src="right_long_arrow" alt="" loading="lazy" class="rotate-180" />
     </button>
     <div class="mt-8 flex flex-col items-center lg:items-start">

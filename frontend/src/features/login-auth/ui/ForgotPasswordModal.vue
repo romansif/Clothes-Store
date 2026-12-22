@@ -1,5 +1,5 @@
 <template>
-  <div class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)] font-montserrat">
     <div class="flex w-150 flex-col gap-10 rounded-xl bg-[#111111] p-8 shadow-xl">
       <div class="flex flex-col gap-2.5">
         <div class="flex flex-col text-3xl font-bold">
@@ -14,11 +14,7 @@
         <ResetPasswordForm v-else-if="store.forgotPasswordStep === 'resetPassword'" />
       </Transition>
       <div class="flex justify-center">
-        <UiButton
-          :name="t('auth.forgotPasswordForm.backToLogin')"
-          variant="backToSignIn"
-          @click="store.closeForgotPassword()"
-        />
+        <UiButton :name="t('auth.forgotPasswordForm.backToLogin')" variant="backToSignIn" @click="store.closeForgotPassword()" />
       </div>
     </div>
   </div>

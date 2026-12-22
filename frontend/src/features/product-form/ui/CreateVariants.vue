@@ -7,7 +7,7 @@
           <span class="text-red-500">*</span>
         </label>
         <div
-          class="font-montserrat relative inline-grid auto-cols-fr grid-flow-col items-center gap-2 rounded-full border border-white bg-white p-1 text-sm font-semibold"
+          class="relative inline-grid auto-cols-fr grid-flow-col items-center gap-2 rounded-full border border-white bg-white p-1 font-montserrat text-sm font-semibold"
         >
           <span
             class="pointer-events-none absolute top-1 bottom-1 left-1 rounded-full bg-black transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -45,10 +45,7 @@
           <ul class="flex flex-col divide-y divide-neutral-200 border-t-2 sm:hidden">
             <li v-for="color in form.moreItemForm.colors" :key="color.hex" class="flex flex-col gap-3 py-4">
               <div :title="color.hex" class="flex items-center gap-2">
-                <span
-                  :style="{ background: color.hex }"
-                  class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm"
-                />
+                <span :style="{ background: color.hex }" class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm" />
                 <span class="text-xs font-bold text-black uppercase">{{ color.colorName }}</span>
               </div>
               <div class="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2 sm:gap-3">
@@ -82,10 +79,7 @@
                 <tr v-for="color in form.moreItemForm.colors" :key="color.hex">
                   <td :title="color.hex">
                     <div class="flex items-center gap-2">
-                      <span
-                        :style="{ background: color.hex }"
-                        class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm"
-                      />
+                      <span :style="{ background: color.hex }" class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm" />
                       <span class="text-xs font-bold whitespace-nowrap text-black uppercase">
                         {{ color.colorName }}
                       </span>
@@ -108,10 +102,7 @@
           </div>
         </template>
         <div class="flex justify-center">
-          <span
-            v-if="!form.moreItemForm.colors?.length && !form.moreItemForm.sizes?.length"
-            class="py-8 text-center text-[#A3A3A3]"
-          >
+          <span v-if="!form.moreItemForm.colors?.length && !form.moreItemForm.sizes?.length" class="py-8 text-center text-[#A3A3A3]">
             {{ t("productForm.selectBoth") }}
           </span>
           <span v-else-if="!form.moreItemForm.colors?.length" class="py-8 text-center text-[#A3A3A3]">
@@ -138,6 +129,7 @@
       </div>
       <div class="flex flex-wrap gap-6">
         <button
+          type="button"
           v-for="size in store.SIZES"
           :key="size.name"
           :class="[
@@ -166,14 +158,15 @@
         </span>
       </div>
       <div class="flex flex-wrap gap-6">
-        <div
+        <button
+          type="button"
           v-for="color in form.moreItemForm.colors"
           :key="color.hex"
           class="h-13 w-13 scale-110 rounded-full border-2 border-[#A3A3A3] transition-all duration-300 sm:h-15 sm:w-15"
           :title="color.hex"
           :style="{ background: color.hex }"
           @click="toggleColor(color.hex, $event)"
-        ></div>
+        ></button>
         <label
           v-if="form.moreItemForm.colors?.length < 6"
           title="Выбрать любой цвет"

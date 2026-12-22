@@ -33,6 +33,7 @@
       <p class="flex sm:hidden">{{ props.review.comment }}</p>
       <div class="grid grid-cols-2 gap-5 gap-y-2.5 md:grid-cols-4 lg:gap-0">
         <button
+          type="button"
           v-for="(img, index) in reviewAngel(props.review.images)"
           :key="index"
           @click="emit('toggleReview', props.review.images, index)"

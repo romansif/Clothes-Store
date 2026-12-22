@@ -32,10 +32,7 @@
       <UiPhoneInput
         v-model="store.form.phone"
         :select-class="PROFILE_FORM_SELECT_PHONE_CODE_CLASS"
-        :input-class="[
-          PROFILE_FORM_PHONE_INPUT_CLASS.default,
-          store.errors.phone ? PROFILE_FORM_PHONE_INPUT_CLASS.error : '',
-        ]"
+        :input-class="[PROFILE_FORM_PHONE_INPUT_CLASS.default, store.errors.phone ? PROFILE_FORM_PHONE_INPUT_CLASS.error : '']"
         :error-message="store.errors.phone"
       />
     </div>
@@ -55,12 +52,9 @@
               :error-message="store.errors.oldPassword"
             />
           </div>
-          <img
-            @click.prevent="changePassword.toggleOldPassword"
-            :src="changePassword.showOldPassword ? opened : closed"
-            alt=""
-            class="absolute top-4.5 right-3 w-7.5"
-          />
+          <button type="button" class="absolute top-4.5 right-3 w-7.5" @click.prevent="changePassword.toggleOldPassword">
+            <img :src="changePassword.showOldPassword ? opened : closed" alt="" loading="lazy" />
+          </button>
         </div>
       </div>
       <div class="flex w-full flex-col gap-3">
@@ -75,12 +69,9 @@
               :error-message="store.errors.newPassword"
             />
           </div>
-          <img
-            @click.prevent="changePassword.toggleNewPassword"
-            :src="changePassword.showNewPassword ? opened : closed"
-            alt=""
-            class="absolute top-4.5 right-3 w-7.5"
-          />
+          <button type="button" class="absolute top-4.5 right-3 w-7.5" @click.prevent="changePassword.toggleNewPassword">
+            <img :src="changePassword.showNewPassword ? opened : closed" alt="" loading="lazy" />
+          </button>
         </div>
       </div>
     </div>

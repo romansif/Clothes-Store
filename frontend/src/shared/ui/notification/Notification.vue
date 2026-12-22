@@ -2,7 +2,7 @@
   <div :class="notifyClass" @click.self="closeNotify">
     <div :class="notifyBoxClass">
       <div :class="notifyItemsClass">
-        <img v-if="image?.url" :src="image.url" alt="" class="h-10 w-10 shrink-0 object-contain" />
+        <img v-if="image?.url" :src="image.url" alt="" loading="lazy" class="h-10 w-10 shrink-0 object-contain" />
         <div v-if="message" class="flex min-w-0 flex-col gap-1">
           <h2 class="text-lg leading-snug font-medium wrap-break-word">
             {{ t(message?.title) }}
@@ -13,14 +13,7 @@
         </div>
       </div>
       <UiButton name="" variant="closeNotify" @click="closeNotify">
-        <svg
-          viewBox="0 0 24 24"
-          class="h-4 w-4"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-        >
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path d="M6 6l12 12M18 6L6 18" />
         </svg>
       </UiButton>

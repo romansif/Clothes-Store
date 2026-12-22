@@ -1,5 +1,6 @@
 <template>
   <button
+    type="button"
     class="w-7.5 cursor-pointer transition duration-400 hover:scale-120"
     @click="askDelete('DELETE_PRODUCT_ITEM', () => deleteProduct(props.product.id))"
   >

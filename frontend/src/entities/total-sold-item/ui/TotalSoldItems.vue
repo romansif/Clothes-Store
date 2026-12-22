@@ -1,5 +1,5 @@
 <template>
-  <section class="font-montserrat flex w-xl flex-col gap-1.5">
+  <section class="flex w-xl flex-col gap-1.5 font-montserrat">
     <h3 class="text-lg font-semibold">{{ t("myProduct.totalTitle") }}</h3>
     <div class="flex w-fit flex-col gap-1.5 rounded-xl border-2 border-gray-300 bg-white py-1.5 font-medium">
       <div class="flex flex-col items-center gap-1.5 border-b-2 border-gray-300 px-5">

@@ -2,7 +2,7 @@
   <div class="mt-2 flex flex-col gap-4">
     <div class="flex flex-col gap-2">
       <label class="flex cursor-pointer items-center gap-3 sm:gap-4" @click="toggleAgree">
-        <img :src="store.form.agree ? check_square : square" alt="" class="mt-0.5 w-5 shrink-0 sm:w-6.25" />
+        <img :src="store.form.agree ? check_square : square" alt="" loading="lazy" class="mt-0.5 w-5 shrink-0 sm:w-6.25" />
         <span class="text-xs leading-5 text-[#A3A3A3]">{{ t("cart.agreeTerms") }}</span>
       </label>
       <span v-if="store.errors.agree" class="text-xs text-red-600">

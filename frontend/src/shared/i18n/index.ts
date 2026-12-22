@@ -23,5 +23,5 @@ export const i18n = createI18n({
 export const setLocale = (locale: AppLocale) => {
   i18n.global.locale.value = locale;
   localStorage.setItem("locale", locale);
-  document.documentElement.lang = i18n.global.locale.value;
+  document.documentElement.lang = locale;
 };

@@ -1,7 +1,7 @@
 <template>
   <section :class="stateSectionClass">
     <div :class="stateBoxVariantClass[props.variant]">
-      <img :src="errorImage" alt="" />
+      <img :src="errorImage" alt="" loading="lazy" />
       <div :class="stateBoxMessageClass">
         <h1 :class="stateTitleClass">{{ t(errorStateMessage[props.variant].title) }}</h1>
         <p :class="stateTextClass">{{ t(errorStateMessage[props.variant].text) }}</p>

@@ -6,7 +6,7 @@
     </div>
     <div class="flex flex-col gap-25 xl:flex-row xl:items-center">
       <div class="aspect-15/8 w-full max-w-150 shrink-0 overflow-hidden rounded-2xl bg-[#151515] xl:w-150">
-        <img :src="collection" alt="" class="h-full w-full object-cover transition duration-500 hover:scale-105" />
+        <img :src="collection" alt="" loading="eager" class="h-full w-full object-cover transition duration-500 hover:scale-105" />
       </div>
       <div class="flex flex-col gap-5">
         <h2 class="text-4xl font-extrabold">{{ t("info.about.ourHistory") }}</h2>
@@ -15,15 +15,11 @@
       </div>
     </div>
     <ul class="grid grid-cols-1 gap-5 border-b border-white/30 pb-10 md:grid-cols-3 lg:gap-10 lg:pb-15">
-      <li
-        v-for="item in CHERISH"
-        :key="item.name"
-        class="flex min-h-45 flex-col gap-2.5 rounded-xl border border-white/30 p-5 xl:px-10"
-      >
+      <li v-for="item in CHERISH" :key="item.name" class="flex min-h-45 flex-col gap-2.5 rounded-xl border border-white/30 p-5 xl:px-10">
         <span class="text-base font-semibold text-[#A3A3A3] md:text-lg">
           {{ t(item.name) }}
         </span>
-        <h2 class="font-montserrat break-after-all text-lg md:text-xl">
+        <h2 class="break-after-all font-montserrat text-lg md:text-xl">
           {{ t(item.text) }}
         </h2>
       </li>

@@ -1,13 +1,10 @@
 <template>
-  <div
-    class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
-    @click="toggleSizeGuide"
-  >
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)] font-montserrat" @click="toggleSizeGuide">
     <div @click.stop class="flex h-full w-full flex-col gap-5 bg-white p-5 md:h-fit md:w-175 md:gap-2 md:rounded-xl">
       <div class="flex items-center justify-between">
         <h1 class="text-2xl font-medium">{{ t("sizeGuide.title") }}</h1>
-        <button @click="toggleSizeGuide">
-          <img :src="close" alt="" class="w-6.5 cursor-pointer" />
+        <button type="button" @click="toggleSizeGuide">
+          <img :src="close" alt="" loading="lazy" class="w-6.5 cursor-pointer" />
         </button>
       </div>
       <div class="mt-2.5 flex flex-col gap-5 md:gap-2">
@@ -41,39 +38,23 @@
             <thead>
               <tr v-if="props.product.category !== 'Shoes'" class="border-b border-neutral-400">
                 <th class="px-4 py-4 text-left tracking-wider uppercase">{{ t("sizeGuide.size") }}</th>
-                <th
-                  v-for="size in store.SIZES"
-                  :key="size.name"
-                  class="font-montserrat px-4 py-4 text-center tracking-wider uppercase"
-                >
+                <th v-for="size in store.SIZES" :key="size.name" class="px-4 py-4 text-center font-montserrat tracking-wider uppercase">
                   {{ size.name }}
                 </th>
               </tr>
               <tr v-else class="border-b border-neutral-400">
                 <th class="px-4 py-4 text-left tracking-wider uppercase">{{ t("sizeGuide.size") }}</th>
-                <th
-                  v-for="size in shoesSizes(product).value"
-                  :key="size.name"
-                  class="font-montserrat px-4 py-4 text-center tracking-wider uppercase"
-                >
+                <th v-for="size in shoesSizes(product).value" :key="size.name" class="px-4 py-4 text-center font-montserrat tracking-wider uppercase">
                   {{ size.name }}
                 </th>
               </tr>
             </thead>
             <tbody>
-              <tr
-                v-for="row in formatterSizeGuide(product)"
-                :key="row.name"
-                class="border-b border-neutral-200 text-sm"
-              >
+              <tr v-for="row in formatterSizeGuide(product)" :key="row.name" class="border-b border-neutral-200 text-sm">
                 <th class="px-4 py-4 text-left font-normal">
                   {{ t(row.name) }}
                 </th>
-                <td
-                  v-for="(value, i) in row.values"
-                  :key="i"
-                  class="font-montserrat px-4 py-4 text-center text-neutral-600"
-                >
+                <td v-for="(value, i) in row.values" :key="i" class="px-4 py-4 text-center font-montserrat text-neutral-600">
                   {{ value }}
                 </td>
               </tr>

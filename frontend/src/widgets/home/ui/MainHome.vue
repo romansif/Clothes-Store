@@ -1,5 +1,5 @@
 <template>
-  <main class="font-montserrat mt-45 pb-45 md:mt-65 lg:mt-95 xl:mt-25">
+  <main class="mt-45 pb-45 font-montserrat md:mt-65 lg:mt-95 xl:mt-25">
     <div class="flex flex-col">
       <div class="flex flex-col text-4xl font-extrabold sm:text-5xl">
         <span>{{ t("home.new") }}</span>

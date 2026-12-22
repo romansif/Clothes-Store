@@ -14,7 +14,7 @@
         <span class="text-xs text-gray-500">{{ t(props.payment.text) }}</span>
       </div>
     </label>
-    <img :src="props.payment.paymentImg" alt="" class="hidden w-15 sm:flex" />
+    <img :src="props.payment.paymentImg" alt="" loading="eager" class="hidden w-15 sm:flex" />
   </div>
 </template>
 

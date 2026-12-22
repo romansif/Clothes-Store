@@ -1,0 +1,139 @@
+import vue from "eslint-plugin-vue";
+import tsParser from "@typescript-eslint/parser";
+
+// ── помощники для селекторов по дереву шаблона ─────────────────────────────
+const noAttr = (name) =>
+    `:not(:has(VAttribute[directive=false][key.name='${name}'])):not(:has(VAttribute[directive=true][key.argument.name='${name}']))`;
+
+const hasClick = `:has(VAttribute[directive=true][key.name.name='on'][key.argument.name='click'])`;
+
+const BAD_CLASSES = "text-md|break-word|break-all"; // дописывай свои «выдуманные» классы
+const badClass = new RegExp(`(^|[\\s:])(${BAD_CLASSES})(\\s|$)`).source;
+
+// ── группы проверок ────────────────────────────────────────────────────────
+// rules: обычные правила | selectors: для .vue (шаблон) | tsSelectors: для .ts (скрипты)
+const groups = {
+    keys: {
+        rules: { "vue/require-v-for-key": "error", "vue/valid-v-for": "error" },
+    },
+
+    vue: {
+        rules: { "vue/no-use-v-if-with-v-for": "error" },
+        selectors: [
+            {
+                selector: `VAttribute[directive=true][key.argument.name='key'] Identifier[name=/^(index|idx|i)$/]`,
+                message: ":key по индексу ломает анимации и порядок. Используй id элемента.",
+            },
+        ],
+    },
+
+    images: {
+        selectors: [
+            {
+                selector: `VElement[name='img'] > VStartTag${noAttr("loading")}`,
+                message: '<img> без loading. Добавь loading="lazy" (или "eager" для первого экрана).',
+            },
+        ],
+    },
+
+    a11y: {
+        selectors: [
+            {
+                selector: `VElement[name='img'] > VStartTag${noAttr("alt")}`,
+                message: '<img> без alt. Для декоративной картинки поставь alt="".',
+            },
+            {
+                selector: `VElement[name='img'] > VStartTag${hasClick}`,
+                message: "У <img> есть @click. Оберни картинку в <button> и повесь обработчик на него.",
+            },
+            {
+                selector: `VElement[name=/^(div|span|li|p|h[1-6]|svg|section|td)$/] > VStartTag${hasClick}`,
+                message: "@click на неинтерактивном теге. Используй <button> (или role + tabindex + @keydown).",
+            },
+        ],
+    },
+
+    html: {
+        selectors: [
+            {
+                selector: `VElement[name='li'][parent.name!=/^(ul|ol|menu|template|transitiongroup|transition-group)$/i]`,
+                message: "<li> должен лежать внутри <ul>/<ol> (или в <template>/TransitionGroup).",
+            },
+            {
+                selector: `VElement[name='ul'] > VElement[rawName=/^[a-z][a-z0-9]*$/]:not([name=/^(li|template|slot|component)$/])`,
+                message: "Внутри <ul> допустимы только <li> (и компоненты, которые рендерят <li>).",
+            },
+            {
+                selector: `VElement[name='button'] > VStartTag${noAttr("type")}`,
+                message: '<button> без type. Внутри <form> он станет submit. Поставь type="button".',
+            },
+        ],
+    },
+
+    tailwind: {
+        selectors: [
+            {
+                selector: `VAttribute[directive=false][key.name='class'] > VLiteral[value=/${badClass}/]`,
+                message: `Такого класса нет в Tailwind (${BAD_CLASSES.replaceAll("|", ", ")}).`,
+            },
+            {
+                selector: `VAttribute[directive=true][key.argument.name='class'] Literal[value=/${badClass}/]`,
+                message: `Такого класса нет в Tailwind (${BAD_CLASSES.replaceAll("|", ", ")}).`,
+            },
+        ],
+    },
+
+    // проверки для .ts файлов (не шаблонов)
+    state: {
+        tsSelectors: [
+            {
+                selector: `Program > VariableDeclaration > VariableDeclarator > CallExpression[callee.name=/^use[A-Za-z0-9]*Store$/]`,
+                message: "Pinia-стор вызван на уровне модуля. Вызывай useXStore() внутри функции.",
+            },
+            {
+                selector: `Program > ExportNamedDeclaration > VariableDeclaration > VariableDeclarator > CallExpression[callee.name=/^use[A-Za-z0-9]*Store$/]`,
+                message: "Pinia-стор вызван на уровне модуля. Вызывай useXStore() внутри функции.",
+            },
+            {
+                selector: `Program > VariableDeclaration > VariableDeclarator > CallExpression[callee.name=/^(ref|reactive|computed|shallowRef)$/]`,
+                message: "Состояние на уровне модуля общее для всех (и опасно для Nuxt). Перенеси в Pinia или внутрь функции.",
+            },
+            {
+                selector: `Program > ExportNamedDeclaration > VariableDeclaration > VariableDeclarator > CallExpression[callee.name=/^(ref|reactive|computed|shallowRef)$/]`,
+                message: "Состояние на уровне модуля общее для всех (и опасно для Nuxt). Перенеси в Pinia или внутрь функции.",
+            },
+        ],
+    },
+};
+
+// ── какие группы включены: CHECK=keys,images (по умолчанию все) ────────────
+const enabled = (process.env.CHECK ?? Object.keys(groups).join(",")).split(",");
+
+const vueRules = {};
+const vueSelectors = [];
+const tsSelectors = [];
+for (const name of enabled) {
+    const g = groups[name];
+    if (!g) throw new Error(`Неизвестная проверка: ${name}. Доступны: ${Object.keys(groups).join(", ")}`);
+    Object.assign(vueRules, g.rules);
+    vueSelectors.push(...(g.selectors ?? []));
+    tsSelectors.push(...(g.tsSelectors ?? []));
+}
+if (vueSelectors.length) vueRules["vue/no-restricted-syntax"] = ["warn", ...vueSelectors];
+
+const tsRules = tsSelectors.length ? { "no-restricted-syntax": ["warn", ...tsSelectors] } : {};
+
+export default [
+    ...vue.configs["flat/base"],
+    {
+        files: ["**/*.vue"],
+        languageOptions: { parserOptions: { parser: tsParser, sourceType: "module" } },
+        rules: vueRules,
+    },
+    {
+        files: ["src/**/*.ts"],
+        ignores: ["**/*.d.ts"],
+        languageOptions: { parser: tsParser, sourceType: "module" },
+        rules: tsRules,
+    },
+];

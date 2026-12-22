@@ -9,7 +9,12 @@
     "preview": "vite preview",
     "format": "prettier --write \"src/**/*.{ts,vue,css,json}\"",
     "format:check": "prettier --check \"src/**/*.{ts,vue,css,json}\"",
-    "lint:fsd": "steiger src"
+    "lint": "eslint -c eslint.check.config.mjs \"src/**/*.{vue,ts}\"",
+    "lint:fsd": "steiger src",
+    "lint:keys": "cross-env CHECK=keys eslint -c eslint.check.config.mjs \"src/**/*.{vue,ts}\"",
+    "lint:html": "cross-env CHECK=html,a11y eslint -c eslint.check.config.mjs \"src/**/*.{vue,ts}\"",
+    "lint:state": "cross-env CHECK=state eslint -c eslint.check.config.mjs \"src/**/*.{vue,ts}\"",
+    "lint:images": "cross-env CHECK=images eslint -c eslint.check.config.mjs \"src/**/*.{vue,ts}\""
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.3.0",
@@ -39,6 +44,7 @@
     "@typescript-eslint/parser": "^8.76.0",
     "@vitejs/plugin-vue": "^6.0.6",
     "@vue/tsconfig": "^0.9.1",
+    "cross-env": "^10.1.0",
     "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.13.0",
     "prettier": "^3.9.10",

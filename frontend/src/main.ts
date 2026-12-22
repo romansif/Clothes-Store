@@ -2,15 +2,15 @@ import "@/app/styles/index";
 
 import { createApp, type Directive } from "vue";
 import { IMaskDirective } from "vue-imask";
+import { VueQueryPlugin } from "@tanstack/vue-query";
 import { createPinia } from "pinia";
 
 import App from "@/app/App.vue";
 import router from "@/app/router";
+import { queryClient } from "@/shared/api";
 import { setUnauthorizedHandler } from "@/shared/api/http";
 import { i18n } from "@/shared/i18n";
 import { useAuthStore, useCheckoutSessionStore, useOrderStore } from "@/shared/model";
-import { VueQueryPlugin } from "@tanstack/vue-query";
-import { queryClient } from "@/shared/api";
 
 setUnauthorizedHandler(async () => {
   useAuthStore().clear();

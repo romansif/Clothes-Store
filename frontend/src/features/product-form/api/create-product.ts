@@ -3,13 +3,7 @@ import { useMutation } from "@tanstack/vue-query";
 
 import { handler, queryClient } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
-import {
-  createProductSchema,
-  moreCreateItemsSchema,
-  useAuthStore,
-  useProductFormStore,
-  useProductStore,
-} from "@/shared/model";
+import { createProductSchema, moreCreateItemsSchema, useAuthStore, useProductFormStore, useProductStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 export const useCreateProduct = () => {

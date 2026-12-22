@@ -7,10 +7,6 @@ export type * from "./model/information-form.types";
 
 export { useInformationFormStore } from "./model/information-form.store";
 export { useInformationItemStore } from "./model/information-item.store";
-export {
-  POSTAL_CODE_CLASS,
-  INFORMATION_SELECT_PHONE_CLASS,
-  INFORMATION_PHONE_CLASS,
-} from "./model/information-form.variants";
+export { POSTAL_CODE_CLASS, INFORMATION_SELECT_PHONE_CLASS, INFORMATION_PHONE_CLASS } from "./model/information-form.variants";
 export { postalCode } from "./model/information-mask";
 export { addContactInfoSchema } from "./model/information-schemas";

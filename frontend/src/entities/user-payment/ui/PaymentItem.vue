@@ -1,5 +1,5 @@
 <template>
-  <li class="font-montserrat mt-5 flex h-fit flex-col rounded-xl border border-gray-200 p-2 shadow-lg">
+  <li class="mt-5 flex h-fit flex-col rounded-xl border border-gray-200 p-2 font-montserrat shadow-lg">
     <div class="flex flex-col gap-5">
       <div class="flex items-center justify-between">
         <!--        <span class="text-sm font-semibold">-->
@@ -9,18 +9,12 @@
           {{ t("checkout.card.itemCardNumber") }} <span class="font-normal">{{ props.payment.cardNumber }}</span>
         </span>
         <div class="flex items-center gap-2.5">
-          <img
-            @click="emit('updateCard', props.payment.id)"
-            :src="edit"
-            alt=""
-            class="w-5 cursor-pointer transition duration-400 hover:scale-110"
-          />
-          <img
-            @click="emit('deletePayment', props.payment.id)"
-            :src="del"
-            alt=""
-            class="w-6 cursor-pointer transition duration-400 hover:scale-110"
-          />
+          <button type="button" class="w-5 cursor-pointer transition duration-400 hover:scale-110" @click="emit('updateCard', props.payment.id)">
+            <img :src="edit" alt="" loading="lazy" />
+          </button>
+          <button type="button" class="w-6 cursor-pointer transition duration-400 hover:scale-110" @click="emit('deletePayment', props.payment.id)">
+            <img :src="del" alt="" loading="lazy" />
+          </button>
         </div>
       </div>
       <div class="flex items-center gap-5">

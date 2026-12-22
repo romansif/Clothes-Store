@@ -1,5 +1,5 @@
 <template>
-  <div class="font-montserrat fixed inset-0">
+  <div class="fixed inset-0 font-montserrat">
     <div class="flex">
       <router-link
         @click="store.reset()"

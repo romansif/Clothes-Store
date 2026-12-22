@@ -49,13 +49,9 @@ const WOMAN_UNDER_WEAR_SIZE_GUIDE: SizeGuide[] = [
   { name: "measurements.waist", values: ["62", "66", "70", "76", "82", "88"] },
 ];
 
-const SHOES_SIZE_GUIDE: SizeGuide[] = [
-  { name: "measurements.length", values: ["25", "25.7", "26.3", "27", "27.7", "28.3", "29", "29.7"] },
-];
+const SHOES_SIZE_GUIDE: SizeGuide[] = [{ name: "measurements.length", values: ["25", "25.7", "26.3", "27", "27.7", "28.3", "29", "29.7"] }];
 
-const WOMAN_SHOES_SIZE_GUIDE: SizeGuide[] = [
-  { name: "measurements.length", values: ["22.3", "23", "23.7", "24.3", "25", "25.7", "26.3"] },
-];
+const WOMAN_SHOES_SIZE_GUIDE: SizeGuide[] = [{ name: "measurements.length", values: ["22.3", "23", "23.7", "24.3", "25", "25.7", "26.3"] }];
 
 const OUTER_WEAR = ["Shirts", "T-shirts", "Tank top", "Sweaters"];
 

@@ -6,7 +6,7 @@
         :placeholder="t('conversation.searchPh')"
         class="w-full rounded-xl border border-[#A3A3A3] bg-[#FAF9F7] py-2.5 pr-5 pl-13 text-base outline-none"
       />
-      <img :src="search" alt="" class="absolute top-1/2 left-5 h-5 w-5 -translate-y-1/2" />
+      <img :src="search" alt="" loading="eager" class="absolute top-1/2 left-5 h-5 w-5 -translate-y-1/2" />
     </div>
     <ul class="no-scrollbar flex items-center gap-2 overflow-x-auto">
       <li

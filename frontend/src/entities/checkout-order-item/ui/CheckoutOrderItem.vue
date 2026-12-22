@@ -9,7 +9,7 @@
           <span class="break-after-all">{{ props.product?.title }}</span>
           <span>{{ props.product?.category }}</span>
         </div>
-        <span class="font-montserrat shrink-0">$ {{ linePrice }}</span>
+        <span class="shrink-0 font-montserrat">$ {{ linePrice }}</span>
       </div>
 
       <span class="text-gray-400">{{ item?.color?.colorName }} / {{ item?.size }}</span>

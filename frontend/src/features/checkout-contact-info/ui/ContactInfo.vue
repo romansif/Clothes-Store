@@ -2,28 +2,22 @@
   <div class="flex flex-col items-center sm:w-130 md:w-145 lg:w-120 lg:items-start">
     <SavedCheckoutInfo v-if="info.isSavedAddress" />
     <form v-else class="mt-5 flex w-full flex-col gap-5" @submit.prevent="createInformation()">
-      <div
-        v-if="userAddresses.length > 0 && !info.isSavedAddress"
-        class="flex flex-col gap-2.5 md:flex-row md:justify-between"
-      >
+      <div v-if="userAddresses.length > 0 && !info.isSavedAddress" class="flex flex-col gap-2.5 md:flex-row md:justify-between">
         <label class="text-xs font-medium md:text-sm">{{ t("checkout.contactInfo") }}</label>
-        <span @click="info.toggleShowContact()" class="cursor-pointer text-xs text-indigo-600 hover:text-violet-600">
+        <button type="button" @click="info.toggleShowContact()" class="cursor-pointer text-xs text-indigo-600 hover:text-violet-600">
           {{ t("checkout.showSavedContact") }}
-        </span>
+        </button>
       </div>
       <ContactForm />
       <AddressForm />
       <div class="relative mt-5 ml-auto w-full transition duration-400 hover:scale-110 md:w-fit">
         <UiButton v-if="!info.isSavedAddress" type="submit" :name="t('checkout.shipping')" variant="checkOut" />
-        <img :src="arrow" alt="" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
+        <img :src="arrow" alt="" loading="lazy" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
       </div>
     </form>
-    <div
-      v-if="info.isSavedAddress"
-      class="relative mt-5 ml-auto w-full transition duration-400 hover:scale-110 md:w-fit"
-    >
+    <div v-if="info.isSavedAddress" class="relative mt-5 ml-auto w-full transition duration-400 hover:scale-110 md:w-fit">
       <UiButton :name="t('checkout.shipping')" variant="checkOut" @click="confirmInformation()" />
-      <img :src="arrow" alt="" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
+      <img :src="arrow" alt="" loading="lazy" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
     </div>
   </div>
 </template>

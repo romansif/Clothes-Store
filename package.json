@@ -9,7 +9,15 @@
     "dev:backend": "pnpm --dir backend dev",
     "install:all": "cd frontend && pnpm install && cd ../backend && pnpm install",
     "build": "pnpm --filter frontend build",
-    "preview": "pnpm --filter frontend preview"
+    "preview": "pnpm --filter frontend preview",
+    "format": "pnpm --filter frontend format",
+    "format:check": "pnpm --filter frontend format:check",
+    "lint": "pnpm --filter frontend lint",
+    "lint:keys": "pnpm --filter frontend lint:keys",
+    "lint:html": "pnpm --filter frontend lint:html",
+    "lint:state": "pnpm --filter frontend lint:state",
+    "lint:images": "pnpm --filter frontend lint:images",
+    "lint:fsd": "pnpm --filter frontend lint:fsd"
   },
   "dependencies": {
     "@intl-tel-input/vue": "^29.1.2",

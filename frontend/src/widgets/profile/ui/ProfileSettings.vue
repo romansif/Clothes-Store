@@ -2,24 +2,21 @@
   <div v-if="props.user" class="flex w-full flex-col md:w-175">
     <div class="flex py-5">
       <div class="flex items-center gap-5 sm:gap-10">
-        <button
-          type="button"
-          class="group relative h-15 w-15 overflow-hidden rounded-full sm:h-25 sm:w-25"
-          @click="store.toggleAvatar()"
-        >
+        <button type="button" class="group relative h-15 w-15 overflow-hidden rounded-full sm:h-25 sm:w-25" @click="store.toggleAvatar()">
           <img
             :src="props.user ? avatar() : profile"
             alt=""
+            loading="eager"
             class="h-full w-full rounded-full bg-white object-cover transition duration-300 group-hover:scale-110"
           />
           <span
             class="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
           >
-            <img :src="pencil" alt="" class="h-5 w-5 sm:h-7 sm:w-7" />
+            <img :src="pencil" alt="" loading="lazy" class="h-5 w-5 sm:h-7 sm:w-7" />
           </span>
         </button>
         <div class="flex flex-col gap-4 text-lg font-semibold sm:text-xl">
-          <div class="font-montserrat flex gap-2">
+          <div class="flex gap-2 font-montserrat">
             <span>{{ t("profile.name") }}</span>
             <span>
               {{ props.user.name }}
@@ -28,7 +25,7 @@
           <div v-if="!props.user.surName" class="flex gap-2">
             <span class="text-sm font-medium opacity-50">{{ t("profile.surnameNotProvided") }}</span>
           </div>
-          <div v-else class="font-montserrat flex gap-2">
+          <div v-else class="flex gap-2 font-montserrat">
             <span>{{ t("profile.surname") }}</span>
             <span>
               {{ props.user.surName }}

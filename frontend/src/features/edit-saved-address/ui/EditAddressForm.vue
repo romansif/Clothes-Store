@@ -6,7 +6,7 @@
   >
     <div class="grid w-full gap-x-10 gap-y-2.5 font-medium sm:grid-cols-2 sm:gap-y-10 lg:gap-y-2.5">
       <div class="flex flex-col gap-2.5">
-        <div class="font-montserrat flex gap-1.5">
+        <div class="flex gap-1.5 font-montserrat">
           <h2>{{ t("checkout.editAddress.addressName") }}</h2>
           <span>-</span>
           <h3>{{ userAddress?.addressName }}</h3>
@@ -19,7 +19,7 @@
         />
       </div>
       <div class="flex flex-col gap-2.5">
-        <div class="font-montserrat flex gap-1.5">
+        <div class="flex gap-1.5 font-montserrat">
           <h2>{{ t("checkout.address.country") }}</h2>
           <span>-</span>
           <h3>{{ userAddress?.country }}</h3>
@@ -32,7 +32,7 @@
         />
       </div>
       <div class="flex flex-col gap-2.5">
-        <div class="font-montserrat flex gap-1.5">
+        <div class="flex gap-1.5 font-montserrat">
           <h2>{{ t("checkout.address.state") }}</h2>
           <span>-</span>
           <h3>{{ userAddress?.stateRegion }}</h3>
@@ -45,7 +45,7 @@
         />
       </div>
       <div class="flex flex-col gap-2.5">
-        <div class="font-montserrat flex gap-1.5">
+        <div class="flex gap-1.5 font-montserrat">
           <h2>{{ t("checkout.address.address") }}</h2>
           <span>-</span>
           <h3>{{ userAddress?.address }}</h3>
@@ -58,20 +58,15 @@
         />
       </div>
       <div class="flex flex-col gap-2.5">
-        <div class="font-montserrat flex gap-1.5">
+        <div class="flex gap-1.5 font-montserrat">
           <h2>{{ t("checkout.address.city") }}</h2>
           <span>-</span>
           <h3>{{ userAddress?.city }}</h3>
         </div>
-        <UiInput
-          variant="editAddress"
-          v-model="store.form.city"
-          :placeholder="t('checkout.editAddress.cityPh')"
-          :error-message="store.errors.city"
-        />
+        <UiInput variant="editAddress" v-model="store.form.city" :placeholder="t('checkout.editAddress.cityPh')" :error-message="store.errors.city" />
       </div>
       <div class="flex flex-col gap-2.5">
-        <div class="font-montserrat flex gap-1.5">
+        <div class="flex gap-1.5 font-montserrat">
           <h2>{{ t("checkout.address.postalCode") }}</h2>
           <span>-</span>
           <h3>{{ userAddress?.postalCode }}</h3>

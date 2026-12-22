@@ -1,5 +1,5 @@
 <template>
-  <div class="font-montserrat flex min-h-screen flex-col bg-black text-white">
+  <div class="flex min-h-screen flex-col bg-black font-montserrat text-white">
     <InfoNavBar />
     <main class="flex-1">
       <router-view />

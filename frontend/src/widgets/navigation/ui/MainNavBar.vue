@@ -1,21 +1,21 @@
 <template>
-  <nav class="font-montserrat bg-white p-4 md:p-5 lg:p-6">
+  <nav class="bg-white p-4 font-montserrat md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
       <div class="flex items-center gap-5 justify-self-start lg:gap-10">
         <button type="button" :class="!user ? 'flex md:hidden' : 'flex xl:hidden'" @click="store.openSideBar()">
-          <img :src="catalog" alt="" class="w-12" />
+          <img :src="catalog" alt="" loading="eager" class="w-12" />
         </button>
         <router-link
           v-if="isNotProfile && !user"
           :to="{ name: `auth.sign-up` }"
           class="group hidden items-center gap-2.5 transition duration-400 hover:scale-110 md:flex"
         >
-          <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
+          <img :src="profile" alt="" loading="eager" class="h-11 w-11 rounded-full bg-white object-cover" />
           <span class="font-medium text-[#722f37]">{{ t("nav.login") }}</span>
         </router-link>
         <router-link v-if="user?.role === 'Buyer' && isNotFavorite" :to="{ path: `/shop/my-favorite/${user.id}` }">
           <div class="hidden xl:flex">
-            <img :src="liked" alt="" class="h-12 w-12 rounded-full transition duration-400 hover:scale-110" />
+            <img :src="liked" alt="" loading="eager" class="h-12 w-12 rounded-full transition duration-400 hover:scale-110" />
           </div>
         </router-link>
         <router-link v-if="user?.role === 'Buyer' && isNotCart" :to="{ path: `/shop/my-cart/${user.id}` }">
@@ -24,11 +24,8 @@
               {{ t("nav.cart") }}
             </span>
             <div class="relative">
-              <img :src="bag" alt="" class="h-11.5 w-11.5 rounded-full" />
-              <div
-                v-if="cart.unreadCount > 0 && isNotCart"
-                class="absolute bottom-7 left-7 rounded-full bg-black px-3 py-0.5"
-              >
+              <img :src="bag" alt="" loading="eager" class="h-11.5 w-11.5 rounded-full" />
+              <div v-if="cart.unreadCount > 0 && isNotCart" class="absolute bottom-7 left-7 rounded-full bg-black px-3 py-0.5">
                 <span class="font-montserrat text-white">{{ cart.unreadCount }}</span>
               </div>
             </div>
@@ -36,11 +33,7 @@
         </router-link>
       </div>
       <ul class="hidden justify-self-center font-light md:flex md:gap-5 lg:gap-10">
-        <li
-          v-for="item in MAIN_LINKS"
-          :key="item.link"
-          :class="route.name === item.link ? selectRouteClass : routeClass"
-        >
+        <li v-for="item in MAIN_LINKS" :key="item.link" :class="route.name === item.link ? selectRouteClass : routeClass">
           <router-link :to="{ name: item.link }">
             {{ t(item.name) }}
           </router-link>
@@ -55,7 +48,7 @@
           :to="{ path: `/profile/${user.id}` }"
           class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
         >
-          <img :src="avatar()" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
+          <img :src="avatar()" alt="" loading="eager" class="h-11 w-11 rounded-full bg-white object-cover" />
           <span v-if="user" class="font-medium text-[#722f37]">{{ user.name }}</span>
         </router-link>
         <router-link
@@ -63,7 +56,7 @@
           :to="{ name: `auth.sign-up` }"
           class="group flex items-center gap-2.5 transition duration-400 hover:scale-110 md:hidden"
         >
-          <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
+          <img :src="profile" alt="" loading="eager" class="h-11 w-11 rounded-full bg-white object-cover" />
           <span class="font-medium text-[#722f37]">{{ t("nav.login") }}</span>
         </router-link>
         <div :class="!user ? 'hidden sm:flex' : 'hidden xl:flex'">
@@ -80,7 +73,7 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { userAvatar } from "@/shared/lib";
 import { useUserData } from "@/shared/lib";
-import { useNavBar, useSideBarStore, MAIN_LINKS } from "@/widgets/navigation";
+import { useNavBar, useSideBarStore } from "@/widgets/navigation";
 import { useCartStore } from "@/shared/model";
 import { routeClass, selectRouteClass } from "@/widgets/navigation";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
@@ -98,7 +91,7 @@ const cart = useCartStore();
 const store = useSideBarStore();
 const { user } = useUserData();
 const { avatar } = userAvatar();
-const { isNotCart, isNotFavorite, isNotProfile } = useNavBar(route);
+const { isNotCart, isNotFavorite, isNotProfile, MAIN_LINKS } = useNavBar(route);
 
 onMounted(cart.reset);
 </script>

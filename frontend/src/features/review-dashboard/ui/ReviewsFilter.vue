@@ -1,19 +1,15 @@
 <template>
-  <div class="font-montserrat hidden gap-30 xl:flex">
-    <div v-for="(isActive, filter) in reviewsType" :key="filter"
-         :class="[REVIEW_FILTER_BLOCK, isActive ? 'font-semibold' : '']">
-      <span
-        :class="[REVIEW_FILTER_NAME_CLASS, isActive ? SELECTED_FILTER_NAME_CLASS : '']"
-        @click="toggleFilter(filter)"
-      >
+  <div class="hidden gap-30 font-montserrat xl:flex">
+    <div v-for="(isActive, filter) in reviewsType" :key="filter" :class="[REVIEW_FILTER_BLOCK, isActive ? 'font-semibold' : '']">
+      <button type="button" :class="[REVIEW_FILTER_NAME_CLASS, isActive ? SELECTED_FILTER_NAME_CLASS : '']" @click="toggleFilter(filter)">
         {{ t(reviewLabelKey(filter)) }}
-      </span>
+      </button>
       <div v-if="isActive" class="scale-x-100 border-t-2 transition duration-400"></div>
     </div>
   </div>
   <div class="flex items-center gap-5 xl:hidden">
     <span class="font-bold">{{ t("reviews.filter.reviewsFilter") }}</span>
-    <button @click="dashboard.openFilterReviews()" class="w-5">
+    <button type="button" @click="dashboard.openFilterReviews()" class="w-5">
       <img :src="right_arrow" alt="" loading="lazy" />
     </button>
   </div>

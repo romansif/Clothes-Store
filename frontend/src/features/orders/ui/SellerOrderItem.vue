@@ -13,6 +13,7 @@
       <img
         :src="orderPreview(sellerItem).value"
         alt=""
+        loading="eager"
         class="h-36 w-28 shrink-0 rounded-2xl object-cover sm:h-44 sm:w-36 xl:h-50 xl:w-40"
       />
       <div class="flex min-w-0 flex-col gap-2 sm:gap-2.5">
@@ -22,14 +23,9 @@
           <span class="rounded-2xl border border-[#A3A3A3] px-2.5 py-1.5">{{ sellerItem.size }}</span>
           <div class="flex items-center gap-1.5 rounded-2xl border border-[#A3A3A3] px-2.5 py-1.5">
             <span>{{ sellerItem.color.colorName }}</span>
-            <span
-              class="inline-block h-5 w-5 shrink-0 rounded-full border border-black/15"
-              :style="{ background: sellerItem.color.hex }"
-            ></span>
+            <span class="inline-block h-5 w-5 shrink-0 rounded-full border border-black/15" :style="{ background: sellerItem.color.hex }"></span>
           </div>
-          <span class="font-montserrat rounded-2xl border border-[#A3A3A3] px-3.5 py-1.5"
-            >x{{ sellerItem.quantity }}</span
-          >
+          <span class="rounded-2xl border border-[#A3A3A3] px-3.5 py-1.5 font-montserrat">x{{ sellerItem.quantity }}</span>
         </div>
       </div>
     </div>
@@ -51,7 +47,7 @@
         <h2 class="min-w-0 break-after-all">{{ sellerItem.order.delivery }}</h2>
       </div>
     </div>
-    <div class="font-montserrat flex justify-between gap-3 rounded-2xl bg-[#F0F0F0] px-4 py-3 sm:px-5">
+    <div class="flex justify-between gap-3 rounded-2xl bg-[#F0F0F0] px-4 py-3 font-montserrat sm:px-5">
       <div class="flex flex-col items-center gap-2 sm:gap-2.5">
         <span class="text-sm text-[#A3A3A3] sm:text-base">{{ t("orders.price") }}</span>
         <span class="text-base font-medium sm:text-lg">$ {{ sellerItem.price }}</span>
@@ -70,16 +66,11 @@
         v-if="sellerItem.status === 'Delivered'"
         class="flex min-w-40 flex-1 items-center justify-center gap-2.5 rounded-xl border border-teal-900 bg-teal-100 px-5 py-3 font-semibold text-teal-900"
       >
-        <img :src="success" alt="" class="h-5 w-5 shrink-0" />
+        <img :src="success" alt="" loading="lazy" class="h-5 w-5 shrink-0" />
         <span>{{ t(orderSetStatus(sellerItem)) }}</span>
       </div>
       <div v-else class="flex min-w-40 flex-1">
-        <UiButton
-          :name="t(orderSetStatus(sellerItem))"
-          variant="acceptStatus"
-          class="w-full"
-          @click="emit('updateOrderStatus', sellerItem)"
-        />
+        <UiButton :name="t(orderSetStatus(sellerItem))" variant="acceptStatus" class="w-full" @click="emit('updateOrderStatus', sellerItem)" />
       </div>
       <router-link :to="{ name: 'seller.products' }" class="flex shrink-0">
         <UiButton :name="t('orders.details')" variant="sellerItemDetails" />

@@ -1,10 +1,7 @@
 <template>
   <template v-if="product">
     <div class="relative">
-      <router-link
-        :to="{ name: 'product.details', params: { id: getProductId(props.product) } }"
-        class="group grid overflow-hidden"
-      >
+      <router-link :to="{ name: 'product.details', params: { id: getProductId(props.product) } }" class="group grid overflow-hidden">
         <img
           :src="productPreview(product)"
           alt=""
@@ -30,15 +27,11 @@
         </span>
       </router-link>
       <button
+        type="button"
         :class="[PRODUCT_CARD_VARIANTS[props.variant].button, 'z-10']"
         @click="emit('toggleToFavorite', props.favorite, props.product)"
       >
-        <img
-          v-if="user?.role === 'Buyer'"
-          :src="isFavorite(props.favorite, props.product, props.user?.id) ? liked : like"
-          alt=""
-          loading="lazy"
-        />
+        <img v-if="user?.role === 'Buyer'" :src="isFavorite(props.favorite, props.product, props.user?.id) ? liked : like" alt="" loading="lazy" />
       </button>
     </div>
   </template>

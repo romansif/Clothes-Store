@@ -3,29 +3,13 @@
   <div class="flex flex-col gap-3">
     <CheckoutInput v-model="store.form.addressName" :placeholder="t('checkout.address.namePh')" />
     <div class="flex flex-col gap-3">
-      <CheckoutInput
-        v-model="store.form.country"
-        :placeholder="t('checkout.address.country')"
-        :error-message="store.errors.country"
-      />
-      <CheckoutInput
-        v-model="store.form.stateRegion"
-        :placeholder="t('checkout.address.state')"
-        :error-message="store.errors.stateRegion"
-      />
-      <CheckoutInput
-        v-model="store.form.address"
-        :placeholder="t('checkout.address.address')"
-        :error-message="store.errors.address"
-      />
+      <CheckoutInput v-model="store.form.country" :placeholder="t('checkout.address.country')" :error-message="store.errors.country" />
+      <CheckoutInput v-model="store.form.stateRegion" :placeholder="t('checkout.address.state')" :error-message="store.errors.stateRegion" />
+      <CheckoutInput v-model="store.form.address" :placeholder="t('checkout.address.address')" :error-message="store.errors.address" />
     </div>
     <div class="flex gap-2">
       <div class="flex w-full flex-col">
-        <CheckoutInput
-          v-model="store.form.city"
-          :placeholder="t('checkout.address.city')"
-          :error-message="store.errors.city"
-        />
+        <CheckoutInput v-model="store.form.city" :placeholder="t('checkout.address.city')" :error-message="store.errors.city" />
       </div>
       <div class="flex w-full flex-col">
         <IMask

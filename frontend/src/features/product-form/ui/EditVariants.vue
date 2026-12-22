@@ -6,7 +6,7 @@
           {{ t("productForm.quantity") }}
         </label>
         <div
-          class="font-montserrat relative inline-grid auto-cols-fr grid-flow-col items-center gap-2 rounded-full border border-white bg-white p-1 text-sm font-semibold"
+          class="relative inline-grid auto-cols-fr grid-flow-col items-center gap-2 rounded-full border border-white bg-white p-1 font-montserrat text-sm font-semibold"
         >
           <span
             class="pointer-events-none absolute top-1 bottom-1 left-1 rounded-full bg-black transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -43,18 +43,11 @@
         <ul class="flex flex-col divide-y divide-neutral-200 border-t-2 md:hidden">
           <li v-for="color in uniqueColors(props.product)" :key="color.colorName" class="flex flex-col gap-3 py-4">
             <div :title="color.hex" class="flex items-center gap-2">
-              <span
-                :style="{ background: color.hex }"
-                class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm"
-              />
+              <span :style="{ background: color.hex }" class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm" />
               <span class="text-xs font-bold text-black uppercase">{{ color.colorName }}</span>
             </div>
             <div class="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2 sm:gap-3">
-              <label
-                v-for="size in uniqueSizes(props.product)"
-                :key="`${color.colorName}-${size}`"
-                class="flex flex-col items-center gap-1"
-              >
+              <label v-for="size in uniqueSizes(props.product)" :key="`${color.colorName}-${size}`" class="flex flex-col items-center gap-1">
                 <span class="text-xs font-medium text-[#A3A3A3]">{{ size }}</span>
                 <input
                   type="number"
@@ -75,11 +68,7 @@
             <thead class="border-b-2">
               <tr>
                 <th class="pb-4 font-medium">{{ t("productForm.colors") }}</th>
-                <th
-                  v-for="size in uniqueSizes(props.product)"
-                  :key="size"
-                  class="min-w-16 pb-4 text-center font-medium"
-                >
+                <th v-for="size in uniqueSizes(props.product)" :key="size" class="min-w-16 pb-4 text-center font-medium">
                   {{ size }}
                 </th>
               </tr>
@@ -88,20 +77,13 @@
               <tr v-for="color in uniqueColors(props.product)" :key="color.colorName">
                 <td :title="color.hex">
                   <div class="flex items-center gap-2">
-                    <span
-                      :style="{ background: color.hex }"
-                      class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm"
-                    />
+                    <span :style="{ background: color.hex }" class="h-10 w-10 shrink-0 rounded-full border-2 border-gray-300 shadow-sm" />
                     <span class="text-xs font-bold whitespace-nowrap text-black uppercase">
                       {{ color.colorName }}
                     </span>
                   </div>
                 </td>
-                <td
-                  v-for="size in uniqueSizes(props.product)"
-                  :key="`${color.colorName}-${size}`"
-                  class="py-6 text-center"
-                >
+                <td v-for="size in uniqueSizes(props.product)" :key="`${color.colorName}-${size}`" class="py-6 text-center">
                   <input
                     type="number"
                     min="0"
@@ -135,6 +117,7 @@
           :key="size?.name"
           :src="size.url"
           alt=""
+          loading="lazy"
           :class="[size.class, 'w-13 scale-110 rounded-full transition duration-400 sm:w-15']"
         />
       </div>

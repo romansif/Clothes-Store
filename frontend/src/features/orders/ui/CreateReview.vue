@@ -1,9 +1,6 @@
 <template>
   <Loading v-if="isPending" />
-  <div
-    class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
-    @click="actions.closeReviewModal()"
-  >
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)] font-montserrat" @click="actions.closeReviewModal()">
     <form
       class="no-scrollbar flex h-full w-full flex-col gap-2 overflow-y-auto rounded-xl bg-white p-5 lg:h-fit lg:w-fit"
       @click.stop
@@ -31,15 +28,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useUserData, clearErrorsOnChange } from "@/shared/lib";
-import {
-  addRating,
-  useCreateReview,
-  useReviewFormModalStore,
-  useReviewFormStore,
-  AddRating,
-  AddReview,
-  AddPhotos,
-} from "@/features/orders";
+import { addRating, useCreateReview, useReviewFormModalStore, useReviewFormStore, AddRating, AddReview, AddPhotos } from "@/features/orders";
 import { useReviewStore } from "@/shared/model";
 import { UiButton } from "@/shared/ui/button";
 import { Loading } from "@/shared/ui/state";

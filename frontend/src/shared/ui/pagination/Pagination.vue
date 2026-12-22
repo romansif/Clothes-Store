@@ -1,14 +1,15 @@
 <template>
   <nav v-if="props.totalPages > 1" class="grid grid-cols-[1fr_auto_1fr] items-center backdrop-blur">
     <button
+      type="button"
       class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#dedede] bg-white"
       :class="pagination.page > 1 ? 'cursor-pointer' : 'invisible'"
       @click="pagination.prevPage()"
     >
-      <img :src="left" alt="" class="w-5" />
+      <img :src="left" alt="" loading="lazy" class="w-5" />
     </button>
     <div class="hidden items-center gap-2 sm:flex">
-      <template v-for="(item, index) in items" :key="`${item}-${index}`">
+      <template v-for="item in items" :key="item">
         <span v-if="item === '...'" class="px-1 text-gray-400 select-none">…</span>
         <button
           v-else
@@ -28,11 +29,12 @@
       <span>{{ pagination.page }} {{ t("nav.from") }} {{ props.totalPages }}</span>
     </div>
     <button
+      type="button"
       class="flex h-10 w-10 items-center justify-center justify-self-end rounded-lg border border-[#dedede] bg-white"
       :class="pagination.page < props.totalPages ? 'cursor-pointer' : 'invisible'"
       @click="pagination.nextPage()"
     >
-      <img :src="right" alt="" class="w-5" />
+      <img :src="right" alt="" loading="lazy" class="w-5" />
     </button>
   </nav>
 </template>

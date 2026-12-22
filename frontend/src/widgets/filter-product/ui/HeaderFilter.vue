@@ -1,5 +1,5 @@
 <template>
-  <header class="font-montserrat flex flex-col xl:flex-row xl:gap-30 xl:max-[1440px]:gap-60">
+  <header class="flex flex-col font-montserrat xl:flex-row xl:gap-30 xl:max-[1440px]:gap-60">
     <div class="flex flex-col">
       <div class="flex flex-col">
         <div class="flex flex-col items-center gap-2 xl:items-start">
@@ -14,21 +14,22 @@
         </div>
       </div>
       <div class="relative mt-8 w-full xl:w-92.5">
-        <img :src="search" alt="" class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2" />
+        <img :src="search" alt="" loading="eager" class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2" />
         <input
           v-model="searchForm.form"
           type="text"
           :placeholder="t('nav.searchPlaceholder')"
-          class="font-montserrat h-12.5 w-full border-b-2 border-[#D9D9D9] px-11 transition duration-400 outline-none placeholder:text-right"
+          class="h-12.5 w-full border-b-2 border-[#D9D9D9] px-11 font-montserrat transition duration-400 outline-none placeholder:text-right"
         />
-        <button class="absolute top-1/2 right-4 w-6 -translate-y-1/2 cursor-pointer" @click="searchForm.reset()">
-          <img v-if="searchForm.form" :src="del" alt="" />
+        <button type="button" class="absolute top-1/2 right-4 w-6 -translate-y-1/2 cursor-pointer" @click="searchForm.reset()">
+          <img v-if="searchForm.form" :src="del" alt="" loading="eager" />
         </button>
       </div>
     </div>
     <div class="mt-8 flex flex-col gap-5 xl:mt-0">
       <div class="hidden gap-x-5 gap-y-2 font-medium sm:grid sm:grid-cols-4 xl:mt-16">
         <button
+          type="button"
           v-for="(isActive, categoryName) in category"
           :key="categoryName"
           :class="[categoryAndCollectionClass, isActive ? selectedCategoryAndCollectionClass : '']"
@@ -37,6 +38,7 @@
           {{ t("common.all") }}
         </button>
         <button
+          type="button"
           v-for="(isActive, categoryName) in categories"
           :key="categoryName"
           :class="[categoryAndCollectionClass, isActive ? selectedCategoryAndCollectionClass : '']"
@@ -45,9 +47,9 @@
           {{ t(filterLabelKey(categoryName)) }}
         </button>
       </div>
-      <button class="flex items-center gap-5 min-[1440px]:hidden" @click="filter.toggleFilterAside()">
+      <button type="button" class="flex items-center gap-5 min-[1440px]:hidden" @click="filter.toggleFilterAside()">
         <span class="font-bold">{{ t("nav.filter") }}</span>
-        <img :src="right_arrow" alt="" class="w-5" />
+        <img :src="right_arrow" alt="" class="w-5" loading="eager" />
       </button>
     </div>
   </header>

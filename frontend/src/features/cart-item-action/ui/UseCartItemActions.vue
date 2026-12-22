@@ -5,7 +5,7 @@
       <AddToOrder :product="props.product" :cart="props.cart" />
     </div>
     <div class="flex flex-col gap-4 md:gap-4">
-      <img :src="sizeUrl(props.product.sizes)" :class="[sizeClass(props.product.sizes)]" alt="" />
+      <img :src="sizeUrl(props.product.sizes)" alt="" loading="lazy" :class="[sizeClass(props.product.sizes)]" />
       <div
         class="h-6 w-6 md:h-7.5 md:w-7.5"
         :title="pureColors(props.product.id, props.cart)?.hex"

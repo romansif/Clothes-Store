@@ -7,6 +7,7 @@
     <div class="mt-4 flex items-center">
       <div class="flex items-center gap-2 sm:gap-4">
         <button
+          type="button"
           v-for="rating in props.ratings"
           :key="rating"
           :class="ratingStar(store.form.rating, rating)"

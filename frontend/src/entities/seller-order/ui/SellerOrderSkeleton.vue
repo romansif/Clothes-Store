@@ -1,8 +1,5 @@
 <template>
-  <li
-    class="flex h-fit animate-pulse flex-col gap-4 rounded-xl border border-[#A3A3A3] bg-white p-3 sm:gap-5"
-    aria-hidden="true"
-  >
+  <li class="flex h-fit animate-pulse flex-col gap-4 rounded-xl border border-[#A3A3A3] bg-white p-3 sm:gap-5" aria-hidden="true">
     <div class="flex items-center justify-between gap-3">
       <div class="flex flex-col gap-2">
         <div class="h-5 w-16 bg-neutral-200 sm:h-6"></div>

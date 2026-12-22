@@ -1,10 +1,11 @@
 <template>
-  <aside class="font-montserrat hidden flex-col min-[1440px]:flex">
+  <aside class="hidden flex-col font-montserrat min-[1440px]:flex">
     <span class="text-xl font-bold">{{ t("filters.title") }}</span>
     <div class="mt-6 flex flex-col">
       <span class="font-medium">{{ t("filters.size") }}</span>
       <div class="mt-2 flex items-center gap-2">
         <button
+          type="button"
           v-for="size in store.SIZES"
           :key="size.name"
           :class="[filterSizeClass(size.class), size.isActive ? selectedFilterAndSizeClass : '']"
@@ -16,34 +17,21 @@
     </div>
     <div class="my-3 border-b border-gray-400"></div>
     <div class="flex flex-col gap-2 filter">
-      <div class="flex cursor-pointer items-center font-medium" @click="filter.toggleAvailabilityFilter()">
+      <button type="button" class="flex cursor-pointer items-center font-medium" @click="filter.toggleAvailabilityFilter()">
         <span class="font-bold">{{ t("filters.availability") }}</span>
-        <img
-          :src="arrow_down"
-          alt=""
-          loading="lazy"
-          class="arrow ml-auto w-5"
-          :class="{ rotated: filter.showAvailability }"
-        />
-      </div>
+        <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showAvailability }" />
+      </button>
       <div class="filter-body" :class="{ open: filter.showAvailability }">
         <div class="filter-inner">
           <div class="flex flex-col gap-2">
             <div v-for="(isActive, stackName) in stackProducts" :key="stackName" class="flex gap-3">
-              <button @click="toggleFilter('STATUS', stackName)">
-                <img
-                  :src="isActive ? checked : square"
-                  alt=""
-                  loading="lazy"
-                  :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
-                />
+              <button type="button" @click="toggleFilter('STATUS', stackName)">
+                <img :src="isActive ? checked : square" alt="" loading="lazy" :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']" />
               </button>
               <div class="flex gap-1">
                 <span>{{ t(filterLabelKey(stackName)) }}</span>
                 <span>
-                  (<span class="font-montserrat font-medium text-blue-700">
-                    {{ getStackCount(products, stackName) }} </span
-                  >)
+                  (<span class="font-montserrat font-medium text-blue-700"> {{ getStackCount(products, stackName) }} </span>)
                 </span>
               </div>
             </div>
@@ -53,35 +41,21 @@
     </div>
     <div class="my-3 border-b border-gray-400"></div>
     <div class="flex flex-col gap-2 filter">
-      <div class="flex items-center font-medium" @click="filter.toggleGenderFilter()">
+      <button type="button" class="flex items-center font-medium" @click="filter.toggleGenderFilter()">
         <span class="font-bold">{{ t("filters.gender") }}</span>
-        <img
-          :src="arrow_down"
-          alt=""
-          loading="lazy"
-          class="arrow ml-auto w-5"
-          :class="{ rotated: filter.showGender }"
-        />
-      </div>
+        <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showGender }" />
+      </button>
       <div class="filter-body" :class="{ open: filter.showGender }">
         <div class="filter-inner">
           <div class="grid grid-cols-2 gap-x-6 gap-y-2">
-            <div v-for="(isActive, genderName) in genders" :key="genderName"
-                 class="flex gap-3">
-              <button @click="toggleFilter('GENDER', genderName)">
-                <img
-                  :src="isActive ? checked : square"
-                  alt=""
-                  loading="lazy"
-                  :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
-                />
+            <div v-for="(isActive, genderName) in genders" :key="genderName" class="flex gap-3">
+              <button type="button" @click="toggleFilter('GENDER', genderName)">
+                <img :src="isActive ? checked : square" alt="" loading="lazy" :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']" />
               </button>
               <div class="flex gap-1">
                 <span>{{ t(filterLabelKey(genderName)) }}</span>
                 <span>
-                  (<span class="font-montserrat font-medium text-blue-700">
-                    {{ products.filter((p) => p.gender === genderName).length }} </span
-                  >)
+                  (<span class="font-montserrat font-medium text-blue-700"> {{ products.filter((p) => p.gender === genderName).length }} </span>)
                 </span>
               </div>
             </div>
@@ -91,21 +65,16 @@
     </div>
     <div class="my-3 border-b border-gray-400"></div>
     <div class="flex flex-col gap-2 filter">
-      <div class="flex items-center font-medium" @click="filter.toggleColorFilter()">
+      <button type="button" class="flex items-center font-medium" @click="filter.toggleColorFilter()">
         <span class="font-bold">{{ t("filters.color") }}</span>
         <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showColor }" />
-      </div>
+      </button>
       <div class="filter-body" :class="{ open: filter.showColor }">
         <div class="filter-inner">
           <div class="grid grid-cols-2 gap-x-6 gap-y-2">
             <div v-for="(isActive, colorName) in colors" :key="colorName" class="flex gap-3">
-              <button @click="toggleFilter('COLOR', colorName)">
-                <img
-                  :src="isActive ? checked : square"
-                  alt=""
-                  loading="lazy"
-                  :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
-                />
+              <button type="button" @click="toggleFilter('COLOR', colorName)">
+                <img :src="isActive ? checked : square" alt="" loading="lazy" :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']" />
               </button>
               <div class="flex gap-1">
                 <span>{{ t(filterLabelKey(colorName)) }}</span>
@@ -117,28 +86,21 @@
     </div>
     <div class="my-3 border-b border-gray-400"></div>
     <div class="flex flex-col gap-2 filter">
-      <div class="flex items-center font-medium" @click="filter.togglePriceFilter()">
+      <button type="button" class="flex items-center font-medium" @click="filter.togglePriceFilter()">
         <span class="font-bold">{{ t("filters.price") }}</span>
         <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showPrice }" />
-      </div>
+      </button>
       <div class="filter-body" :class="{ open: filter.showPrice }">
         <div class="filter-inner font-montserrat">
           <div class="flex flex-col gap-2">
             <div v-for="(isActive, priceName) in prices" :key="priceName" class="flex gap-3">
-              <button @click="toggleFilter('PRICE', priceName)">
-                <img
-                  :src="isActive ? checked : square"
-                  alt=""
-                  loading="lazy"
-                  :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
-                />
+              <button type="button" @click="toggleFilter('PRICE', priceName)">
+                <img :src="isActive ? checked : square" alt="" loading="lazy" :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']" />
               </button>
               <div class="flex gap-1">
                 <span>{{ priceLabel(priceName) }}</span>
                 <span>
-                  (<span class="font-montserrat font-medium text-blue-700">
-                    {{ getStackCount(products, priceName) }} </span
-                  >)
+                  (<span class="font-montserrat font-medium text-blue-700"> {{ getStackCount(products, priceName) }} </span>)
                 </span>
               </div>
             </div>

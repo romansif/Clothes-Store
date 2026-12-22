@@ -1,5 +1,5 @@
 <template>
-  <div class="font-montserrat flex flex-col gap-10 md:gap-15 lg:flex-row lg:gap-20">
+  <div class="flex flex-col gap-10 font-montserrat md:gap-15 lg:flex-row lg:gap-20">
     <div class="flex flex-col">
       <div class="flex items-baseline gap-2.5">
         <span class="text-[95px] leading-none font-semibold md:text-[115px]">{{ averageRating(props.reviews) }}</span>
@@ -12,17 +12,17 @@
           :key="index"
           :src="starCountSrc(index, averageRating(props.reviews))"
           alt=""
+          loading="lazy"
           class="w-12"
         />
       </div>
       <span class="mt-5 text-xl text-[#A3A3A3]">{{ t("reviews.count", props.reviews.length) }}</span>
     </div>
     <div class="flex flex-col gap-4 font-semibold">
-      <div v-for="rating in REVERSE_RATINGS" :key="rating"
-           class="flex gap-4.5 text-left sm:gap-9">
+      <div v-for="rating in REVERSE_RATINGS" :key="rating" class="flex gap-4.5 text-left sm:gap-9">
         <div class="flex gap-1.5 text-left">
           <span class="text-lg">{{ rating }}</span>
-          <img :src="star" alt="" class="w-6" />
+          <img :src="star" alt="" loading="lazy" class="w-6" />
         </div>
         <div class="h-5 w-full overflow-hidden rounded-sm bg-[#D9D9D9] lg:w-100">
           <div class="h-full bg-black" :style="{ width: `${percentage(props.reviews, rating)}%` }"></div>

@@ -1,5 +1,5 @@
 <template>
-  <Menu v-if="props.user" as="div" class="font-montserrat relative inline-block">
+  <Menu v-if="props.user" as="div" class="relative inline-block font-montserrat">
     <MenuButton
       class="inline-flex w-full justify-center gap-x-1.5 rounded-xl border border-gray-300 px-3 py-2 text-sm font-semibold inset-ring-1 inset-ring-white/5 transition duration-400 hover:scale-108"
     >
@@ -13,9 +13,7 @@
       leave-from-class="transform scale-100"
       leave-to-class="transform opacity-0 scale-95"
     >
-      <MenuItems
-        class="absolute right-0 z-10 mt-2 w-46 origin-top-right divide-y rounded-xl border border-gray-300 bg-white"
-      >
+      <MenuItems class="absolute right-0 z-10 mt-2 w-46 origin-top-right divide-y rounded-xl border border-gray-300 bg-white">
         <div class="py-1">
           <MenuItem>
             <UiButton variant="profileMenu" :name="t('profile.exitAccount')" @click="askDelete('EXIT', logout)" />
@@ -23,11 +21,7 @@
         </div>
         <div class="py-1">
           <MenuItem>
-            <UiButton
-              variant="profileMenu"
-              :name="t('profile.deleteAccount')"
-              @click="askDelete('DELETE_ACCOUNT', deleteAccount)"
-            />
+            <UiButton variant="profileMenu" :name="t('profile.deleteAccount')" @click="askDelete('DELETE_ACCOUNT', deleteAccount)" />
           </MenuItem>
         </div>
         <div class="py-1">

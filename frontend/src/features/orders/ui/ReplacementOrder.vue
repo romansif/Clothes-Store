@@ -1,8 +1,5 @@
 <template>
-  <div
-    class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
-    @click="actions.closeReplaceOrder()"
-  >
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)] font-montserrat" @click="actions.closeReplaceOrder()">
     <div @click.stop class="flex h-full w-full flex-col gap-2 bg-white p-5 md:h-fit md:w-175 md:rounded-xl">
       <UiButton :name="t('common.exit')" variant="exitClose" @click="actions.closeReplaceOrder()" />
       <div class="flex flex-col gap-4 border-b pb-4">

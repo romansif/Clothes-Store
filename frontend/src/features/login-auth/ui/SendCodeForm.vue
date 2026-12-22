@@ -24,7 +24,7 @@
     </div>
     <div class="relative cursor-pointer duration-400 hover:scale-105">
       <UiButton :name="t('auth.forgotPasswordForm.sendCode')" variant="sendCode" type="submit" />
-      <img :src="maki_arrow" alt="" class="absolute top-4.5 left-58 w-6.25 sm:left-120" />
+      <img :src="maki_arrow" alt="" loading="lazy" class="absolute top-4.5 left-58 w-6.25 sm:left-120" />
     </div>
   </form>
 </template>

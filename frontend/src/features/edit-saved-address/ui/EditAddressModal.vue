@@ -1,9 +1,6 @@
 <template>
   <div>
-    <div
-      class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]"
-      @click="addressModal.closeEditAddress()"
-    >
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)] font-montserrat" @click="addressModal.closeEditAddress()">
       <div @click.stop class="flex h-full w-full flex-col bg-white p-5 lg:h-fit lg:w-225 lg:rounded-xl">
         <UiButton :name="t('common.exit')" variant="exitClose" @click="addressModal.closeEditAddress()" />
         <div class="flex flex-col gap-2 border-b py-4">

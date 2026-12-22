@@ -5,10 +5,5 @@ export { default as CreateVariants } from "./ui/CreateVariants.vue";
 
 export type * from "./model/edit-product.types";
 
-export {
-  useEditProductColors,
-  useEditProductImages,
-  useEditProductInfo,
-  useEditProductQuantity,
-} from "./api/update-product";
+export { useEditProductColors, useEditProductImages, useEditProductInfo, useEditProductQuantity } from "./api/update-product";
 export { useCreateProduct } from "./api/create-product";

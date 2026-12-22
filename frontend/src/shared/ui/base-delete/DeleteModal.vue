@@ -1,5 +1,5 @@
 <template>
-  <div @click="cancel" class="font-montserrat fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
+  <div @click="cancel" class="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)] font-montserrat">
     <div @click.stop class="flex h-50 w-100 items-center justify-center rounded-md bg-white py-2 text-lg">
       <div class="flex flex-col items-center gap-8">
         <h1 v-if="baseDelete.state.type" class="w-60 text-center font-medium">

@@ -7,12 +7,9 @@ import { usePaginationStore, type Paged, type Product } from "@/shared/model";
 export const getSeasonal = async (filter: string) => {
   const pagination = usePaginationStore();
 
-  return await handler<Paged<Product>>(
-    `/products/collections/${filter}?page=${pagination.page}&limit=${pagination.LIMIT}`,
-    {
-      method: "GET",
-    },
-  );
+  return await handler<Paged<Product>>(`/products/collections/${filter}?page=${pagination.page}&limit=${pagination.LIMIT}`, {
+    method: "GET",
+  });
 };
 
 export const useSeasonProductData = (season: MaybeRefOrGetter<string>) => {

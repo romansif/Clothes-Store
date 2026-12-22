@@ -4,13 +4,7 @@
       <h1 class="text-3xl font-extrabold md:text-6xl">{{ t("footer.contacts") }}</h1>
       <div class="flex items-center justify-between">
         <p class="w-60 text-xl font-medium text-[#A3A3A3] sm:w-120 md:w-180">{{ t("info.contacts.contactsHint") }}</p>
-        <UiButton
-          v-if="user?.role !== 'Seller'"
-          :name="t('footer.nfc')"
-          variant="nearField"
-          @click="openNfc()"
-          class="hidden lg:flex"
-        />
+        <UiButton v-if="user?.role !== 'Seller'" :name="t('footer.nfc')" variant="nearField" @click="openNfc()" class="hidden lg:flex" />
       </div>
     </div>
     <ul class="grid grid-cols-1 gap-5 border-b border-white/30 pb-15 sm:grid-cols-2 xl:grid-cols-4">
@@ -22,7 +16,7 @@
         <span class="text-lg font-semibold text-[#A3A3A3]">
           {{ t(item.name) }}
         </span>
-        <h2 class="font-montserrat w-50 text-xl">
+        <h2 class="w-50 font-montserrat text-xl">
           {{ t(item.text) }}
         </h2>
       </li>
@@ -54,9 +48,5 @@ const INFO = [
   { name: "info.contacts.hoursWors", text: "info.contacts.mn-fr&st-sn" },
 ];
 
-const SOCIAL_MEDIA = [
-  { name: "info.contacts.telegram" },
-  { name: "info.contacts.whatsApp" },
-  { name: "info.contacts.Instagram" },
-];
+const SOCIAL_MEDIA = [{ name: "info.contacts.telegram" }, { name: "info.contacts.whatsApp" }, { name: "info.contacts.Instagram" }];
 </script>

@@ -2,7 +2,7 @@
   <li :class="useConversation(props.conversation).value">
     <router-link :to="{ path: `/conversations/${props.conversation.id}` }" class="block">
       <div class="flex gap-3 sm:gap-5">
-        <img :src="avatar()" alt="" class="h-12 w-12 shrink-0 rounded-full sm:h-15 sm:w-15" />
+        <img :src="avatar()" alt="" loading="eager" class="h-12 w-12 shrink-0 rounded-full sm:h-15 sm:w-15" />
         <div class="flex min-w-0 flex-1 flex-col gap-1.5">
           <div class="flex items-center gap-3">
             <div class="flex min-w-0 flex-col gap-1">
@@ -13,12 +13,7 @@
             </div>
             <span class="ml-auto shrink-0 text-sm text-[#A3A3A3]">{{ props.conversation.time_last_message_at }}</span>
           </div>
-          <div
-            :class="[
-              'flex min-w-0 items-center gap-1 text-sm sm:text-base',
-              isReadOrYour ? 'text-[#A3A3A3]' : 'text-black',
-            ]"
-          >
+          <div :class="['flex min-w-0 items-center gap-1 text-sm sm:text-base', isReadOrYour ? 'text-[#A3A3A3]' : 'text-black']">
             <span v-if="isYour" class="shrink-0">{{ t("conversation.you") }}</span>
             <span class="truncate">{{ isMessageOrPhotos }}</span>
           </div>
@@ -46,13 +41,9 @@ const { t } = useI18n();
 const { user } = useUserData();
 const { avatar } = userAvatar(() => props.conversation.interlocutor?.avatarUrl);
 
-const isReadOrYour = computed(
-  () => props.conversation?.id === conversationId.value || props.conversation?.lastSenderId === user.value?.id,
-);
+const isReadOrYour = computed(() => props.conversation?.id === conversationId.value || props.conversation?.lastSenderId === user.value?.id);
 
 const isYour = computed(() => props.conversation?.lastSenderId === user.value?.id);
 
-const isMessageOrPhotos = computed(() =>
-  props.conversation.lastMessageBody.length ? props.conversation.lastMessageBody : t("conversation.photo"),
-);
+const isMessageOrPhotos = computed(() => (props.conversation.lastMessageBody.length ? props.conversation.lastMessageBody : t("conversation.photo")));
 </script>

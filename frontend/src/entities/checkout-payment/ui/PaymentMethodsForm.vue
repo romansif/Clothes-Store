@@ -16,12 +16,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { computed } from "vue";
-import {
-  PaymentCardForm,
-  PaymentMethod,
-  usePaymentFormStore,
-  allPaymentMethods,
-} from "@/entities/checkout-payment";
+import { PaymentCardForm, PaymentMethod, usePaymentFormStore, allPaymentMethods } from "@/entities/checkout-payment";
 import type { PaymentMethods } from "@/entities/checkout-payment";
 import type { UserPayment } from "@/shared/model";
 

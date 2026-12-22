@@ -1,21 +1,21 @@
 <template>
-  <nav class="font-montserrat bg-white p-4 md:p-5 lg:p-6">
+  <nav class="bg-white p-4 font-montserrat md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
       <div class="flex items-center gap-5 justify-self-start lg:gap-10">
-        <button :class="!props.user ? 'flex md:hidden' : 'flex xl:hidden'" @click="store.openSideBar()">
-          <img :src="catalog" alt="" class="w-12" />
+        <button type="button" :class="!props.user ? 'flex md:hidden' : 'flex xl:hidden'" @click="store.openSideBar()">
+          <img :src="catalog" alt="" loading="eager" class="w-12" />
         </button>
         <router-link
           v-if="!props.user"
           :to="{ name: `auth.sign-up` }"
           class="group hidden items-center gap-2.5 transition duration-400 hover:scale-110 md:flex"
         >
-          <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
+          <img :src="profile" alt="" loading="eager" class="h-11 w-11 rounded-full bg-white object-cover" />
           <span class="font-medium text-[#722f37]">{{ t("nav.login") }}</span>
         </router-link>
         <router-link v-if="props.user?.role === 'Buyer'" :to="{ path: `/shop/my-favorite/${props.user.id}` }">
           <div class="hidden xl:flex">
-            <img :src="liked" alt="" class="h-12 w-12 rounded-full transition duration-400 hover:scale-110" />
+            <img :src="liked" alt="" loading="eager" class="h-12 w-12 rounded-full transition duration-400 hover:scale-110" />
           </div>
         </router-link>
         <router-link v-if="props.user?.role === 'Buyer'" :to="{ path: `/shop/my-cart/${props.user.id}` }">
@@ -23,16 +23,12 @@
             <span class="hidden items-center rounded-3xl bg-black px-7 py-3 text-white md:flex">
               {{ t("nav.cart") }}
             </span>
-            <img :src="cart" alt="" class="h-11.5 w-11.5 rounded-full" />
+            <img :src="cart" alt="" loading="eager" class="h-11.5 w-11.5 rounded-full" />
           </div>
         </router-link>
       </div>
       <ul class="hidden justify-self-center font-light md:flex md:gap-5 lg:gap-10">
-        <li
-          v-for="item in MAIN_LINKS"
-          :key="item.link"
-          :class="route.name === item.link ? selectRouteClass : routeClass"
-        >
+        <li v-for="item in MAIN_LINKS" :key="item.link" :class="route.name === item.link ? selectRouteClass : routeClass">
           <router-link :to="{ name: item.link }">
             {{ t(item.name) }}
           </router-link>
@@ -44,7 +40,7 @@
           :to="{ path: `/profile/${props.user.id}` }"
           class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
         >
-          <img :src="avatar()" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
+          <img :src="avatar()" alt="" loading="eager" class="h-11 w-11 rounded-full bg-white object-cover" />
           <span v-if="props.user" class="font-medium text-[#722f37]">{{ props.user.name }}</span>
         </router-link>
         <router-link
@@ -52,7 +48,7 @@
           :to="{ name: `auth.sign-up` }"
           class="group flex items-center gap-2.5 transition duration-400 hover:scale-110 md:hidden"
         >
-          <img :src="profile" alt="" class="h-11 w-11 rounded-full bg-white object-cover" />
+          <img :src="profile" alt="" loading="eager" class="h-11 w-11 rounded-full bg-white object-cover" />
           <span class="font-medium text-[#722f37]">{{ t("nav.login") }}</span>
         </router-link>
         <div :class="!props.user ? 'hidden sm:flex' : 'hidden xl:flex'">
@@ -67,7 +63,7 @@
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { userAvatar } from "@/shared/lib";
-import { useSideBarStore, MAIN_LINKS } from "@/widgets/navigation";
+import { useNavBar, useSideBarStore } from "@/widgets/navigation";
 import { routeClass, selectRouteClass } from "@/widgets/navigation";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 import type { User } from "@/shared/model";
@@ -86,4 +82,5 @@ const route = useRoute();
 const { t } = useI18n();
 const store = useSideBarStore();
 const { avatar } = userAvatar();
+const { MAIN_LINKS } = useNavBar(route);
 </script>

@@ -1,5 +1,5 @@
 <template>
-  <div class="font-montserrat flex min-h-screen w-full items-center justify-center bg-[#F0F0F0]">
+  <div class="flex min-h-screen w-full items-center justify-center bg-[#F0F0F0] font-montserrat">
     <PaymentSuccess />
   </div>
 </template>

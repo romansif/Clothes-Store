@@ -2,21 +2,12 @@
   <div class="flex flex-col gap-4">
     <div class="flex w-full flex-col gap-3">
       <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.emailOrPhone") }}</label>
-      <UiInput
-        v-model="login.form.email"
-        :placeholder="t('auth.placeholder.name')"
-        :error-message="useLoginErrorMessage"
-      />
+      <UiInput v-model="login.form.email" :placeholder="t('auth.placeholder.name')" :error-message="useLoginErrorMessage" />
     </div>
     <div class="flex w-full flex-col gap-3">
       <div class="flex" @click.stop>
         <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.password") }}</label>
-        <UiButton
-          type="button"
-          :name="t('auth.forgotPassword')"
-          variant="forgotPassword"
-          @click.prevent="store.openForgotPassword()"
-        />
+        <UiButton type="button" :name="t('auth.forgotPassword')" variant="forgotPassword" @click.prevent="store.openForgotPassword()" />
       </div>
       <div class="relative">
         <UiInput
@@ -25,29 +16,20 @@
           placeholder="••••••••"
           :error-message="useLoginErrorMessage"
         />
-        <img
-          @click="auth.togglePassword()"
-          :src="auth.password ? opened : closed"
-          alt=""
+        <button
+          type="button"
           :class="[SHOW_PASSWORD_CLASS.login, login.errors.password ? SHOW_PASSWORD_ERROR_CLASS : '']"
-        />
+          @click="auth.togglePassword()"
+        >
+          <img :src="auth.password ? opened : closed" alt="" loading="lazy" />
+        </button>
       </div>
     </div>
     <div class="flex flex-col gap-3">
       <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.role") }}</label>
       <div class="flex flex-col items-center gap-3 sm:flex-row">
-        <LoginRoleInput
-          v-model="login.form.role"
-          :value="'Buyer'"
-          :role="t('roles.buyer')"
-          :error-message="login.errors.role"
-        />
-        <LoginRoleInput
-          v-model="login.form.role"
-          :value="'Seller'"
-          :role="t('roles.seller')"
-          :error-message="login.errors.role"
-        />
+        <LoginRoleInput v-model="login.form.role" :value="'Buyer'" :role="t('roles.buyer')" :error-message="login.errors.role" />
+        <LoginRoleInput v-model="login.form.role" :value="'Seller'" :role="t('roles.seller')" :error-message="login.errors.role" />
       </div>
       <span v-if="login.errors.role" class="text-xs text-red-600">{{ t(login.errors.role) }}</span>
     </div>

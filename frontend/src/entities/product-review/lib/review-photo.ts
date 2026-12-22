@@ -8,9 +8,7 @@ const { reviewAngel } = ratingHelper();
 export const useReviewPhotos = (props: { currentIndex: number; reviewImages: ImageItem[] }) => {
   const images = computed(() => reviewAngel(props.reviewImages));
 
-  const thumbnails = computed(() =>
-    images.value.map((src, index) => ({ src, index })).filter(({ index }) => index !== props.currentIndex),
-  );
+  const thumbnails = computed(() => images.value.map((src, index) => ({ src, index })).filter(({ index }) => index !== props.currentIndex));
 
   return {
     images,

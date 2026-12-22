@@ -3,9 +3,9 @@
     <div class="flex w-full flex-col">
       <div class="flex flex-col gap-2.5 md:flex-row md:justify-between">
         <h1 class="text-sm font-medium">{{ t("checkout.contactInfo") }}</h1>
-        <span @click="store.toggleShowContact()" class="cursor-pointer text-xs text-indigo-500 hover:text-violet-600">
+        <button type="button" @click="store.toggleShowContact()" class="cursor-pointer text-xs text-indigo-500 hover:text-violet-600">
           {{ t("checkout.hideSavedContact") }}
-        </span>
+        </button>
       </div>
       <CheckoutContactList />
     </div>
