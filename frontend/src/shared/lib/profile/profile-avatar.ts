@@ -12,7 +12,7 @@ export const userAvatar = (source?: MaybeRefOrGetter<string | null | undefined>)
 
     if (avatarUrl.startsWith("http://") || avatarUrl.startsWith("https://")) return avatarUrl;
 
-    return `${import.meta.env.VITE_SERVER_URL}/${avatarUrl}`;
+    return `${import.meta.env.VITE_SUPABSE_STORAGE}/${avatarUrl}`;
   };
 
   return { avatar };

@@ -9,9 +9,9 @@ export const previewHelper = () => {
     if (!product) {
       throw new Error("Product not found");
     } else if (index) {
-      return `${import.meta.env.VITE_SERVER_URL}/${product.images[index]}`;
+      return `${import.meta.env.VITE_SUPABSE_STORAGE}/${product.images[index]}`;
     } else {
-      return `${import.meta.env.VITE_SERVER_URL}/${product.images[0]}`;
+      return `${import.meta.env.VITE_SUPABSE_STORAGE}/${product.images[0]}`;
     }
   };
 

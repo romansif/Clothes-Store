@@ -22,7 +22,7 @@ export const useMessagePhotos = () => {
     }
 
     if (store.messageImages && store.messageImages.length > 0) {
-      return store.messageImages.slice(0).map((img) => `${import.meta.env.VITE_SERVER_URL}/${img}`);
+      return store.messageImages.slice(0).map((img) => `${import.meta.env.VITE_SUPABSE_STORAGE}/${img}`);
     }
     return [];
   };

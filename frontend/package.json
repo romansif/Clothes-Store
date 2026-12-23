@@ -17,9 +17,7 @@
     "lint:images": "cross-env CHECK=images eslint -c eslint.check.config.mjs \"src/**/*.{vue,ts}\""
   },
   "dependencies": {
-    "@fontsource/dm-sans": "^5.3.0",
     "@fontsource/montserrat": "^5.3.0",
-    "@fontsource/raleway": "^5.3.0",
     "@headlessui/vue": "^1.7.23",
     "@tanstack/vue-query": "^5.101.4",
     "@vueuse/core": "^14.4.0",

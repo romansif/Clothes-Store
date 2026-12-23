@@ -11,7 +11,7 @@ export const useMessage = (props: MessageProps) => {
   const side = computed(() => (isMine.value ? messageSide.mine : messageSide.other));
   const variant = computed(() => (isMine.value ? messageBodyVariant.mine : messageBodyVariant.other));
 
-  const messageImages = (image: string) => `${import.meta.env.VITE_SERVER_URL}/${image}`;
+  const messageImages = (image: string) => `${import.meta.env.VITE_SUPABSE_STORAGE}/${image}`;
 
   return {
     isMine,

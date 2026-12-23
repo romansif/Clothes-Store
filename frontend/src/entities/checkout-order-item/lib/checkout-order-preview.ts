@@ -7,7 +7,7 @@ export const useCheckoutOrder = (product: Product, checkoutItems: CartItem[]) =>
 
   const preview = computed(() => {
     const image = item.value?.images?.[0];
-    return image ? `${import.meta.env.VITE_SERVER_URL}/${image}` : undefined;
+    return image ? `${import.meta.env.VITE_SUPABSE_STORAGE}/${image}` : undefined;
   });
 
   const linePrice = computed(() => Number(item.value?.price) * Number(item.value?.quantity));

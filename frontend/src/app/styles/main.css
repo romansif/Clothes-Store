@@ -3,8 +3,6 @@
 
 @theme {
   --font-montserrat: "Montserrat", sans-serif;
-  --font-montserrat: "Raleway", monospace;
-  --font-montserrat: "DM Sans", sans-serif;
 }
 
 ::-webkit-scrollbar {

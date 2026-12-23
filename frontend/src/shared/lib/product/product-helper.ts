@@ -43,7 +43,7 @@ export const productHelper = () => {
     images[0] = images[realIndex];
     images[realIndex] = mainPath;
 
-    store.activeProductImg = `${import.meta.env.VITE_SERVER_URL}/${images[0]}`;
+    store.activeProductImg = `${import.meta.env.VITE_SUPABSE_STORAGE}/${images[0]}`;
   };
 
   const productInfoPreview = (product: Product) => {
@@ -51,7 +51,7 @@ export const productHelper = () => {
       throw new Error("Product not found");
     }
     if (product && product.images && product.images[0]) {
-      return `${import.meta.env.VITE_SERVER_URL}/${product.images[0]}`;
+      return `${import.meta.env.VITE_SUPABSE_STORAGE}/${product.images[0]}`;
     }
   };
 
@@ -61,7 +61,7 @@ export const productHelper = () => {
     }
 
     if (product && product.images && product.images.length > 0) {
-      return product.images.slice(1).map((img) => `${import.meta.env.VITE_SERVER_URL}/${img}`);
+      return product.images.slice(1).map((img) => `${import.meta.env.VITE_SUPABSE_STORAGE}/${img}`);
     }
     return [];
   };
@@ -72,7 +72,7 @@ export const productHelper = () => {
     }
 
     if (product && product.images && product.images.length > 0) {
-      return product.images.slice(0).map((img) => `${import.meta.env.VITE_SERVER_URL}/${img}`);
+      return product.images.slice(0).map((img) => `${import.meta.env.VITE_SUPABSE_STORAGE}/${img}`);
     }
     return [];
   };

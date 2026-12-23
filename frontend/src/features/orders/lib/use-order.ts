@@ -35,7 +35,7 @@ export const useOrder = () => {
   const orderPreview = (item: OrderPosition | SellerOrderProps) => {
     const image = item?.images;
 
-    return computed(() => (image ? `${import.meta.env.VITE_SERVER_URL}/${image}` : undefined));
+    return computed(() => (image ? `${import.meta.env.VITE_SUPABSE_STORAGE}/${image}` : undefined));
   };
 
   const orderSetStatus = (item: SellerOrderProps) => {
