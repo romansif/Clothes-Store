@@ -95,7 +95,7 @@ const chips = computed(() => [
             </div>
           </div>
         </div>
-        <div class="mt-auto flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-5">
+        <div class="mt-auto flex flex-wrap items-end justify-between gap-4">
           <div v-if="props.item.status !== 'Cancelled'" class="flex flex-wrap gap-2 text-sm sm:gap-2.5 sm:text-base">
             <div v-for="chip in chips" :key="chip.key" class="flex items-center gap-1.5 rounded-lg bg-[#F0F0F0] px-3 py-1">
               <span>{{ chip.label }}</span>

@@ -49,7 +49,7 @@ export const moreEmptyErrors = (): MoreCreateItemFormErrorMessage => ({
 export const useProductFormStore = defineStore("productForm", () => {
   const product = useProductStore();
 
-  const countMode = ref("SAME");
+  const countMode = ref<string>("SAME");
   const productForm = ref<ProductForm>(emptyForm());
   const moreItemForm = reactive(emptyMoreForm());
   const productErrors = ref<ProductFormErrorMessage>(emptyErrors());

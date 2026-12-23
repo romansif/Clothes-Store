@@ -15,7 +15,7 @@ const store = useProductFormStore();
 const { editProductColors } = useEditProductColors();
 const { editProductQuantity } = useEditProductQuantity();
 const { toggleAllVariants, variantCount } = productFormHelper();
-const { indicatorStyle } = useProductForm(store.countMode);
+const { indicatorStyle } = useProductForm(() => store.countMode);
 const { pureInfoColors, pureColorsName, pureSizesName, isAvailableSizes, uniqueSizes, uniqueColors } = productHelper();
 
 const onCountInput = (color: ReturnType<typeof uniqueColors>[number], size: string, event: Event) => {
@@ -46,11 +46,11 @@ const onCountInput = (color: ReturnType<typeof uniqueColors>[number], size: stri
             v-for="mode in MODES"
             :key="mode.code"
             type="button"
+            @click="store.countMode = mode.code"
             :class="[
               'relative z-10 cursor-pointer rounded-full px-2 py-2 tracking-widest transition-colors duration-300 sm:px-4',
               store.countMode === mode.code ? 'text-white' : 'text-black',
             ]"
-            @click="store.countMode = mode.code"
           >
             {{ t(`countMode.${mode.code}`) }}
           </button>

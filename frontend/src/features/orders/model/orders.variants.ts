@@ -1,4 +1,4 @@
-const baseOrderStatus = "font-medium text-sm px-4 py-1 rounded-xl text-center w-26";
+const baseOrderStatus = "font-medium text-sm px-4 py-1 rounded-xl text-center w-29";
 
 export const orderStatusVariants = (status: string) => [
   baseOrderStatus,

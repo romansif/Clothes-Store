@@ -10,7 +10,7 @@ const model = defineModel<string | number>();
 </script>
 
 <template>
-  <label for="">
+  <label class="w-full">
     <input
       v-model="model"
       :class="[CHECKOUT_INPUT_CLASS[props.variant], props.errorMessage ? CHECKOUT_INPUT_ERROR_CLASS : '']"

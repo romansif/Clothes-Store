@@ -26,7 +26,7 @@ const actions = useOrderModalStore();
 </script>
 
 <template>
-  <BaseModal panel-class="lex h-full w-full flex-col bg-white p-4 sm:p-5">
+  <BaseModal panel-class="flex h-full w-full flex-col bg-white p-4 sm:p-5">
     <router-link :to="{ name: 'profile' }" :aria-label="t('aria.close')" class="ml-auto">
       <UiButton :name="t('common.exit')" variant="exitClose" />
     </router-link>

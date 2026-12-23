@@ -33,7 +33,8 @@ export type ButtonVariant =
   | "socialMedia"
   | "sendCode"
   | "forgotPassword"
-  | "backToSignIn";
+  | "backToSignIn"
+  | "useSendMessage";
 
 // НОВОЕ: цвет кнопки
 export type ButtonTone =

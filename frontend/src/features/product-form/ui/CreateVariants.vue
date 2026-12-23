@@ -8,7 +8,7 @@ const { t } = useI18n();
 const store = useSizesStore();
 const form = useProductFormStore();
 const { toggleAllVariants, toggleQuantity, toggleSize, toggleColor } = productFormHelper();
-const { indicatorStyle } = useProductForm(form.countMode);
+const { indicatorStyle } = useProductForm(() => form.countMode);
 
 clearErrorsOnChange(form.moreItemForm, form.moreItemErrors);
 </script>

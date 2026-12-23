@@ -20,19 +20,21 @@ const { hasReviewed } = useReviewButton(() => props.item.productId);
 </script>
 
 <template>
-  <div class="flex flex-wrap gap-2 sm:gap-4 lg:ml-auto lg:shrink-0 lg:justify-end">
-    <UiButton
-      v-if="!hasReviewed"
-      :name="t('orders.writeReview')"
-      variant="useItemOrder"
-      @click="reviewActions.openReviewModal(props.item.productId)"
-    />
-    <UiButton
-      v-if="hasReplace(props.item.status).value"
-      :name="t('orders.cancelItem')"
-      variant="useItemOrder"
-      @click="orderActions.openReplaceItem(props.item.orderId, props.item.id)"
-    />
-    <UiButton :name="t('conversation.sendMessage')" variant="useItemOrder" @click="startConversation(props.item.productId)" />
+  <div class="flex w-full flex-col gap-2 sm:ml-auto sm:w-fit">
+    <div class="flex flex-col gap-2 sm:flex-row">
+      <UiButton
+          v-if="!hasReviewed"
+          :name="t('orders.writeReview')"
+          variant="useItemOrder"
+          @click="reviewActions.openReviewModal(props.item.productId)"
+      />
+      <UiButton
+          v-if="hasReplace(props.item.status).value"
+          :name="t('orders.cancelItem')"
+          variant="useItemOrder"
+          @click="orderActions.openReplaceItem(props.item.orderId, props.item.id)"
+      />
+    </div>
+    <UiButton :name="t('conversation.sendMessage')" variant="useSendMessage" @click="startConversation(props.item.productId)" />
   </div>
 </template>

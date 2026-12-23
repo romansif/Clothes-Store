@@ -73,7 +73,8 @@ export const BUTTON_VARIANT_CLASSES: Record<ButtonVariant, string> = {
   useOrder: `${base} ${wine.solid} rounded-full w-fit h-fit px-15 py-5 font-medium text-sm text-start`,
   replaceAndReview: `${base} ${wine.solid} rounded-full text-center py-4 px-6 font-semibold`,
   viewMyOrders: `${base} ${wine.solid} rounded-full w-full py-3 font-medium sm:w-87`,
-  useItemOrder: `${base} ${wine.outline} rounded-full h-fit w-35 py-3 font-medium text-sm text-center flex-1 sm:flex-none`,
+  useItemOrder: `${base} ${wine.outline} rounded-full h-fit w-full sm:w-auto sm:flex-1 px-4 py-3 font-medium text-sm text-center whitespace-nowrap`,
+  useSendMessage: `${base} ${wine.outline} rounded-full h-fit w-full px-4 py-3 font-medium text-sm text-center whitespace-nowrap`,
   paymentSuccess: `${base} ${wine.outline} rounded-full w-full py-3 font-medium sm:w-87`,
   "editAddress&Card": `${base} ${wine.solid} rounded-full w-56 py-4 sm:ml-auto`,
 
