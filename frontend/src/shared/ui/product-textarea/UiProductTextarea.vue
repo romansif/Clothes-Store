@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col gap-3">
+  <label class="flex flex-col gap-3">
     <textarea
       v-model="model"
       :placeholder="props.placeholder"
@@ -14,7 +14,7 @@
       </span>
       <span class="ml-auto shrink-0 text-xs font-medium text-[#6B6B6B]">{{ length }} / {{ props.maxLength }}</span>
     </div>
-  </div>
+  </label>
 </template>
 
 <script setup lang="ts">

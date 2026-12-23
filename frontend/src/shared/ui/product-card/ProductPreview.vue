@@ -5,6 +5,8 @@
         <img
           :src="productPreview(product)"
           alt=""
+          :loading="priority ? 'eager' : 'lazy'"
+          :fetchpriority="priority ? 'high' : 'auto'"
           :class="[
             productPreviewClass(PRODUCT_CARD_VARIANTS[props.variant].size, props.product),
             'col-start-1 row-start-1 object-cover transition-opacity duration-400',
@@ -27,10 +29,17 @@
       </router-link>
       <button
         type="button"
+        :aria-label="t('aria.addToFavorite')"
         :class="[PRODUCT_CARD_VARIANTS[props.variant].button, 'z-10']"
         @click="emit('toggleToFavorite', props.favorite, props.product)"
       >
-        <img v-if="user?.role === 'Buyer'" :src="isFavorite(props.favorite, props.product, props.user?.id) ? liked : like" alt="" loading="lazy" />
+        <img
+          v-if="user?.role === 'Buyer'"
+          :src="isFavorite(props.favorite, props.product, props.user?.id) ? liked : like"
+          alt=""
+          loading="lazy"
+          size="8"
+        />
       </button>
     </div>
   </template>
@@ -54,6 +63,7 @@ const props = defineProps<{
   product: Product;
   favorite: FavoriteItem[];
   variant: ProductCardVariant;
+  priority?: boolean;
 }>();
 
 const emit = defineEmits<{

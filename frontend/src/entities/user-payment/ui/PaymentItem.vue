@@ -9,10 +9,20 @@
           {{ t("checkout.card.itemCardNumber") }} <span class="font-normal">{{ props.payment.cardNumber }}</span>
         </span>
         <div class="flex items-center gap-2.5">
-          <button type="button" class="w-5 cursor-pointer transition duration-400 hover:scale-110" @click="emit('updateCard', props.payment.id)">
+          <button
+            type="button"
+            :aria-label="t('aria.editItem')"
+            class="w-5 cursor-pointer transition duration-400 hover:scale-110"
+            @click="emit('updateCard', props.payment.id)"
+          >
             <img :src="edit" alt="" loading="lazy" />
           </button>
-          <button type="button" class="w-6 cursor-pointer transition duration-400 hover:scale-110" @click="emit('deletePayment', props.payment.id)">
+          <button
+            type="button"
+            :aria-label="t('aria.deleteItem')"
+            class="w-6 cursor-pointer transition duration-400 hover:scale-110"
+            @click="emit('deletePayment', props.payment.id)"
+          >
             <img :src="del" alt="" loading="lazy" />
           </button>
         </div>

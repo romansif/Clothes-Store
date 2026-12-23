@@ -36,6 +36,7 @@
           type="button"
           v-for="(img, index) in reviewAngel(props.review.images)"
           :key="index"
+          :aria-label="t('aria.openPhoto')"
           @click="emit('toggleReview', props.review.images, index)"
         >
           <img
@@ -51,6 +52,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { ratingHelper } from "@/entities/product-review";
 import type { ImageItem, Review } from "@/shared/model";
 
@@ -63,5 +65,6 @@ const emit = defineEmits<{
   toggleReview: [array: ImageItem[] | undefined, index: number];
 }>();
 
+const { t } = useI18n();
 const { starCountSrc, reviewAngel } = ratingHelper();
 </script>

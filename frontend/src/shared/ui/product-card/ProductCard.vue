@@ -5,11 +5,10 @@
       :product="props.product"
       :favorite="props.favorite"
       :variant="props.variant"
+      :priority="props.priority"
       @toggle-to-favorite="emit('toggleToFavorite', props.favorite, props.product)"
     />
-    <span class="mt-2 truncate text-sm text-[#6B6B6B] sm:text-lg">
-      {{ props.product.material }} {{ props.product.category }}
-    </span>
+    <span class="mt-2 truncate text-sm text-[#6B6B6B] sm:text-lg"> {{ props.product.material }} {{ props.product.category }} </span>
     <div class="flex items-center justify-between gap-2 text-sm font-medium sm:text-lg">
       <span class="min-w-0 truncate">{{ props.product.title }}</span>
       <span class="shrink-0 font-montserrat whitespace-nowrap">$ {{ props.product.price }}</span>
@@ -29,6 +28,7 @@ const props = defineProps<{
   product: Product;
   favorite: FavoriteItem[];
   variant: ProductCardVariant;
+  priority?: boolean;
 }>();
 
 const emit = defineEmits<{

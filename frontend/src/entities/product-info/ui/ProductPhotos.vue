@@ -7,7 +7,8 @@
       <button
         type="button"
         v-for="(img, index) in angelCards(props.product)"
-        :key="index"
+        :key="img"
+        :aria-label="t('aria.openPhoto')"
         class="h-16 w-14 shrink-0 cursor-pointer object-cover opacity-75 transition duration-400 hover:scale-105 hover:opacity-100 sm:h-26 sm:w-24 md:h-26 md:w-24 lg:h-22 lg:w-20"
         @click="changeImg(props.product, index)"
       >
@@ -18,6 +19,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { productHelper } from "@/shared/lib";
 import type { Product } from "@/shared/model";
 
@@ -25,5 +27,6 @@ const props = defineProps<{
   product: Product;
 }>();
 
+const { t } = useI18n();
 const { changeImg, productInfoPreview, angelCards } = productHelper();
 </script>

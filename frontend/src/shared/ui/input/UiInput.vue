@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col gap-3">
+  <label class="flex flex-col gap-3">
     <input
       v-model="model"
       :class="[INPUT_VARIANT_CLASSES[props.variant], props.errorMessage ? INPUT_ERROR_CLASS : '']"
@@ -11,7 +11,7 @@
       <span class="ml-auto shrink-0 text-xs font-medium text-[#6B6B6B]"> {{ currentLength }} / {{ maxLength }} </span>
     </div>
     <span v-else-if="props.errorMessage" class="text-xs text-red-600">{{ t(props.errorMessage) }}</span>
-  </div>
+  </label>
 </template>
 
 <script setup lang="ts">

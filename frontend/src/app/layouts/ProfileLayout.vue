@@ -7,7 +7,7 @@
   </div>
   <Footer />
   <Transition name="modal">
-    <NfcModal v-if="nfcModal" />
+    <NfcModal v-if="modal.nfcModal" />
   </Transition>
 </template>
 
@@ -15,5 +15,7 @@
 import { MainNavBar } from "@/widgets/navigation";
 import { Footer } from "@/widgets/footer";
 import { NfcModal } from "@/shared/ui/nfc-modal";
-import { nfcModal } from "@/shared/ui/nfc-modal";
+import { useNfcModalStore } from "@/shared/ui/nfc-modal";
+
+const modal = useNfcModalStore();
 </script>

@@ -23,7 +23,10 @@
           <span class="rounded-2xl border border-[#A3A3A3] px-2.5 py-1.5">{{ sellerItem.size }}</span>
           <div class="flex items-center gap-1.5 rounded-2xl border border-[#A3A3A3] px-2.5 py-1.5">
             <span>{{ sellerItem.color.colorName }}</span>
-            <span class="inline-block h-5 w-5 shrink-0 rounded-full border border-black/15" :style="{ background: sellerItem.color.hex }"></span>
+            <span
+              class="inline-block h-5 w-5 shrink-0 rounded-full border border-black/15"
+              :style="{ background: sellerItem.color.hex }"
+            ></span>
           </div>
           <span class="rounded-2xl border border-[#A3A3A3] px-3.5 py-1.5 font-montserrat">x{{ sellerItem.quantity }}</span>
         </div>
@@ -70,9 +73,14 @@
         <span>{{ t(orderSetStatus(sellerItem)) }}</span>
       </div>
       <div v-else class="flex min-w-40 flex-1">
-        <UiButton :name="t(orderSetStatus(sellerItem))" variant="acceptStatus" class="w-full" @click="emit('updateOrderStatus', sellerItem)" />
+        <UiButton
+          :name="t(orderSetStatus(sellerItem))"
+          variant="acceptStatus"
+          class="w-full"
+          @click="emit('updateOrderStatus', sellerItem)"
+        />
       </div>
-      <router-link :to="{ name: 'seller.products' }" class="flex shrink-0">
+      <router-link :to="{ name: 'seller.products' }" :aria-label="t('orders.details')" class="flex shrink-0">
         <UiButton :name="t('orders.details')" variant="sellerItemDetails" />
       </router-link>
     </div>
@@ -82,7 +90,7 @@
         <span class="break-after-all text-base sm:text-lg">{{ sellerItem.cause_replace }}</span>
         <OrderStatus :item="sellerItem" />
       </div>
-      <router-link :to="{ name: 'seller.products' }" class="flex">
+      <router-link :to="{ name: 'seller.products' }" :aria-label="t('orders.details')" class="flex">
         <UiButton :name="t('orders.details')" variant="sellerItemDetails" />
       </router-link>
     </div>

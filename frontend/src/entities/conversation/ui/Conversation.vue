@@ -45,5 +45,7 @@ const isReadOrYour = computed(() => props.conversation?.id === conversationId.va
 
 const isYour = computed(() => props.conversation?.lastSenderId === user.value?.id);
 
-const isMessageOrPhotos = computed(() => (props.conversation.lastMessageBody.length ? props.conversation.lastMessageBody : t("conversation.photo")));
+const isMessageOrPhotos = computed(() =>
+  props.conversation.lastMessageBody.length ? props.conversation.lastMessageBody : t("conversation.photo"),
+);
 </script>

@@ -1,13 +1,19 @@
 <template>
-  <TransitionGroup name="page" tag="ul" v-horizontal-scroll class="no-scrollbar mt-5 flex w-full gap-16.5 overflow-x-auto pt-5 whitespace-nowrap">
+  <TransitionGroup
+    name="page"
+    tag="ul"
+    v-horizontal-scroll
+    class="no-scrollbar mt-5 flex w-full gap-16.5 overflow-x-auto pt-5 whitespace-nowrap"
+  >
     <ProductCard
-      v-for="product in props.array"
+      v-for="(product, index) in props.array"
       :key="product.id"
       :user="props.user"
       :product="product"
       :array="array"
       :favorite="favorite"
       :variant="props.variant"
+      :priority="index < 4"
       @toggle-to-favorite="toggleFavorite({ favorite, product })"
     />
   </TransitionGroup>

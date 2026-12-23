@@ -6,6 +6,7 @@
         :product="props.product"
         :favorite="props.favorite"
         variant="cart"
+        :priority="index < 2"
         @toggle-to-favorite="emit('toggleToFavorite', props.favorite, props.product)"
       />
       <span class="mt-2 text-sm text-[#6B6B6B] sm:text-lg"> {{ props.product.material }} {{ props.product.category }} </span>
@@ -26,6 +27,7 @@ const props = defineProps<{
   user: User | undefined;
   product: Product;
   favorite: FavoriteItem[];
+  index: number;
 }>();
 
 const emit = defineEmits<{

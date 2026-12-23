@@ -1,37 +1,46 @@
 <template>
   <Loading v-if="isPending" />
-  <div class="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)] font-montserrat" @click="actions.closeReviewModal()">
-    <form
-      class="no-scrollbar flex h-full w-full flex-col gap-2 overflow-y-auto rounded-xl bg-white p-5 lg:h-fit lg:w-fit"
-      @click.stop
-      @submit.prevent="createReview(user)"
-    >
-      <UiButton :name="t('common.exit')" variant="exitClose" @click="actions.closeReviewModal()" />
+  <BaseModal
+    panel-class="no-scrollbar flex h-full w-full flex-col overflow-y-auto rounded-xl bg-white p-5 lg:h-fit lg:w-fit"
+    @close="actions.closeReviewModal()"
+  >
+    <form class="flex flex-col gap-2" @submit.prevent="createReview(user)">
+      <UiButton :name="t('common.exit')" variant="exitClose" type="button" @click="actions.closeReviewModal()" />
+
       <div class="flex flex-col gap-2 border-b pb-4">
         <h1 class="text-2xl font-bold">{{ t("reviews.create") }}</h1>
-        <span class="text-sm text-[#6B6B6B]">
-          {{ t("reviews.writeHint") }}
-        </span>
+        <span class="text-sm text-[#6B6B6B]">{{ t("reviews.writeHint") }}</span>
       </div>
+
       <div class="mt-4 flex flex-col gap-2 lg:gap-4">
         <AddRating :ratings="review.RATINGS" @add-rating="addRating" />
         <AddReview />
         <AddPhotos />
       </div>
+
       <div class="mt-4 flex justify-end">
         <UiButton type="submit" :name="t('reviews.create')" variant="replaceAndReview" />
       </div>
     </form>
-  </div>
+  </BaseModal>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useUserData, clearErrorsOnChange } from "@/shared/lib";
-import { addRating, useCreateReview, useReviewFormModalStore, useReviewFormStore, AddRating, AddReview, AddPhotos } from "@/features/orders";
+import {
+  addRating,
+  useCreateReview,
+  useReviewFormModalStore,
+  useReviewFormStore,
+  AddRating,
+  AddReview,
+  AddPhotos,
+} from "@/features/orders";
 import { useReviewStore } from "@/shared/model";
 import { UiButton } from "@/shared/ui/button";
 import { Loading } from "@/shared/ui/state";
+import { BaseModal } from "@/shared/ui/base-modal";
 
 const { t } = useI18n();
 const store = useReviewFormStore();

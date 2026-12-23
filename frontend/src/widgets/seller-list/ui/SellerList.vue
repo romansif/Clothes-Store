@@ -8,7 +8,15 @@
       v-else-if="myProducts.length"
       class="flex w-full flex-col items-center gap-12 px-4 font-montserrat sm:gap-16 sm:px-0 lg:gap-20"
     >
-      <SellerItem v-for="product in myProducts" :key="product.id" :user="props.user" :product="product" :myProducts="myProducts" :favorite="favorite">
+      <SellerItem
+        v-for="(product, index) in myProducts"
+        :key="product.id"
+        :user="props.user"
+        :product="product"
+        :myProducts="myProducts"
+        :favorite="favorite"
+        :index="index"
+      >
         <DeleteSellerProduct :product="product" />
       </SellerItem>
     </TransitionGroup>

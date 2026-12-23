@@ -7,7 +7,20 @@ const noAttr = (name) =>
 
 const hasClick = `:has(VAttribute[directive=true][key.name.name='on'][key.argument.name='click'])`;
 
-const BAD_CLASSES = "text-md|break-word|break-all"; // дописывай свои «выдуманные» классы
+// есть ли у кнопки/ссылки название: aria-label, title, текст, {{ }}, <slot> или img с непустым alt
+const named = [
+    "VText[value=/\\S/]",
+    "VElement > VExpressionContainer",
+    "VElement[name='slot']",
+    "VAttribute[directive=true][key.name.name=/^(text|html)$/]",
+    "VElement[name='img'] VAttribute[directive=false][key.name='alt'] > VLiteral[value=/\\S/]",
+    "VElement[name='img'] VAttribute[directive=true][key.argument.name='alt']",
+]
+    .map((s) => `:not(:has(${s}))`)
+    .join("");
+const noLabel = ["aria-label", "aria-labelledby", "title"].map(noAttr).join("");
+
+const BAD_CLASSES = "text-md|break-word"; // дописывай свои «выдуманные» классы
 const badClass = new RegExp(`(^|[\\s:])(${BAD_CLASSES})(\\s|$)`).source;
 
 // ── группы проверок ────────────────────────────────────────────────────────
@@ -38,6 +51,14 @@ const groups = {
 
     a11y: {
         selectors: [
+            {
+                selector: `VElement[name=/^(button|a|router-?link)$/]${named} > VStartTag${noLabel}`,
+                message: 'Кнопка/ссылка без названия (только иконка). Добавь aria-label="..." или alt у картинки.',
+            },
+            {
+                selector: `VElement[name=/^(input|textarea|select)$/]:not(VElement[name='label'] VElement) > VStartTag${noLabel}${noAttr("id")}:not(:has(VAttribute[key.name='type'] > VLiteral[value=/^(hidden|submit|button)$/]))`,
+                message: "Поле без подписи. Оберни в <label>, свяжи <label for> с id или добавь aria-label.",
+            },
             {
                 selector: `VElement[name='img'] > VStartTag${noAttr("alt")}`,
                 message: '<img> без alt. Для декоративной картинки поставь alt="".',

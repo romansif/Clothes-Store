@@ -37,6 +37,8 @@ const emptyResetPasswordErrors = (): ResetPasswordFormErrorMessage => ({
 });
 
 export const useResetPasswordFormStore = defineStore("resetPasswordForm", () => {
+  const inputs = ref<HTMLInputElement[]>([]);
+
   const sendCodeForm = ref<SendCodeForm>(emptySendCodeForm());
   const verifyCodeForm = ref<VerifyCodeForm>(emptyVerifyCodeForm());
   const resetPasswordForm = ref<ResetPasswordForm>(emptyResetPasswordForm());
@@ -82,6 +84,7 @@ export const useResetPasswordFormStore = defineStore("resetPasswordForm", () => 
   };
 
   return {
+    inputs,
     sendCodeForm,
     verifyCodeForm,
     resetPasswordForm,

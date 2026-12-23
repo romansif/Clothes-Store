@@ -1,13 +1,13 @@
 <template>
   <div class="flex flex-col gap-4 border-b border-[#A3A3A3] p-4 lg:p-5">
-    <div class="relative">
+    <label class="relative">
       <input
         type="text"
         :placeholder="t('conversation.searchPh')"
         class="w-full rounded-xl border border-[#A3A3A3] bg-[#FAF9F7] py-2.5 pr-5 pl-13 text-base outline-none"
       />
       <img :src="search" alt="" loading="eager" class="absolute top-1/2 left-5 h-5 w-5 -translate-y-1/2" />
-    </div>
+    </label>
     <ul class="no-scrollbar flex items-center gap-2 overflow-x-auto">
       <li
         v-for="filter in FILTER"

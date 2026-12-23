@@ -1,3 +1,6 @@
+import { ref } from "vue";
+import { defineStore } from "pinia";
+
 import type { SizeGuide, SizesShoes } from "@/shared/model";
 
 const SIZES_SHOES: SizesShoes[] = [
@@ -75,3 +78,19 @@ export const sizeGuide = () => {
     UNDER_WEAR,
   };
 };
+
+export const useSizeGuideStore = defineStore("sizeGuide", () => {
+  const unit = ref("CM");
+
+  const sizeGuideModel = ref(false);
+
+  const toggleSizeGuide = () => {
+    sizeGuideModel.value = !sizeGuideModel.value;
+  };
+
+  return {
+    unit,
+    sizeGuideModel,
+    toggleSizeGuide,
+  };
+});

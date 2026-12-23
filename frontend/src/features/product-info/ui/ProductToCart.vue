@@ -1,7 +1,7 @@
 <template>
   <div class="mt-4 flex flex-col gap-6">
     <div class="flex flex-col gap-3">
-      <button type="button" class="w-fit cursor-pointer text-left text-[#6B6B6B] hover:text-black" @click="toggleSizeGuide">
+      <button type="button" class="w-fit cursor-pointer text-left text-[#6B6B6B] hover:text-black" @click="store.toggleSizeGuide()">
         {{ t("product.whatsMySize") }}
       </button>
       <button
@@ -33,6 +33,7 @@
       >
         <button
           type="button"
+          :aria-label="t('aria.editItem')"
           class="rounded-full bg-zinc-600 p-2 transition duration-300 hover:bg-zinc-700"
           @click="cartItem && updateCartItemQuantity({ type: 'add', cartItem })"
         >
@@ -41,6 +42,7 @@
         <span class="min-w-5 text-center font-montserrat text-white">{{ cartItem?.quantity }}</span>
         <button
           type="button"
+          :aria-label="t('aria.editItem')"
           class="rounded-full bg-zinc-600 p-2 transition duration-300 hover:bg-zinc-700"
           @click="cartItem && updateCartItemQuantity({ type: 'remove', cartItem })"
         >
@@ -56,14 +58,14 @@
     </div>
   </div>
   <Transition name="modal">
-    <SizeGuideModal v-if="sizeGuideModel" :product="props.product" />
+    <SizeGuideModal v-if="store.sizeGuideModel" :product="props.product" />
   </Transition>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { computed } from "vue";
-import { useAddToCart, isInStock, isInCart, toggleSizeGuide, sizeGuideModel } from "@/features/product-info";
+import { useAddToCart, isInStock, isInCart, useSizeGuideStore } from "@/features/product-info";
 import { useStartConversation, useUpdateCartItem } from "@/shared/api";
 import { SizeGuideModal } from "@/features/product-info";
 import { UiButton } from "@/shared/ui/button";
@@ -81,6 +83,7 @@ const props = defineProps<{
 const cartItem = computed(() => isInCart(props.cart, props.product));
 
 const { t } = useI18n();
+const store = useSizeGuideStore();
 const { addToCart } = useAddToCart();
 const { startConversation } = useStartConversation();
 const { updateCartItemQuantity } = useUpdateCartItem();

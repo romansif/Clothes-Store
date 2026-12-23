@@ -2,7 +2,12 @@
   <div v-if="props.user" class="flex w-full flex-col md:w-175">
     <div class="flex py-5">
       <div class="flex items-center gap-5 sm:gap-10">
-        <button type="button" class="group relative h-15 w-15 overflow-hidden rounded-full sm:h-25 sm:w-25" @click="store.toggleAvatar()">
+        <button
+          type="button"
+          :aria-label="t('aria.changeAvatar')"
+          class="group relative h-15 w-15 overflow-hidden rounded-full sm:h-25 sm:w-25"
+          @click="store.toggleAvatar()"
+        >
           <img
             :src="props.user ? avatar() : profile"
             alt=""

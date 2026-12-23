@@ -19,15 +19,15 @@
             type="button"
             :class="[
               'relative z-10 cursor-pointer rounded-full px-2 py-2 tracking-widest transition-colors duration-300 sm:px-4',
-              countMode === mode.code ? 'text-white' : 'text-black',
+              form.countMode === mode.code ? 'text-white' : 'text-black',
             ]"
-            @click="countMode = mode.code"
+            @click="form.countMode = mode.code"
           >
             {{ t(`countMode.${mode.code}`) }}
           </button>
         </div>
       </div>
-      <div v-if="countMode === 'SAME'" class="flex flex-col gap-3 md:flex-row md:items-center md:gap-0">
+      <div v-if="form.countMode === 'SAME'" class="flex flex-col gap-3 md:flex-row md:items-center md:gap-0">
         <UiInput
           v-model="form.productForm.quantity"
           @input="toggleAllVariants"
@@ -132,6 +132,7 @@
           type="button"
           v-for="size in store.SIZES"
           :key="size.name"
+          :aria-label="t('aria.selectItem')"
           :class="[
             size.class,
             form.moreItemForm.sizes.includes(size.name)
@@ -195,8 +196,8 @@ import { UiInput } from "@/shared/ui/input";
 const { t } = useI18n();
 const store = useSizesStore();
 const form = useProductFormStore();
-const { toggleAllVariants, toggleQuantity, toggleSize, toggleColor, countMode } = productFormHelper();
-const { indicatorStyle } = useProductForm(countMode);
+const { toggleAllVariants, toggleQuantity, toggleSize, toggleColor } = productFormHelper();
+const { indicatorStyle } = useProductForm(form.countMode);
 
 clearErrorsOnChange(form.moreItemForm, form.moreItemErrors);
 </script>

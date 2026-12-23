@@ -11,7 +11,12 @@
             <h1 class="text-xl md:text-2xl">{{ props.product.title }}</h1>
             <h2 class="text-sm text-[#6B6B6B] md:text-base">{{ props.product.collection?.name }} / {{ props.product.category }}</h2>
           </div>
-          <button type="button" class="ml-auto w-8 shrink-0 cursor-pointer md:w-8.75" @click="toggleFavorite({ favorite, product })">
+          <button
+            type="button"
+            :aria-label="t('aria.addToFavorite')"
+            class="ml-auto w-8 shrink-0 cursor-pointer md:w-8.75"
+            @click="toggleFavorite({ favorite, product })"
+          >
             <img
               v-if="props.user.role === 'Buyer'"
               :src="isFavorite(props.favorite, props.product, props.user.id) ? liked : like"
@@ -25,7 +30,10 @@
           <span class="ml-auto shrink-0 text-lg whitespace-nowrap text-black md:text-base"> $ {{ props.product.price }} </span>
         </div>
       </div>
-      <p @click="toggleReadMore" :class="['mt-3 w-full cursor-pointer font-medium', fullDescription ? 'line-clamp-none' : 'line-clamp-2']">
+      <p
+        @click="description.toggleReadMore()"
+        :class="['mt-3 w-full cursor-pointer font-medium', description.fullDescription ? 'line-clamp-none' : 'line-clamp-2']"
+      >
         {{ product.description }}
       </p>
       <ProductSpecific :user="props.user" :product="props.product" @add-color="addColor" @add-size="addSize" />
@@ -35,7 +43,8 @@
 </template>
 
 <script setup lang="ts">
-import { addColor, addSize, toggleReadMore, fullDescription } from "@/features/product-info";
+import { useI18n } from "vue-i18n";
+import { addColor, addSize, useProductDescriptionStore } from "@/features/product-info";
 import { previewHelper } from "@/shared/ui/product-card";
 import { useToggleFavorite } from "@/shared/api";
 import { clearErrorsOnChange, productHelper } from "@/shared/lib";
@@ -53,7 +62,9 @@ const props = defineProps<{
   favorite: FavoriteItem[];
 }>();
 
+const { t } = useI18n();
 const store = useCartFormStore();
+const description = useProductDescriptionStore();
 const { isFavorite } = previewHelper();
 const { variantsInfo } = productHelper();
 const { toggleFavorite } = useToggleFavorite();

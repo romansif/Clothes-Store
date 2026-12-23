@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col border">
     <button
-        type="button"
+      type="button"
       @click="updateCartItemQuantity({ type: 'add', cartItem: props.product })"
       class="cursor-pointer border-b transition duration-400 hover:bg-gray-100"
     >

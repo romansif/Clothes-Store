@@ -26,7 +26,11 @@
     <div class="flex flex-col gap-10">
       <h2 class="text-2xl font-extrabold md:text-4xl">{{ t("info.aboutPrices.delivery") }}</h2>
       <ul class="flex flex-col items-center gap-15 border-b border-white/30 pb-15 md:flex-row md:justify-between">
-        <li v-for="item in DELIVERY" :key="item.name" class="flex h-45 w-full flex-col gap-5 rounded-xl border border-white/30 p-5 lg:px-10">
+        <li
+          v-for="item in DELIVERY"
+          :key="item.name"
+          class="flex h-45 w-full flex-col gap-5 rounded-xl border border-white/30 p-5 lg:px-10"
+        >
           <span class="text-lg font-semibold text-[#6B6B6B] lg:text-xl">
             {{ t(item.name) }}
           </span>

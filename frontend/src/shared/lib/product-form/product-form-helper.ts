@@ -1,9 +1,6 @@
-import { ref } from "vue";
 import namer from "color-namer";
 
 import { useProductFormStore, type Product } from "@/shared/model";
-
-const countMode = ref<string>("SAME");
 
 export const productFormHelper = () => {
   const store = useProductFormStore();
@@ -91,7 +88,6 @@ export const productFormHelper = () => {
     product.variants.find((variant) => variant.colorName === colorName && variant.size === size)?.count ?? 0;
 
   return {
-    countMode,
     toggleAllVariants,
     toggleQuantity,
     toggleColor,

@@ -8,11 +8,17 @@
     </div>
     <div class="grid w-full gap-6 md:flex">
       <button
-          type="button"
-          class="h-90 w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 transition duration-400 hover:scale-105 hover:bg-gray-100 md:w-90"
-          @click="onPickImage(1)"
+        type="button"
+        class="h-90 w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 transition duration-400 hover:scale-105 hover:bg-gray-100 md:w-90"
+        @click="onPickImage(1)"
       >
-        <img v-if="store.itemPreview[1]" :src="store.itemPreview[1]" alt="" loading="eager" class="h-90 w-full transition duration-400 md:w-90" />
+        <img
+          v-if="store.itemPreview[1]"
+          :src="store.itemPreview[1]"
+          alt=""
+          loading="eager"
+          class="h-90 w-full transition duration-400 md:w-90"
+        />
         <div v-else class="p-4 text-mauve-100">
           <span class="rounded-full bg-black px-2 py-1.5 font-bold">{{ t("productForm.mainPhoto") }}</span>
         </div>

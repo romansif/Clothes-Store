@@ -52,7 +52,12 @@
               :error-message="store.errors.oldPassword"
             />
           </div>
-          <button type="button" class="absolute top-4.5 right-3 w-7.5" @click.prevent="changePassword.toggleOldPassword">
+          <button
+            type="button"
+            :aria-label="t('aria.showPassword')"
+            class="absolute top-4.5 right-3 w-7.5"
+            @click.prevent="changePassword.toggleOldPassword"
+          >
             <img :src="changePassword.showOldPassword ? opened : closed" alt="" loading="lazy" />
           </button>
         </div>
@@ -69,7 +74,12 @@
               :error-message="store.errors.newPassword"
             />
           </div>
-          <button type="button" class="absolute top-4.5 right-3 w-7.5" @click.prevent="changePassword.toggleNewPassword">
+          <button
+            type="button"
+            :aria-label="t('aria.showPassword')"
+            class="absolute top-4.5 right-3 w-7.5"
+            @click.prevent="changePassword.toggleNewPassword"
+          >
             <img :src="changePassword.showNewPassword ? opened : closed" alt="" loading="lazy" />
           </button>
         </div>

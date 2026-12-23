@@ -40,6 +40,7 @@
           />
           <button
             type="button"
+            :aria-label="t('aria.showPassword')"
             :class="[SHOW_PASSWORD_CLASS.register, store.errors.password ? SHOW_PASSWORD_ERROR_CLASS : '']"
             @click="auth.togglePassword()"
           >

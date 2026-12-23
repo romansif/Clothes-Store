@@ -2,10 +2,12 @@ import { useMutation } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
-import { clearNfcFormMessages, closeNfc, nfcForm, nfcFormErrorMessages, nfcSchema } from "@/shared/ui/nfc-modal";
+import { nfcSchema, useNfcFormStore, useNfcModalStore } from "@/shared/ui/nfc-modal";
 import { useBaseModals } from "@/shared/ui/notification";
 
 export const useNfcMailMessage = () => {
+  const store = useNfcFormStore();
+  const modal = useNfcModalStore();
   const { openNotify } = useBaseModals();
 
   const {
@@ -16,11 +18,11 @@ export const useNfcMailMessage = () => {
   } = useMutation({
     mutationKey: ["sendMailMessage"],
     mutationFn: async () => {
-      clearNfcFormMessages();
+      store.resetErrors();
 
-      const result = nfcSchema.safeParse(nfcForm.value);
+      const result = nfcSchema.safeParse(store.form);
       if (!result.success) {
-        applyZodErrors(result.error, nfcFormErrorMessages);
+        applyZodErrors(result.error, store.errors);
 
         throw new Error("Ошибка валидации письма с вопросом");
       }
@@ -28,21 +30,21 @@ export const useNfcMailMessage = () => {
       return await handler("/contact", {
         method: "POST",
         body: JSON.stringify({
-          name: nfcForm.value.name,
-          email: nfcForm.value.email,
-          message: nfcForm.value.message,
+          name: store.form.name,
+          email: store.form.email,
+          message: store.form.message,
         }),
       });
     },
 
     onSuccess: async () => {
-      closeNfc();
+      modal.closeNfc();
 
       await openNotify({ variant: "send-mail", state: "success" });
     },
 
     onError: async (err) => {
-      applyErrors(err, nfcFormErrorMessages);
+      applyErrors(err, store.errors);
 
       await openNotify({ variant: "send-mail", state: "error" });
     },

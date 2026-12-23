@@ -2,7 +2,7 @@
   <div class="flex flex-col gap-4">
     <div class="flex w-full flex-col gap-3">
       <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.emailOrPhone") }}</label>
-      <UiInput v-model="login.form.email" :placeholder="t('auth.placeholder.name')" :error-message="useLoginErrorMessage" />
+      <UiInput v-model="login.form.email" :placeholder="t('auth.placeholder.name')" :error-message="store.useLoginErrorMessage" />
     </div>
     <div class="flex w-full flex-col gap-3">
       <div class="flex" @click.stop>
@@ -14,10 +14,11 @@
           v-model="login.form.password"
           :type="auth.password ? 'text' : 'password'"
           placeholder="••••••••"
-          :error-message="useLoginErrorMessage"
+          :error-message="store.useLoginErrorMessage"
         />
         <button
           type="button"
+          :aria-label="t('aria.showPassword')"
           :class="[SHOW_PASSWORD_CLASS.login, login.errors.password ? SHOW_PASSWORD_ERROR_CLASS : '']"
           @click="auth.togglePassword()"
         >
@@ -41,7 +42,7 @@ import { useI18n } from "vue-i18n";
 import { useAuthStore } from "@/shared/model";
 import { clearErrorsOnChange } from "@/shared/lib";
 import { useLoginFormStore } from "@/entities/login";
-import { useLoginErrorMessage, useLoginAuthStore } from "@/features/login-auth";
+import { useLoginAuthStore } from "@/features/login-auth";
 import { UiInput } from "@/shared/ui/input";
 import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/shared/ui/auth-form";
 import { LoginRoleInput } from "@/shared/ui/auth-form";

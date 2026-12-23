@@ -1,7 +1,7 @@
-import { computed, ref } from "vue";
+import { computed } from "vue";
 
-import { sizeGuide } from "@/features/product-info";
-import type { Product, SizeGuide } from "@/shared/model";
+import { sizeGuide, useSizeGuideStore } from "@/features/product-info";
+import { type Product, type SizeGuide } from "@/shared/model";
 
 const {
   OUTER_WEAR,
@@ -16,8 +16,6 @@ const {
   WOMAN_SHOES_SIZE_GUIDE,
 } = sizeGuide();
 
-export const unit = ref<string>("CM");
-
 const convertSizeToInches = (sizes: SizeGuide[]) => {
   return sizes.map((size) => ({
     ...size,
@@ -26,6 +24,7 @@ const convertSizeToInches = (sizes: SizeGuide[]) => {
 };
 
 export const formatterSizeGuide = (product: Product) => {
+  const store = useSizeGuideStore();
   const category = product.category;
   const isWomen = product.gender === "Woman";
 
@@ -42,7 +41,7 @@ export const formatterSizeGuide = (product: Product) => {
     guide = isWomen ? WOMAN_SHOES_SIZE_GUIDE : SHOES_SIZE_GUIDE;
   }
 
-  return unit.value === "IN" ? convertSizeToInches(guide) : guide;
+  return store.unit === "IN" ? convertSizeToInches(guide) : guide;
 };
 
 export const shoesSizes = (product: Product) => {

@@ -4,17 +4,20 @@
     <div class="flex items-end gap-2 sm:gap-5">
       <button
         type="button"
+        :aria-label="t('aria.changeAvatar')"
         class="flex shrink-0 cursor-pointer items-center rounded-xl border border-[#A3A3A3] px-1 py-0.5 disabled:opacity-40 sm:px-1.5"
         @click="onPickImage()"
       >
         <img :src="paperclip" alt="" loading="lazy" class="h-9 w-9 sm:h-10 sm:w-10" />
       </button>
-      <ImageUploads ref="uploader" @change="onSelected" />
-      <textarea
-        v-model="store.form.body"
-        :placeholder="t('conversation.messagePh')"
-        class="no-scrollbar field-sizing-content max-h-30 min-h-11 min-w-0 flex-1 resize-none rounded-xl border border-[#A3A3A3] bg-[#FAF9F7] px-4 py-2.5 text-base outline-none sm:px-5"
-      />
+      <label class="flex flex-col">
+        <ImageUploads ref="uploader" @change="onSelected" />
+        <textarea
+          v-model="store.form.body"
+          :placeholder="t('conversation.messagePh')"
+          class="no-scrollbar field-sizing-content max-h-30 min-h-11 min-w-0 flex-1 resize-none rounded-xl border border-[#A3A3A3] bg-[#FAF9F7] px-4 py-2.5 text-base outline-none sm:px-5"
+        />
+      </label>
       <button type="submit" class="shrink-0 cursor-pointer rounded-xl border bg-black px-4 py-2.5 text-white disabled:opacity-40 sm:px-5">
         {{ t("conversation.send") }}
       </button>

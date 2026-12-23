@@ -63,7 +63,12 @@
           <span>-</span>
           <h3>{{ userAddress?.city }}</h3>
         </div>
-        <UiInput variant="editAddress" v-model="store.form.city" :placeholder="t('checkout.editAddress.cityPh')" :error-message="store.errors.city" />
+        <UiInput
+          variant="editAddress"
+          v-model="store.form.city"
+          :placeholder="t('checkout.editAddress.cityPh')"
+          :error-message="store.errors.city"
+        />
       </div>
       <div class="flex flex-col gap-2.5">
         <div class="flex gap-1.5 font-montserrat">

@@ -1,8 +1,8 @@
 <template>
-  <div :class="[BASE_REPLACEMENT_INPUT_CLASS, isChecked ? REPLACEMENT_INPUT_CLASSES.checked : REPLACEMENT_INPUT_CLASSES.default]">
+  <label :class="[BASE_REPLACEMENT_INPUT_CLASS, isChecked ? REPLACEMENT_INPUT_CLASSES.checked : REPLACEMENT_INPUT_CLASSES.default]">
     <input v-model="model" type="radio" :value="props.value" class="h-5 w-5 accent-black" v-bind="$attrs" />
     <span class="text-xl md:text-base">{{ props.name }}</span>
-  </div>
+  </label>
 </template>
 
 <script setup lang="ts">

@@ -5,7 +5,9 @@ export const addColor = (color: ColorItem, user: User, product: Product) => {
   const store = useCartFormStore();
 
   const isNotBuyer = user.role !== "Buyer";
-  const hasStock = product.variants.some((v) => v.hex === color.hex && (!store.form.sizes || v.size === store.form.sizes) && Number(v.count) < 0);
+  const hasStock = product.variants.some(
+    (v) => v.hex === color.hex && (!store.form.sizes || v.size === store.form.sizes) && Number(v.count) < 0,
+  );
 
   if (isNotBuyer || hasStock) {
     return;
