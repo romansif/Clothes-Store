@@ -145,7 +145,7 @@ app.get('/uploads/*path', (req, res) => {
 
     const base = process.env.SUPABASE_URL!.replace(/\/$/, '');
 
-    res.set('Cache-Control', 'public, max-age=86400');
+    res.set('Cache-Control', 'public, max-age=604800');
 
     res.redirect(
         302,

@@ -41,6 +41,7 @@ const storeInSupabase = (folder: string, prefix: string): RequestHandler =>
                     .from(BUCKET)
                     .upload(`${folder}/${filename}`, file.buffer, {
                         contentType: file.mimetype,
+                        cacheControl: '31536000',
                         upsert: false,
                     });
 
