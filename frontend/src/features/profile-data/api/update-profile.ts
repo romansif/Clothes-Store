@@ -1,7 +1,7 @@
-import { useMutation } from "@tanstack/vue-query";
+import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import type { EditUserPayload } from "@/features/profile-data";
-import { handler, queryClient } from "@/shared/api";
+import { handler } from "@/shared/api";
 import { applyErrors } from "@/shared/lib";
 import { useAuthStore, useUpdateUserFormStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
@@ -9,6 +9,7 @@ import { useBaseModals } from "@/shared/ui/notification";
 const { openNotify } = useBaseModals();
 
 export const useBaseEditUser = () => {
+  const queryClient = useQueryClient();
   const store = useUpdateUserFormStore();
   const auth = useAuthStore();
 

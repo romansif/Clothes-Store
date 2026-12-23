@@ -46,38 +46,6 @@ export interface JwtCustomPayload {
     userId: string;
     email?: string;
 }
-
-
-export interface ProductCustomPayload extends Request {
-    user?: CustomJwtPayload;
-    file?: Express.Multer.File;
-    body: {
-        title: string;
-        collection: {
-            name: string;
-            season: string;
-            condition: string;
-        };
-        category: string;
-        material: string;
-        gender: string;
-        sku: string;
-        price: number;
-        description: string;
-        colors: Array<{
-            hex: string;
-            colorName: string;
-        }>;
-        sizes: string[];
-        variants: Array<{
-            hex: string;
-            colorName: string;
-            size: string;
-            count: number;
-        }>;
-    };
-}
-
 export type ProductsPage = {
     items: Row[];
     page: number;

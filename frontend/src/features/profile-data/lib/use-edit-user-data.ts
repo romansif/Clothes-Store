@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/vue-query";
+import { useMutation, useQueryClient } from "@tanstack/vue-query";
 import { ZodError } from "zod";
 
 import {
@@ -8,7 +8,7 @@ import {
   updateUserPhoneSchema,
   updateUserSurNameSchema,
 } from "@/features/profile-data";
-import { handler, queryClient } from "@/shared/api";
+import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useAuthStore, useUpdateUserFormStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
@@ -21,6 +21,7 @@ const FIELDS = [
 ] as const;
 
 export const useEditUser = () => {
+  const queryClient = useQueryClient();
   const store = useUpdateUserFormStore();
   const form = useUpdateUserFormStore();
   const auth = useAuthStore();
@@ -84,6 +85,7 @@ export const useEditUser = () => {
 };
 
 export const useEditUserPassword = () => {
+  const queryClient = useQueryClient();
   const store = useUpdateUserFormStore();
   const form = useUpdateUserFormStore();
   const auth = useAuthStore();

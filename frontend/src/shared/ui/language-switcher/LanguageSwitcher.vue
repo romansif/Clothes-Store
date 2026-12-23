@@ -9,7 +9,7 @@ const { indicatorStyle } = useSwitcher();
 
 <template>
   <div
-    class="relative inline-grid auto-cols-fr grid-flow-col items-center gap-2 rounded-full border border-white bg-white p-1 font-montserrat text-sm font-semibold"
+    class="relative inline-grid auto-cols-fr grid-flow-col items-center gap-2 rounded-full border border-[#6B6B6B] bg-white p-1 font-montserrat text-sm font-semibold"
   >
     <span
       class="pointer-events-none absolute top-1 bottom-1 left-1 rounded-full bg-black transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"

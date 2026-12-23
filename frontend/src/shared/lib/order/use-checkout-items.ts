@@ -1,8 +1,8 @@
 import { computed } from "vue";
 
-import { queryClient } from "@/shared/api";
 import { useCartData } from "@/shared/lib";
 import { useAuthStore, type CartItem } from "@/shared/model";
+import type { QueryClient } from "@tanstack/vue-query";
 
 export const useCheckoutItems = () => {
   const { cart } = useCartData();
@@ -14,7 +14,7 @@ export const useCheckoutItems = () => {
   };
 };
 
-export const getCheckoutItems = (): CartItem[] => {
+export const getCheckoutItems = (queryClient: QueryClient): CartItem[] => {
   const auth = useAuthStore();
   const userId = auth.userId;
 

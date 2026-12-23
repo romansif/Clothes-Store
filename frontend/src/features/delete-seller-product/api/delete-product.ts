@@ -1,11 +1,13 @@
-import { useMutation } from "@tanstack/vue-query";
+import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { handler, queryClient } from "@/shared/api";
+import { handler } from "@/shared/api";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const { openNotify } = useBaseModals();
 
 export const useDeleteProduct = () => {
+  const queryClient = useQueryClient();
+
   const {
     mutate: deleteProduct,
     isPending,

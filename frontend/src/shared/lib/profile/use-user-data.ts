@@ -4,27 +4,10 @@ import { useQuery } from "@tanstack/vue-query";
 import { handler } from "@/shared/api";
 import { useAuthStore, type User } from "@/shared/model";
 
-const getUsers = async () => {
-  return await handler<User[]>("/users", {
-    method: "GET",
-  });
-};
-
 const getUser = async (userId: string) => {
   return await handler<User>(`/users/${userId}`, {
     method: "GET",
   });
-};
-
-export const useUsersData = () => {
-  const { data: users } = useQuery({
-    queryKey: ["users"],
-    queryFn: () => getUsers(),
-  });
-
-  return {
-    users: computed(() => users.value ?? []),
-  };
 };
 
 export const useUserData = () => {

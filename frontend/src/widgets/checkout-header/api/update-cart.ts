@@ -1,9 +1,10 @@
-import { useMutation } from "@tanstack/vue-query";
+import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { handler, queryClient } from "@/shared/api";
+import { handler } from "@/shared/api";
 import { useAuthStore, useOrderStore } from "@/shared/model";
 
 export const useUnCheckCartItem = () => {
+  const queryClient = useQueryClient();
   const store = useOrderStore();
   const auth = useAuthStore();
 

@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { MainNavBar } from "@/widgets/navigation";
+import { MainNavBar, SideBar, useSideBarStore } from "@/widgets/navigation";
 import { Footer } from "@/widgets/footer";
 import { NfcModal } from "@/shared/ui/nfc-modal";
 import { useNfcModalStore } from "@/shared/ui/nfc-modal";
 
+const store = useSideBarStore();
 const modal = useNfcModalStore();
 </script>
 
@@ -15,6 +16,9 @@ const modal = useNfcModalStore();
     </div>
   </div>
   <Footer />
+  <Transition name="sidebar">
+    <SideBar v-if="store.sideBar" />
+  </Transition>
   <Transition name="modal">
     <NfcModal v-if="modal.nfcModal" />
   </Transition>

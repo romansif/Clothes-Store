@@ -1,8 +1,8 @@
-import { useMutation } from "@tanstack/vue-query";
+import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { EDITABLE_CARD } from "@/features/edit-saved-card";
 import { usePaymentFormStore } from "@/entities/checkout-payment";
-import { handler, queryClient } from "@/shared/api";
+import { handler } from "@/shared/api";
 import { usePaymentEditStore } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 
@@ -20,6 +20,7 @@ const buildPatch = () => {
 };
 
 export const useUpdateCard = () => {
+  const queryClient = useQueryClient();
   const paymentModal = usePaymentEditStore();
 
   const {

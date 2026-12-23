@@ -1,17 +1,21 @@
 import { computed, ref } from "vue";
-import { useLocalStorage } from "@vueuse/core";
 import { defineStore } from "pinia";
+import { readMigratedCookie, writeCookie } from "@/shared/lib";
 
 export const useAuthStore = defineStore("auth", () => {
-  const userId = useLocalStorage<string | null>("userId", null);
+  const userId = ref<string | null>(readMigratedCookie("userId"));
+
   const isLoggedIn = computed(() => !!userId.value);
   const password = ref(false);
 
   const setUser = (id: string) => {
     userId.value = id;
+    writeCookie("userId", id);
   };
+
   const clear = () => {
     userId.value = null;
+    writeCookie("userId", null);
   };
 
   const togglePassword = () => {

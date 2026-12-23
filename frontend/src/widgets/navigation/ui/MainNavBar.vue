@@ -35,7 +35,7 @@ onMounted(cart.reset);
           type="button"
           :aria-label="t('aria.openMenu')"
           :class="!user ? 'flex md:hidden' : 'flex xl:hidden'"
-          @click="store.openSideBar()"
+          @click="store.openSideBar"
         >
           <img :src="catalog" alt="" loading="eager" class="w-12" />
         </button>

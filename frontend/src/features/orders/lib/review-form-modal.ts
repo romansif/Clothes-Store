@@ -1,11 +1,12 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
-
+import { useQueryClient } from "@tanstack/vue-query";
 import { useReviewFormStore } from "@/features/orders";
-import { queryClient } from "@/shared/api";
 import { useReviewStore } from "@/shared/model";
 
 export const useReviewFormModalStore = defineStore("reviewsFormModal", () => {
+  const queryClient = useQueryClient();
+
   const store = useReviewFormStore();
   const review = useReviewStore();
 

@@ -12,6 +12,3 @@ export interface LoginFormErrorMessage {
   role: string;
 }
 
-export interface SignSection {
-  signIn: boolean;
-}

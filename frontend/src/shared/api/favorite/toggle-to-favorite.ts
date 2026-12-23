@@ -1,11 +1,11 @@
-import { useMutation } from "@tanstack/vue-query";
-
-import { handler, queryClient } from "@/shared/api";
+import { useMutation, useQueryClient } from "@tanstack/vue-query";
+import { handler } from "@/shared/api";
 import { useAuthStore, type ToggleToFavoritePayload } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 import { previewHelper } from "@/shared/ui/product-card";
 
 export const useToggleFavorite = () => {
+  const queryClient = useQueryClient();
   const auth = useAuthStore();
   const { openNotify } = useBaseModals();
   const { isFavorite, getProductId } = previewHelper();

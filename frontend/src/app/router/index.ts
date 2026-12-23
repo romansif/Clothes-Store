@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from "vue-router";
-
-import { getCheckoutItems } from "@/shared/lib";
+import { getCheckoutItems, readMigratedCookie } from "@/shared/lib";
 import { useCheckoutSessionStore } from "@/shared/model";
 import { routes } from "@/shared/routes";
+import { useQueryClient } from "@tanstack/vue-query";
 
 declare module "vue-router" {
   interface RouteMeta {
@@ -16,10 +16,11 @@ const router = createRouter({
   routes,
 });
 
-const isLoggedIn = () => Boolean(localStorage.getItem("userId"));
+const isLoggedIn = () => Boolean(readMigratedCookie("userId"));
 
 router.beforeEach((to, from) => {
   const store = useCheckoutSessionStore();
+  const queryClient = useQueryClient();
 
   if (to.meta.requiresAuth && !isLoggedIn()) {
     return {
@@ -37,7 +38,7 @@ router.beforeEach((to, from) => {
   const isCheckoutStep = ["checkout.information", "checkout.shipping", "checkout.payment"].includes(String(to.name));
 
   if (isCheckoutStep) {
-    const items = getCheckoutItems();
+    const items = getCheckoutItems(queryClient);
     if (!items.length)
       return {
         name: "cart",

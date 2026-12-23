@@ -1,9 +1,10 @@
 import type { ComputedRef } from "vue";
-import { useMutation } from "@tanstack/vue-query";
+import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { handler, queryClient } from "@/shared/api";
+import { handler } from "@/shared/api";
 
 export const useReadMessages = (conversationId: ComputedRef<string | null>) => {
+  const queryClient = useQueryClient();
   const {
     mutate: readMessage,
     isPending,

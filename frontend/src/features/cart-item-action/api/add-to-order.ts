@@ -1,10 +1,12 @@
-import { useMutation } from "@tanstack/vue-query";
+import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { saveOrderItems } from "@/features/cart-item-action";
 import type { AddToOrderPayload } from "@/features/cart-item-action";
-import { handler, queryClient } from "@/shared/api";
+import { handler } from "@/shared/api";
 
 export const useAddToOrder = () => {
+  const queryClient = useQueryClient();
+
   const {
     mutate: addToOrder,
     isPending,

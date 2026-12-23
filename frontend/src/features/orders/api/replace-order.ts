@@ -1,7 +1,7 @@
-import { useMutation } from "@tanstack/vue-query";
+import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { replaceOrderSchema, useCancelOrderFormStore, useOrderModalStore } from "@/features/orders";
-import { handler, queryClient } from "@/shared/api";
+import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useOrderStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
@@ -9,6 +9,7 @@ import { useBaseModals } from "@/shared/ui/notification";
 const { openNotify } = useBaseModals();
 
 export const useReplaceOrder = () => {
+  const queryClient = useQueryClient();
   const store = useCancelOrderFormStore();
   const actions = useOrderModalStore();
   const order = useOrderStore();
@@ -73,6 +74,8 @@ export const useReplaceOrder = () => {
 };
 
 export const useDeleteOrder = () => {
+  const queryClient = useQueryClient();
+
   const { mutate: deleteOrder, isPending } = useMutation({
     mutationKey: ["deleteOrder"],
     mutationFn: async (id: string) => {
@@ -99,6 +102,7 @@ export const useDeleteOrder = () => {
 };
 
 export const useReplaceOrderItem = () => {
+  const queryClient = useQueryClient();
   const store = useCancelOrderFormStore();
   const actions = useOrderModalStore();
   const order = useOrderStore();

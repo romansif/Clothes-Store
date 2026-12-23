@@ -1,12 +1,13 @@
 import { useRouter } from "vue-router";
-import { useMutation } from "@tanstack/vue-query";
+import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { handler, queryClient } from "@/shared/api";
+import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { createProductSchema, moreCreateItemsSchema, useAuthStore, useProductFormStore, useProductStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
 export const useCreateProduct = () => {
+  const queryClient = useQueryClient();
   const store = useProductStore();
   const form = useProductFormStore();
   const auth = useAuthStore();

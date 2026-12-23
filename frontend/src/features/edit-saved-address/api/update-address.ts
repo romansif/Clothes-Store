@@ -1,8 +1,8 @@
-import { useMutation } from "@tanstack/vue-query";
+import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { EDITABLE_ADDRESS } from "@/features/edit-saved-address";
 import { useInformationFormStore } from "@/entities/checkout-information";
-import { handler, queryClient } from "@/shared/api";
+import { handler } from "@/shared/api";
 import { useAddressEditStore } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 
@@ -20,6 +20,7 @@ const buildPatch = () => {
 };
 
 export const useUpdateAddress = () => {
+  const queryClient = useQueryClient();
   const addressModal = useAddressEditStore();
 
   const {
