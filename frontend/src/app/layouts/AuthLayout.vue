@@ -7,7 +7,7 @@
             <AuthHeader />
           </div>
         </div>
-        <div class="mt-5 flex flex-col text-2xl font-bold transition duration-400 hover:scale-110 sm:mt-10 sm:text-3xl">
+        <div class="mt-4 flex flex-col text-2xl font-bold transition duration-400 hover:scale-110 sm:mt-8 sm:text-3xl">
           <h1>{{ t("auth.welcomeTo") }}</h1>
           <h2 class="text-[#6B6B6B]">{{ t("brand.name") }}</h2>
         </div>
@@ -27,5 +27,5 @@ const route = useRoute();
 
 const { t } = useI18n();
 
-const isLogin = computed(() => route.name === "signIn");
+const isLogin = computed(() => route.name === "auth.sign-in");
 </script>

@@ -52,9 +52,6 @@ export const loaderSectionClass = "flex justify-center item-center w-full";
 export const loaderItemsClass = "flex flex-col items-center text-center gap-8";
 
 export const loaderBoxVariantClass: Record<LoaderVariant, string> = {
-  product: `my-55`,
-  user: ``,
-  reviews: `my-55`,
   orders: `mt-65`,
   addresses: `my-33`,
   payments: `my-33`,

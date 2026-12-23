@@ -19,10 +19,10 @@
         <button
           type="button"
           :aria-label="t('aria.showPassword')"
-          :class="[SHOW_PASSWORD_CLASS.login, login.errors.password ? SHOW_PASSWORD_ERROR_CLASS : '']"
           @click="auth.togglePassword()"
         >
-          <img :src="auth.password ? opened : closed" alt="" loading="lazy" />
+          <img :src="auth.password ? opened : closed" alt="" loading="lazy"
+               :class="[SHOW_PASSWORD_CLASS.login, login.errors.password ? SHOW_PASSWORD_ERROR_CLASS : '']" />
         </button>
       </div>
     </div>

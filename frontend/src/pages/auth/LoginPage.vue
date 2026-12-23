@@ -1,6 +1,6 @@
 <template>
   <Loading v-if="isPending" />
-  <form action="" class="mt-5 sm:mt-10" @submit.prevent="login()">
+  <form action="" class="mt-4 sm:mt-8" @submit.prevent="login()">
     <LoginForm v-if="!store.signInSection" />
     <UiButton type="submit" variant="login" :name="t('auth.signIn')" />
   </form>
@@ -10,7 +10,7 @@
       <span class="text-center font-medium sm:w-80">{{ t("auth.signInWith") }}</span>
       <div class="hidden w-full border border-[#A3A3A3] sm:flex"></div>
     </div>
-    <div class="mt-3 flex flex-col items-center gap-3">
+    <div class="mt-2 flex flex-col items-center gap-2">
       <GoogleAuth />
     </div>
   </div>

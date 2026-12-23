@@ -6,12 +6,12 @@
     <router-link :to="{ path: `/active/orders/${props.user.id}` }" :aria-label="t('profile.menu.activeOrders')">
       <ProfileTab :name="t('profile.menu.activeOrders')" />
     </router-link>
-    <ProfileTab :name="t('profile.menu.savedCards')" :aria-label="t('profile.menu.savedCards')" @click="store.toggleSavedPaymentCard()" />
-    <ProfileTab
-      :name="t('profile.menu.savedAddresses')"
-      :aria-label="t('profile.menu.savedAddresses')"
-      @click="store.toggleSavedAddresses()"
-    />
+    <button @click="store.toggleSavedPaymentCard()">
+      <ProfileTab :name="t('profile.menu.savedCards')" :aria-label="t('profile.menu.savedCards')" />
+    </button>
+    <button  @click="store.toggleSavedAddresses()">
+      <ProfileTab :name="t('profile.menu.savedAddresses')" :aria-label="t('profile.menu.savedAddresses')" />
+    </button>
   </template>
   <template v-else>
     <router-link :to="{ path: `/seller/products/${props.user.id}` }" :aria-label="t('profile.menu.allMyProducts')">
@@ -24,11 +24,9 @@
       <ProfileTab :name="t('profile.menu.createProductCover')" />
     </router-link>
   </template>
-  <ProfileTab
-    :name="t('profile.menu.confidentialData')"
-    :aria-label="t('profile.menu.confidentialData')"
-    @click="store.toggleConfidentialityData()"
-  />
+  <button @click="store.toggleConfidentialityData()">
+    <ProfileTab :name="t('profile.menu.confidentialData')" :aria-label="t('profile.menu.confidentialData')" />
+  </button>
 </template>
 
 <script setup lang="ts">
