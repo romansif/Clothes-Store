@@ -2,6 +2,7 @@
   <nav v-if="props.totalPages > 1" class="grid grid-cols-[1fr_auto_1fr] items-center backdrop-blur">
     <button
       type="button"
+      :aria-label="t('aria.prevPage')"
       class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#dedede] bg-white"
       :class="pagination.page > 1 ? 'cursor-pointer' : 'invisible'"
       @click="pagination.prevPage()"
@@ -30,6 +31,7 @@
     </div>
     <button
       type="button"
+      :aria-label="t('aria.nextPage')"
       class="flex h-10 w-10 items-center justify-center justify-self-end rounded-lg border border-[#dedede] bg-white"
       :class="pagination.page < props.totalPages ? 'cursor-pointer' : 'invisible'"
       @click="pagination.nextPage()"

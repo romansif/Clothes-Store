@@ -8,7 +8,9 @@ export const addToCartVariants = () => {
     product.variants.some((v) => v.hex === color.hex && (!store.form.sizes || v.size === store.form.sizes) && Number(v.count) > 0);
 
   const isSizeAvailable = (size: Size, product: Product) =>
-    product.variants.some((p) => p.size === size.name && (!store.form.colors?.hex || p.hex === store.form.colors.hex) && Number(p.count) > 0);
+    product.variants.some(
+      (p) => p.size === size.name && (!store.form.colors?.hex || p.hex === store.form.colors.hex) && Number(p.count) > 0,
+    );
 
   const selectedColorClass = (color: ColorItem, product: Product, role: string) => {
     const available = role !== "Seller" && isColorAvailable(color, product);

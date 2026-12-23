@@ -9,7 +9,7 @@
   </div>
   <div class="flex items-center gap-5 xl:hidden">
     <span class="font-bold">{{ t("reviews.filter.reviewsFilter") }}</span>
-    <button type="button" @click="dashboard.openFilterReviews()" class="w-5">
+    <button type="button" :aria-label="t('aria.openFilters')" @click="dashboard.openFilterReviews()" class="w-5">
       <img :src="right_arrow" alt="" loading="lazy" />
     </button>
   </div>

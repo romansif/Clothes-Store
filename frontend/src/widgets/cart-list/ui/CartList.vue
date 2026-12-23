@@ -8,12 +8,13 @@
     class="no-scrollbar grid w-full grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-x-8 lg:gap-x-10 xl:max-h-117.5 xl:max-w-210 xl:grid-cols-2 xl:gap-x-20 xl:overflow-y-auto"
   >
     <CartProduct
-      v-for="product in cart"
+      v-for="(product, index) in cart"
       :key="product.id"
       :user="props.user"
       :product="product"
       :cart="cart"
       :favorite="favorite"
+      :index="index"
       @toggle-to-favorite="toggleFavorite({ favorite, product })"
     >
       <UseCartItemActions :product="product" :cart="cart" />

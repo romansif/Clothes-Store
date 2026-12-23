@@ -10,7 +10,7 @@
               </router-link>
             </li>
           </ul>
-          <button type="button" @click="store.closeSideBar()" class="ml-auto">
+          <button type="button" :aria-label="t('aria.closeMenu')" @click="store.closeSideBar()" class="ml-auto">
             <img :src="right_arrow" alt="" loading="lazy" class="arrow w-5" :class="{ rotated: store.sideBar }" />
           </button>
         </div>
@@ -34,7 +34,7 @@
               </div>
             </router-link>
           </div>
-          <button type="button" class="hidden md:ml-auto md:block" @click="store.closeSideBar()">
+          <button type="button" :aria-label="t('aria.closeMenu')" class="hidden md:ml-auto md:block" @click="store.closeSideBar()">
             <img :src="right_arrow" alt="" loading="lazy" class="arrow w-5" :class="{ rotated: store.sideBar }" />
           </button>
         </div>

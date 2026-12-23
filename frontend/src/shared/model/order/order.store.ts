@@ -5,11 +5,14 @@ import { defineStore } from "pinia";
 import type { NewOrderPosition } from "@/shared/model";
 
 export const useOrderStore = defineStore("order", () => {
+  const clipboard = ref(false);
+
   const orderItems = useLocalStorage<NewOrderPosition[]>("orderItems", []);
   const orderId = ref("");
   const itemId = ref("");
 
   return {
+    clipboard,
     orderItems,
     orderId,
     itemId,

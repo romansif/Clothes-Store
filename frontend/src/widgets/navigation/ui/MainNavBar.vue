@@ -2,7 +2,12 @@
   <nav class="bg-white p-4 font-montserrat md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
       <div class="flex items-center gap-5 justify-self-start lg:gap-10">
-        <button type="button" :class="!user ? 'flex md:hidden' : 'flex xl:hidden'" @click="store.openSideBar()">
+        <button
+          type="button"
+          :aria-label="t('aria.openMenu')"
+          :class="!user ? 'flex md:hidden' : 'flex xl:hidden'"
+          @click="store.openSideBar()"
+        >
           <img :src="catalog" alt="" loading="eager" class="w-12" />
         </button>
         <router-link
@@ -13,7 +18,11 @@
           <img :src="profile" alt="" loading="eager" class="h-11 w-11 rounded-full bg-white object-cover" />
           <span class="font-medium text-[#722f37]">{{ t("nav.login") }}</span>
         </router-link>
-        <router-link v-if="user?.role === 'Buyer' && isNotFavorite" :to="{ path: `/shop/my-favorite/${user.id}` }">
+        <router-link
+          v-if="user?.role === 'Buyer' && isNotFavorite"
+          :to="{ path: `/shop/my-favorite/${user.id}` }"
+          :aria-label="t('nav.favorites')"
+        >
           <div class="hidden xl:flex">
             <img :src="liked" alt="" loading="eager" class="h-12 w-12 rounded-full transition duration-400 hover:scale-110" />
           </div>

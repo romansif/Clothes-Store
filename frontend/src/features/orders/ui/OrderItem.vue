@@ -2,7 +2,12 @@
   <li class="border-b border-gray-300">
     <div class="flex gap-3 p-4 sm:gap-5 sm:px-4 sm:py-8">
       <div v-if="item.images" class="h-32 w-24 shrink-0 overflow-hidden rounded sm:h-48 sm:w-40 lg:h-60 lg:w-50">
-        <img :src="orderPreview(item).value" alt="" loading="eager" class="h-full w-full object-cover transition duration-400 hover:scale-110" />
+        <img
+          :src="orderPreview(item).value"
+          alt=""
+          loading="eager"
+          class="h-full w-full object-cover transition duration-400 hover:scale-110"
+        />
       </div>
       <div class="flex min-w-0 flex-1 flex-col gap-4 sm:gap-5">
         <div class="flex flex-col gap-3 sm:flex-row sm:justify-between sm:gap-10">

@@ -1,6 +1,10 @@
 <template>
   <li class="flex w-full gap-3 text-xs font-medium">
-    <router-link :to="{ name: 'product.details', params: { id: getProductId(props.product) } }" class="shrink-0">
+    <router-link
+      :to="{ name: 'product.details', params: { id: getProductId(props.product) } }"
+      :aria-label="t('aria.openProduct')"
+      class="shrink-0"
+    >
       <img :src="preview" alt="" loading="lazy" class="w-24 cursor-pointer sm:w-28.25" />
     </router-link>
     <div class="flex min-w-0 flex-1 flex-col gap-2 pt-1">
@@ -23,6 +27,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from "vue-i18n";
 import { useCheckoutOrder } from "@/entities/checkout-order-item";
 import { previewHelper } from "@/shared/ui/product-card";
 import type { CartItem } from "@/shared/model";
@@ -32,6 +37,7 @@ const props = defineProps<{
   checkoutItems: CartItem[];
 }>();
 
+const { t } = useI18n();
 const { getProductId } = previewHelper();
 const { item, preview, linePrice } = useCheckoutOrder(props.product, props.checkoutItems);
 </script>

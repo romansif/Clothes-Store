@@ -4,7 +4,13 @@
       <h1 class="text-3xl font-extrabold md:text-6xl">{{ t("footer.contacts") }}</h1>
       <div class="flex items-center justify-between">
         <p class="w-60 text-xl font-medium text-[#6B6B6B] sm:w-120 md:w-180">{{ t("info.contacts.contactsHint") }}</p>
-        <UiButton v-if="user?.role !== 'Seller'" :name="t('footer.nfc')" variant="nearField" @click="openNfc()" class="hidden lg:flex" />
+        <UiButton
+          v-if="user?.role !== 'Seller'"
+          :name="t('footer.nfc')"
+          variant="nearField"
+          @click="modal.openNfc()"
+          class="hidden lg:flex"
+        />
       </div>
     </div>
     <ul class="grid grid-cols-1 gap-5 border-b border-white/30 pb-15 sm:grid-cols-2 xl:grid-cols-4">
@@ -34,11 +40,12 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { openNfc } from "@/shared/ui/nfc-modal";
+import { useNfcModalStore } from "@/shared/ui/nfc-modal";
 import { useUserData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();
+const modal = useNfcModalStore();
 const { user } = useUserData();
 
 const INFO = [

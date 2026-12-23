@@ -8,6 +8,7 @@
           type="button"
           v-for="size in store.SIZES"
           :key="size.name"
+          :aria-label="t('aria.size')"
           :class="[filterSizeClass(size.class), size.isActive ? selectedFilterAndSizeClass : '']"
           @click="toggleSize('SIZE', `${size.name}`)"
         >
@@ -25,8 +26,13 @@
         <div class="filter-inner">
           <div class="flex flex-col gap-2">
             <div v-for="(isActive, stackName) in stackProducts" :key="stackName" class="flex gap-3">
-              <button type="button" @click="toggleFilter('STATUS', stackName)">
-                <img :src="isActive ? checked : square" alt="" loading="lazy" :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']" />
+              <button type="button" :aria-label="t('aria.openFilters')" @click="toggleFilter('STATUS', stackName)">
+                <img
+                  :src="isActive ? checked : square"
+                  alt=""
+                  loading="lazy"
+                  :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
+                />
               </button>
               <div class="flex gap-1">
                 <span>{{ t(filterLabelKey(stackName)) }}</span>
@@ -49,13 +55,20 @@
         <div class="filter-inner">
           <div class="grid grid-cols-2 gap-x-6 gap-y-2">
             <div v-for="(isActive, genderName) in genders" :key="genderName" class="flex gap-3">
-              <button type="button" @click="toggleFilter('GENDER', genderName)">
-                <img :src="isActive ? checked : square" alt="" loading="lazy" :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']" />
+              <button type="button" :aria-label="t('aria.openFilters')" @click="toggleFilter('GENDER', genderName)">
+                <img
+                  :src="isActive ? checked : square"
+                  alt=""
+                  loading="lazy"
+                  :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
+                />
               </button>
               <div class="flex gap-1">
                 <span>{{ t(filterLabelKey(genderName)) }}</span>
                 <span>
-                  (<span class="font-montserrat font-medium text-blue-700"> {{ products.filter((p) => p.gender === genderName).length }} </span>)
+                  (<span class="font-montserrat font-medium text-blue-700">
+                    {{ products.filter((p) => p.gender === genderName).length }} </span
+                  >)
                 </span>
               </div>
             </div>
@@ -73,8 +86,13 @@
         <div class="filter-inner">
           <div class="grid grid-cols-2 gap-x-6 gap-y-2">
             <div v-for="(isActive, colorName) in colors" :key="colorName" class="flex gap-3">
-              <button type="button" @click="toggleFilter('COLOR', colorName)">
-                <img :src="isActive ? checked : square" alt="" loading="lazy" :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']" />
+              <button type="button" :aria-label="t('aria.openFilters')" @click="toggleFilter('COLOR', colorName)">
+                <img
+                  :src="isActive ? checked : square"
+                  alt=""
+                  loading="lazy"
+                  :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
+                />
               </button>
               <div class="flex gap-1">
                 <span>{{ t(filterLabelKey(colorName)) }}</span>
@@ -94,8 +112,13 @@
         <div class="filter-inner font-montserrat">
           <div class="flex flex-col gap-2">
             <div v-for="(isActive, priceName) in prices" :key="priceName" class="flex gap-3">
-              <button type="button" @click="toggleFilter('PRICE', priceName)">
-                <img :src="isActive ? checked : square" alt="" loading="lazy" :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']" />
+              <button type="button" :aria-label="t('aria.openFilters')" @click="toggleFilter('PRICE', priceName)">
+                <img
+                  :src="isActive ? checked : square"
+                  alt=""
+                  loading="lazy"
+                  :class="[filterClass, isActive ? selectedFilterAndSizeClass : '']"
+                />
               </button>
               <div class="flex gap-1">
                 <span>{{ priceLabel(priceName) }}</span>

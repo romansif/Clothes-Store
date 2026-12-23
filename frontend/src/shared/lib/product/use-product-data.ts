@@ -21,9 +21,12 @@ export const getProducts = () => {
   };
 
   const getSearchedProducts = async (search: string) => {
-    return await handler<Paged<Product>>(`/searched?search=${encodeURIComponent(search)}?page=${pagination.page}&limit=${pagination.LIMIT}`, {
-      method: "GET",
-    });
+    return await handler<Paged<Product>>(
+      `/searched?search=${encodeURIComponent(search)}?page=${pagination.page}&limit=${pagination.LIMIT}`,
+      {
+        method: "GET",
+      },
+    );
   };
 
   return {
@@ -52,7 +55,11 @@ export const useProductsData = () => {
   };
 };
 
-export const useFilteredProductData = (type: MaybeRefOrGetter<string>, filter: MaybeRefOrGetter<string>, search: MaybeRefOrGetter<string> = "") => {
+export const useFilteredProductData = (
+  type: MaybeRefOrGetter<string>,
+  filter: MaybeRefOrGetter<string>,
+  search: MaybeRefOrGetter<string> = "",
+) => {
   const pagination = usePaginationStore();
 
   const { getFilteredProducts, getSearchedProducts } = getProducts();

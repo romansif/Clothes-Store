@@ -155,7 +155,8 @@ export const filterProduct = () => {
 
     const range = PRICE_RANGES[stackName];
     if (range) {
-      return products.filter((p) => (range.min === undefined || p.price >= range.min) && (range.max === undefined || p.price <= range.max)).length;
+      return products.filter((p) => (range.min === undefined || p.price >= range.min) && (range.max === undefined || p.price <= range.max))
+        .length;
     }
   };
 

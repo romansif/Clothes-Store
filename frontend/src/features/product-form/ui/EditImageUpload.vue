@@ -25,7 +25,7 @@
       </button>
       <div class="grid grid-cols-2 gap-x-3 gap-y-3">
         <button
-            type="button"
+          type="button"
           v-for="index in [1, 2, 3, 4]"
           :key="index"
           class="h-43.5 w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 transition duration-400 hover:scale-105 hover:bg-gray-100 md:w-38 lg:w-43.5"

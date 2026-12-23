@@ -23,8 +23,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useBaseModals } from "@/shared/ui/notification";
-import { notifyClass, notifyBoxClass, notifyItemsClass } from "@/shared/ui/notification/notification.variants";
+import { useBaseModals, notifyClass, notifyBoxClass, notifyItemsClass } from "@/shared/ui/notification";
 import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();

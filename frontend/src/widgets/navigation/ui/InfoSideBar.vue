@@ -5,12 +5,15 @@
         <div class="flex w-full items-start">
           <ul class="flex flex-col gap-10 font-light">
             <li v-for="item in INFO_LINKS" :key="item.link">
-              <router-link :to="{ name: item.link }" :class="[baseInfoRouteClass, route.name === item.link ? infoSelectRouteClass : infoRouteClass]">
+              <router-link
+                :to="{ name: item.link }"
+                :class="[baseInfoRouteClass, route.name === item.link ? infoSelectRouteClass : infoRouteClass]"
+              >
                 {{ t(item.name) }}
               </router-link>
             </li>
           </ul>
-          <button type="button" class="ml-auto" @click="store.closeInfoSideBar()">
+          <button type="button" :aria-label="t('aria.close')" class="ml-auto" @click="store.closeInfoSideBar()">
             <img :src="right_arrow" alt="" loading="lazy" class="arrow w-5" :class="{ rotated: store.infoSideBar }" />
           </button>
         </div>

@@ -3,8 +3,7 @@
     <div class="flex flex-col">
       <div class="flex justify-between">
         <h1 class="text-sm font-medium">{{ t("checkout.paymentCards") }}</h1>
-        <button type="button" class="cursor-pointer text-xs text-indigo-500 hover:text-violet-600"
-                @click="store.toggleShowPayment()" >
+        <button type="button" class="cursor-pointer text-xs text-indigo-500 hover:text-violet-600" @click="store.toggleShowPayment()">
           {{ t("checkout.hideSavedPayment") }}
         </button>
       </div>

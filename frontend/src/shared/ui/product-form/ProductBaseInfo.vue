@@ -33,7 +33,7 @@
             <span class="text-black uppercase">{{ props.product.collection.name }}</span>
           </template>
         </label>
-        <div class="relative">
+        <label class="relative">
           <select
             v-model="store.productForm.collections"
             :class="[baseSelectClass(store.productForm.collections), store.productErrors.collections ? PRODUCT_FORM_ERROR_CLASS : '']"
@@ -59,7 +59,7 @@
           <span v-if="store.productForm.collections.name.length === 0" class="absolute top-1/3 left-5 text-sm text-gray-400">
             {{ t("productForm.collectionEmpty") }}
           </span>
-        </div>
+        </label>
         <span v-if="store.productErrors.collections" class="text-xs text-red-600">
           {{ t(store.productErrors.collections) }}
         </span>
@@ -73,18 +73,20 @@
             <span class="text-black uppercase">{{ props.product.category }}</span>
           </template>
         </label>
-        <select
-          v-model="store.productForm.category"
-          :class="[baseSelectClass(store.productForm.category), store.productErrors.category ? PRODUCT_FORM_ERROR_CLASS : '']"
-        >
-          <option disabled hidden value="">{{ t("productForm.categoryPh") }}</option>
-          <option v-for="category in CATEGORIES" :key="category.category" :value="category.category" class="text-black">
-            {{ t(category.categoryLabel) }}
-          </option>
-        </select>
-        <span v-if="store.productErrors.category" class="text-xs text-red-600">
-          {{ t(store.productErrors.category) }}
-        </span>
+        <label class="flex flex-col">
+          <select
+            v-model="store.productForm.category"
+            :class="[baseSelectClass(store.productForm.category), store.productErrors.category ? PRODUCT_FORM_ERROR_CLASS : '']"
+          >
+            <option disabled hidden value="">{{ t("productForm.categoryPh") }}</option>
+            <option v-for="category in CATEGORIES" :key="category.category" :value="category.category" class="text-black">
+              {{ t(category.categoryLabel) }}
+            </option>
+          </select>
+          <span v-if="store.productErrors.category" class="text-xs text-red-600">
+            {{ t(store.productErrors.category) }}
+          </span>
+        </label>
       </div>
     </div>
     <div class="flex flex-col gap-6 sm:flex-row">
@@ -97,18 +99,20 @@
             <span class="text-black uppercase">{{ props.product.material }}</span>
           </template>
         </label>
-        <select
-          v-model="store.productForm.material"
-          :class="[baseSelectClass(store.productForm.material), store.productErrors.material ? PRODUCT_FORM_ERROR_CLASS : '']"
-        >
-          <option disabled hidden value="">{{ t("productForm.materialPh") }}</option>
-          <option v-for="material in MATERIALS" :key="material.material" :value="material.material" class="text-black">
-            {{ t(material.materialLabel) }}
-          </option>
-        </select>
-        <span v-if="store.productErrors.material" class="text-xs text-red-600">
-          {{ t(store.productErrors.material) }}
-        </span>
+        <label class="flex flex-col">
+          <select
+            v-model="store.productForm.material"
+            :class="[baseSelectClass(store.productForm.material), store.productErrors.material ? PRODUCT_FORM_ERROR_CLASS : '']"
+          >
+            <option disabled hidden value="">{{ t("productForm.materialPh") }}</option>
+            <option v-for="material in MATERIALS" :key="material.material" :value="material.material" class="text-black">
+              {{ t(material.materialLabel) }}
+            </option>
+          </select>
+          <span v-if="store.productErrors.material" class="text-xs text-red-600">
+            {{ t(store.productErrors.material) }}
+          </span>
+        </label>
       </div>
       <div class="flex w-full flex-col gap-3">
         <label class="flex gap-1 text-xs font-semibold tracking-wider">
@@ -119,7 +123,7 @@
             <span class="text-black uppercase">{{ props.product.gender }}</span>
           </template>
         </label>
-        <div class="flex flex-col gap-3">
+        <label class="flex flex-col gap-3">
           <select
             v-model="store.productForm.gender"
             :class="[baseSelectClass(store.productForm.gender), store.productErrors.gender ? PRODUCT_FORM_ERROR_CLASS : '']"
@@ -132,7 +136,7 @@
           <span v-if="store.productErrors.gender" class="text-xs text-red-600">
             {{ t(store.productErrors.gender) }}
           </span>
-        </div>
+        </label>
       </div>
     </div>
     <div class="flex flex-col gap-6 sm:flex-row">

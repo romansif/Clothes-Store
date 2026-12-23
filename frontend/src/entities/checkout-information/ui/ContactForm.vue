@@ -1,7 +1,11 @@
 <template>
   <div class="flex flex-col gap-2">
     <div class="flex gap-2">
-      <CheckoutInput v-model="store.form.firstName" :placeholder="t('checkout.contact.firstName')" :error-message="store.errors.firstName" />
+      <CheckoutInput
+        v-model="store.form.firstName"
+        :placeholder="t('checkout.contact.firstName')"
+        :error-message="store.errors.firstName"
+      />
       <CheckoutInput v-model="store.form.lastName" :placeholder="t('checkout.contact.lastName')" :error-message="store.errors.lastName" />
     </div>
     <CheckoutInput v-model="store.form.email" :placeholder="t('checkout.contact.email')" :error-message="store.errors.email" />

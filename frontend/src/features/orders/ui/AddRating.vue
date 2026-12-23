@@ -10,6 +10,7 @@
           type="button"
           v-for="rating in props.ratings"
           :key="rating"
+          :aria-label="t('aria.selectItem')"
           :class="ratingStar(store.form.rating, rating)"
           @click="emit('addRating', rating)"
         >

@@ -1,23 +1,21 @@
 <template>
-  <div class="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.5)] font-montserrat">
-    <div class="flex w-150 flex-col gap-10 rounded-xl bg-[#111111] p-8 shadow-xl">
-      <div class="flex flex-col gap-2.5">
-        <div class="flex flex-col text-3xl font-bold">
-          <h1 class="text-white">{{ t("auth.forgotPasswordForm.forgot") }}</h1>
-          <h2 class="text-[#6B6B6B]">{{ t("auth.forgotPasswordForm.password?") }}</h2>
-        </div>
-        <span class="text-[#b4bacb]">{{ t("auth.forgotPasswordForm.forgotPasswordHint") }}</span>
+  <BaseModal panel-class="flex w-150 flex-col gap-10 rounded-xl bg-[#111111] p-8 shadow-xl">
+    <div class="flex flex-col gap-2.5">
+      <div class="flex flex-col text-3xl font-bold">
+        <h1 class="text-white">{{ t("auth.forgotPasswordForm.forgot") }}</h1>
+        <h2 class="text-[#6B6B6B]">{{ t("auth.forgotPasswordForm.password?") }}</h2>
       </div>
-      <Transition name="notify" mode="out-in">
-        <SendCodeForm v-if="store.forgotPasswordStep === 'sendCode'" />
-        <VerifyCodeForm v-else-if="store.forgotPasswordStep === 'verifyCode'" />
-        <ResetPasswordForm v-else-if="store.forgotPasswordStep === 'resetPassword'" />
-      </Transition>
-      <div class="flex justify-center">
-        <UiButton :name="t('auth.forgotPasswordForm.backToLogin')" variant="backToSignIn" @click="store.closeForgotPassword()" />
-      </div>
+      <span class="text-[#b4bacb]">{{ t("auth.forgotPasswordForm.forgotPasswordHint") }}</span>
     </div>
-  </div>
+    <Transition name="notify" mode="out-in">
+      <SendCodeForm v-if="store.forgotPasswordStep === 'sendCode'" />
+      <VerifyCodeForm v-else-if="store.forgotPasswordStep === 'verifyCode'" />
+      <ResetPasswordForm v-else-if="store.forgotPasswordStep === 'resetPassword'" />
+    </Transition>
+    <div class="flex justify-center">
+      <UiButton :name="t('auth.forgotPasswordForm.backToLogin')" variant="backToSignIn" @click="store.closeForgotPassword()" />
+    </div>
+  </BaseModal>
 </template>
 
 <script setup lang="ts">
@@ -25,6 +23,7 @@ import { useI18n } from "vue-i18n";
 import { useLoginAuthStore } from "@/features/login-auth";
 import { SendCodeForm, VerifyCodeForm, ResetPasswordForm } from "@/features/login-auth";
 import { UiButton } from "@/shared/ui/button";
+import { BaseModal } from "@/shared/ui/base-modal";
 
 const { t } = useI18n();
 

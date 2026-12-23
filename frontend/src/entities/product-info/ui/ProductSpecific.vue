@@ -21,6 +21,7 @@
           type="button"
           v-for="size in isAvailableSizes(props.product)"
           :key="size.name"
+          :aria-label="t('aria.size')"
           :class="selectedSizesClass(size, props.product, props.user.role)"
           @click="emit('addSize', size, props.user, props.product)"
         >

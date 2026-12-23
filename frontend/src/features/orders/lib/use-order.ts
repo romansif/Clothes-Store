@@ -1,22 +1,21 @@
-import { computed, ref } from "vue";
+import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 
-import type { OrderPosition, Product, SellerOrderProps } from "@/shared/model";
-
-const clipboard = ref<boolean>(false);
+import { useOrderStore, type OrderPosition, type Product, type SellerOrderProps } from "@/shared/model";
 
 const COMMISSION_RATE = 0.08;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export const useOrder = () => {
+  const store = useOrderStore();
   const { t } = useI18n();
 
   const copyText = async (id: string) => {
     try {
-      clipboard.value = true;
+      store.clipboard = true;
 
       setTimeout(() => {
-        clipboard.value = false;
+        store.clipboard = false;
       }, 1500);
 
       await navigator.clipboard.writeText(id);
@@ -70,8 +69,6 @@ export const useOrder = () => {
   };
 
   return {
-    clipboard,
-
     copyText,
     orderQuantity,
     orderPreview,

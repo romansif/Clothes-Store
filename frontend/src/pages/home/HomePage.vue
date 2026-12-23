@@ -14,7 +14,7 @@
     <SideBar v-if="store.sideBar" />
   </Transition>
   <Transition name="modal">
-    <NfcModal v-if="nfcModal" />
+    <NfcModal v-if="modal.nfcModal" />
   </Transition>
 </template>
 
@@ -27,9 +27,10 @@ import { AsideFilterProducts } from "@/widgets/filter-product";
 import { NavBar, SideBar } from "@/widgets/navigation";
 import { Footer } from "@/widgets/footer";
 import { NfcModal } from "@/shared/ui/nfc-modal";
-import { nfcModal } from "@/shared/ui/nfc-modal/toggle-nfc";
+import { useNfcModalStore } from "@/shared/ui/nfc-modal";
 
 const filter = useFilterStore();
 const store = useSideBarStore();
+const modal = useNfcModalStore();
 const { user } = useUserData();
 </script>

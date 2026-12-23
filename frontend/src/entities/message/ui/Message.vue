@@ -8,7 +8,8 @@
         <button
           type="button"
           v-for="(image, index) in props.message.images"
-          :key="`${image}-${index}`"
+          :key="image"
+          :aria-label="t('aria.uploadPhoto')"
           class="h-28 w-24 cursor-pointer rounded-xl object-cover sm:h-35 sm:w-30"
           @click="emit('toggleMessagePhotos', props.message.images, index)"
         >

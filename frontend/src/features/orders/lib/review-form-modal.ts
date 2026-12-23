@@ -26,7 +26,10 @@ export const useReviewFormModalStore = defineStore("reviewsFormModal", () => {
 
     review.productId = "";
 
-    await Promise.all([queryClient.invalidateQueries({ queryKey: ["reviews"] }), queryClient.invalidateQueries({ queryKey: ["filteredReviews"] })]);
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["reviews"] }),
+      queryClient.invalidateQueries({ queryKey: ["filteredReviews"] }),
+    ]);
   };
 
   return {

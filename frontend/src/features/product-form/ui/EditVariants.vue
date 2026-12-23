@@ -18,15 +18,15 @@
             type="button"
             :class="[
               'relative z-10 cursor-pointer rounded-full px-2 py-2 tracking-widest transition-colors duration-300 sm:px-4',
-              countMode === mode.code ? 'text-white' : 'text-black',
+              store.countMode === mode.code ? 'text-white' : 'text-black',
             ]"
-            @click="countMode = mode.code"
+            @click="store.countMode = mode.code"
           >
             {{ t(`countMode.${mode.code}`) }}
           </button>
         </div>
       </div>
-      <div v-if="countMode === 'SAME'" class="flex flex-col gap-3 md:flex-row md:items-center md:gap-0">
+      <div v-if="store.countMode === 'SAME'" class="flex flex-col gap-3 md:flex-row md:items-center md:gap-0">
         <UiInput
           v-model="store.productForm.quantity"
           @input="toggleAllVariants"
@@ -47,7 +47,11 @@
               <span class="text-xs font-bold text-black uppercase">{{ color.colorName }}</span>
             </div>
             <div class="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2 sm:gap-3">
-              <label v-for="size in uniqueSizes(props.product)" :key="`${color.colorName}-${size}`" class="flex flex-col items-center gap-1">
+              <label
+                v-for="size in uniqueSizes(props.product)"
+                :key="`${color.colorName}-${size}`"
+                class="flex flex-col items-center gap-1"
+              >
                 <span class="text-xs font-medium text-[#6B6B6B]">{{ size }}</span>
                 <input
                   type="number"
@@ -174,8 +178,8 @@ const { t } = useI18n();
 const store = useProductFormStore();
 const { editProductColors } = useEditProductColors();
 const { editProductQuantity } = useEditProductQuantity();
-const { toggleAllVariants, variantCount, countMode } = productFormHelper();
-const { indicatorStyle } = useProductForm(countMode);
+const { toggleAllVariants, variantCount } = productFormHelper();
+const { indicatorStyle } = useProductForm(store.countMode);
 const { pureInfoColors, pureColorsName, pureSizesName, isAvailableSizes, uniqueSizes, uniqueColors } = productHelper();
 
 const onCountInput = (color: ReturnType<typeof uniqueColors>[number], size: string, event: Event) => {

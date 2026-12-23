@@ -38,10 +38,10 @@
       </div>
     </div>
     <div @click.stop class="mt-2 flex w-full flex-col gap-3 sm:mt-7 sm:flex-row sm:justify-center sm:gap-6">
-      <router-link :to="{ path: `/profile/${user?.id}` }" class="block sm:w-auto" @click="closeSuccessFull">
+      <router-link :to="{ path: `/profile/${user?.id}` }" :aria-label="t('aria.close')" class="block sm:w-auto" @click="closeSuccessFull">
         <UiButton :name="t('paymentSuccess.viewOrders')" variant="viewMyOrders" />
       </router-link>
-      <router-link :to="{ name: 'shop' }" class="block sm:w-auto" @click="closeSuccessFull">
+      <router-link :to="{ name: 'shop' }" class="block sm:w-auto" :aria-label="t('aria.close')" @click="closeSuccessFull">
         <UiButton :name="t('paymentSuccess.continueShopping')" variant="paymentSuccess" />
       </router-link>
     </div>

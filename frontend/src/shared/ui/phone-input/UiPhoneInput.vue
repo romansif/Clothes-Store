@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col gap-2">
-    <div class="flex gap-3">
+    <label class="flex gap-3">
       <select v-model="store.selectedCountryCode" :class="props.selectClass">
         <option v-for="country in COUNTRIES" :key="country.code" :value="country.code">
           {{ country.name }}
@@ -14,7 +14,7 @@
         :placeholder="currentCountry?.placeholder"
         v-bind="$attrs"
       />
-    </div>
+    </label>
     <span v-if="props.errorMessage" class="text-xs text-red-600">
       {{ t(props.errorMessage) }}
     </span>

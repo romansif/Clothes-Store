@@ -1,4 +1,4 @@
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { defineStore } from "pinia";
 
 import { useLoginFormStore, useResetPasswordFormStore } from "@/entities/login";
@@ -10,6 +10,12 @@ export const useLoginAuthStore = defineStore("loginAuth", () => {
   const signInSection = ref(false);
   const forgotPassword = ref(false);
   const forgotPasswordStep = ref("sendCode");
+
+  const useLoginErrorMessage = computed(() => {
+    const store = useLoginFormStore();
+
+    return store.form.email || store.form.password;
+  });
 
   const toggleSignIn = () => {
     signInSection.value = !signInSection.value;
@@ -31,6 +37,7 @@ export const useLoginAuthStore = defineStore("loginAuth", () => {
     signInSection,
     forgotPassword,
     forgotPasswordStep,
+    useLoginErrorMessage,
     toggleSignIn,
     openForgotPassword,
     closeForgotPassword,

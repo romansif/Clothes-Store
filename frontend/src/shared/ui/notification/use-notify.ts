@@ -1,37 +1,33 @@
-import { computed, ref } from "vue";
+import { computed } from "vue";
 import error from "@/assets/icons/notification/error.svg";
 import payment_success from "@/assets/icons/notification/payment-success.svg";
 import success from "@/assets/icons/notification/success.svg";
 
 import type { NotificationProps } from "@/shared/ui/notification";
-import { notifyErrorMessages, notifyMessages } from "@/shared/ui/notification/notification-messages";
-
-const notify = ref<boolean>(false);
-const notifyProps = ref<NotificationProps | null>({
-  variant: "login",
-  state: "success",
-});
+import { notifyErrorMessages, notifyMessages, useNotifyStore } from "@/shared/ui/notification";
 
 export const useBaseModals = () => {
+  const store = useNotifyStore();
+
   const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
   const openNotify = async (props: NotificationProps) => {
-    notify.value = true;
-    notifyProps.value = { ...props };
+    store.notify = true;
+    store.notifyProps = { ...props };
 
     await delay(3000);
 
-    notify.value = false;
-    notifyProps.value = null;
+    store.notify = false;
+    store.notifyProps = null;
   };
 
   const closeNotify = () => {
-    notify.value = false;
-    notifyProps.value = null;
+    store.notify = false;
+    store.notifyProps = null;
   };
 
   const message = computed(() => {
-    const props = notifyProps.value;
+    const props = store.notifyProps;
     if (!props) return null;
 
     const table = props.state === "error" ? notifyErrorMessages : notifyMessages;
@@ -45,7 +41,7 @@ export const useBaseModals = () => {
   });
 
   const image = computed(() => {
-    const props = notifyProps.value;
+    const props = store.notifyProps;
     if (!props) return null;
 
     const notPayment = props.state === "error" ? error : success;
@@ -58,8 +54,6 @@ export const useBaseModals = () => {
   });
 
   return {
-    notify,
-    notifyProps,
     message,
     image,
     openNotify,

@@ -13,7 +13,7 @@
           <h1 class="text-4xl font-extrabold">{{ t("nav.shopAll") }}</h1>
         </div>
       </div>
-      <div class="relative mt-8 w-full xl:w-92.5">
+      <label class="relative mt-8 w-full xl:w-92.5">
         <img :src="search" alt="" loading="eager" class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2" />
         <input
           v-model="searchForm.form"
@@ -21,10 +21,15 @@
           :placeholder="t('nav.searchPlaceholder')"
           class="h-12.5 w-full border-b-2 border-[#D9D9D9] px-11 font-montserrat transition duration-400 outline-none placeholder:text-right"
         />
-        <button type="button" class="absolute top-1/2 right-4 w-6 -translate-y-1/2 cursor-pointer" @click="searchForm.reset()">
+        <button
+          type="button"
+          :aria-label="t('aria.close')"
+          class="absolute top-1/2 right-4 w-6 -translate-y-1/2 cursor-pointer"
+          @click="searchForm.reset()"
+        >
           <img v-if="searchForm.form" :src="del" alt="" loading="eager" />
         </button>
-      </div>
+      </label>
     </div>
     <div class="mt-8 flex flex-col gap-5 xl:mt-0">
       <div class="hidden gap-x-5 gap-y-2 font-medium sm:grid sm:grid-cols-4 xl:mt-16">

@@ -10,13 +10,14 @@
       class="no-scrollbar flex gap-10 overflow-x-auto pt-6 whitespace-nowrap xl:gap-22.5"
     >
       <ProductCard
-        v-for="product in weekProducts"
+        v-for="(product, index) in weekProducts"
         :key="product.id"
         :user="props.user"
         :product="product"
         :array="weekProducts"
         :favorite="favorite"
-        :variant="'week'"
+        variant="week"
+        :priority="index < 4"
         @toggle-to-favorite="toggleFavorite({ favorite, product })"
       />
     </TransitionGroup>

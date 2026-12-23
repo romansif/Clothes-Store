@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { useBaseModals } from "@/shared/ui/notification";
+import { useNotifyStore } from "@/shared/ui/notification";
 import { Notification } from "@/shared/ui/notification";
 
-const { notify } = useBaseModals();
+const modal = useNotifyStore();
 </script>
 
 <template>
   <router-view />
   <Transition name="notify">
-    <Notification v-if="notify" />
+    <Notification v-if="modal.notify" />
   </Transition>
 </template>
 

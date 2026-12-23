@@ -1,5 +1,3 @@
-import { ref } from "vue";
-
 import { useVerifyCode } from "@/features/login-auth";
 import { useResetPasswordFormStore } from "@/entities/login";
 
@@ -8,14 +6,12 @@ const otpCode = {
   disabled: false,
 };
 
-const inputs = ref<HTMLInputElement[]>([]);
-
 export const addCode = () => {
   const store = useResetPasswordFormStore();
 
   const { verifyCode } = useVerifyCode();
 
-  const focusAt = (i: number) => inputs.value[Math.max(0, Math.min(i, otpCode.length - 1))]?.focus();
+  const focusAt = (i: number) => store.inputs[Math.max(0, Math.min(i, otpCode.length - 1))]?.focus();
 
   const setCode = (code: string) => {
     store.verifyCodeForm.otpCode = code.slice(0, code.length);
@@ -55,7 +51,7 @@ export const addCode = () => {
   const onFocus = (i: number) => {
     const target = Math.min(i, store.verifyCodeForm.otpCode.length);
     if (target !== i) return focusAt(target);
-    inputs.value[i]?.select();
+    store.inputs[i]?.select();
   };
 
   const onPaste = (event: ClipboardEvent) => {
@@ -69,7 +65,6 @@ export const addCode = () => {
 
   return {
     otpCode,
-    inputs,
     onInput,
     onFocus,
     onKeydown,
