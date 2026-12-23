@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { usePaymentItemStore } from "@/entities/checkout-payment";
+import { CheckoutPaymentList } from "@/features/checkout-payment-dashboard";
+
+const { t } = useI18n();
+const store = usePaymentItemStore();
+</script>
+
 <template>
   <div class="mt-8 flex flex-col gap-5 font-[Montserrat]">
     <div class="flex flex-col">
@@ -11,12 +20,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { usePaymentItemStore } from "@/entities/checkout-payment";
-import { CheckoutPaymentList } from "@/features/checkout-payment-dashboard";
-
-const { t } = useI18n();
-const store = usePaymentItemStore();
-</script>

@@ -1,3 +1,14 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { usePaymentEditStore } from "@/shared/lib";
+import { UiButton } from "@/shared/ui/button";
+import { EditCardForm } from "@/features/edit-saved-card";
+import { BaseModal } from "@/shared/ui/base-modal";
+
+const { t } = useI18n();
+const paymentModal = usePaymentEditStore();
+</script>
+
 <template>
   <BaseModal panel-class="flex h-full w-full flex-col bg-white p-5 lg:h-fit lg:w-150 lg:rounded-xl" @close="paymentModal.closeEditCard()">
     <UiButton :name="t('common.exit')" variant="exitClose" @click="paymentModal.closeEditCard()" />
@@ -12,14 +23,3 @@
     <EditCardForm />
   </BaseModal>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { usePaymentEditStore } from "@/shared/lib";
-import { UiButton } from "@/shared/ui/button";
-import { EditCardForm } from "@/features/edit-saved-card";
-import { BaseModal } from "@/shared/ui/base-modal";
-
-const { t } = useI18n();
-const paymentModal = usePaymentEditStore();
-</script>

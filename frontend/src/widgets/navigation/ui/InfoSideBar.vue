@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import { onMounted } from "vue";
+import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
+import { infoRouteClass, infoSelectRouteClass, baseInfoRouteClass, useSideBarStore, useNavBar } from "@/widgets/navigation";
+import { useCartStore } from "@/shared/model";
+
+import right_arrow from "@/assets/icons/arrows/arrow-right-white.svg";
+
+const route = useRoute();
+
+const { t } = useI18n();
+const cart = useCartStore();
+const store = useSideBarStore();
+const { INFO_LINKS } = useNavBar(route);
+
+onMounted(cart.reset);
+</script>
+
 <template>
   <aside class="fixed inset-0 z-50">
     <div class="flex h-screen flex-col items-start overflow-y-auto bg-black px-4 py-6 font-montserrat sm:w-76.25 md:w-82.5">
@@ -21,22 +40,3 @@
     </div>
   </aside>
 </template>
-
-<script setup lang="ts">
-import { onMounted } from "vue";
-import { useI18n } from "vue-i18n";
-import { useRoute } from "vue-router";
-import { infoRouteClass, infoSelectRouteClass, baseInfoRouteClass, useSideBarStore, useNavBar } from "@/widgets/navigation";
-import { useCartStore } from "@/shared/model";
-
-import right_arrow from "@/assets/icons/arrows/arrow-right-white.svg";
-
-const route = useRoute();
-
-const { t } = useI18n();
-const cart = useCartStore();
-const store = useSideBarStore();
-const { INFO_LINKS } = useNavBar(route);
-
-onMounted(cart.reset);
-</script>

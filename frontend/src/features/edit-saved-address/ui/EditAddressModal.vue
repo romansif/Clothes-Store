@@ -1,3 +1,14 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useAddressEditStore } from "@/shared/lib";
+import { UiButton } from "@/shared/ui/button";
+import { EditAddressForm } from "@/features/edit-saved-address";
+import { BaseModal } from "@/shared/ui/base-modal";
+
+const { t } = useI18n();
+const addressModal = useAddressEditStore();
+</script>
+
 <template>
   <BaseModal
     panel-class="flex h-full w-full flex-col bg-white p-5 lg:h-fit lg:w-225 lg:rounded-xl"
@@ -15,14 +26,3 @@
     <EditAddressForm />
   </BaseModal>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useAddressEditStore } from "@/shared/lib";
-import { UiButton } from "@/shared/ui/button";
-import { EditAddressForm } from "@/features/edit-saved-address";
-import { BaseModal } from "@/shared/ui/base-modal";
-
-const { t } = useI18n();
-const addressModal = useAddressEditStore();
-</script>

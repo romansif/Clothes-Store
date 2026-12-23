@@ -1,3 +1,15 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useCheckoutItems, orderPriceInfo } from "@/shared/lib";
+import { useCheckoutSessionStore } from "@/shared/model";
+import { CheckoutOrderList } from "@/features/checkout-order-info";
+
+const { t } = useI18n();
+const store = useCheckoutSessionStore();
+const { checkoutItems } = useCheckoutItems();
+const { price, totalPrice, commissionPrice, ship } = orderPriceInfo();
+</script>
+
 <template>
   <aside class="w-full max-w-lg md:max-w-xl lg:sticky lg:top-6 lg:w-80 lg:max-w-none lg:shrink-0 lg:self-start xl:w-100">
     <div class="flex items-center">
@@ -35,15 +47,3 @@
     </div>
   </aside>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useCheckoutItems, orderPriceInfo } from "@/shared/lib";
-import { useCheckoutSessionStore } from "@/shared/model";
-import { CheckoutOrderList } from "@/features/checkout-order-info";
-
-const { t } = useI18n();
-const store = useCheckoutSessionStore();
-const { checkoutItems } = useCheckoutItems();
-const { price, totalPrice, commissionPrice, ship } = orderPriceInfo();
-</script>

@@ -1,3 +1,13 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { INFORMATION_PHONE_CLASS, INFORMATION_SELECT_PHONE_CLASS, useInformationFormStore } from "@/entities/checkout-information";
+import { CheckoutInput } from "@/shared/ui/checkout-input";
+import { UiPhoneInput } from "@/shared/ui/phone-input";
+
+const { t } = useI18n();
+const store = useInformationFormStore();
+</script>
+
 <template>
   <div class="flex flex-col gap-2">
     <div class="flex gap-2">
@@ -17,13 +27,3 @@
     />
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { INFORMATION_PHONE_CLASS, INFORMATION_SELECT_PHONE_CLASS, useInformationFormStore } from "@/entities/checkout-information";
-import { CheckoutInput } from "@/shared/ui/checkout-input";
-import { UiPhoneInput } from "@/shared/ui/phone-input";
-
-const { t } = useI18n();
-const store = useInformationFormStore();
-</script>

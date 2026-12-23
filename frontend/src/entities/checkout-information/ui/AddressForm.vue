@@ -1,3 +1,13 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { IMaskComponent as IMask } from "vue-imask";
+import { postalCode, POSTAL_CODE_CLASS, useInformationFormStore } from "@/entities/checkout-information";
+import { CheckoutInput } from "@/shared/ui/checkout-input";
+
+const { t } = useI18n();
+const store = useInformationFormStore();
+</script>
+
 <template>
   <label class="text-xs font-medium md:text-sm">{{ t("checkout.shippingAddress") }}</label>
   <div class="flex flex-col gap-3">
@@ -26,13 +36,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { IMaskComponent as IMask } from "vue-imask";
-import { postalCode, POSTAL_CODE_CLASS, useInformationFormStore } from "@/entities/checkout-information";
-import { CheckoutInput } from "@/shared/ui/checkout-input";
-
-const { t } = useI18n();
-const store = useInformationFormStore();
-</script>

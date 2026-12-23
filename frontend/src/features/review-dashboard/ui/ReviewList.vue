@@ -1,21 +1,3 @@
-<template>
-  <TransitionGroup
-    name="list"
-    tag="ul"
-    v-if="props.reviews"
-    @scroll="dashboard.loadFiveReviews()"
-    class="no-scrollbar flex max-h-200 min-h-80 flex-col overflow-y-auto scroll-smooth"
-  >
-    <ReviewItem
-      v-for="review in visibleReviews"
-      :key="review.id"
-      :review="review"
-      :user-avatar="avatar"
-      @toggle-review="dashboard.toggleReviewPhotos"
-    />
-  </TransitionGroup>
-</template>
-
 <script setup lang="ts">
 import { computed, watch } from "vue";
 import { userAvatar } from "@/shared/lib";
@@ -38,3 +20,21 @@ watch(dashboard, () => {
   store.visibleReviewsCount = 4;
 });
 </script>
+
+<template>
+  <TransitionGroup
+    name="list"
+    tag="ul"
+    v-if="props.reviews"
+    @scroll="dashboard.loadFiveReviews()"
+    class="no-scrollbar flex max-h-200 min-h-80 flex-col overflow-y-auto scroll-smooth"
+  >
+    <ReviewItem
+      v-for="review in visibleReviews"
+      :key="review.id"
+      :review="review"
+      :user-avatar="avatar"
+      @toggle-review="dashboard.toggleReviewPhotos"
+    />
+  </TransitionGroup>
+</template>

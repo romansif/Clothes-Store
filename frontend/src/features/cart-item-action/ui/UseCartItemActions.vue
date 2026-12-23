@@ -1,3 +1,17 @@
+<script setup lang="ts">
+import { productHelper } from "@/shared/lib";
+import { sizeClass, sizeUrl } from "@/entities/cart-item";
+import { AddToOrder, DeleteCartItemButton, UpdateQuantityItem } from "@/features/cart-item-action";
+import type { CartItem } from "@/shared/model";
+
+const props = defineProps<{
+  product: CartItem;
+  cart: CartItem[];
+}>();
+
+const { pureColors } = productHelper();
+</script>
+
 <template>
   <div class="flex flex-col md:gap-15">
     <div class="flex flex-col gap-2 md:gap-4">
@@ -15,17 +29,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { productHelper } from "@/shared/lib";
-import { sizeClass, sizeUrl } from "@/entities/cart-item";
-import { AddToOrder, DeleteCartItemButton, UpdateQuantityItem } from "@/features/cart-item-action";
-import type { CartItem } from "@/shared/model";
-
-const props = defineProps<{
-  product: CartItem;
-  cart: CartItem[];
-}>();
-
-const { pureColors } = productHelper();
-</script>

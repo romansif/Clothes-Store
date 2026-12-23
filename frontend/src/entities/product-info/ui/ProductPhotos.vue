@@ -1,3 +1,16 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { productHelper } from "@/shared/lib";
+import type { Product } from "@/shared/model";
+
+const props = defineProps<{
+  product: Product;
+}>();
+
+const { t } = useI18n();
+const { changeImg, productInfoPreview, angelCards } = productHelper();
+</script>
+
 <template>
   <div class="flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-8 lg:flex-col lg:gap-12 xl:flex-row">
     <img :src="productInfoPreview(props.product)" alt="" loading="lazy" class="w-full object-cover md:w-97" />
@@ -17,16 +30,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { productHelper } from "@/shared/lib";
-import type { Product } from "@/shared/model";
-
-const props = defineProps<{
-  product: Product;
-}>();
-
-const { t } = useI18n();
-const { changeImg, productInfoPreview, angelCards } = productHelper();
-</script>

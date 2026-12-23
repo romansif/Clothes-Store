@@ -1,3 +1,30 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { computed } from "vue";
+import { useAddToCart, isInStock, isInCart, useSizeGuideStore } from "@/features/product-info";
+import { useStartConversation, useUpdateCartItem } from "@/shared/api";
+import { SizeGuideModal } from "@/features/product-info";
+import { UiButton } from "@/shared/ui/button";
+import type { CartItem, Product, User } from "@/shared/model";
+
+import plus from "@/assets/icons/cart/plus.svg";
+import minus from "@/assets/icons/cart/minus.svg";
+
+const props = defineProps<{
+  user: User;
+  product: Product;
+  cart: CartItem[];
+}>();
+
+const cartItem = computed(() => isInCart(props.cart, props.product));
+
+const { t } = useI18n();
+const store = useSizeGuideStore();
+const { addToCart } = useAddToCart();
+const { startConversation } = useStartConversation();
+const { updateCartItemQuantity } = useUpdateCartItem();
+</script>
+
 <template>
   <div class="mt-4 flex flex-col gap-6">
     <div class="flex flex-col gap-3">
@@ -61,30 +88,3 @@
     <SizeGuideModal v-if="store.sizeGuideModel" :product="props.product" />
   </Transition>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { computed } from "vue";
-import { useAddToCart, isInStock, isInCart, useSizeGuideStore } from "@/features/product-info";
-import { useStartConversation, useUpdateCartItem } from "@/shared/api";
-import { SizeGuideModal } from "@/features/product-info";
-import { UiButton } from "@/shared/ui/button";
-import type { CartItem, Product, User } from "@/shared/model";
-
-import plus from "@/assets/icons/cart/plus.svg";
-import minus from "@/assets/icons/cart/minus.svg";
-
-const props = defineProps<{
-  user: User;
-  product: Product;
-  cart: CartItem[];
-}>();
-
-const cartItem = computed(() => isInCart(props.cart, props.product));
-
-const { t } = useI18n();
-const store = useSizeGuideStore();
-const { addToCart } = useAddToCart();
-const { startConversation } = useStartConversation();
-const { updateCartItemQuantity } = useUpdateCartItem();
-</script>

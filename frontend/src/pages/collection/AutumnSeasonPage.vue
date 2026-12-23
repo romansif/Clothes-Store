@@ -1,3 +1,16 @@
+<script setup lang="ts">
+import { useUserData } from "@/shared/lib";
+import { useSeasonProductData } from "@/widgets/season-list";
+import { SeasonsHeader } from "@/widgets/navigation";
+import { SeasonList } from "@/widgets/season-list";
+import { EmptyState, ErrorState } from "@/shared/ui/state";
+import { GridSkeleton } from "@/shared/ui/grid-skeleton";
+import { Pagination } from "@/shared/ui/pagination";
+
+const { user } = useUserData();
+const { seasonCatalog, totalPages, isLoading, isFetching, isError, refetch } = useSeasonProductData("Autumn");
+</script>
+
 <template>
   <main class="flex flex-col">
     <SeasonsHeader />
@@ -12,16 +25,3 @@
     </Transition>
   </main>
 </template>
-
-<script setup lang="ts">
-import { useUserData } from "@/shared/lib";
-import { useSeasonProductData } from "@/widgets/season-list";
-import { SeasonsHeader } from "@/widgets/navigation";
-import { SeasonList } from "@/widgets/season-list";
-import { EmptyState, ErrorState } from "@/shared/ui/state";
-import { GridSkeleton } from "@/shared/ui/grid-skeleton";
-import { Pagination } from "@/shared/ui/pagination";
-
-const { user } = useUserData();
-const { seasonCatalog, totalPages, isLoading, isFetching, isError, refetch } = useSeasonProductData("Autumn");
-</script>

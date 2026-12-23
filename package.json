@@ -4,7 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "pnpm": {
-    "onlyBuiltDependencies": ["bcrypt", "esbuild"]
+    "onlyBuiltDependencies": [
+      "bcrypt",
+      "esbuild"
+    ]
   },
   "scripts": {
     "dev": "concurrently -n backend,frontend -c blue,green \"pnpm dev:backend\" \"pnpm dev:frontend\"",
@@ -16,11 +19,13 @@
     "format": "pnpm --filter frontend format",
     "format:check": "pnpm --filter frontend format:check",
     "lint": "pnpm --filter frontend lint",
+    "lint:order": "pnpm --filter frontend lint:order",
     "lint:keys": "pnpm --filter frontend lint:keys",
     "lint:html": "pnpm --filter frontend lint:html",
     "lint:state": "pnpm --filter frontend lint:state",
     "lint:images": "pnpm --filter frontend lint:images",
-    "lint:fsd": "pnpm --filter frontend lint:fsd"
+    "lint:fsd": "pnpm --filter frontend lint:fsd",
+    "prepare": "husky"
   },
   "dependencies": {
     "@intl-tel-input/vue": "^29.1.2",
@@ -29,6 +34,8 @@
   },
   "devDependencies": {
     "@types/node": "^24.12.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "tsx": "^4.23.12",
     "typescript": "~5.9.3"
   }

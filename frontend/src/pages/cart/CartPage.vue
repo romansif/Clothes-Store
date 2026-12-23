@@ -1,3 +1,13 @@
+<script setup lang="ts">
+import { useCartData, useUserData } from "@/shared/lib";
+import { FavoriteCartHeader } from "@/widgets/favorite-cart-header";
+import { CartList } from "@/widgets/cart-list";
+import { CartInfo } from "@/features/cart-item-action";
+
+const { user } = useUserData();
+const { cart } = useCartData();
+</script>
+
 <template>
   <main class="flex flex-col gap-8 sm:px-12 xl:mt-20">
     <FavoriteCartHeader />
@@ -9,13 +19,3 @@
     </div>
   </main>
 </template>
-
-<script setup lang="ts">
-import { useCartData, useUserData } from "@/shared/lib";
-import { FavoriteCartHeader } from "@/widgets/favorite-cart-header";
-import { CartList } from "@/widgets/cart-list";
-import { CartInfo } from "@/features/cart-item-action";
-
-const { user } = useUserData();
-const { cart } = useCartData();
-</script>

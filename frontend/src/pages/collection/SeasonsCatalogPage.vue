@@ -1,3 +1,8 @@
+<script setup lang="ts">
+import { HeaderCatalog } from "@/widgets/navigation";
+import { SeasonsCatalog } from "@/widgets/season-catalog";
+</script>
+
 <template>
   <main class="flex flex-col gap-6">
     <HeaderCatalog />
@@ -6,8 +11,3 @@
     </div>
   </main>
 </template>
-
-<script setup lang="ts">
-import { HeaderCatalog } from "@/widgets/navigation";
-import { SeasonsCatalog } from "@/widgets/season-catalog";
-</script>

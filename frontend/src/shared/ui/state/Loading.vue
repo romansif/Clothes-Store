@@ -1,3 +1,11 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+
+import spinner from "@/assets/icons/loading/spinner.svg";
+
+const { t } = useI18n();
+</script>
+
 <template>
   <div class="fixed inset-0 z-50 flex items-center justify-center bg-[#F0F0F0] font-montserrat">
     <div class="flex flex-col items-center gap-8">
@@ -9,11 +17,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-
-import spinner from "@/assets/icons/loading/spinner.svg";
-
-const { t } = useI18n();
-</script>

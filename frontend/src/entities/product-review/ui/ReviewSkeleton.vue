@@ -1,3 +1,5 @@
+<script setup lang="ts"></script>
+
 <template>
   <li class="flex animate-pulse flex-col gap-2 border-t border-[#D9D9D9] py-5 motion-reduce:animate-none" aria-hidden="true">
     <div class="flex w-full gap-10">
@@ -23,5 +25,3 @@
     </div>
   </li>
 </template>
-
-<script setup lang="ts"></script>

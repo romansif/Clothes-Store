@@ -1,3 +1,25 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
+import { IMaskComponent as IMask } from "vue-imask";
+import { baseSelectClass, productSpecific, SKU_CLASS, PRODUCT_FORM_ERROR_CLASS, useProductFormStore } from "@/shared/model";
+import { clearErrorsOnChange, isCreate } from "@/shared/lib";
+import { UiInput } from "@/shared/ui/input";
+import { UiProductTextarea } from "@/shared/ui/product-textarea";
+import type { Product } from "@/shared/model";
+
+const props = defineProps<{
+  product?: Product;
+}>();
+
+const route = useRoute();
+const { t } = useI18n();
+const store = useProductFormStore();
+const { COLLECTIONS, CATEGORIES, MATERIALS, GENDERS, SKU_MASK } = productSpecific();
+
+clearErrorsOnChange(store.productForm, store.productErrors);
+</script>
+
 <template>
   <div class="mt-6 flex w-80 flex-col gap-6 rounded bg-white p-4.5 sm:w-160 md:w-full md:p-6.5 md:shadow-xl">
     <div class="flex flex-col gap-1">
@@ -195,25 +217,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useRoute } from "vue-router";
-import { IMaskComponent as IMask } from "vue-imask";
-import { baseSelectClass, productSpecific, SKU_CLASS, PRODUCT_FORM_ERROR_CLASS, useProductFormStore } from "@/shared/model";
-import { clearErrorsOnChange, isCreate } from "@/shared/lib";
-import { UiInput } from "@/shared/ui/input";
-import { UiProductTextarea } from "@/shared/ui/product-textarea";
-import type { Product } from "@/shared/model";
-
-const props = defineProps<{
-  product?: Product;
-}>();
-
-const route = useRoute();
-const { t } = useI18n();
-const store = useProductFormStore();
-const { COLLECTIONS, CATEGORIES, MATERIALS, GENDERS, SKU_MASK } = productSpecific();
-
-clearErrorsOnChange(store.productForm, store.productErrors);
-</script>

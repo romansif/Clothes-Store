@@ -1,3 +1,21 @@
+<script setup lang="ts">
+import { computed } from "vue";
+import { useI18n } from "vue-i18n";
+import { usePaginationStore } from "@/shared/model";
+import { usePagination } from "@/shared/ui/pagination/index";
+
+import right from "@/assets/icons/arrows/arrow-right.svg";
+import left from "@/assets/icons/arrows/arrow-left.svg";
+
+const props = defineProps<{
+  totalPages: number;
+}>();
+
+const { t } = useI18n();
+const pagination = usePaginationStore();
+const items = computed(() => usePagination(pagination.page, props.totalPages));
+</script>
+
 <template>
   <nav v-if="props.totalPages > 1" class="grid grid-cols-[1fr_auto_1fr] items-center backdrop-blur">
     <button
@@ -40,21 +58,3 @@
     </button>
   </nav>
 </template>
-
-<script setup lang="ts">
-import { computed } from "vue";
-import { useI18n } from "vue-i18n";
-import { usePaginationStore } from "@/shared/model";
-import { usePagination } from "@/shared/ui/pagination/index";
-
-import right from "@/assets/icons/arrows/arrow-right.svg";
-import left from "@/assets/icons/arrows/arrow-left.svg";
-
-const props = defineProps<{
-  totalPages: number;
-}>();
-
-const { t } = useI18n();
-const pagination = usePaginationStore();
-const items = computed(() => usePagination(pagination.page, props.totalPages));
-</script>

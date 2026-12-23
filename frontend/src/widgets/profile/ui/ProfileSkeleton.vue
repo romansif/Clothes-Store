@@ -1,3 +1,7 @@
+<script setup lang="ts">
+
+</script>
+
 <template>
   <div class="flex w-full animate-pulse flex-col md:w-175" aria-busy="true">
     <div class="flex py-5">
@@ -20,7 +24,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-
-</script>

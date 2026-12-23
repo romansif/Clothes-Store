@@ -1,3 +1,21 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { ratingHelper } from "@/entities/product-review";
+import type { ImageItem, Review } from "@/shared/model";
+
+const props = defineProps<{
+  review: Review;
+  userAvatar: () => string;
+}>();
+
+const emit = defineEmits<{
+  toggleReview: [array: ImageItem[] | undefined, index: number];
+}>();
+
+const { t } = useI18n();
+const { starCountSrc, reviewAngel } = ratingHelper();
+</script>
+
 <template>
   <li class="flex flex-col gap-2 border-t border-[#D9D9D9] py-5">
     <div class="flex w-full gap-10 font-medium">
@@ -50,21 +68,3 @@
     </div>
   </li>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { ratingHelper } from "@/entities/product-review";
-import type { ImageItem, Review } from "@/shared/model";
-
-const props = defineProps<{
-  review: Review;
-  userAvatar: () => string;
-}>();
-
-const emit = defineEmits<{
-  toggleReview: [array: ImageItem[] | undefined, index: number];
-}>();
-
-const { t } = useI18n();
-const { starCountSrc, reviewAngel } = ratingHelper();
-</script>

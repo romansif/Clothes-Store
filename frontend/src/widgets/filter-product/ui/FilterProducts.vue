@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useSizesStore } from "@/shared/model";
+import { filterLabelKey, filterProduct } from "@/shared/lib";
+import { useProductsData } from "@/shared/lib";
+import { filterSizeClass, filterClass, selectedFilterAndSizeClass } from "@/widgets/filter-product";
+import { useFilterStore } from "@/widgets/filter-product";
+
+import square from "@/assets/icons/squares/square.webp";
+import checked from "@/assets/icons/squares/check-square.webp";
+import arrow_down from "@/assets/icons/arrows/arrow-down.svg";
+
+const { t } = useI18n();
+const store = useSizesStore();
+const filter = useFilterStore();
+const { products } = useProductsData();
+const { priceLabel, toggleFilter, getStackCount, toggleSize, stackProducts, genders, colors, prices } = filterProduct();
+</script>
+
 <template>
   <aside class="hidden flex-col font-montserrat min-[1440px]:flex">
     <span class="text-xl font-bold">{{ t("filters.title") }}</span>
@@ -134,22 +153,3 @@
     <div class="my-3 border-b border-gray-400"></div>
   </aside>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useSizesStore } from "@/shared/model";
-import { filterLabelKey, filterProduct } from "@/shared/lib";
-import { useProductsData } from "@/shared/lib";
-import { filterSizeClass, filterClass, selectedFilterAndSizeClass } from "@/widgets/filter-product";
-import { useFilterStore } from "@/widgets/filter-product";
-
-import square from "@/assets/icons/squares/square.webp";
-import checked from "@/assets/icons/squares/check-square.webp";
-import arrow_down from "@/assets/icons/arrows/arrow-down.svg";
-
-const { t } = useI18n();
-const store = useSizesStore();
-const filter = useFilterStore();
-const { products } = useProductsData();
-const { priceLabel, toggleFilter, getStackCount, toggleSize, stackProducts, genders, colors, prices } = filterProduct();
-</script>

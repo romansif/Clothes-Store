@@ -1,3 +1,19 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
+import { useFilteredReviewsData } from "@/features/review-dashboard";
+import { useReviewDashboardStore } from "@/features/review-dashboard";
+import { ProductRating, ReviewPhotos, ReviewSkeleton, SkeletonProductRating } from "@/entities/product-review";
+import { ReviewList, ReviewsFilter } from "@/features/review-dashboard";
+import { EmptyState, ErrorState } from "@/shared/ui/state";
+
+const route = useRoute();
+
+const { t } = useI18n();
+const store = useReviewDashboardStore();
+const { filteredReviews, isLoading, isFetching, isError, refetch } = useFilteredReviewsData(route);
+</script>
+
 <template>
   <Transition name="view" mode="out-in">
     <div>
@@ -38,19 +54,3 @@
     </div>
   </Transition>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useRoute } from "vue-router";
-import { useFilteredReviewsData } from "@/features/review-dashboard";
-import { useReviewDashboardStore } from "@/features/review-dashboard";
-import { ProductRating, ReviewPhotos, ReviewSkeleton, SkeletonProductRating } from "@/entities/product-review";
-import { ReviewList, ReviewsFilter } from "@/features/review-dashboard";
-import { EmptyState, ErrorState } from "@/shared/ui/state";
-
-const route = useRoute();
-
-const { t } = useI18n();
-const store = useReviewDashboardStore();
-const { filteredReviews, isLoading, isFetching, isError, refetch } = useFilteredReviewsData(route);
-</script>

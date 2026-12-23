@@ -1,3 +1,33 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useEditProductColors, useEditProductQuantity } from "@/features/product-form";
+import { MODES, productFormHelper, productHelper, useProductForm } from "@/shared/lib";
+import { useProductFormStore } from "@/shared/model";
+import type { Product } from "@/shared/model";
+import { UiInput } from "@/shared/ui/input";
+
+const props = defineProps<{
+  product: Product;
+}>();
+
+const { t } = useI18n();
+const store = useProductFormStore();
+const { editProductColors } = useEditProductColors();
+const { editProductQuantity } = useEditProductQuantity();
+const { toggleAllVariants, variantCount } = productFormHelper();
+const { indicatorStyle } = useProductForm(store.countMode);
+const { pureInfoColors, pureColorsName, pureSizesName, isAvailableSizes, uniqueSizes, uniqueColors } = productHelper();
+
+const onCountInput = (color: ReturnType<typeof uniqueColors>[number], size: string, event: Event) => {
+  editProductQuantity({
+    product: props.product,
+    color,
+    size,
+    count: (event.target as HTMLInputElement).value,
+  });
+};
+</script>
+
 <template>
   <div class="mt-6 flex w-80 flex-col gap-6 rounded bg-white p-4.5 sm:w-160 md:w-full md:p-6.5 md:shadow-xl">
     <div class="flex w-full flex-col gap-3">
@@ -161,33 +191,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useEditProductColors, useEditProductQuantity } from "@/features/product-form";
-import { MODES, productFormHelper, productHelper, useProductForm } from "@/shared/lib";
-import { useProductFormStore } from "@/shared/model";
-import type { Product } from "@/shared/model";
-import { UiInput } from "@/shared/ui/input";
-
-const props = defineProps<{
-  product: Product;
-}>();
-
-const { t } = useI18n();
-const store = useProductFormStore();
-const { editProductColors } = useEditProductColors();
-const { editProductQuantity } = useEditProductQuantity();
-const { toggleAllVariants, variantCount } = productFormHelper();
-const { indicatorStyle } = useProductForm(store.countMode);
-const { pureInfoColors, pureColorsName, pureSizesName, isAvailableSizes, uniqueSizes, uniqueColors } = productHelper();
-
-const onCountInput = (color: ReturnType<typeof uniqueColors>[number], size: string, event: Event) => {
-  editProductQuantity({
-    product: props.product,
-    color,
-    size,
-    count: (event.target as HTMLInputElement).value,
-  });
-};
-</script>

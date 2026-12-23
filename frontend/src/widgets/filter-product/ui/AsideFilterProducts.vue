@@ -1,3 +1,33 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
+import { filterLabelKey, filterProduct } from "@/shared/lib";
+import { useProductsData } from "@/shared/lib";
+import { useFilterStore } from "@/widgets/filter-product";
+import {
+  sidebarCategoryClass,
+  selectedCategoryAndCollectionClass,
+  filterSizeClass,
+  selectedFilterAndSizeClass,
+  filterClass,
+} from "@/widgets/filter-product";
+import { useSizesStore } from "@/shared/model";
+
+import square from "@/assets/icons/squares/square.webp";
+import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
+import checked from "@/assets/icons/squares/check-square.webp";
+import arrow_down from "@/assets/icons/arrows/arrow-down.svg";
+
+const route = useRoute();
+
+const { t } = useI18n();
+const store = useSizesStore();
+const filter = useFilterStore();
+const { products } = useProductsData();
+const { priceLabel, toggleFilter, getStackCount, toggleSize, categories, category, stackProducts, genders, colors, prices } =
+  filterProduct();
+</script>
+
 <template>
   <aside class="fixed inset-0 z-50">
     <div class="flex h-screen flex-col overflow-y-auto bg-white px-6 py-6 font-montserrat sm:w-76.25 md:w-82.5">
@@ -177,33 +207,3 @@
     </div>
   </aside>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useRoute } from "vue-router";
-import { filterLabelKey, filterProduct } from "@/shared/lib";
-import { useProductsData } from "@/shared/lib";
-import { useFilterStore } from "@/widgets/filter-product";
-import {
-  sidebarCategoryClass,
-  selectedCategoryAndCollectionClass,
-  filterSizeClass,
-  selectedFilterAndSizeClass,
-  filterClass,
-} from "@/widgets/filter-product";
-import { useSizesStore } from "@/shared/model";
-
-import square from "@/assets/icons/squares/square.webp";
-import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
-import checked from "@/assets/icons/squares/check-square.webp";
-import arrow_down from "@/assets/icons/arrows/arrow-down.svg";
-
-const route = useRoute();
-
-const { t } = useI18n();
-const store = useSizesStore();
-const filter = useFilterStore();
-const { products } = useProductsData();
-const { priceLabel, toggleFilter, getStackCount, toggleSize, categories, category, stackProducts, genders, colors, prices } =
-  filterProduct();
-</script>

@@ -1,3 +1,18 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { ratingHelper, REVERSE_RATINGS } from "@/entities/product-review";
+import type { Review } from "@/shared/model";
+
+import star from "@/assets/icons/review/full-star.webp";
+
+const props = defineProps<{
+  reviews: Review[];
+}>();
+
+const { t } = useI18n();
+const { averageRating, percentage, ratingCount, starCountSrc } = ratingHelper();
+</script>
+
 <template>
   <div class="flex flex-col gap-10 font-montserrat md:gap-15 lg:flex-row lg:gap-20">
     <div class="flex flex-col">
@@ -32,18 +47,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { ratingHelper, REVERSE_RATINGS } from "@/entities/product-review";
-import type { Review } from "@/shared/model";
-
-import star from "@/assets/icons/review/full-star.webp";
-
-const props = defineProps<{
-  reviews: Review[];
-}>();
-
-const { t } = useI18n();
-const { averageRating, percentage, ratingCount, starCountSrc } = ratingHelper();
-</script>

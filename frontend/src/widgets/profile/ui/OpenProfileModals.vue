@@ -1,3 +1,17 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useProfileModalStore } from "@/shared/model";
+import { ProfileTab } from "@/shared/ui/profile-tab";
+import type { User } from "@/shared/model";
+
+const props = defineProps<{
+  user: User;
+}>();
+
+const { t } = useI18n();
+const store = useProfileModalStore();
+</script>
+
 <template>
   <template v-if="props.user.role === 'Buyer'">
     <router-link :to="{ path: `/orders/${props.user.id}` }" :aria-label="t('profile.menu.allOrders')">
@@ -28,17 +42,3 @@
     <ProfileTab :name="t('profile.menu.confidentialData')" :aria-label="t('profile.menu.confidentialData')" />
   </button>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useProfileModalStore } from "@/shared/model";
-import { ProfileTab } from "@/shared/ui/profile-tab";
-import type { User } from "@/shared/model";
-
-const props = defineProps<{
-  user: User;
-}>();
-
-const { t } = useI18n();
-const store = useProfileModalStore();
-</script>

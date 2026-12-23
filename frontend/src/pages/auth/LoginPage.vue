@@ -1,3 +1,15 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { signIn, useLoginAuthStore } from "@/features/login-auth";
+import { UiButton } from "@/shared/ui/button";
+import { GoogleAuth, LoginForm, ForgotPasswordModal } from "@/features/login-auth";
+import { Loading } from "@/shared/ui/state";
+
+const { t } = useI18n();
+const store = useLoginAuthStore();
+const { login, isPending } = signIn();
+</script>
+
 <template>
   <Loading v-if="isPending" />
   <form action="" class="mt-4 sm:mt-8" @submit.prevent="login()">
@@ -18,15 +30,3 @@
     <ForgotPasswordModal v-if="store.forgotPassword" />
   </Transition>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { signIn, useLoginAuthStore } from "@/features/login-auth";
-import { UiButton } from "@/shared/ui/button";
-import { GoogleAuth, LoginForm, ForgotPasswordModal } from "@/features/login-auth";
-import { Loading } from "@/shared/ui/state";
-
-const { t } = useI18n();
-const store = useLoginAuthStore();
-const { login, isPending } = signIn();
-</script>

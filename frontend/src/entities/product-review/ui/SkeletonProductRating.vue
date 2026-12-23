@@ -1,3 +1,5 @@
+<script setup lang="ts"></script>
+
 <template>
   <div class="flex animate-pulse flex-col gap-10 motion-reduce:animate-none md:gap-15 lg:flex-row lg:gap-20">
     <div class="flex flex-col gap-5">
@@ -16,5 +18,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts"></script>

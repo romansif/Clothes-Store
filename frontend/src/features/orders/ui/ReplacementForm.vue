@@ -1,3 +1,15 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { clearErrorsOnChange } from "@/shared/lib";
+import { useCancelOrderFormStore } from "@/features/orders";
+import { ReplacementInput } from "@/shared/ui/replacement-input";
+import { UiButton } from "@/shared/ui/button";
+
+const { t } = useI18n();
+const store = useCancelOrderFormStore();
+clearErrorsOnChange(store.form, store.errors);
+</script>
+
 <template>
   <form class="flex flex-col items-start gap-7 md:gap-3.5">
     <ReplacementInput v-model="store.form.cancelChoice" :name="t('orders.reason.paymentMethod')" :value="'Incorrect payment method'" />
@@ -13,15 +25,3 @@
     </div>
   </form>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { clearErrorsOnChange } from "@/shared/lib";
-import { useCancelOrderFormStore } from "@/features/orders";
-import { ReplacementInput } from "@/shared/ui/replacement-input";
-import { UiButton } from "@/shared/ui/button";
-
-const { t } = useI18n();
-const store = useCancelOrderFormStore();
-clearErrorsOnChange(store.form, store.errors);
-</script>

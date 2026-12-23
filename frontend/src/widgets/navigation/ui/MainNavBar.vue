@@ -1,3 +1,32 @@
+<script setup lang="ts">
+import { onMounted } from "vue";
+import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
+import { userAvatar } from "@/shared/lib";
+import { useUserData } from "@/shared/lib";
+import { useNavBar, useSideBarStore } from "@/widgets/navigation";
+import { useCartStore } from "@/shared/model";
+import { routeClass, selectRouteClass } from "@/widgets/navigation";
+import { LanguageSwitcher } from "@/shared/ui/language-switcher";
+import { ProfileMenu } from "@/features/profile-menu";
+
+import bag from "@/assets/icons/nav/cart.webp";
+import liked from "@/assets/icons/nav/favorite.webp";
+import catalog from "@/assets/icons/nav/main-catalog.svg";
+import profile from "@/assets/icons/profile/default-avatar.webp";
+
+const route = useRoute();
+
+const { t } = useI18n();
+const cart = useCartStore();
+const store = useSideBarStore();
+const { user } = useUserData();
+const { avatar } = userAvatar();
+const { isNotCart, isNotFavorite, isNotProfile, MAIN_LINKS } = useNavBar(route);
+
+onMounted(cart.reset);
+</script>
+
 <template>
   <nav class="bg-white p-4 font-montserrat md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
@@ -75,32 +104,3 @@
     </div>
   </nav>
 </template>
-
-<script setup lang="ts">
-import { onMounted } from "vue";
-import { useI18n } from "vue-i18n";
-import { useRoute } from "vue-router";
-import { userAvatar } from "@/shared/lib";
-import { useUserData } from "@/shared/lib";
-import { useNavBar, useSideBarStore } from "@/widgets/navigation";
-import { useCartStore } from "@/shared/model";
-import { routeClass, selectRouteClass } from "@/widgets/navigation";
-import { LanguageSwitcher } from "@/shared/ui/language-switcher";
-import { ProfileMenu } from "@/features/profile-menu";
-
-import bag from "@/assets/icons/nav/cart.webp";
-import liked from "@/assets/icons/nav/favorite.webp";
-import catalog from "@/assets/icons/nav/main-catalog.svg";
-import profile from "@/assets/icons/profile/default-avatar.webp";
-
-const route = useRoute();
-
-const { t } = useI18n();
-const cart = useCartStore();
-const store = useSideBarStore();
-const { user } = useUserData();
-const { avatar } = userAvatar();
-const { isNotCart, isNotFavorite, isNotProfile, MAIN_LINKS } = useNavBar(route);
-
-onMounted(cart.reset);
-</script>

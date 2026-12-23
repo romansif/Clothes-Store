@@ -1,3 +1,24 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { userAvatar } from "@/shared/lib";
+import { useProfileModalStore } from "@/shared/model";
+import { OpenProfileModals } from "@/widgets/profile";
+import { ProfileModals } from "@/widgets/profile";
+import { ProfileMenu } from "@/features/profile-menu";
+import type { User } from "@/shared/model";
+
+import profile from "@/assets/icons/nav/default-avatar.webp";
+import pencil from "@/assets/icons/profile/pencil.svg";
+
+const props = defineProps<{
+  user: User;
+}>();
+
+const { t } = useI18n();
+const store = useProfileModalStore();
+const { avatar } = userAvatar();
+</script>
+
 <template>
   <div v-if="props.user" class="flex w-full flex-col md:w-175">
     <div class="flex py-5">
@@ -48,24 +69,3 @@
   </div>
   <ProfileModals />
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { userAvatar } from "@/shared/lib";
-import { useProfileModalStore } from "@/shared/model";
-import { OpenProfileModals } from "@/widgets/profile";
-import { ProfileModals } from "@/widgets/profile";
-import { ProfileMenu } from "@/features/profile-menu";
-import type { User } from "@/shared/model";
-
-import profile from "@/assets/icons/nav/default-avatar.webp";
-import pencil from "@/assets/icons/profile/pencil.svg";
-
-const props = defineProps<{
-  user: User;
-}>();
-
-const { t } = useI18n();
-const store = useProfileModalStore();
-const { avatar } = userAvatar();
-</script>

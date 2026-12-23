@@ -1,3 +1,9 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { SEASONS_CATALOG } from "@/shared/model";
+
+const { t } = useI18n();
+</script>
 <template>
   <router-link
     v-for="season in SEASONS_CATALOG"
@@ -19,9 +25,3 @@
     </div>
   </router-link>
 </template>
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { SEASONS_CATALOG } from "@/shared/model";
-
-const { t } = useI18n();
-</script>

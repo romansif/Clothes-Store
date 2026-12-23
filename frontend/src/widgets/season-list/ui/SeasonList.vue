@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import { vHorizontalScroll } from "@/shared/lib";
+import { useFavoriteData } from "@/shared/lib";
+import { useToggleFavorite } from "@/shared/api";
+import { ProductCard } from "@/shared/ui/product-card";
+import type { ProductCardVariant } from "@/shared/ui/product-card";
+import type { Product } from "@/shared/model";
+import type { User } from "@/shared/model";
+
+const props = defineProps<{
+  user: User | undefined;
+  array: Product[];
+  variant: ProductCardVariant;
+}>();
+
+const { favorite } = useFavoriteData();
+const { toggleFavorite } = useToggleFavorite();
+</script>
+
 <template>
   <TransitionGroup
     name="page"
@@ -18,22 +37,3 @@
     />
   </TransitionGroup>
 </template>
-
-<script setup lang="ts">
-import { vHorizontalScroll } from "@/shared/lib";
-import { useFavoriteData } from "@/shared/lib";
-import { useToggleFavorite } from "@/shared/api";
-import { ProductCard } from "@/shared/ui/product-card";
-import type { ProductCardVariant } from "@/shared/ui/product-card";
-import type { Product } from "@/shared/model";
-import type { User } from "@/shared/model";
-
-const props = defineProps<{
-  user: User | undefined;
-  array: Product[];
-  variant: ProductCardVariant;
-}>();
-
-const { favorite } = useFavoriteData();
-const { toggleFavorite } = useToggleFavorite();
-</script>

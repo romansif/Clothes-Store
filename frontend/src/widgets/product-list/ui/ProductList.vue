@@ -1,3 +1,21 @@
+<script setup lang="ts">
+import { useProductListData } from "@/shared/lib";
+import { useFavoriteData } from "@/shared/lib";
+import { useToggleFavorite } from "@/shared/api";
+import { ProductCard } from "@/shared/ui/product-card";
+import { EmptyState, ErrorState } from "@/shared/ui/state";
+import { GridSkeleton } from "@/shared/ui/grid-skeleton";
+import { type User } from "@/shared/model";
+
+const { favorite } = useFavoriteData();
+const { toggleFavorite } = useToggleFavorite();
+const { filteredProducts, isLoading, isFetching, isError, refetch } = useProductListData();
+
+const props = defineProps<{
+  user: User | undefined;
+}>();
+</script>
+
 <template>
   <Transition name="view" mode="out-in">
     <GridSkeleton v-if="isLoading" variant="main" />
@@ -23,21 +41,3 @@
     <EmptyState v-else variant="products" :loading="isFetching" @reload="refetch()" />
   </Transition>
 </template>
-
-<script setup lang="ts">
-import { useProductListData } from "@/shared/lib";
-import { useFavoriteData } from "@/shared/lib";
-import { useToggleFavorite } from "@/shared/api";
-import { ProductCard } from "@/shared/ui/product-card";
-import { EmptyState, ErrorState } from "@/shared/ui/state";
-import { GridSkeleton } from "@/shared/ui/grid-skeleton";
-import { type User } from "@/shared/model";
-
-const { favorite } = useFavoriteData();
-const { toggleFavorite } = useToggleFavorite();
-const { filteredProducts, isLoading, isFetching, isError, refetch } = useProductListData();
-
-const props = defineProps<{
-  user: User | undefined;
-}>();
-</script>

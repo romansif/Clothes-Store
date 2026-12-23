@@ -1,3 +1,25 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useAuthStore } from "@/shared/model";
+import { clearErrorsOnChange } from "@/shared/lib";
+import { useLoginFormStore } from "@/entities/login";
+import { useLoginAuthStore } from "@/features/login-auth";
+import { UiInput } from "@/shared/ui/input";
+import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/shared/ui/auth-form";
+import { LoginRoleInput } from "@/shared/ui/auth-form";
+
+import closed from "@/assets/icons/password/closed.webp";
+import opened from "@/assets/icons/password/opened.webp";
+import { UiButton } from "@/shared/ui/button";
+
+const { t } = useI18n();
+const store = useLoginAuthStore();
+const login = useLoginFormStore();
+const auth = useAuthStore();
+
+clearErrorsOnChange(login.form, login.errors);
+</script>
+
 <template>
   <div class="flex flex-col gap-4">
     <div class="flex w-full flex-col gap-3">
@@ -36,25 +58,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useAuthStore } from "@/shared/model";
-import { clearErrorsOnChange } from "@/shared/lib";
-import { useLoginFormStore } from "@/entities/login";
-import { useLoginAuthStore } from "@/features/login-auth";
-import { UiInput } from "@/shared/ui/input";
-import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/shared/ui/auth-form";
-import { LoginRoleInput } from "@/shared/ui/auth-form";
-
-import closed from "@/assets/icons/password/closed.webp";
-import opened from "@/assets/icons/password/opened.webp";
-import { UiButton } from "@/shared/ui/button";
-
-const { t } = useI18n();
-const store = useLoginAuthStore();
-const login = useLoginFormStore();
-const auth = useAuthStore();
-
-clearErrorsOnChange(login.form, login.errors);
-</script>

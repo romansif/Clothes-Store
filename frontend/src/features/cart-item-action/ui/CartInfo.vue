@@ -1,3 +1,15 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useCartOrderInfo } from "@/features/cart-item-action";
+import { useBaseDeleteStore } from "@/shared/ui/base-delete";
+import { ContinueToOrder } from "@/features/cart-item-action";
+import { DeleteModal } from "@/shared/ui/base-delete";
+
+const { t } = useI18n();
+const baseDelete = useBaseDeleteStore();
+const { price, commissionPrice, totalPrice } = useCartOrderInfo();
+</script>
+
 <template>
   <div class="flex w-full flex-col gap-4 font-medium lg:w-100 lg:shrink-0">
     <div class="flex flex-col gap-2 sm:pb-3">
@@ -32,15 +44,3 @@
     <DeleteModal v-if="baseDelete.state.open" />
   </Transition>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useCartOrderInfo } from "@/features/cart-item-action";
-import { useBaseDeleteStore } from "@/shared/ui/base-delete";
-import { ContinueToOrder } from "@/features/cart-item-action";
-import { DeleteModal } from "@/shared/ui/base-delete";
-
-const { t } = useI18n();
-const baseDelete = useBaseDeleteStore();
-const { price, commissionPrice, totalPrice } = useCartOrderInfo();
-</script>

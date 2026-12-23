@@ -1,3 +1,14 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { IMaskComponent as IMask } from "vue-imask";
+import { cardNumberMask, expiryDateMask, cardCvvMask, usePaymentFormStore } from "@/entities/checkout-payment";
+import { cardNumberClass, expiryDateClass, cardCvvClass, paymentCardErrorClass } from "@/shared/model";
+import { CheckoutInput } from "@/shared/ui/checkout-input";
+
+const { t } = useI18n();
+const store = usePaymentFormStore();
+</script>
+
 <template>
   <div class="grid grid-cols-1 gap-x-3 gap-y-4 sm:grid-cols-2">
     <div class="flex w-full flex-col gap-2">
@@ -44,14 +55,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { IMaskComponent as IMask } from "vue-imask";
-import { cardNumberMask, expiryDateMask, cardCvvMask, usePaymentFormStore } from "@/entities/checkout-payment";
-import { cardNumberClass, expiryDateClass, cardCvvClass, paymentCardErrorClass } from "@/shared/model";
-import { CheckoutInput } from "@/shared/ui/checkout-input";
-
-const { t } = useI18n();
-const store = usePaymentFormStore();
-</script>

@@ -1,3 +1,11 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useSoldItems } from "@/shared/lib";
+
+const { t } = useI18n();
+const { totalSoldQuantity, totalSoldTotalPrice } = useSoldItems();
+</script>
+
 <template>
   <section class="flex w-xl flex-col gap-1.5 font-montserrat">
     <h3 class="text-lg font-semibold">{{ t("myProduct.totalTitle") }}</h3>
@@ -16,11 +24,3 @@
     </div>
   </section>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useSoldItems } from "@/shared/lib";
-
-const { t } = useI18n();
-const { totalSoldQuantity, totalSoldTotalPrice } = useSoldItems();
-</script>

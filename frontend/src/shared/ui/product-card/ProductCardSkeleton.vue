@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import { PRODUCT_CARD_VARIANTS } from "@/shared/ui/product-card";
+import type { ProductCardVariant } from "@/shared/ui/product-card";
+
+const props = defineProps<{
+  variant: ProductCardVariant;
+}>();
+</script>
+
 <template>
   <template v-if="props.variant === 'myProduct'">
     <li
@@ -36,12 +45,3 @@
     </div>
   </li>
 </template>
-
-<script setup lang="ts">
-import { PRODUCT_CARD_VARIANTS } from "@/shared/ui/product-card";
-import type { ProductCardVariant } from "@/shared/ui/product-card";
-
-const props = defineProps<{
-  variant: ProductCardVariant;
-}>();
-</script>

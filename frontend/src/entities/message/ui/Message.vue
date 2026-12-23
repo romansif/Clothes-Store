@@ -1,3 +1,20 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useMessage, messageBody, messageLi, messageTime } from "@/entities/message";
+import type { MessageProps } from "@/entities/message";
+
+const props = defineProps<{
+  message: MessageProps;
+}>();
+
+const emit = defineEmits<{
+  toggleMessagePhotos: [array: string[] | undefined, index: number];
+}>();
+
+const { t } = useI18n();
+const { isMine, variant, side, messageImages } = useMessage(props.message);
+</script>
+
 <template>
   <li :class="[messageLi, side]">
     <div :class="['flex min-w-0 flex-col gap-1.5', side]">
@@ -28,20 +45,3 @@
     </span>
   </li>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useMessage, messageBody, messageLi, messageTime } from "@/entities/message";
-import type { MessageProps } from "@/entities/message";
-
-const props = defineProps<{
-  message: MessageProps;
-}>();
-
-const emit = defineEmits<{
-  toggleMessagePhotos: [array: string[] | undefined, index: number];
-}>();
-
-const { t } = useI18n();
-const { isMine, variant, side, messageImages } = useMessage(props.message);
-</script>

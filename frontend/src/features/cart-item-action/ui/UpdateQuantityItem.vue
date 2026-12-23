@@ -1,3 +1,15 @@
+<script setup lang="ts">
+import { useUpdateCartItem } from "@/shared/api";
+import type { CartItem } from "@/shared/model";
+
+const props = defineProps<{
+  product: CartItem;
+  cart: CartItem[];
+}>();
+
+const { updateCartItemQuantity } = useUpdateCartItem();
+</script>
+
 <template>
   <div class="flex flex-col border">
     <button
@@ -19,15 +31,3 @@
     </button>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useUpdateCartItem } from "@/shared/api";
-import type { CartItem } from "@/shared/model";
-
-const props = defineProps<{
-  product: CartItem;
-  cart: CartItem[];
-}>();
-
-const { updateCartItemQuantity } = useUpdateCartItem();
-</script>

@@ -1,3 +1,27 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { havePayments, useSavedPaymentData, useSavedPaymentsData } from "@/shared/lib";
+import { usePlaceOrder } from "@/features/checkout-payment-dashboard";
+import { clearErrorsOnChange } from "@/shared/lib";
+import { usePaymentItemStore } from "@/entities/checkout-payment";
+import { usePaymentFormStore } from "@/entities/checkout-payment";
+import { UiButton } from "@/shared/ui/button";
+import { PaymentMethodsForm } from "@/entities/checkout-payment";
+import { SavedCheckoutPayment } from "@/features/checkout-payment-dashboard";
+import { Loading } from "@/shared/ui/state";
+
+import arrow from "@/assets/icons/arrows/right-shop.svg";
+
+const { t } = useI18n();
+const store = usePaymentFormStore();
+const payment = usePaymentItemStore();
+const { placeOrder, isPending } = usePlaceOrder();
+const { userPaymentCard } = useSavedPaymentData();
+const { userPaymentCards } = useSavedPaymentsData();
+
+clearErrorsOnChange(store.form, store.errors);
+</script>
+
 <template>
   <Loading v-if="isPending" />
   <div class="flex w-full flex-col sm:w-130 md:w-145 lg:w-120 lg:items-start">
@@ -35,27 +59,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { havePayments, useSavedPaymentData, useSavedPaymentsData } from "@/shared/lib";
-import { usePlaceOrder } from "@/features/checkout-payment-dashboard";
-import { clearErrorsOnChange } from "@/shared/lib";
-import { usePaymentItemStore } from "@/entities/checkout-payment";
-import { usePaymentFormStore } from "@/entities/checkout-payment";
-import { UiButton } from "@/shared/ui/button";
-import { PaymentMethodsForm } from "@/entities/checkout-payment";
-import { SavedCheckoutPayment } from "@/features/checkout-payment-dashboard";
-import { Loading } from "@/shared/ui/state";
-
-import arrow from "@/assets/icons/arrows/right-shop.svg";
-
-const { t } = useI18n();
-const store = usePaymentFormStore();
-const payment = usePaymentItemStore();
-const { placeOrder, isPending } = usePlaceOrder();
-const { userPaymentCard } = useSavedPaymentData();
-const { userPaymentCards } = useSavedPaymentsData();
-
-clearErrorsOnChange(store.form, store.errors);
-</script>

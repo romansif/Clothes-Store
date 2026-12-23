@@ -1,3 +1,23 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useNfcModalStore } from "@/shared/ui/nfc-modal";
+import { useUserData } from "@/shared/lib";
+import { UiButton } from "@/shared/ui/button";
+
+const { t } = useI18n();
+const modal = useNfcModalStore();
+const { user } = useUserData();
+
+const INFO = [
+  { name: "info.contacts.address", text: "info.contacts.companyAddress" },
+  { name: "info.contacts.phone", text: "info.contacts.companyPhone" },
+  { name: "info.contacts.email", text: "info.contacts.companyEmail" },
+  { name: "info.contacts.hoursWors", text: "info.contacts.mn-fr&st-sn" },
+];
+
+const SOCIAL_MEDIA = [{ name: "info.contacts.telegram" }, { name: "info.contacts.whatsApp" }, { name: "info.contacts.Instagram" }];
+</script>
+
 <template>
   <div class="flex flex-col gap-15 px-10 py-10 md:px-11 lg:px-12">
     <div class="flex flex-col gap-5">
@@ -37,23 +57,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useNfcModalStore } from "@/shared/ui/nfc-modal";
-import { useUserData } from "@/shared/lib";
-import { UiButton } from "@/shared/ui/button";
-
-const { t } = useI18n();
-const modal = useNfcModalStore();
-const { user } = useUserData();
-
-const INFO = [
-  { name: "info.contacts.address", text: "info.contacts.companyAddress" },
-  { name: "info.contacts.phone", text: "info.contacts.companyPhone" },
-  { name: "info.contacts.email", text: "info.contacts.companyEmail" },
-  { name: "info.contacts.hoursWors", text: "info.contacts.mn-fr&st-sn" },
-];
-
-const SOCIAL_MEDIA = [{ name: "info.contacts.telegram" }, { name: "info.contacts.whatsApp" }, { name: "info.contacts.Instagram" }];
-</script>

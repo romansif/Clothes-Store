@@ -1,3 +1,21 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useCheckoutSessionStore } from "@/shared/model";
+import { closeSuccessFull } from "@/features/checkout-payment-dashboard";
+import { useUserData, useSavedAddressData, useSavedPaymentData } from "@/shared/lib";
+import { UiButton } from "@/shared/ui/button";
+
+import success from "@/assets/icons/checkout/payment/success.svg";
+import { computed } from "vue";
+
+const { t } = useI18n();
+const store = useCheckoutSessionStore();
+const { user } = useUserData();
+const { userAddress } = useSavedAddressData();
+const { userPaymentCard } = useSavedPaymentData();
+const receipt = computed(() => store.session.receipt);
+</script>
+
 <template>
   <div class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-6 sm:gap-7 sm:py-10">
     <img :src="success" alt="" loading="lazy" class="w-20 sm:w-28" />
@@ -47,21 +65,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useCheckoutSessionStore } from "@/shared/model";
-import { closeSuccessFull } from "@/features/checkout-payment-dashboard";
-import { useUserData, useSavedAddressData, useSavedPaymentData } from "@/shared/lib";
-import { UiButton } from "@/shared/ui/button";
-
-import success from "@/assets/icons/checkout/payment/success.svg";
-import { computed } from "vue";
-
-const { t } = useI18n();
-const store = useCheckoutSessionStore();
-const { user } = useUserData();
-const { userAddress } = useSavedAddressData();
-const { userPaymentCard } = useSavedPaymentData();
-const receipt = computed(() => store.session.receipt);
-</script>

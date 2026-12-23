@@ -1,3 +1,15 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { filterReviews, reviewLabelKey } from "@/features/review-dashboard";
+import { useReviewDashboardStore } from "@/features/review-dashboard";
+
+import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
+
+const { t } = useI18n();
+const store = useReviewDashboardStore();
+const { reviewsType, toggleFilter } = filterReviews();
+</script>
+
 <template>
   <aside class="fixed inset-0 z-50">
     <div class="flex h-screen flex-col overflow-y-auto bg-white px-6 py-6 font-montserrat sm:w-76.25 md:w-82.5">
@@ -22,15 +34,3 @@
     </div>
   </aside>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { filterReviews, reviewLabelKey } from "@/features/review-dashboard";
-import { useReviewDashboardStore } from "@/features/review-dashboard";
-
-import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
-
-const { t } = useI18n();
-const store = useReviewDashboardStore();
-const { reviewsType, toggleFilter } = filterReviews();
-</script>

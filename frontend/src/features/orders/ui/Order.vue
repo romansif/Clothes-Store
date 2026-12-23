@@ -1,3 +1,23 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useOrder, orderStatusVariants, useOrderModalStore } from "@/features/orders";
+import { useOrderItemsData } from "@/shared/lib";
+import { OrderStatus } from "@/entities/order";
+import { OrderItemList } from "@/features/orders";
+import { UiButton } from "@/shared/ui/button";
+import type { OrderProps } from "@/shared/model";
+
+const props = defineProps<{
+  order: OrderProps;
+  orders: OrderProps[];
+}>();
+
+const { t } = useI18n();
+const actions = useOrderModalStore();
+const { orderItems } = useOrderItemsData(props.order.id);
+const { orderItemsPrice, orderCommission, hasReplace } = useOrder();
+</script>
+
 <template>
   <li class="flex flex-col overflow-hidden rounded-2xl border border-gray-300">
     <div class="flex flex-col gap-4 border-b border-gray-300 bg-[#F0F0F0] p-4 sm:p-5 lg:flex-row">
@@ -57,23 +77,3 @@
     </div>
   </li>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useOrder, orderStatusVariants, useOrderModalStore } from "@/features/orders";
-import { useOrderItemsData } from "@/shared/lib";
-import { OrderStatus } from "@/entities/order";
-import { OrderItemList } from "@/features/orders";
-import { UiButton } from "@/shared/ui/button";
-import type { OrderProps } from "@/shared/model";
-
-const props = defineProps<{
-  order: OrderProps;
-  orders: OrderProps[];
-}>();
-
-const { t } = useI18n();
-const actions = useOrderModalStore();
-const { orderItems } = useOrderItemsData(props.order.id);
-const { orderItemsPrice, orderCommission, hasReplace } = useOrder();
-</script>

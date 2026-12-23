@@ -1,3 +1,26 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useNfcModalStore } from "@/shared/ui/nfc-modal";
+import { useUserData } from "@/shared/lib";
+import { UiButton } from "@/shared/ui/button";
+
+const { t } = useI18n();
+const modal = useNfcModalStore()
+const { user } = useUserData();
+
+const CATALOG = [
+  { name: "info.aboutPrices.outerWear", price: "info.aboutPrices.outerWearPrice" },
+  { name: "info.aboutPrices.underWear", price: "info.aboutPrices.underWearPrice" },
+  { name: "info.aboutPrices.trousers&jeans", price: "info.aboutPrices.trousers&jeansPrice" },
+  { name: "info.aboutPrices.shoes", price: "info.aboutPrices.shoesPrice" },
+];
+
+const DELIVERY = [
+  { name: "info.aboutPrices.standard", price: "info.aboutPrices.standardPrice", text: "info.aboutPrices.standardTerm" },
+  { name: "info.aboutPrices.express", price: "info.aboutPrices.expressPrice", text: "info.aboutPrices.expressTerm" },
+];
+</script>
+
 <template>
   <div class="flex flex-col gap-15 px-10 py-10 md:px-11 lg:px-12">
     <div class="flex flex-col gap-5">
@@ -49,26 +72,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useNfcModalStore } from "@/shared/ui/nfc-modal";
-import { useUserData } from "@/shared/lib";
-import { UiButton } from "@/shared/ui/button";
-
-const { t } = useI18n();
-const modal = useNfcModalStore()
-const { user } = useUserData();
-
-const CATALOG = [
-  { name: "info.aboutPrices.outerWear", price: "info.aboutPrices.outerWearPrice" },
-  { name: "info.aboutPrices.underWear", price: "info.aboutPrices.underWearPrice" },
-  { name: "info.aboutPrices.trousers&jeans", price: "info.aboutPrices.trousers&jeansPrice" },
-  { name: "info.aboutPrices.shoes", price: "info.aboutPrices.shoesPrice" },
-];
-
-const DELIVERY = [
-  { name: "info.aboutPrices.standard", price: "info.aboutPrices.standardPrice", text: "info.aboutPrices.standardTerm" },
-  { name: "info.aboutPrices.express", price: "info.aboutPrices.expressPrice", text: "info.aboutPrices.expressTerm" },
-];
-</script>

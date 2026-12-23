@@ -1,3 +1,19 @@
+<script setup lang="ts">
+import { ProductPreview } from "@/shared/ui/product-card";
+import type { FavoriteItem, Product, User } from "@/shared/model";
+
+const props = defineProps<{
+  user: User | undefined;
+  product: Product;
+  favorite: FavoriteItem[];
+  index: number;
+}>();
+
+const emit = defineEmits<{
+  toggleToFavorite: [favorite: FavoriteItem[], product: Product];
+}>();
+</script>
+
 <template>
   <li class="flex w-full items-start gap-3 sm:gap-5">
     <div class="flex min-w-0 flex-1 flex-col">
@@ -18,19 +34,3 @@
     <slot />
   </li>
 </template>
-
-<script setup lang="ts">
-import { ProductPreview } from "@/shared/ui/product-card";
-import type { FavoriteItem, Product, User } from "@/shared/model";
-
-const props = defineProps<{
-  user: User | undefined;
-  product: Product;
-  favorite: FavoriteItem[];
-  index: number;
-}>();
-
-const emit = defineEmits<{
-  toggleToFavorite: [favorite: FavoriteItem[], product: Product];
-}>();
-</script>

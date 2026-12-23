@@ -1,3 +1,26 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { productHelper } from "@/shared/lib";
+import { addToCartVariants, useCartFormStore } from "@/entities/product-info";
+import type { User } from "@/shared/model";
+import type { ColorItem, Product, Size } from "@/shared/model";
+
+const props = defineProps<{
+  user: User;
+  product: Product;
+}>();
+
+const emit = defineEmits<{
+  addColor: [color: ColorItem, user: User, product: Product];
+  addSize: [size: Size, user: User, product: Product];
+}>();
+
+const { t } = useI18n();
+const store = useCartFormStore();
+const { pureInfoColors, isAvailableSizes } = productHelper();
+const { selectedColorClass, selectedSizesClass } = addToCartVariants();
+</script>
+
 <template>
   <div class="mt-3.5 flex flex-col gap-6 sm:gap-7">
     <div class="flex flex-col gap-3">
@@ -36,26 +59,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { productHelper } from "@/shared/lib";
-import { addToCartVariants, useCartFormStore } from "@/entities/product-info";
-import type { User } from "@/shared/model";
-import type { ColorItem, Product, Size } from "@/shared/model";
-
-const props = defineProps<{
-  user: User;
-  product: Product;
-}>();
-
-const emit = defineEmits<{
-  addColor: [color: ColorItem, user: User, product: Product];
-  addSize: [size: Size, user: User, product: Product];
-}>();
-
-const { t } = useI18n();
-const store = useCartFormStore();
-const { pureInfoColors, isAvailableSizes } = productHelper();
-const { selectedColorClass, selectedSizesClass } = addToCartVariants();
-</script>

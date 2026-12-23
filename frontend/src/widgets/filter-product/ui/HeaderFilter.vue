@@ -1,3 +1,20 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { filterLabelKey, filterProduct } from "@/shared/lib";
+import { categoryAndCollectionClass, selectedCategoryAndCollectionClass } from "@/widgets/filter-product";
+import { useFilterStore } from "@/widgets/filter-product";
+import { useSearchProductStore } from "@/shared/model";
+
+import del from "@/assets/icons/delete-close/clean_search.svg";
+import search from "@/assets/icons/nav/search.webp";
+import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
+
+const { t } = useI18n();
+const filter = useFilterStore();
+const searchForm = useSearchProductStore();
+const { toggleFilter, categories, category } = filterProduct();
+</script>
+
 <template>
   <header class="flex flex-col font-montserrat xl:flex-row xl:justify-between">
     <div class="flex flex-col">
@@ -59,20 +76,3 @@
     </div>
   </header>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { filterLabelKey, filterProduct } from "@/shared/lib";
-import { categoryAndCollectionClass, selectedCategoryAndCollectionClass } from "@/widgets/filter-product";
-import { useFilterStore } from "@/widgets/filter-product";
-import { useSearchProductStore } from "@/shared/model";
-
-import del from "@/assets/icons/delete-close/clean_search.svg";
-import search from "@/assets/icons/nav/search.webp";
-import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
-
-const { t } = useI18n();
-const filter = useFilterStore();
-const searchForm = useSearchProductStore();
-const { toggleFilter, categories, category } = filterProduct();
-</script>

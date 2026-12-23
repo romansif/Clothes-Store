@@ -1,3 +1,31 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { onMounted, useTemplateRef } from "vue";
+import { useEditProductImages } from "@/features/product-form";
+import { productHelper } from "@/shared/lib";
+import { ImageUploads } from "@/shared/ui/image-uploads";
+import { type Product, useProductStore } from "@/shared/model";
+
+const props = defineProps<{
+  product: Product;
+}>();
+
+const { t } = useI18n();
+const store = useProductStore();
+const { editProductImages } = useEditProductImages();
+const { pureCards, productInfoPreview } = productHelper();
+const uploader = useTemplateRef("uploader");
+const onPickImage = (index?: number) => {
+  uploader.value?.open(index);
+};
+
+onMounted(async () => {
+  if (props.product && Array.isArray(props.product.images) && props.product.images[0]) {
+    store.activeProductImg = productInfoPreview(props.product) ?? "";
+  }
+});
+</script>
+
 <template>
   <div class="flex w-80 flex-col gap-6 rounded bg-white p-4.5 sm:w-160 md:w-full md:p-6.5 md:shadow-xl">
     <div class="flex flex-col gap-1">
@@ -57,31 +85,3 @@
     <ImageUploads ref="uploader" @change="(e) => editProductImages({ product, event: e })" />
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { onMounted, useTemplateRef } from "vue";
-import { useEditProductImages } from "@/features/product-form";
-import { productHelper } from "@/shared/lib";
-import { ImageUploads } from "@/shared/ui/image-uploads";
-import { type Product, useProductStore } from "@/shared/model";
-
-const props = defineProps<{
-  product: Product;
-}>();
-
-const { t } = useI18n();
-const store = useProductStore();
-const { editProductImages } = useEditProductImages();
-const { pureCards, productInfoPreview } = productHelper();
-const uploader = useTemplateRef("uploader");
-const onPickImage = (index?: number) => {
-  uploader.value?.open(index);
-};
-
-onMounted(async () => {
-  if (props.product && Array.isArray(props.product.images) && props.product.images[0]) {
-    store.activeProductImg = productInfoPreview(props.product) ?? "";
-  }
-});
-</script>

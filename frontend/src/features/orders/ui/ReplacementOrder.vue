@@ -1,3 +1,15 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useOrderModalStore, useReplaceOrder } from "@/features/orders";
+import { ReplacementForm } from "@/features/orders";
+import { UiButton } from "@/shared/ui/button";
+import { BaseModal } from "@/shared/ui/base-modal";
+
+const { t } = useI18n();
+const actions = useOrderModalStore();
+const { replaceOrder } = useReplaceOrder();
+</script>
+
 <template>
   <BaseModal
     panel-class="flex h-full w-full flex-col gap-2 bg-white p-5 md:h-fit md:w-175 md:rounded-xl"
@@ -13,15 +25,3 @@
     <ReplacementForm @submit.prevent="replaceOrder" />
   </BaseModal>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useOrderModalStore, useReplaceOrder } from "@/features/orders";
-import { ReplacementForm } from "@/features/orders";
-import { UiButton } from "@/shared/ui/button";
-import { BaseModal } from "@/shared/ui/base-modal";
-
-const { t } = useI18n();
-const actions = useOrderModalStore();
-const { replaceOrder } = useReplaceOrder();
-</script>

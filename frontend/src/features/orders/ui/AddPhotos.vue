@@ -1,3 +1,19 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useTemplateRef } from "vue";
+import { useProductStore } from "@/shared/model";
+import { ImageUploads } from "@/shared/ui/image-uploads";
+import { productHelper } from "@/shared/lib";
+
+const { t } = useI18n();
+const store = useProductStore();
+const { onFilesSelected } = productHelper();
+const uploader = useTemplateRef("uploader");
+const onPickImage = (index?: number) => {
+  uploader.value?.open(index);
+};
+</script>
+
 <template>
   <div class="flex flex-col gap-2 lg:gap-4">
     <div class="flex flex-col">
@@ -34,19 +50,3 @@
     <ImageUploads ref="uploader" @change="onFilesSelected" />
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useTemplateRef } from "vue";
-import { useProductStore } from "@/shared/model";
-import { ImageUploads } from "@/shared/ui/image-uploads";
-import { productHelper } from "@/shared/lib";
-
-const { t } = useI18n();
-const store = useProductStore();
-const { onFilesSelected } = productHelper();
-const uploader = useTemplateRef("uploader");
-const onPickImage = (index?: number) => {
-  uploader.value?.open(index);
-};
-</script>

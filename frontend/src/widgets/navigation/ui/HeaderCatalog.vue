@@ -1,3 +1,14 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
+
+import { MainSlideBar } from "@/widgets/navigation";
+
+const route = useRoute();
+
+const { t } = useI18n();
+</script>
+
 <template>
   <header class="flex flex-col items-center gap-6 font-montserrat xl:flex-row xl:items-start xl:justify-between xl:gap-10">
     <div class="flex flex-col items-center gap-2 text-center xl:items-start xl:text-left">
@@ -21,14 +32,3 @@
     </div>
   </header>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useRoute } from "vue-router";
-
-import { MainSlideBar } from "@/widgets/navigation";
-
-const route = useRoute();
-
-const { t } = useI18n();
-</script>

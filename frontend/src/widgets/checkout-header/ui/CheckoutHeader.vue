@@ -1,3 +1,17 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useRoute, useRouter } from "vue-router";
+import { useCheckoutHeader } from "@/widgets/checkout-header";
+
+import right_long_arrow from "@/assets/icons/arrows/right-long-arrow.webp";
+
+const route = useRoute();
+const router = useRouter();
+
+const { t } = useI18n();
+const { goBack, isInfo, isShipping, isPayment } = useCheckoutHeader(route, router);
+</script>
+
 <template>
   <header class="flex flex-col">
     <button type="button" :aria-label="t('aria.back')" @click="goBack">
@@ -19,17 +33,3 @@
     </div>
   </header>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useRoute, useRouter } from "vue-router";
-import { useCheckoutHeader } from "@/widgets/checkout-header";
-
-import right_long_arrow from "@/assets/icons/arrows/right-long-arrow.webp";
-
-const route = useRoute();
-const router = useRouter();
-
-const { t } = useI18n();
-const { goBack, isInfo, isShipping, isPayment } = useCheckoutHeader(route, router);
-</script>

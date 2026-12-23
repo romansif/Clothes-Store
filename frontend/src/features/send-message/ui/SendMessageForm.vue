@@ -1,3 +1,26 @@
+<script setup lang="ts">
+import { useTemplateRef } from "vue";
+import { useI18n } from "vue-i18n";
+import { useConversationId } from "@/shared/lib";
+import { useAttachments, useSendMessage, useSendMessageFormStore } from "@/features/send-message";
+import { AttachedPreviews } from "@/features/send-message";
+import { ImageUploads } from "@/shared/ui/image-uploads";
+
+import paperclip from "@/assets/icons/my-products/paperclip.svg";
+
+const conversationId = useConversationId();
+
+const { t } = useI18n();
+const store = useSendMessageFormStore();
+const { sendMessage } = useSendMessage();
+const { onSelected, remove } = useAttachments();
+
+const uploader = useTemplateRef("uploader");
+const onPickImage = () => {
+  uploader.value?.open();
+};
+</script>
+
 <template>
   <form class="flex shrink-0 flex-col gap-3 border-t border-[#A3A3A3] bg-white p-3 sm:p-5" @submit.prevent="sendMessage(conversationId)">
     <AttachedPreviews :previews="store.previews" @remove="remove" />
@@ -24,26 +47,3 @@
     </div>
   </form>
 </template>
-
-<script setup lang="ts">
-import { useTemplateRef } from "vue";
-import { useI18n } from "vue-i18n";
-import { useConversationId } from "@/shared/lib";
-import { useAttachments, useSendMessage, useSendMessageFormStore } from "@/features/send-message";
-import { AttachedPreviews } from "@/features/send-message";
-import { ImageUploads } from "@/shared/ui/image-uploads";
-
-import paperclip from "@/assets/icons/my-products/paperclip.svg";
-
-const conversationId = useConversationId();
-
-const { t } = useI18n();
-const store = useSendMessageFormStore();
-const { sendMessage } = useSendMessage();
-const { onSelected, remove } = useAttachments();
-
-const uploader = useTemplateRef("uploader");
-const onPickImage = () => {
-  uploader.value?.open();
-};
-</script>

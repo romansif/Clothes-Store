@@ -1,3 +1,25 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useCreateInformation, useConfirmInformation, SavedCheckoutInfo } from "@/features/checkout-contact-info";
+import { clearErrorsOnChange } from "@/shared/lib";
+import { useSavedAddressesData } from "@/shared/lib";
+import { ContactForm, AddressForm, useInformationFormStore } from "@/entities/checkout-information";
+import { useInformationItemStore } from "@/entities/checkout-information";
+import { UiButton } from "@/shared/ui/button";
+
+import arrow from "@/assets/icons/arrows/right-shop.svg";
+
+const { t } = useI18n();
+const { userAddresses } = useSavedAddressesData();
+const { confirmInformation } = useConfirmInformation();
+const { createInformation } = useCreateInformation();
+
+const store = useInformationFormStore();
+const info = useInformationItemStore();
+
+clearErrorsOnChange(store.form, store.errors);
+</script>
+
 <template>
   <div class="flex flex-col items-center sm:w-130 md:w-145 lg:w-120 lg:items-start">
     <SavedCheckoutInfo v-if="info.isSavedAddress" />
@@ -21,25 +43,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useCreateInformation, useConfirmInformation, SavedCheckoutInfo } from "@/features/checkout-contact-info";
-import { clearErrorsOnChange } from "@/shared/lib";
-import { useSavedAddressesData } from "@/shared/lib";
-import { ContactForm, AddressForm, useInformationFormStore } from "@/entities/checkout-information";
-import { useInformationItemStore } from "@/entities/checkout-information";
-import { UiButton } from "@/shared/ui/button";
-
-import arrow from "@/assets/icons/arrows/right-shop.svg";
-
-const { t } = useI18n();
-const { userAddresses } = useSavedAddressesData();
-const { confirmInformation } = useConfirmInformation();
-const { createInformation } = useCreateInformation();
-
-const store = useInformationFormStore();
-const info = useInformationItemStore();
-
-clearErrorsOnChange(store.form, store.errors);
-</script>

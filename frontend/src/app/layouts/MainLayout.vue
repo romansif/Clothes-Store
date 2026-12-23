@@ -1,3 +1,14 @@
+<script setup lang="ts">
+import { useSideBarStore } from "@/widgets/navigation";
+import { MainNavBar, SideBar } from "@/widgets/navigation";
+import { Footer } from "@/widgets/footer";
+import { NfcModal } from "@/shared/ui/nfc-modal";
+import { useNfcModalStore } from "@/shared/ui/nfc-modal";
+
+const store = useSideBarStore();
+const modal = useNfcModalStore();
+</script>
+
 <template>
   <div class="min-h-screen bg-[#F0F0F0]">
     <MainNavBar />
@@ -13,14 +24,3 @@
     <NfcModal v-if="modal.nfcModal" />
   </Transition>
 </template>
-
-<script setup lang="ts">
-import { useSideBarStore } from "@/widgets/navigation";
-import { MainNavBar, SideBar } from "@/widgets/navigation";
-import { Footer } from "@/widgets/footer";
-import { NfcModal } from "@/shared/ui/nfc-modal";
-import { useNfcModalStore } from "@/shared/ui/nfc-modal";
-
-const store = useSideBarStore();
-const modal = useNfcModalStore();
-</script>

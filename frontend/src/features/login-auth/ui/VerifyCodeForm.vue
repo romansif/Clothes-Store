@@ -1,3 +1,18 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { clearErrorsOnChange } from "@/shared/lib";
+import { addCode } from "@/features/login-auth/lib/add-code";
+import { useResetPasswordFormStore } from "@/entities/login";
+
+const { t } = useI18n();
+const store = useResetPasswordFormStore();
+const { onKeydown, onPaste, onFocus, onInput, focusAt, otpCode } = addCode();
+
+defineExpose({ focus: () => focusAt(store.verifyCodeForm.otpCode.length) });
+
+clearErrorsOnChange(store.verifyCodeForm, store.verifyCodeErrors);
+</script>
+
 <template>
   <form class="flex flex-col items-center gap-2.5">
     <label class="flex flex-col">
@@ -24,18 +39,3 @@
     </label>
   </form>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { clearErrorsOnChange } from "@/shared/lib";
-import { addCode } from "@/features/login-auth/lib/add-code";
-import { useResetPasswordFormStore } from "@/entities/login";
-
-const { t } = useI18n();
-const store = useResetPasswordFormStore();
-const { onKeydown, onPaste, onFocus, onInput, focusAt, otpCode } = addCode();
-
-defineExpose({ focus: () => focusAt(store.verifyCodeForm.otpCode.length) });
-
-clearErrorsOnChange(store.verifyCodeForm, store.verifyCodeErrors);
-</script>

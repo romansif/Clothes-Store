@@ -1,3 +1,16 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { computed } from "vue";
+import { useRoute } from "vue-router";
+import { AuthHeader } from "@/widgets/auth-header";
+
+const route = useRoute();
+
+const { t } = useI18n();
+
+const isLogin = computed(() => route.name === "auth.sign-in");
+</script>
+
 <template>
   <div class="min-h-screen bg-white">
     <main class="fixed inset-0 flex items-center justify-center font-montserrat">
@@ -16,16 +29,3 @@
     </main>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { computed } from "vue";
-import { useRoute } from "vue-router";
-import { AuthHeader } from "@/widgets/auth-header";
-
-const route = useRoute();
-
-const { t } = useI18n();
-
-const isLogin = computed(() => route.name === "auth.sign-in");
-</script>

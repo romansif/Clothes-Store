@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useBaseModals, notifyClass, notifyBoxClass, notifyItemsClass } from "@/shared/ui/notification";
+import { UiButton } from "@/shared/ui/button";
+
+const { t } = useI18n();
+const { message, image, closeNotify } = useBaseModals();
+</script>
+
 <template>
   <div :class="notifyClass" @click.self="closeNotify">
     <div :class="notifyBoxClass">
@@ -20,12 +29,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useBaseModals, notifyClass, notifyBoxClass, notifyItemsClass } from "@/shared/ui/notification";
-import { UiButton } from "@/shared/ui/button";
-
-const { t } = useI18n();
-const { message, image, closeNotify } = useBaseModals();
-</script>

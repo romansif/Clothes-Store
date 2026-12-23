@@ -1,3 +1,23 @@
+<script setup>
+import { useI18n } from "vue-i18n";
+import { useUserData } from "@/shared/lib";
+import { useNfcModalStore } from "@/shared/ui/nfc-modal";
+import { LanguageSwitcher } from "@/shared/ui/language-switcher";
+import { UiButton } from "@/shared/ui/button";
+
+import arrow_link from "@/assets/icons/footer/arrow-up-right.svg";
+
+const { t } = useI18n();
+const modal = useNfcModalStore();
+const { user } = useUserData();
+
+const LINKS = [
+  { link: "about", name: "footer.about" },
+  { link: "prices", name: "footer.pricing" },
+  { link: "contacts", name: "footer.contacts" },
+];
+</script>
+
 <template>
   <footer class="relative overflow-hidden bg-[#0E0E0E] px-3 pb-3 font-montserrat text-white md:px-6 md:pb-6">
     <div class="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-white/10 blur-3xl"></div>
@@ -56,23 +76,3 @@
     </div>
   </footer>
 </template>
-
-<script setup>
-import { useI18n } from "vue-i18n";
-import { useUserData } from "@/shared/lib";
-import { useNfcModalStore } from "@/shared/ui/nfc-modal";
-import { LanguageSwitcher } from "@/shared/ui/language-switcher";
-import { UiButton } from "@/shared/ui/button";
-
-import arrow_link from "@/assets/icons/footer/arrow-up-right.svg";
-
-const { t } = useI18n();
-const modal = useNfcModalStore();
-const { user } = useUserData();
-
-const LINKS = [
-  { link: "about", name: "footer.about" },
-  { link: "prices", name: "footer.pricing" },
-  { link: "contacts", name: "footer.contacts" },
-];
-</script>

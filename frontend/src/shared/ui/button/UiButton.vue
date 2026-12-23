@@ -1,9 +1,3 @@
-<template>
-  <button :class="classes" v-bind="restAttrs" :type="props.type">
-    <slot>{{ props.name }}</slot>
-  </button>
-</template>
-
 <script setup lang="ts">
 import { computed, useAttrs } from "vue";
 import { cn } from "@/shared/lib";
@@ -41,3 +35,9 @@ const classes = computed(() => {
   );
 });
 </script>
+
+<template>
+  <button :class="classes" v-bind="restAttrs" :type="props.type">
+    <slot>{{ props.name }}</slot>
+  </button>
+</template>

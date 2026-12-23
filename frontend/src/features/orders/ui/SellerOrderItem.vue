@@ -1,3 +1,24 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useOrder, orderStatusVariants } from "@/features/orders";
+import { UiButton } from "@/shared/ui/button";
+import { OrderStatus } from "@/entities/order";
+import type { SellerOrderProps } from "@/shared/model";
+
+import success from "@/assets/icons/checkout/payment/success.svg";
+
+const props = defineProps<{
+  sellerItem: SellerOrderProps;
+}>();
+
+const emit = defineEmits<{
+  updateOrderStatus: [item: SellerOrderProps];
+}>();
+
+const { t } = useI18n();
+const { orderPreview, orderSetStatus } = useOrder();
+</script>
+
 <template>
   <li class="flex h-fit flex-col gap-4 rounded-xl border border-[#A3A3A3] bg-white p-3 sm:gap-5">
     <div class="flex items-center justify-between gap-3">
@@ -96,24 +117,3 @@
     </div>
   </li>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useOrder, orderStatusVariants } from "@/features/orders";
-import { UiButton } from "@/shared/ui/button";
-import { OrderStatus } from "@/entities/order";
-import type { SellerOrderProps } from "@/shared/model";
-
-import success from "@/assets/icons/checkout/payment/success.svg";
-
-const props = defineProps<{
-  sellerItem: SellerOrderProps;
-}>();
-
-const emit = defineEmits<{
-  updateOrderStatus: [item: SellerOrderProps];
-}>();
-
-const { t } = useI18n();
-const { orderPreview, orderSetStatus } = useOrder();
-</script>

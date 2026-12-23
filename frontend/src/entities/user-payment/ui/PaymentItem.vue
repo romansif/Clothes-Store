@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import type { UserPayment } from "@/shared/model";
+
+import del from "@/assets/icons/delete-close/delete.svg";
+import edit from "@/assets/icons/my-products/pencil.svg";
+
+const props = defineProps<{
+  payment: UserPayment;
+}>();
+
+const emit = defineEmits<{
+  deletePayment: [id: string];
+  updateCard: [id: string];
+}>();
+
+const { t } = useI18n();
+</script>
+
 <template>
   <li class="mt-5 flex h-fit flex-col rounded-xl border border-gray-200 p-2 font-montserrat shadow-lg">
     <div class="flex flex-col gap-5">
@@ -38,22 +57,3 @@
     </div>
   </li>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import type { UserPayment } from "@/shared/model";
-
-import del from "@/assets/icons/delete-close/delete.svg";
-import edit from "@/assets/icons/my-products/pencil.svg";
-
-const props = defineProps<{
-  payment: UserPayment;
-}>();
-
-const emit = defineEmits<{
-  deletePayment: [id: string];
-  updateCard: [id: string];
-}>();
-
-const { t } = useI18n();
-</script>

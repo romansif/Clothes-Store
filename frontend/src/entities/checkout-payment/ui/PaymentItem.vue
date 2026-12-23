@@ -1,3 +1,17 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { getSavedClass, checkClass } from "@/shared/model";
+import { usePaymentItemStore } from "@/entities/checkout-payment";
+import type { UserPayment } from "@/shared/model";
+
+const props = defineProps<{
+  payment: UserPayment;
+}>();
+
+const { t } = useI18n();
+const store = usePaymentItemStore();
+</script>
+
 <template>
   <li :class="[getSavedClass, store.isChosenPayment ? checkClass : '']">
     <div class="flex flex-col gap-5">
@@ -24,17 +38,3 @@
     </div>
   </li>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { getSavedClass, checkClass } from "@/shared/model";
-import { usePaymentItemStore } from "@/entities/checkout-payment";
-import type { UserPayment } from "@/shared/model";
-
-const props = defineProps<{
-  payment: UserPayment;
-}>();
-
-const { t } = useI18n();
-const store = usePaymentItemStore();
-</script>

@@ -1,3 +1,14 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
+import { MainSlideBar } from "@/widgets/navigation";
+import { SEASONS_CATALOG } from "@/shared/model";
+
+const route = useRoute();
+
+const { t } = useI18n();
+</script>
+
 <template>
   <header class="flex flex-col items-center gap-6 font-montserrat xl:flex-row xl:items-start xl:justify-between">
     <template v-for="season in SEASONS_CATALOG" :key="t(season.id)">
@@ -28,14 +39,3 @@
     </div>
   </header>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useRoute } from "vue-router";
-import { MainSlideBar } from "@/widgets/navigation";
-import { SEASONS_CATALOG } from "@/shared/model";
-
-const route = useRoute();
-
-const { t } = useI18n();
-</script>

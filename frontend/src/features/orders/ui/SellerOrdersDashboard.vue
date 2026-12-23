@@ -1,3 +1,13 @@
+<script setup lang="ts">
+import { useSellerOrderData } from "@/features/orders";
+import { SellerOrderList } from "@/features/orders";
+import { EmptyState, ErrorState } from "@/shared/ui/state";
+import { Pagination } from "@/shared/ui/pagination";
+import { SellerOrderSkeleton } from "@/entities/seller-order";
+
+const { sellerItems, totalPages, isLoading, isError, isFetching, refetch } = useSellerOrderData();
+</script>
+
 <template>
   <main class="flex w-full items-center justify-center">
     <ul
@@ -12,13 +22,3 @@
     <Pagination :total-pages="totalPages" class="fixed inset-x-0 bottom-0 bg-white/90 px-4 py-3" />
   </main>
 </template>
-
-<script setup lang="ts">
-import { useSellerOrderData } from "@/features/orders";
-import { SellerOrderList } from "@/features/orders";
-import { EmptyState, ErrorState } from "@/shared/ui/state";
-import { Pagination } from "@/shared/ui/pagination";
-import { SellerOrderSkeleton } from "@/entities/seller-order";
-
-const { sellerItems, totalPages, isLoading, isError, isFetching, refetch } = useSellerOrderData();
-</script>

@@ -1,3 +1,15 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useLoginAuthStore } from "@/features/login-auth";
+import { SendCodeForm, VerifyCodeForm, ResetPasswordForm } from "@/features/login-auth";
+import { UiButton } from "@/shared/ui/button";
+import { BaseModal } from "@/shared/ui/base-modal";
+
+const { t } = useI18n();
+
+const store = useLoginAuthStore();
+</script>
+
 <template>
   <BaseModal panel-class="flex w-150 flex-col gap-10 rounded-xl bg-[#111111] p-8 shadow-xl">
     <div class="flex flex-col gap-2.5">
@@ -17,15 +29,3 @@
     </div>
   </BaseModal>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useLoginAuthStore } from "@/features/login-auth";
-import { SendCodeForm, VerifyCodeForm, ResetPasswordForm } from "@/features/login-auth";
-import { UiButton } from "@/shared/ui/button";
-import { BaseModal } from "@/shared/ui/base-modal";
-
-const { t } = useI18n();
-
-const store = useLoginAuthStore();
-</script>

@@ -1,3 +1,18 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useInput, INPUT_VARIANT_CLASSES, INPUT_ERROR_CLASS } from "@/shared/ui/input";
+import type { InputProps } from "@/shared/ui/input";
+
+const props = withDefaults(defineProps<InputProps>(), {
+  variant: "auth",
+});
+
+const model = defineModel<string | number>();
+
+const { t } = useI18n();
+const { currentLength } = useInput(model);
+</script>
+
 <template>
   <label class="flex flex-col gap-3">
     <input
@@ -13,18 +28,3 @@
     <span v-else-if="props.errorMessage" class="text-xs text-red-600">{{ t(props.errorMessage) }}</span>
   </label>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useInput, INPUT_VARIANT_CLASSES, INPUT_ERROR_CLASS } from "@/shared/ui/input";
-import type { InputProps } from "@/shared/ui/input";
-
-const props = withDefaults(defineProps<InputProps>(), {
-  variant: "auth",
-});
-
-const model = defineModel<string | number>();
-
-const { t } = useI18n();
-const { currentLength } = useInput(model);
-</script>

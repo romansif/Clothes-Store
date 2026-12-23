@@ -1,8 +1,3 @@
-<template>
-  <Loading v-if="isPending" />
-  <div id="google-button"></div>
-</template>
-
 <script setup lang="ts">
 import { onMounted } from "vue";
 import { signGoogleAuth } from "@/features/login-auth";
@@ -24,3 +19,8 @@ onMounted(() => {
   });
 });
 </script>
+
+<template>
+  <Loading v-if="isPending" />
+  <div id="google-button"></div>
+</template>

@@ -1,3 +1,13 @@
+<script setup lang="ts">
+import { useUserData } from "@/shared/lib";
+import { ProfileSettings, ProfileNotLoggedIn, ProfileSkeleton } from "@/widgets/profile";
+import { ErrorState } from "@/shared/ui/state";
+import { useAuthStore } from "@/shared/model";
+
+const auth = useAuthStore();
+const { user, isLoading, isFetching, isError, refetch } = useUserData();
+</script>
+
 <template>
   <Transition name="view" mode="out-in">
     <div
@@ -10,13 +20,3 @@
     </div>
   </Transition>
 </template>
-
-<script setup lang="ts">
-import { useUserData } from "@/shared/lib";
-import { ProfileSettings, ProfileNotLoggedIn, ProfileSkeleton } from "@/widgets/profile";
-import { ErrorState } from "@/shared/ui/state";
-import { useAuthStore } from "@/shared/model";
-
-const auth = useAuthStore();
-const { user, isLoading, isFetching, isError, refetch } = useUserData();
-</script>

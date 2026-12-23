@@ -1,3 +1,20 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useUserData } from "@/shared/lib";
+import { useYearProductData } from "@/widgets/home";
+import { WeekList, YearList } from "@/widgets/home";
+import { FilterGender } from "@/widgets/home";
+import { Pagination } from "@/shared/ui/pagination";
+
+import photo_1 from "@/assets/photos/8.webp";
+import photo_2 from "@/assets/photos/9.webp";
+import photo_3 from "@/assets/photos/pants.webp";
+
+const { t } = useI18n();
+const { user } = useUserData();
+const { totalYearPages } = useYearProductData("ALL", "ALL");
+</script>
+
 <template>
   <main class="mt-45 pb-45 font-montserrat md:mt-65 lg:mt-95 xl:mt-25">
     <div class="flex flex-col">
@@ -56,20 +73,3 @@
     </div>
   </main>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useUserData } from "@/shared/lib";
-import { useYearProductData } from "@/widgets/home";
-import { WeekList, YearList } from "@/widgets/home";
-import { FilterGender } from "@/widgets/home";
-import { Pagination } from "@/shared/ui/pagination";
-
-import photo_1 from "@/assets/photos/8.webp";
-import photo_2 from "@/assets/photos/9.webp";
-import photo_3 from "@/assets/photos/pants.webp";
-
-const { t } = useI18n();
-const { user } = useUserData();
-const { totalYearPages } = useYearProductData("ALL", "ALL");
-</script>

@@ -1,3 +1,30 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { previewHelper } from "@/shared/ui/product-card";
+import { useToggleFavorite } from "@/shared/api";
+import { useSoldItem } from "@/shared/lib";
+import { useMyProductItemStore } from "@/entities/seller-item";
+import { UiButton } from "@/shared/ui/button";
+import { ProductPreview } from "@/shared/ui/product-card";
+import type { FavoriteItem, Product, User } from "@/shared/model";
+
+import pencil from "@/assets/icons/my-products/pencil.svg";
+
+const props = defineProps<{
+  user: User | undefined;
+  product: Product;
+  myProducts: Product[];
+  favorite: FavoriteItem[];
+  index: number;
+}>();
+
+const { t } = useI18n();
+const store = useMyProductItemStore();
+const { getProductId } = previewHelper();
+const { toggleFavorite } = useToggleFavorite();
+const { soldItemQuantity, soldItemTotalPrice, inOrdersItemQuantity } = useSoldItem(props.product.id);
+</script>
+
 <template>
   <li
     class="grid w-full grid-cols-1 items-start gap-6 rounded-xl border border-[#A3A3A3] bg-white p-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-6 md:grid-rows-[auto_1fr] md:gap-x-10 md:gap-y-5"
@@ -87,30 +114,3 @@
     </div>
   </li>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { previewHelper } from "@/shared/ui/product-card";
-import { useToggleFavorite } from "@/shared/api";
-import { useSoldItem } from "@/shared/lib";
-import { useMyProductItemStore } from "@/entities/seller-item";
-import { UiButton } from "@/shared/ui/button";
-import { ProductPreview } from "@/shared/ui/product-card";
-import type { FavoriteItem, Product, User } from "@/shared/model";
-
-import pencil from "@/assets/icons/my-products/pencil.svg";
-
-const props = defineProps<{
-  user: User | undefined;
-  product: Product;
-  myProducts: Product[];
-  favorite: FavoriteItem[];
-  index: number;
-}>();
-
-const { t } = useI18n();
-const store = useMyProductItemStore();
-const { getProductId } = previewHelper();
-const { toggleFavorite } = useToggleFavorite();
-const { soldItemQuantity, soldItemTotalPrice, inOrdersItemQuantity } = useSoldItem(props.product.id);
-</script>

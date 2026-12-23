@@ -1,18 +1,3 @@
-<template>
-  <div class="mt-2 flex flex-col gap-4">
-    <div class="flex flex-col gap-2">
-      <label class="flex cursor-pointer items-center gap-3 sm:gap-4" @click="toggleAgree">
-        <img :src="store.form.agree ? check_square : square" alt="" loading="lazy" class="mt-0.5 w-5 shrink-0 sm:w-6.25" />
-        <span class="text-xs leading-5 text-[#6B6B6B]">{{ t("cart.agreeTerms") }}</span>
-      </label>
-      <span v-if="store.errors.agree" class="text-xs text-red-600">
-        {{ store.errors.agree }}
-      </span>
-    </div>
-    <UiButton class="w-full" @click="continueToOrder()" :name="t('cart.continue')" variant="addToOrder" />
-  </div>
-</template>
-
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { watch } from "vue";
@@ -35,3 +20,18 @@ watch(
   },
 );
 </script>
+
+<template>
+  <div class="mt-2 flex flex-col gap-4">
+    <div class="flex flex-col gap-2">
+      <label class="flex cursor-pointer items-center gap-3 sm:gap-4" @click="toggleAgree">
+        <img :src="store.form.agree ? check_square : square" alt="" loading="lazy" class="mt-0.5 w-5 shrink-0 sm:w-6.25" />
+        <span class="text-xs leading-5 text-[#6B6B6B]">{{ t("cart.agreeTerms") }}</span>
+      </label>
+      <span v-if="store.errors.agree" class="text-xs text-red-600">
+        {{ store.errors.agree }}
+      </span>
+    </div>
+    <UiButton class="w-full" @click="continueToOrder()" :name="t('cart.continue')" variant="addToOrder" />
+  </div>
+</template>

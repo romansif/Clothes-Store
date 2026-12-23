@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useInformationItemStore } from "@/entities/checkout-information";
+import { CheckoutAddressList, CheckoutContactList } from "@/features/checkout-contact-info";
+
+const { t } = useI18n();
+const store = useInformationItemStore();
+</script>
+
 <template>
   <div class="flex flex-col gap-5 pt-5 font-[Montserrat] sm:w-130 md:w-145 lg:w-120">
     <div class="flex w-full flex-col">
@@ -15,12 +24,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useInformationItemStore } from "@/entities/checkout-information";
-import { CheckoutAddressList, CheckoutContactList } from "@/features/checkout-contact-info";
-
-const { t } = useI18n();
-const store = useInformationItemStore();
-</script>

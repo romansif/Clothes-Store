@@ -1,3 +1,17 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useUpdateAddress } from "@/features/edit-saved-address";
+import { useSavedAddressData } from "@/shared/lib";
+import { useInformationFormStore } from "@/entities/checkout-information";
+import { UiButton } from "@/shared/ui/button";
+import { UiInput } from "@/shared/ui/input";
+
+const { t } = useI18n();
+const store = useInformationFormStore();
+const { updateAddress } = useUpdateAddress();
+const { userAddress } = useSavedAddressData();
+</script>
+
 <template>
   <form
     action=""
@@ -87,17 +101,3 @@
     <UiButton type="submit" :name="t('checkout.editAddress.edit')" variant="editAddress&Card" />
   </form>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useUpdateAddress } from "@/features/edit-saved-address";
-import { useSavedAddressData } from "@/shared/lib";
-import { useInformationFormStore } from "@/entities/checkout-information";
-import { UiButton } from "@/shared/ui/button";
-import { UiInput } from "@/shared/ui/input";
-
-const { t } = useI18n();
-const store = useInformationFormStore();
-const { updateAddress } = useUpdateAddress();
-const { userAddress } = useSavedAddressData();
-</script>

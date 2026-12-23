@@ -1,3 +1,11 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+
+import not_avatar from "@/assets/icons/nav/default-avatar.webp";
+
+const { t } = useI18n();
+</script>
+
 <template>
   <div class="flex justify-center py-46 font-montserrat">
     <div class="flex w-87.5 items-center justify-between rounded-xl bg-white px-12 py-8 sm:w-150 md:w-175 lg:w-237.5 xl:w-175">
@@ -15,11 +23,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-
-import not_avatar from "@/assets/icons/nav/default-avatar.webp";
-
-const { t } = useI18n();
-</script>

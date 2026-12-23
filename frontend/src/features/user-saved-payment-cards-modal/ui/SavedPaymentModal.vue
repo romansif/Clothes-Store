@@ -1,3 +1,20 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useBaseDeleteStore } from "@/shared/ui/base-delete";
+import { useProfileModalStore } from "@/shared/model";
+import { useSavedPaymentsData } from "@/shared/lib";
+import { UiButton } from "@/shared/ui/button";
+import { DeleteModal } from "@/shared/ui/base-delete";
+import { PaymentsList } from "@/features/user-saved-payment-cards-modal";
+import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
+import { BaseModal } from "@/shared/ui/base-modal";
+
+const { t } = useI18n();
+const store = useProfileModalStore();
+const baseDelete = useBaseDeleteStore();
+const { userPaymentCards, isLoading, isFetching, isError, refetch } = useSavedPaymentsData();
+</script>
+
 <template>
   <BaseModal panel-class="flex h-full w-full flex-col bg-white p-5 lg:h-fit lg:w-225 lg:rounded-xl" @close="store.toggleSavedPaymentCard()">
     <UiButton :name="t('common.exit')" variant="exitClose" @click="store.toggleSavedPaymentCard()" />
@@ -24,20 +41,3 @@
     </Transition>
   </BaseModal>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useBaseDeleteStore } from "@/shared/ui/base-delete";
-import { useProfileModalStore } from "@/shared/model";
-import { useSavedPaymentsData } from "@/shared/lib";
-import { UiButton } from "@/shared/ui/button";
-import { DeleteModal } from "@/shared/ui/base-delete";
-import { PaymentsList } from "@/features/user-saved-payment-cards-modal";
-import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
-import { BaseModal } from "@/shared/ui/base-modal";
-
-const { t } = useI18n();
-const store = useProfileModalStore();
-const baseDelete = useBaseDeleteStore();
-const { userPaymentCards, isLoading, isFetching, isError, refetch } = useSavedPaymentsData();
-</script>

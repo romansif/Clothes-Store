@@ -1,3 +1,17 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useShippingMethod } from "@/shared/ui/shipping-method/use-shipping-method";
+import { SHIPPING_METHOD_VARIANTS } from "@/shared/ui/shipping-method/shipping-method.variants";
+import type { ShippingInputProps } from "@/shared/ui/shipping-method";
+
+const props = defineProps<ShippingInputProps>();
+
+const model = defineModel<string | number>();
+
+const { t } = useI18n();
+const { methods } = useShippingMethod(props);
+</script>
+
 <template>
   <div class="flex flex-col gap-3">
     <div
@@ -27,17 +41,3 @@
     </span>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useShippingMethod } from "@/shared/ui/shipping-method/use-shipping-method";
-import { SHIPPING_METHOD_VARIANTS } from "@/shared/ui/shipping-method/shipping-method.variants";
-import type { ShippingInputProps } from "@/shared/ui/shipping-method";
-
-const props = defineProps<ShippingInputProps>();
-
-const model = defineModel<string | number>();
-
-const { t } = useI18n();
-const { methods } = useShippingMethod(props);
-</script>

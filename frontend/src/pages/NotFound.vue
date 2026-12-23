@@ -1,3 +1,10 @@
+<script setup>
+import { useI18n } from "vue-i18n";
+import { InfoNavBar } from "@/widgets/navigation";
+
+const { t } = useI18n();
+</script>
+
 <template>
   <div class="flex h-screen flex-col bg-black font-[Montserrat] text-white">
     <InfoNavBar />
@@ -14,10 +21,3 @@
     </div>
   </div>
 </template>
-
-<script setup>
-import { useI18n } from "vue-i18n";
-import { InfoNavBar } from "@/widgets/navigation";
-
-const { t } = useI18n();
-</script>

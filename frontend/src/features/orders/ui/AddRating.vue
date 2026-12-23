@@ -1,3 +1,19 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { ratingSrc, ratingStar, useReviewFormStore } from "@/features/orders";
+
+const props = defineProps<{
+  ratings: number[];
+}>();
+
+const emit = defineEmits<{
+  addRating: [rating: number];
+}>();
+
+const { t } = useI18n();
+const store = useReviewFormStore();
+</script>
+
 <template>
   <div class="flex flex-col">
     <div class="flex gap-1">
@@ -22,19 +38,3 @@
     <span v-if="store.errors.rating" class="mt-4 text-xs font-semibold text-red-600">{{ t(store.errors.rating) }}</span>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { ratingSrc, ratingStar, useReviewFormStore } from "@/features/orders";
-
-const props = defineProps<{
-  ratings: number[];
-}>();
-
-const emit = defineEmits<{
-  addRating: [rating: number];
-}>();
-
-const { t } = useI18n();
-const store = useReviewFormStore();
-</script>

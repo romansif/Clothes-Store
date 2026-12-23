@@ -11,10 +11,18 @@
     "format:check": "prettier --check \"src/**/*.{ts,vue,css,json}\"",
     "lint": "eslint -c eslint.check.config.mjs \"src/**/*.{vue,ts}\"",
     "lint:fsd": "steiger src",
+    "lint:order": "cross-env CHECK=order eslint -c eslint.check.config.mjs \"src/**/*.vue\" --fix",
     "lint:keys": "cross-env CHECK=keys eslint -c eslint.check.config.mjs \"src/**/*.{vue,ts}\"",
     "lint:html": "cross-env CHECK=html,a11y eslint -c eslint.check.config.mjs \"src/**/*.{vue,ts}\"",
     "lint:state": "cross-env CHECK=state eslint -c eslint.check.config.mjs \"src/**/*.{vue,ts}\"",
     "lint:images": "cross-env CHECK=images eslint -c eslint.check.config.mjs \"src/**/*.{vue,ts}\""
+  },
+  "lint-staged": {
+    "src/**/*.{ts,vue}": [
+      "eslint -c eslint.check.config.mjs --fix",
+      "prettier --write"
+    ],
+    "src/**/*.{css,json}": "prettier --write"
   },
   "dependencies": {
     "@fontsource/montserrat": "^5.3.0",
@@ -41,10 +49,12 @@
     "@types/node": "^24.12.3",
     "@typescript-eslint/parser": "^8.76.0",
     "@vitejs/plugin-vue": "^6.0.6",
+    "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/tsconfig": "^0.9.1",
     "cross-env": "^10.1.0",
     "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.13.0",
+    "jiti": "^2.7.0",
     "prettier": "^3.9.10",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "steiger": "^0.10.0",

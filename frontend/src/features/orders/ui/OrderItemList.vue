@@ -1,9 +1,3 @@
-<template>
-  <TransitionGroup name="list" tag="ul" class="flex flex-col lg:min-h-76">
-    <OrderItem v-for="item in orderItems" :key="item.id" :order="props.order" :item="item" />
-  </TransitionGroup>
-</template>
-
 <script setup lang="ts">
 import { useOrderItemsData } from "@/shared/lib";
 import { OrderItem } from "@/features/orders";
@@ -15,3 +9,9 @@ const props = defineProps<{
 
 const { orderItems } = useOrderItemsData(props.order.id);
 </script>
+
+<template>
+  <TransitionGroup name="list" tag="ul" class="flex flex-col lg:min-h-76">
+    <OrderItem v-for="item in orderItems" :key="item.id" :order="props.order" :item="item" />
+  </TransitionGroup>
+</template>

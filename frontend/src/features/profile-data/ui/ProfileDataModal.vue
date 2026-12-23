@@ -1,3 +1,21 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useUserData, userAvatar } from "@/shared/lib";
+import { useProfileModalStore } from "@/shared/model";
+import { UiButton } from "@/shared/ui/button";
+import { ConfidentialityData } from "@/entities/profile";
+import { UpdateProfileForm } from "@/features/profile-data";
+import { BaseModal } from "@/shared/ui/base-modal";
+
+import not_avatar from "@/assets/icons/nav/default-avatar.webp";
+import pencil from "@/assets/icons/profile/pencil.svg";
+
+const { t } = useI18n();
+const store = useProfileModalStore();
+const { user } = useUserData();
+const { avatar } = userAvatar();
+</script>
+
 <template>
   <BaseModal panel-class="no-scrollbar flex h-full w-full flex-col overflow-y-auto bg-white p-5" @close="store.toggleConfidentialityData()">
     <div class="flex flex-col gap-2 border-b pb-4">
@@ -36,21 +54,3 @@
     </div>
   </BaseModal>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useUserData, userAvatar } from "@/shared/lib";
-import { useProfileModalStore } from "@/shared/model";
-import { UiButton } from "@/shared/ui/button";
-import { ConfidentialityData } from "@/entities/profile";
-import { UpdateProfileForm } from "@/features/profile-data";
-import { BaseModal } from "@/shared/ui/base-modal";
-
-import not_avatar from "@/assets/icons/nav/default-avatar.webp";
-import pencil from "@/assets/icons/profile/pencil.svg";
-
-const { t } = useI18n();
-const store = useProfileModalStore();
-const { user } = useUserData();
-const { avatar } = userAvatar();
-</script>

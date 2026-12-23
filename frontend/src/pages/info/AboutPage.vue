@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useNfcModalStore } from "@/shared/ui/nfc-modal";
+import { useUserData } from "@/shared/lib";
+import { UiButton } from "@/shared/ui/button";
+
+import collection from "@/assets/photos/season-catalogs/collection.webp";
+
+const { t } = useI18n();
+const modal = useNfcModalStore();
+const { user } = useUserData();
+
+const CHERISH = [
+  { name: "info.about.quality", text: "info.about.qualityText" },
+  { name: "info.about.minimalistic", text: "info.about.minimalisticText" },
+  { name: "info.about.service", text: "info.about.serviceText" },
+];
+</script>
+
 <template>
   <div class="flex flex-col gap-15 px-10 py-10 md:px-11 lg:px-12">
     <div class="flex flex-col gap-5">
@@ -30,22 +49,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useNfcModalStore } from "@/shared/ui/nfc-modal";
-import { useUserData } from "@/shared/lib";
-import { UiButton } from "@/shared/ui/button";
-
-import collection from "@/assets/photos/season-catalogs/collection.webp";
-
-const { t } = useI18n();
-const modal = useNfcModalStore();
-const { user } = useUserData();
-
-const CHERISH = [
-  { name: "info.about.quality", text: "info.about.qualityText" },
-  { name: "info.about.minimalistic", text: "info.about.minimalisticText" },
-  { name: "info.about.service", text: "info.about.serviceText" },
-];
-</script>

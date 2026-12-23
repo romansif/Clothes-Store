@@ -1,3 +1,20 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { clearErrorsOnChange } from "@/shared/lib";
+import { useSendCode } from "@/features/login-auth";
+import { useResetPasswordFormStore } from "@/entities/login";
+import { UiInput } from "@/shared/ui/input";
+import { UiButton } from "@/shared/ui/button";
+
+import maki_arrow from "@/assets/icons/arrows/right-short-arrow.svg";
+
+const { t } = useI18n();
+const store = useResetPasswordFormStore();
+const { sendCode } = useSendCode();
+
+clearErrorsOnChange(store.sendCodeForm, store.sendCodeErrors);
+</script>
+
 <template>
   <form action="" class="flex flex-col gap-5" @submit.prevent="sendCode()">
     <div class="flex flex-col gap-2.5">
@@ -28,20 +45,3 @@
     </div>
   </form>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { clearErrorsOnChange } from "@/shared/lib";
-import { useSendCode } from "@/features/login-auth";
-import { useResetPasswordFormStore } from "@/entities/login";
-import { UiInput } from "@/shared/ui/input";
-import { UiButton } from "@/shared/ui/button";
-
-import maki_arrow from "@/assets/icons/arrows/right-short-arrow.svg";
-
-const { t } = useI18n();
-const store = useResetPasswordFormStore();
-const { sendCode } = useSendCode();
-
-clearErrorsOnChange(store.sendCodeForm, store.sendCodeErrors);
-</script>

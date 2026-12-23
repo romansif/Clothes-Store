@@ -1,3 +1,13 @@
+<script setup lang="ts">
+defineProps<{
+  previews: string[];
+}>();
+
+const emit = defineEmits<{
+  remove: [index: number];
+}>();
+</script>
+
 <template>
   <TransitionGroup v-if="previews.length" name="list" tag="ul" class="flex items-center gap-5">
     <li v-for="(preview, index) in previews" :key="preview" class="relative h-18 w-18">
@@ -12,13 +22,3 @@
     </li>
   </TransitionGroup>
 </template>
-
-<script setup lang="ts">
-defineProps<{
-  previews: string[];
-}>();
-
-const emit = defineEmits<{
-  remove: [index: number];
-}>();
-</script>

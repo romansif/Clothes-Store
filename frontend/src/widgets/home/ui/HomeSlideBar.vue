@@ -1,3 +1,27 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { computed, onMounted, onUnmounted } from "vue";
+import { HOME_SLIDES } from "@/widgets/home";
+import { useSlideStore } from "@/shared/model";
+
+const { t } = useI18n();
+const store = useSlideStore();
+
+const current = computed(() => HOME_SLIDES[store.activeSlide]);
+
+let interval: ReturnType<typeof setInterval>;
+
+onMounted(() => {
+  interval = setInterval(() => {
+    store.activeSlide = (store.activeSlide + 1) % HOME_SLIDES.length;
+  }, 8000);
+});
+
+onUnmounted(() => {
+  clearInterval(interval);
+});
+</script>
+
 <template>
   <div class="relative mt-6 w-full overflow-hidden rounded-2xl font-montserrat md:mt-12">
     <Transition name="slide" mode="out-in">
@@ -37,27 +61,3 @@
     </Transition>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { computed, onMounted, onUnmounted } from "vue";
-import { HOME_SLIDES } from "@/widgets/home";
-import { useSlideStore } from "@/shared/model";
-
-const { t } = useI18n();
-const store = useSlideStore();
-
-const current = computed(() => HOME_SLIDES[store.activeSlide]);
-
-let interval: ReturnType<typeof setInterval>;
-
-onMounted(() => {
-  interval = setInterval(() => {
-    store.activeSlide = (store.activeSlide + 1) % HOME_SLIDES.length;
-  }, 8000);
-});
-
-onUnmounted(() => {
-  clearInterval(interval);
-});
-</script>

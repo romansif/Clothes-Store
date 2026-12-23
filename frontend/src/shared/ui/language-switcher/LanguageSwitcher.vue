@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { setLocale } from "@/shared/i18n";
+import { useSwitcher, LANGUAGES } from "@/shared/ui/language-switcher/index";
+
+const { locale } = useI18n();
+const { indicatorStyle } = useSwitcher();
+</script>
+
 <template>
   <div
     class="relative inline-grid auto-cols-fr grid-flow-col items-center gap-2 rounded-full border border-white bg-white p-1 font-montserrat text-sm font-semibold"
@@ -21,12 +30,3 @@
     </button>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { setLocale } from "@/shared/i18n";
-import { useSwitcher, LANGUAGES } from "@/shared/ui/language-switcher/index";
-
-const { locale } = useI18n();
-const { indicatorStyle } = useSwitcher();
-</script>

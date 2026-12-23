@@ -1,3 +1,27 @@
+<script setup lang="ts">
+import { onMounted } from "vue";
+import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
+import { useUserData } from "@/shared/lib";
+import { useNavBar, sideRouteClass, sideSelectRouteClass, useSideBarStore } from "@/widgets/navigation";
+import { useCartStore } from "@/shared/model";
+import { LanguageSwitcher } from "@/shared/ui/language-switcher";
+
+import liked from "@/assets/icons/nav/favorite.webp";
+import bag from "@/assets/icons/nav/cart.webp";
+import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
+
+const route = useRoute();
+
+const { t } = useI18n();
+const cart = useCartStore();
+const store = useSideBarStore();
+const { user } = useUserData();
+const { isNotCart, isFavorite, MAIN_LINKS } = useNavBar(route);
+
+onMounted(cart.reset);
+</script>
+
 <template>
   <aside class="fixed inset-0 z-50">
     <div class="flex h-screen flex-col items-start overflow-y-auto bg-white px-4 py-6 font-montserrat sm:w-76.25 md:w-82.5">
@@ -45,27 +69,3 @@
     </div>
   </aside>
 </template>
-
-<script setup lang="ts">
-import { onMounted } from "vue";
-import { useI18n } from "vue-i18n";
-import { useRoute } from "vue-router";
-import { useUserData } from "@/shared/lib";
-import { useNavBar, sideRouteClass, sideSelectRouteClass, useSideBarStore } from "@/widgets/navigation";
-import { useCartStore } from "@/shared/model";
-import { LanguageSwitcher } from "@/shared/ui/language-switcher";
-
-import liked from "@/assets/icons/nav/favorite.webp";
-import bag from "@/assets/icons/nav/cart.webp";
-import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
-
-const route = useRoute();
-
-const { t } = useI18n();
-const cart = useCartStore();
-const store = useSideBarStore();
-const { user } = useUserData();
-const { isNotCart, isFavorite, MAIN_LINKS } = useNavBar(route);
-
-onMounted(cart.reset);
-</script>

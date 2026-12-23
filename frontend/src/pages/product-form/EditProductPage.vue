@@ -1,17 +1,3 @@
-<template>
-  <Loading v-if="isPending" />
-  <form action="" @submit.prevent="editProductInfo(product)">
-    <template v-if="product?.id">
-      <EditImageUpload :product="product" />
-      <ProductBaseInfo :product="product" />
-      <EditVariants :product="product" />
-    </template>
-    <div class="mt-4 mb-6 flex w-full justify-center">
-      <UiButton type="submit" :name="t('product.editTitle')" variant="useProduct" />
-    </div>
-  </form>
-</template>
-
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
@@ -28,3 +14,17 @@ const { t } = useI18n();
 const { product } = useProductData(route);
 const { editProductInfo, isPending } = useEditProductInfo();
 </script>
+
+<template>
+  <Loading v-if="isPending" />
+  <form action="" @submit.prevent="editProductInfo(product)">
+    <template v-if="product?.id">
+      <EditImageUpload :product="product" />
+      <ProductBaseInfo :product="product" />
+      <EditVariants :product="product" />
+    </template>
+    <div class="mt-4 mb-6 flex w-full justify-center">
+      <UiButton type="submit" :name="t('product.editTitle')" variant="useProduct" />
+    </div>
+  </form>
+</template>

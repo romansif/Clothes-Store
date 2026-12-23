@@ -1,3 +1,32 @@
+<script setup lang="ts">
+import { computed } from "vue";
+import { useI18n } from "vue-i18n";
+import { useOrder, orderStatusVariants } from "@/features/orders";
+import { useReviewFormModalStore } from "@/features/orders";
+import { OrderItemActions, CreateReview } from "@/features/orders";
+import { OrderStatus } from "@/entities/order";
+import type { OrderProps, OrderPosition } from "@/shared/model";
+
+import copy_btn from "@/assets/icons/squares/copy.svg";
+
+const props = defineProps<{
+  order: OrderProps;
+  item: OrderPosition;
+}>();
+
+const { t } = useI18n();
+const actions = useReviewFormModalStore();
+const { orderPreview, copyText } = useOrder();
+
+const chips = computed(() => [
+  { key: "size", label: t("orders.size"), value: props.item.size },
+  { key: "color", label: t("orders.color"), value: props.item.color.colorName, hex: props.item.color.hex },
+  { key: "category", label: t("orders.category"), value: props.item.category },
+  { key: "material", label: t("orders.material"), value: props.item.material },
+  { key: "gender", label: t("orders.gender"), value: props.item.gender },
+]);
+</script>
+
 <template>
   <li class="border-b border-gray-300">
     <div class="flex gap-3 p-4 sm:gap-5 sm:px-4 sm:py-8">
@@ -86,32 +115,3 @@
     </Transition>
   </li>
 </template>
-
-<script setup lang="ts">
-import { computed } from "vue";
-import { useI18n } from "vue-i18n";
-import { useOrder, orderStatusVariants } from "@/features/orders";
-import { useReviewFormModalStore } from "@/features/orders";
-import { OrderItemActions, CreateReview } from "@/features/orders";
-import { OrderStatus } from "@/entities/order";
-import type { OrderProps, OrderPosition } from "@/shared/model";
-
-import copy_btn from "@/assets/icons/squares/copy.svg";
-
-const props = defineProps<{
-  order: OrderProps;
-  item: OrderPosition;
-}>();
-
-const { t } = useI18n();
-const actions = useReviewFormModalStore();
-const { orderPreview, copyText } = useOrder();
-
-const chips = computed(() => [
-  { key: "size", label: t("orders.size"), value: props.item.size },
-  { key: "color", label: t("orders.color"), value: props.item.color.colorName, hex: props.item.color.hex },
-  { key: "category", label: t("orders.category"), value: props.item.category },
-  { key: "material", label: t("orders.material"), value: props.item.material },
-  { key: "gender", label: t("orders.gender"), value: props.item.gender },
-]);
-</script>

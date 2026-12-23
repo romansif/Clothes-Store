@@ -1,3 +1,30 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { UiButton } from "@/shared/ui/button";
+import { Clipboard } from "@/shared/ui/clipboard";
+import { OrderList } from "@/features/orders";
+import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
+import { type OrderProps, useOrderStore } from "@/shared/model";
+import { ReplacementOrder, ReplacementOrderItem } from "@/features/orders";
+import { useOrderModalStore } from "@/features/orders";
+import { BaseModal } from "@/shared/ui/base-modal";
+
+const props = defineProps<{
+  orders: OrderProps[];
+  isLoading: boolean;
+  isFetching: boolean;
+  isError: boolean;
+}>();
+
+const emit = defineEmits<{
+  refetch: [];
+}>();
+
+const { t } = useI18n();
+const store = useOrderStore();
+const actions = useOrderModalStore();
+</script>
+
 <template>
   <BaseModal panel-class="lex h-full w-full flex-col bg-white p-4 sm:p-5">
     <router-link :to="{ name: 'profile' }" :aria-label="t('aria.close')" class="ml-auto">
@@ -32,30 +59,3 @@
     </Transition>
   </BaseModal>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { UiButton } from "@/shared/ui/button";
-import { Clipboard } from "@/shared/ui/clipboard";
-import { OrderList } from "@/features/orders";
-import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
-import { type OrderProps, useOrderStore } from "@/shared/model";
-import { ReplacementOrder, ReplacementOrderItem } from "@/features/orders";
-import { useOrderModalStore } from "@/features/orders";
-import { BaseModal } from "@/shared/ui/base-modal";
-
-const props = defineProps<{
-  orders: OrderProps[];
-  isLoading: boolean;
-  isFetching: boolean;
-  isError: boolean;
-}>();
-
-const emit = defineEmits<{
-  refetch: [];
-}>();
-
-const { t } = useI18n();
-const store = useOrderStore();
-const actions = useOrderModalStore();
-</script>

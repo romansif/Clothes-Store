@@ -1,3 +1,30 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { clearErrorsOnChange } from "@/shared/lib";
+import {
+  useEditUserPassword,
+  useChangePasswordStore,
+  PROFILE_FORM_PHONE_INPUT_CLASS,
+  PROFILE_FORM_SELECT_PHONE_CODE_CLASS,
+  useEditUser,
+} from "@/features/profile-data";
+import { useUpdateUserFormStore } from "@/shared/model";
+import { UiButton } from "@/shared/ui/button";
+import { UiInput } from "@/shared/ui/input";
+import { UiPhoneInput } from "@/shared/ui/phone-input";
+
+import opened from "@/assets/icons/password/opened.webp";
+import closed from "@/assets/icons/password/closed.webp";
+
+const { t } = useI18n();
+const store = useUpdateUserFormStore();
+const changePassword = useChangePasswordStore();
+const { editUser } = useEditUser();
+const { editUserPassword } = useEditUserPassword();
+
+clearErrorsOnChange(store.form, store.errors);
+</script>
+
 <template>
   <form class="flex flex-col items-center gap-x-5 gap-y-5 sm:grid sm:grid-cols-2" @submit.prevent="editUser()">
     <div class="flex w-full flex-col gap-3">
@@ -88,30 +115,3 @@
     <UiButton type="submit" :name="t('profile.form.savePassword')" variant="profileForm" />
   </form>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { clearErrorsOnChange } from "@/shared/lib";
-import {
-  useEditUserPassword,
-  useChangePasswordStore,
-  PROFILE_FORM_PHONE_INPUT_CLASS,
-  PROFILE_FORM_SELECT_PHONE_CODE_CLASS,
-  useEditUser,
-} from "@/features/profile-data";
-import { useUpdateUserFormStore } from "@/shared/model";
-import { UiButton } from "@/shared/ui/button";
-import { UiInput } from "@/shared/ui/input";
-import { UiPhoneInput } from "@/shared/ui/phone-input";
-
-import opened from "@/assets/icons/password/opened.webp";
-import closed from "@/assets/icons/password/closed.webp";
-
-const { t } = useI18n();
-const store = useUpdateUserFormStore();
-const changePassword = useChangePasswordStore();
-const { editUser } = useEditUser();
-const { editUserPassword } = useEditUserPassword();
-
-clearErrorsOnChange(store.form, store.errors);
-</script>

@@ -1,3 +1,13 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useUserData } from "@/shared/lib";
+import { useProductFormStore } from "@/shared/model";
+
+const { t } = useI18n();
+const store = useProductFormStore();
+const { user } = useUserData();
+</script>
+
 <template>
   <div class="fixed inset-0 font-montserrat">
     <div class="flex">
@@ -18,13 +28,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useUserData } from "@/shared/lib";
-import { useProductFormStore } from "@/shared/model";
-
-const { t } = useI18n();
-const store = useProductFormStore();
-const { user } = useUserData();
-</script>

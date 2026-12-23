@@ -1,3 +1,16 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
+import { useFavoriteCartHeader } from "@/widgets/favorite-cart-header";
+
+import liked from "@/assets/icons/nav/liked.webp";
+
+const route = useRoute();
+
+const { t } = useI18n();
+const { favoritesCount, cartCount, isCart, isFavorite } = useFavoriteCartHeader(route);
+</script>
+
 <template>
   <header class="flex w-full items-center">
     <div class="flex w-full items-center justify-between gap-4 text-sm font-semibold sm:w-auto sm:justify-start sm:gap-10 lg:gap-14">
@@ -14,16 +27,3 @@
     </div>
   </header>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useRoute } from "vue-router";
-import { useFavoriteCartHeader } from "@/widgets/favorite-cart-header";
-
-import liked from "@/assets/icons/nav/liked.webp";
-
-const route = useRoute();
-
-const { t } = useI18n();
-const { favoritesCount, cartCount, isCart, isFavorite } = useFavoriteCartHeader(route);
-</script>

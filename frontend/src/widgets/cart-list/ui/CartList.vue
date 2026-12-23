@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import { useCartData } from "@/shared/lib";
+import { useToggleFavorite } from "@/shared/api";
+import { useFavoriteData } from "@/shared/lib";
+import { CartProduct } from "@/entities/cart-item";
+import { UseCartItemActions } from "@/features/cart-item-action";
+import { EmptyState, ErrorState } from "@/shared/ui/state";
+import { GridSkeleton } from "@/shared/ui/grid-skeleton";
+import type { User } from "@/shared/model";
+
+const { favorite } = useFavoriteData();
+const { toggleFavorite } = useToggleFavorite();
+const { cart, isLoading, isFetching, refetch, isError } = useCartData();
+
+const props = defineProps<{
+  user: User | undefined;
+}>();
+</script>
+
 <template>
   <GridSkeleton v-if="isLoading" variant="cart" />
   <ErrorState v-else-if="isError" variant="cart" :loading="isFetching" @reload="refetch()" />
@@ -22,22 +41,3 @@
   </TransitionGroup>
   <EmptyState v-else variant="cart" :loading="isFetching" @reload="refetch()" />
 </template>
-
-<script setup lang="ts">
-import { useCartData } from "@/shared/lib";
-import { useToggleFavorite } from "@/shared/api";
-import { useFavoriteData } from "@/shared/lib";
-import { CartProduct } from "@/entities/cart-item";
-import { UseCartItemActions } from "@/features/cart-item-action";
-import { EmptyState, ErrorState } from "@/shared/ui/state";
-import { GridSkeleton } from "@/shared/ui/grid-skeleton";
-import type { User } from "@/shared/model";
-
-const { favorite } = useFavoriteData();
-const { toggleFavorite } = useToggleFavorite();
-const { cart, isLoading, isFetching, refetch, isError } = useCartData();
-
-const props = defineProps<{
-  user: User | undefined;
-}>();
-</script>

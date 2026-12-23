@@ -49,6 +49,12 @@ const groups = {
         ],
     },
 
+    order: {
+        rules: {
+            "vue/block-order": ["error", { order: ["script", "template", "style"] }],
+        },
+    },
+
     a11y: {
         selectors: [
             {

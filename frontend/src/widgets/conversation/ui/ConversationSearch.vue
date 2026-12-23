@@ -1,3 +1,17 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+
+import search from "@/assets/icons/nav/search.webp";
+
+const { t } = useI18n();
+
+const FILTER = [
+  { name: "conversation.filterAll", value: "ALL" },
+  { name: "conversation.filterUnread", value: "Unread" },
+  { name: "conversation.filterOrders", value: "Orders" },
+];
+</script>
+
 <template>
   <div class="flex flex-col gap-4 border-b border-[#A3A3A3] p-4 lg:p-5">
     <label class="relative">
@@ -19,17 +33,3 @@
     </ul>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-
-import search from "@/assets/icons/nav/search.webp";
-
-const { t } = useI18n();
-
-const FILTER = [
-  { name: "conversation.filterAll", value: "ALL" },
-  { name: "conversation.filterUnread", value: "Unread" },
-  { name: "conversation.filterOrders", value: "Orders" },
-];
-</script>

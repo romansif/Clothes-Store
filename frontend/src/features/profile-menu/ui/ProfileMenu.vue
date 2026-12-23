@@ -1,3 +1,21 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useConfirmDelete } from "@/shared/ui/base-delete";
+import { UiButton } from "@/shared/ui/button";
+import { Menu, MenuItems, MenuItem, MenuButton } from "@headlessui/vue";
+import { useDeleteAccount, useLogout } from "@/features/profile-menu";
+import type { User } from "@/shared/model";
+
+const props = defineProps<{
+  user: User;
+}>();
+
+const { t } = useI18n();
+const { logout } = useLogout();
+const { deleteAccount } = useDeleteAccount();
+const { askDelete } = useConfirmDelete();
+</script>
+
 <template>
   <Menu v-if="props.user" as="div" class="relative inline-block font-montserrat">
     <MenuButton
@@ -40,21 +58,3 @@
     </transition>
   </Menu>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useConfirmDelete } from "@/shared/ui/base-delete";
-import { UiButton } from "@/shared/ui/button";
-import { Menu, MenuItems, MenuItem, MenuButton } from "@headlessui/vue";
-import { useDeleteAccount, useLogout } from "@/features/profile-menu";
-import type { User } from "@/shared/model";
-
-const props = defineProps<{
-  user: User;
-}>();
-
-const { t } = useI18n();
-const { logout } = useLogout();
-const { deleteAccount } = useDeleteAccount();
-const { askDelete } = useConfirmDelete();
-</script>

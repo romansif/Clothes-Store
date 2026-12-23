@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useReviewFormStore } from "@/features/orders";
+import { UiProductTextarea } from "@/shared/ui/product-textarea";
+
+const { t } = useI18n();
+const store = useReviewFormStore();
+</script>
+
 <template>
   <label class="flex w-full flex-col gap-2 lg:gap-4">
     <div class="flex gap-1">
@@ -14,12 +23,3 @@
     </div>
   </label>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useReviewFormStore } from "@/features/orders";
-import { UiProductTextarea } from "@/shared/ui/product-textarea";
-
-const { t } = useI18n();
-const store = useReviewFormStore();
-</script>

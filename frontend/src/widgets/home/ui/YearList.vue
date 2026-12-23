@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import { useToggleFavorite } from "@/shared/api";
+import { useYearProductData } from "@/widgets/home";
+import { useFavoriteData } from "@/shared/lib";
+import { vHorizontalScroll } from "@/shared/lib";
+import { ProductCard } from "@/shared/ui/product-card";
+import { EmptyState, ErrorState } from "@/shared/ui/state";
+import { GridSkeleton } from "@/shared/ui/grid-skeleton";
+import type { User } from "@/shared/model";
+
+const { favorite } = useFavoriteData();
+const { toggleFavorite } = useToggleFavorite();
+const { yearProducts, isLoading, isFetching, isError, refetch } = useYearProductData("ALL", "ALL");
+
+const props = defineProps<{
+  user: User | undefined;
+}>();
+</script>
+
 <template>
   <Transition name="view" mode="out-in">
     <GridSkeleton v-if="isLoading" variant="year" />
@@ -24,22 +43,3 @@
     <EmptyState v-else variant="year-list" :loading="isFetching" @reload="refetch()" />
   </Transition>
 </template>
-
-<script setup lang="ts">
-import { useToggleFavorite } from "@/shared/api";
-import { useYearProductData } from "@/widgets/home";
-import { useFavoriteData } from "@/shared/lib";
-import { vHorizontalScroll } from "@/shared/lib";
-import { ProductCard } from "@/shared/ui/product-card";
-import { EmptyState, ErrorState } from "@/shared/ui/state";
-import { GridSkeleton } from "@/shared/ui/grid-skeleton";
-import type { User } from "@/shared/model";
-
-const { favorite } = useFavoriteData();
-const { toggleFavorite } = useToggleFavorite();
-const { yearProducts, isLoading, isFetching, isError, refetch } = useYearProductData("ALL", "ALL");
-
-const props = defineProps<{
-  user: User | undefined;
-}>();
-</script>

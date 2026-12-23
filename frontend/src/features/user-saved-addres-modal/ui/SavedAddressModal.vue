@@ -1,3 +1,19 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useProfileModalStore } from "@/shared/model";
+import { useSavedAddressesData } from "@/shared/lib";
+import { UiButton } from "@/shared/ui/button";
+import { DeleteModal, useBaseDeleteStore } from "@/shared/ui/base-delete";
+import { AddressesList } from "@/features/user-saved-addres-modal";
+import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
+import { BaseModal } from "@/shared/ui/base-modal";
+
+const { t } = useI18n();
+const store = useProfileModalStore();
+const baseDelete = useBaseDeleteStore();
+const { userAddresses, isLoading, isFetching, isError, refetch } = useSavedAddressesData();
+</script>
+
 <template>
   <BaseModal panel-class="flex h-full w-full flex-col bg-white p-5 lg:h-fit lg:w-225 lg:rounded-xl" @close="store.toggleSavedAddresses()">
     <UiButton :name="t('common.exit')" variant="exitClose" @click="store.toggleSavedAddresses()" />
@@ -24,19 +40,3 @@
     </Transition>
   </BaseModal>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useProfileModalStore } from "@/shared/model";
-import { useSavedAddressesData } from "@/shared/lib";
-import { UiButton } from "@/shared/ui/button";
-import { DeleteModal, useBaseDeleteStore } from "@/shared/ui/base-delete";
-import { AddressesList } from "@/features/user-saved-addres-modal";
-import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
-import { BaseModal } from "@/shared/ui/base-modal";
-
-const { t } = useI18n();
-const store = useProfileModalStore();
-const baseDelete = useBaseDeleteStore();
-const { userAddresses, isLoading, isFetching, isError, refetch } = useSavedAddressesData();
-</script>

@@ -1,3 +1,14 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import type { UserContactInfo } from "@/shared/model";
+
+const props = defineProps<{
+  userAddress: UserContactInfo | undefined;
+}>();
+
+const { t } = useI18n();
+</script>
+
 <template>
   <div class="mt-4 flex flex-col gap-2 sm:gap-0 lg:mt-8">
     <router-link :to="{ name: 'checkout.information' }" class="ml-auto text-xs text-gray-500 sm:hidden">
@@ -16,14 +27,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import type { UserContactInfo } from "@/shared/model";
-
-const props = defineProps<{
-  userAddress: UserContactInfo | undefined;
-}>();
-
-const { t } = useI18n();
-</script>

@@ -1,3 +1,5 @@
+<script setup lang="ts"></script>
+
 <template>
   <div
     class="mx-auto mt-6 flex w-full max-w-7xl animate-pulse flex-col items-center gap-8 px-4 motion-reduce:animate-none md:mt-12 md:px-6 lg:flex-row lg:justify-between"
@@ -44,5 +46,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts"></script>

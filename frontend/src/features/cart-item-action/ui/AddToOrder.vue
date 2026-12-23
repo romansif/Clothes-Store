@@ -1,9 +1,3 @@
-<template>
-  <button type="button" :aria-label="t('aria.selectItem')" @click="addToOrder({ product: props.product, orderItems: store.orderItems })">
-    <img :src="product.checked ? check_square : square" alt="" loading="lazy" class="w-6 cursor-pointer md:w-7.5" />
-  </button>
-</template>
-
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useAddToOrder } from "@/features/cart-item-action";
@@ -21,3 +15,9 @@ const { t } = useI18n();
 const store = useOrderStore();
 const { addToOrder } = useAddToOrder();
 </script>
+
+<template>
+  <button type="button" :aria-label="t('aria.selectItem')" @click="addToOrder({ product: props.product, orderItems: store.orderItems })">
+    <img :src="product.checked ? check_square : square" alt="" loading="lazy" class="w-6 cursor-pointer md:w-7.5" />
+  </button>
+</template>

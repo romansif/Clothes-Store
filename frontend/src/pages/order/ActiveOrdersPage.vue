@@ -1,10 +1,10 @@
-<template>
-  <OrdersDashboard :orders="activeOrders" :is-loading="isLoading" :is-fetching="isFetching" :is-error="isError" @refetch="refetch" />
-</template>
-
 <script setup lang="ts">
 import { useActiveOrderData } from "@/shared/lib";
 import { OrdersDashboard } from "@/features/orders";
 
 const { activeOrders, isLoading, isFetching, isError, refetch } = useActiveOrderData();
 </script>
+
+<template>
+  <OrdersDashboard :orders="activeOrders" :is-loading="isLoading" :is-fetching="isFetching" :is-error="isError" @refetch="refetch" />
+</template>

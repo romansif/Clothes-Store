@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useAuthStore } from "@/shared/model";
+import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/shared/ui/auth-form";
+import { clearErrorsOnChange } from "@/shared/lib";
+import { useRegisterFormStore, registerPhoneInputVariants, registerSelectPhoneCode } from "@/features/register-auth";
+import { UiInput } from "@/shared/ui/input";
+import { UiPhoneInput } from "@/shared/ui/phone-input";
+
+import closed from "@/assets/icons/password/closed.webp";
+import opened from "@/assets/icons/password/opened.webp";
+
+const { t } = useI18n();
+const store = useRegisterFormStore();
+const auth = useAuthStore();
+
+clearErrorsOnChange(store.form, store.errors);
+</script>
+
 <template>
   <div class="flex flex-col gap-4">
     <div class="flex gap-3">
@@ -51,22 +70,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useAuthStore } from "@/shared/model";
-import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/shared/ui/auth-form";
-import { clearErrorsOnChange } from "@/shared/lib";
-import { useRegisterFormStore, registerPhoneInputVariants, registerSelectPhoneCode } from "@/features/register-auth";
-import { UiInput } from "@/shared/ui/input";
-import { UiPhoneInput } from "@/shared/ui/phone-input";
-
-import closed from "@/assets/icons/password/closed.webp";
-import opened from "@/assets/icons/password/opened.webp";
-
-const { t } = useI18n();
-const store = useRegisterFormStore();
-const auth = useAuthStore();
-
-clearErrorsOnChange(store.form, store.errors);
-</script>

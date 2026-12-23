@@ -1,3 +1,18 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useProductFormStore, useSizesStore } from "@/shared/model";
+import { MODES, productFormHelper, clearErrorsOnChange, useProductForm } from "@/shared/lib";
+import { UiInput } from "@/shared/ui/input";
+
+const { t } = useI18n();
+const store = useSizesStore();
+const form = useProductFormStore();
+const { toggleAllVariants, toggleQuantity, toggleSize, toggleColor } = productFormHelper();
+const { indicatorStyle } = useProductForm(form.countMode);
+
+clearErrorsOnChange(form.moreItemForm, form.moreItemErrors);
+</script>
+
 <template>
   <div class="mt-6 flex w-80 flex-col gap-6 rounded bg-white p-4.5 sm:w-160 md:w-full md:p-6.5 md:shadow-xl">
     <div class="flex w-full flex-col gap-3">
@@ -186,18 +201,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useProductFormStore, useSizesStore } from "@/shared/model";
-import { MODES, productFormHelper, clearErrorsOnChange, useProductForm } from "@/shared/lib";
-import { UiInput } from "@/shared/ui/input";
-
-const { t } = useI18n();
-const store = useSizesStore();
-const form = useProductFormStore();
-const { toggleAllVariants, toggleQuantity, toggleSize, toggleColor } = productFormHelper();
-const { indicatorStyle } = useProductForm(form.countMode);
-
-clearErrorsOnChange(form.moreItemForm, form.moreItemErrors);
-</script>

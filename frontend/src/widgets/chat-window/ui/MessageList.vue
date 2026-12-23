@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import { onMounted } from "vue";
+import { useI18n } from "vue-i18n";
+import { useMessageData, useMessageList, useMessagePhotosStore } from "@/widgets/chat-window";
+import { Message } from "@/entities/message";
+import { MessagePhotos } from "@/widgets/chat-window";
+
+import down from "@/assets/icons/arrows/arrow-down.svg";
+
+const { t } = useI18n();
+const store = useMessagePhotosStore();
+const { setList, scrollToBottom, onScroll } = useMessageList();
+const { messages } = useMessageData();
+
+onMounted(async () => {
+  await scrollToBottom();
+});
+</script>
+
 <template>
   <div class="relative flex min-h-0 flex-1 flex-col">
     <TransitionGroup
@@ -25,22 +44,3 @@
     <MessagePhotos v-if="store.messagePhotoModal" />
   </Transition>
 </template>
-
-<script setup lang="ts">
-import { onMounted } from "vue";
-import { useI18n } from "vue-i18n";
-import { useMessageData, useMessageList, useMessagePhotosStore } from "@/widgets/chat-window";
-import { Message } from "@/entities/message";
-import { MessagePhotos } from "@/widgets/chat-window";
-
-import down from "@/assets/icons/arrows/arrow-down.svg";
-
-const { t } = useI18n();
-const store = useMessagePhotosStore();
-const { setList, scrollToBottom, onScroll } = useMessageList();
-const { messages } = useMessageData();
-
-onMounted(async () => {
-  await scrollToBottom();
-});
-</script>

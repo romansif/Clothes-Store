@@ -1,3 +1,14 @@
+<script setup lang="ts">
+import { confidentialData } from "@/entities/profile";
+import type { User } from "@/shared/model";
+
+const props = defineProps<{
+  user: User | undefined;
+}>();
+
+const { items } = confidentialData(props.user);
+</script>
+
 <template>
   <ul v-if="props.user" class="grid grid-cols-1 gap-y-5 sm:grid-cols-2 sm:gap-x-10 xl:grid-cols-1">
     <li v-for="item in items" :key="item.key" class="flex items-center gap-3.5">
@@ -18,14 +29,3 @@
     </li>
   </ul>
 </template>
-
-<script setup lang="ts">
-import { confidentialData } from "@/entities/profile";
-import type { User } from "@/shared/model";
-
-const props = defineProps<{
-  user: User | undefined;
-}>();
-
-const { items } = confidentialData(props.user);
-</script>

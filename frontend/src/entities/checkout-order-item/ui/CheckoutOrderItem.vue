@@ -1,3 +1,19 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useCheckoutOrder } from "@/entities/checkout-order-item";
+import { previewHelper } from "@/shared/ui/product-card";
+import type { CartItem } from "@/shared/model";
+
+const props = defineProps<{
+  product: CartItem;
+  checkoutItems: CartItem[];
+}>();
+
+const { t } = useI18n();
+const { getProductId } = previewHelper();
+const { item, preview, linePrice } = useCheckoutOrder(props.product, props.checkoutItems);
+</script>
+
 <template>
   <li class="flex w-full gap-3 text-xs font-medium">
     <router-link
@@ -25,19 +41,3 @@
     </div>
   </li>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useCheckoutOrder } from "@/entities/checkout-order-item";
-import { previewHelper } from "@/shared/ui/product-card";
-import type { CartItem } from "@/shared/model";
-
-const props = defineProps<{
-  product: CartItem;
-  checkoutItems: CartItem[];
-}>();
-
-const { t } = useI18n();
-const { getProductId } = previewHelper();
-const { item, preview, linePrice } = useCheckoutOrder(props.product, props.checkoutItems);
-</script>

@@ -1,3 +1,15 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { changeMessagePhoto, useMessagePhotos, useMessagePhotosStore } from "@/widgets/chat-window";
+import { BaseModal } from "@/shared/ui/base-modal";
+
+import arrow from "@/assets/icons/arrows/arrow-gray.svg";
+
+const { t } = useI18n();
+const store = useMessagePhotosStore();
+const { images, thumbnails } = useMessagePhotos();
+</script>
+
 <template>
   <BaseModal panel-class="flex items-center justify-center" @close="store.toggleMessagePhotos([], 0)">
     <button
@@ -39,15 +51,3 @@
     </button>
   </BaseModal>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { changeMessagePhoto, useMessagePhotos, useMessagePhotosStore } from "@/widgets/chat-window";
-import { BaseModal } from "@/shared/ui/base-modal";
-
-import arrow from "@/assets/icons/arrows/arrow-gray.svg";
-
-const { t } = useI18n();
-const store = useMessagePhotosStore();
-const { images, thumbnails } = useMessagePhotos();
-</script>

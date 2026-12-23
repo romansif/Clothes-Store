@@ -1,3 +1,32 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { previewHelper } from "@/shared/ui/product-card";
+import { productPreviewClass } from "@/shared/model";
+import { PRODUCT_CARD_VARIANTS } from "./product-card.variants";
+import type { Product } from "@/shared/model";
+import type { User } from "@/shared/model";
+import type { ProductCardVariant } from "@/shared/ui/product-card";
+import type { FavoriteItem } from "@/shared/model";
+
+import liked from "@/assets/icons/nav/liked.webp";
+import like from "@/assets/icons/nav/like.webp";
+
+const props = defineProps<{
+  user: User | undefined;
+  product: Product;
+  favorite: FavoriteItem[];
+  variant: ProductCardVariant;
+  priority?: boolean;
+}>();
+
+const emit = defineEmits<{
+  toggleToFavorite: [favorite: FavoriteItem[], product: Product];
+}>();
+
+const { t } = useI18n();
+const { getProductId, isOutOfStack, productPreview, hoverSrc, isFavorite } = previewHelper();
+</script>
+
 <template>
   <template v-if="product">
     <div class="relative">
@@ -44,32 +73,3 @@
     </div>
   </template>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { previewHelper } from "@/shared/ui/product-card";
-import { productPreviewClass } from "@/shared/model";
-import { PRODUCT_CARD_VARIANTS } from "./product-card.variants";
-import type { Product } from "@/shared/model";
-import type { User } from "@/shared/model";
-import type { ProductCardVariant } from "@/shared/ui/product-card";
-import type { FavoriteItem } from "@/shared/model";
-
-import liked from "@/assets/icons/nav/liked.webp";
-import like from "@/assets/icons/nav/like.webp";
-
-const props = defineProps<{
-  user: User | undefined;
-  product: Product;
-  favorite: FavoriteItem[];
-  variant: ProductCardVariant;
-  priority?: boolean;
-}>();
-
-const emit = defineEmits<{
-  toggleToFavorite: [favorite: FavoriteItem[], product: Product];
-}>();
-
-const { t } = useI18n();
-const { getProductId, isOutOfStack, productPreview, hoverSrc, isFavorite } = previewHelper();
-</script>

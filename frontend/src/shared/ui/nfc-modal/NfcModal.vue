@@ -1,3 +1,21 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useNfcMailMessage } from "@/shared/api";
+import { clearErrorsOnChange } from "@/shared/lib";
+import { useNfcFormStore, useNfcModalStore } from "@/shared/ui/nfc-modal";
+import { UiButton } from "@/shared/ui/button";
+import { UiInput } from "@/shared/ui/input";
+import { UiProductTextarea } from "@/shared/ui/product-textarea";
+import { BaseModal } from "@/shared/ui/base-modal";
+
+const { t } = useI18n();
+const store = useNfcFormStore();
+const modal = useNfcModalStore();
+const { sendMailMessage } = useNfcMailMessage();
+
+clearErrorsOnChange(store.form, store.errors);
+</script>
+
 <template>
   <BaseModal
     panel-class="flex h-full w-full flex-col gap-10 bg-[#111111] p-8 shadow-xl md:h-fit md:w-150 md:rounded-xl"
@@ -40,21 +58,3 @@
     </form>
   </BaseModal>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useNfcMailMessage } from "@/shared/api";
-import { clearErrorsOnChange } from "@/shared/lib";
-import { useNfcFormStore, useNfcModalStore } from "@/shared/ui/nfc-modal";
-import { UiButton } from "@/shared/ui/button";
-import { UiInput } from "@/shared/ui/input";
-import { UiProductTextarea } from "@/shared/ui/product-textarea";
-import { BaseModal } from "@/shared/ui/base-modal";
-
-const { t } = useI18n();
-const store = useNfcFormStore();
-const modal = useNfcModalStore();
-const { sendMailMessage } = useNfcMailMessage();
-
-clearErrorsOnChange(store.form, store.errors);
-</script>

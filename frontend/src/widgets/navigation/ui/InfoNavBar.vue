@@ -1,3 +1,19 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
+import { useSideBarStore, baseInfoRouteClass, useNavBar } from "@/widgets/navigation";
+import { infoRouteClass, infoSelectRouteClass } from "@/widgets/navigation/model/route.variants";
+import { LanguageSwitcher } from "@/shared/ui/language-switcher";
+
+import catalog from "@/assets/icons/nav/info-catalog.svg";
+
+const route = useRoute();
+
+const { t } = useI18n();
+const store = useSideBarStore();
+const { INFO_LINKS } = useNavBar(route);
+</script>
+
 <template>
   <nav class="flex items-center justify-between gap-4 p-4 font-[Montserrat] md:p-5 lg:p-6">
     <span class="hidden text-4xl font-bold whitespace-nowrap lg:flex">{{ t("brand.name") }}</span>
@@ -19,19 +35,3 @@
     </div>
   </nav>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useRoute } from "vue-router";
-import { useSideBarStore, baseInfoRouteClass, useNavBar } from "@/widgets/navigation";
-import { infoRouteClass, infoSelectRouteClass } from "@/widgets/navigation/model/route.variants";
-import { LanguageSwitcher } from "@/shared/ui/language-switcher";
-
-import catalog from "@/assets/icons/nav/info-catalog.svg";
-
-const route = useRoute();
-
-const { t } = useI18n();
-const store = useSideBarStore();
-const { INFO_LINKS } = useNavBar(route);
-</script>

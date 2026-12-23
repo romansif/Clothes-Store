@@ -1,3 +1,19 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useAllStackInfo, useColorStackInfo, groupedVariants, useMyProductItemStore } from "@/entities/seller-item";
+import type { Product } from "@/shared/model";
+
+import close from "@/assets/icons/delete-close/delete.svg";
+import { BaseModal } from "@/shared/ui/base-modal";
+
+const props = defineProps<{
+  product: Product | null;
+}>();
+
+const { t } = useI18n();
+const store = useMyProductItemStore();
+</script>
+
 <template>
   <BaseModal
     v-if="product"
@@ -42,19 +58,3 @@
     </ul>
   </BaseModal>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useAllStackInfo, useColorStackInfo, groupedVariants, useMyProductItemStore } from "@/entities/seller-item";
-import type { Product } from "@/shared/model";
-
-import close from "@/assets/icons/delete-close/delete.svg";
-import { BaseModal } from "@/shared/ui/base-modal";
-
-const props = defineProps<{
-  product: Product | null;
-}>();
-
-const { t } = useI18n();
-const store = useMyProductItemStore();
-</script>

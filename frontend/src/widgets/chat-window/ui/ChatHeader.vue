@@ -1,3 +1,15 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useChatConversation } from "@/widgets/chat-window";
+import { productHelper, userAvatar, useUserData } from "@/shared/lib";
+
+const { t } = useI18n();
+const { user } = useUserData();
+const { conversation } = useChatConversation();
+const { productInfoPreview } = productHelper();
+const { avatar } = userAvatar(conversation?.value?.interlocutor.avatarUrl);
+</script>
+
 <template>
   <header v-if="conversation" class="flex shrink-0 flex-col border-b border-[#A3A3A3]">
     <div class="flex w-full items-center gap-3 border-b border-[#A3A3A3] p-3 sm:gap-5 sm:p-5">
@@ -54,15 +66,3 @@
     </div>
   </header>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useChatConversation } from "@/widgets/chat-window";
-import { productHelper, userAvatar, useUserData } from "@/shared/lib";
-
-const { t } = useI18n();
-const { user } = useUserData();
-const { conversation } = useChatConversation();
-const { productInfoPreview } = productHelper();
-const { avatar } = userAvatar(conversation?.value?.interlocutor.avatarUrl);
-</script>

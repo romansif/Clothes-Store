@@ -1,3 +1,29 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
+import { userAvatar } from "@/shared/lib";
+import { useNavBar, useSideBarStore } from "@/widgets/navigation";
+import { routeClass, selectRouteClass } from "@/widgets/navigation";
+import { LanguageSwitcher } from "@/shared/ui/language-switcher";
+import type { User } from "@/shared/model";
+
+import cart from "@/assets/icons/nav/cart.webp";
+import liked from "@/assets/icons/nav/favorite.webp";
+import profile from "@/assets/icons/profile/default-avatar.webp";
+import catalog from "@/assets/icons/nav/main-catalog.svg";
+
+const props = defineProps<{
+  user: User | undefined;
+}>();
+
+const route = useRoute();
+
+const { t } = useI18n();
+const store = useSideBarStore();
+const { avatar } = userAvatar();
+const { MAIN_LINKS } = useNavBar(route);
+</script>
+
 <template>
   <nav class="bg-white p-4 font-montserrat md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
@@ -67,29 +93,3 @@
     </div>
   </nav>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useRoute } from "vue-router";
-import { userAvatar } from "@/shared/lib";
-import { useNavBar, useSideBarStore } from "@/widgets/navigation";
-import { routeClass, selectRouteClass } from "@/widgets/navigation";
-import { LanguageSwitcher } from "@/shared/ui/language-switcher";
-import type { User } from "@/shared/model";
-
-import cart from "@/assets/icons/nav/cart.webp";
-import liked from "@/assets/icons/nav/favorite.webp";
-import profile from "@/assets/icons/profile/default-avatar.webp";
-import catalog from "@/assets/icons/nav/main-catalog.svg";
-
-const props = defineProps<{
-  user: User | undefined;
-}>();
-
-const route = useRoute();
-
-const { t } = useI18n();
-const store = useSideBarStore();
-const { avatar } = userAvatar();
-const { MAIN_LINKS } = useNavBar(route);
-</script>

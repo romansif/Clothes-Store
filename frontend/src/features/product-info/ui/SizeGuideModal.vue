@@ -1,3 +1,22 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useSizesStore } from "@/shared/model";
+import { vHorizontalScroll } from "@/shared/lib";
+import { formatterSizeGuide, shoesSizes, useSizeGuideStore } from "@/features/product-info";
+import { BaseModal } from "@/shared/ui/base-modal";
+import type { Product } from "@/shared/model";
+
+import close from "@/assets/icons/delete-close/delete.svg";
+
+const props = defineProps<{
+  product: Product;
+}>();
+
+const { t } = useI18n();
+const store = useSizesStore();
+const sizeGuide = useSizeGuideStore();
+</script>
+
 <template>
   <BaseModal
     panel-class="flex h-full w-full flex-col gap-5 bg-white p-5 md:h-fit md:w-175 md:gap-2 md:rounded-xl"
@@ -78,22 +97,3 @@
     </div>
   </BaseModal>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from "vue-i18n";
-import { useSizesStore } from "@/shared/model";
-import { vHorizontalScroll } from "@/shared/lib";
-import { formatterSizeGuide, shoesSizes, useSizeGuideStore } from "@/features/product-info";
-import { BaseModal } from "@/shared/ui/base-modal";
-import type { Product } from "@/shared/model";
-
-import close from "@/assets/icons/delete-close/delete.svg";
-
-const props = defineProps<{
-  product: Product;
-}>();
-
-const { t } = useI18n();
-const store = useSizesStore();
-const sizeGuide = useSizeGuideStore();
-</script>
