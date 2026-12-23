@@ -1,7 +1,7 @@
 import { v4 as uuidv4 } from 'uuid';
 import { type NextFunction, type Request, type Response } from 'express';
 import { supabase } from '#db/supabase.ts';
-import {unwrap, isUuid, updateOwned, deleteOwned, pageOf} from '#db/query.ts';
+import {unwrap, isUuid, updateOwned, deleteOwned, pageOf, PAGE_DEFAULT} from '#db/query.ts';
 import {
     type Row, HttpError, handle, param, requireUser, cleanText, parseJsonField,
     pickKeys, getUploadedFiles, assertImages, removeUploadedFiles, deleteUploadedFile,
@@ -226,7 +226,7 @@ export const productsController = {
         const id = param(req, 'id');
 
         if (!isUuid(id)) {
-            res.json({ items: [], page: 1, hasMore: false });
+            res.json({ items: [], page: 1, limit: PAGE_DEFAULT, total: 0, totalPages: 1 });
             return;
         }
 
