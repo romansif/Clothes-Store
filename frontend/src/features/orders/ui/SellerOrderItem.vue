@@ -96,13 +96,12 @@ const { orderPreview, orderSetStatus } = useOrder();
       <div v-else class="flex min-w-40 flex-1">
         <UiButton
           :name="t(orderSetStatus(sellerItem))"
-          variant="acceptStatus"
-          class="w-full"
           @click="emit('updateOrderStatus', sellerItem)"
+          tone="ink" class="rounded-xl py-2.5 text-lg font-normal"
         />
       </div>
       <router-link :to="{ name: 'seller.products' }" :aria-label="t('orders.details')" class="flex shrink-0">
-        <UiButton :name="t('orders.details')" variant="sellerItemDetails" />
+        <UiButton :name="t('orders.details')" tone="inkOutline" class="rounded-xl w-38 py-2.5 text-lg font-normal" />
       </router-link>
     </div>
     <div v-else class="flex flex-col gap-4 sm:gap-5">
@@ -112,7 +111,7 @@ const { orderPreview, orderSetStatus } = useOrder();
         <OrderStatus :item="sellerItem" />
       </div>
       <router-link :to="{ name: 'seller.products' }" :aria-label="t('orders.details')" class="flex">
-        <UiButton :name="t('orders.details')" variant="sellerItemDetails" />
+        <UiButton :name="t('orders.details')" tone="inkOutline" class="rounded-xl w-38 py-2.5 text-lg font-normal" />
       </router-link>
     </div>
   </li>

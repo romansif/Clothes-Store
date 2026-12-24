@@ -52,8 +52,9 @@ const { updateCartItemQuantity } = useUpdateCartItem();
       :name="t('product.addToCart')"
       variant="addToCart"
       @click="addToCart(props.product)"
+      tone="wine" class="text-sm py-5 lg:block"
     />
-    <UiButton v-if="isInStock(props.product) === 0 && props.user.id" :name="t('product.outOfStock')" variant="outOfStack" />
+    <UiButton v-if="isInStock(props.product) === 0 && props.user.id" :name="t('product.outOfStock')" tone="inkDisabled" class="py-4" />
     <div v-if="user.id && isInCart(props.cart, props.product)" class="flex items-center gap-3 sm:gap-6">
       <div
         class="flex shrink-0 items-center gap-4 rounded-full bg-zinc-900 px-3 py-3 text-lg transition duration-300 hover:scale-105 sm:gap-6 sm:px-4 sm:py-3.5"

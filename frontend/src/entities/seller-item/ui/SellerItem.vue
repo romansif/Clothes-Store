@@ -109,7 +109,7 @@ const { soldItemQuantity, soldItemTotalPrice, inOrdersItemQuantity } = useSoldIt
           <span class="font-montserrat text-2xl font-bold text-gray-900 sm:text-4xl">$ {{ props.product.price }}</span>
           <span class="text-sm font-medium text-[#6B6B6B]">{{ t("myProduct.perItem") }}</span>
         </div>
-        <UiButton name="Stack Info" variant="stackInfo" @click="store.openStackInfo(product)" />
+        <UiButton name="Stack Info" @click="store.openStackInfo(product)" tone="gold" class="w-fit h-fit ml-auto px-18.5 py-2 font-medium text-start sm:px-14.5 md:px-20 md:py-4" />
       </div>
     </div>
   </li>

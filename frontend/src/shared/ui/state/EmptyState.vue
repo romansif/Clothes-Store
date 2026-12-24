@@ -36,12 +36,12 @@ const link = computed(() => stateLink[props.variant]);
         <p :class="stateTextClass">{{ t(emptyStateMessage[props.variant].text) }}</p>
       </div>
       <div :class="buttonBoxClass">
-        <UiButton :name="t('common.reload')" variant="reload" @click="emit('reload')">
+        <UiButton :name="t('common.reload')" @click="emit('reload')" tone="ink" class="flex gap-2 items-center w-40 px-5 py-2 text-xl font-normal">
           <span :class="{ 'animate-[spin_0.5s_linear_infinite]': props.loading }">↻</span>
           <span>{{ t("common.reload") }}</span>
         </UiButton>
         <router-link v-if="link" :to="{ name: link.name }" :aria-label="t('nav.shop')" :class="stateRouteClass[props.variant]">
-          <UiButton :name="t(link.label)" variant="catalog" />
+          <UiButton :name="t(link.label)" tone="inkOutline" class="w-38 py-2 text-xl font-normal" />
         </router-link>
       </div>
     </div>

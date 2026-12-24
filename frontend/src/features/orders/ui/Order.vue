@@ -70,8 +70,8 @@ const { orderItemsPrice, orderCommission, hasReplace } = useOrder();
         <UiButton
           v-if="hasReplace(props.order.status).value"
           :name="t('orders.cancelOrder')"
-          variant="useOrder"
           @click="actions.openReplaceOrder(props.order.id)"
+          tone="wine" class="w-fit h-fit px-15 py-5 font-medium text-sm text-start"
         />
       </div>
     </div>

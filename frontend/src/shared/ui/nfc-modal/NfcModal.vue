@@ -52,8 +52,8 @@ clearErrorsOnChange(store.form, store.errors);
         />
       </div>
       <div class="flex items-center justify-between md:justify-start md:gap-5">
-        <UiButton :name="t('nfc.sendMessage')" tone="white" size="lg" class="py-4" type="submit" />
-        <UiButton :name="t('common.cancel')" tone="inkOutline" size="lg" class="py-4 text-white" @click="modal.closeNfc()" />
+        <UiButton :name="t('nfc.sendMessage')" type="submit" tone="inkBase" class="px-8 py-4 text-base" />
+        <UiButton :name="t('common.cancel')" @click="modal.closeNfc()" tone="inkBase" class="px-8 py-4 text-base" />
       </div>
     </form>
   </BaseModal>

@@ -52,13 +52,13 @@ export const routes: RouteRecordRaw[] = [
   },
   {
     path: "/",
-    name: ROUTES.home,
-    component: () => import("@/pages/home/HomePage.vue"),
-  },
-  {
-    path: "/",
     component: () => import("@/app/layouts/MainLayout.vue"),
     children: [
+      {
+        path: "/home",
+        name: ROUTES.home,
+        component: () => import("@/pages/home/HomePage.vue"),
+      },
       {
         path: "shop",
         name: ROUTES.shop,
@@ -182,13 +182,13 @@ export const routes: RouteRecordRaw[] = [
         name: ROUTES.checkoutPayment,
         component: () => import("@/pages/checkout/PaymentPage.vue"),
       },
+      {
+        path: "/payment-success",
+        meta: { requiresAuth: true },
+        name: ROUTES.checkoutSuccess,
+        component: () => import("@/pages/checkout/PaymentSuccessPage.vue"),
+      },
     ],
-  },
-  {
-    path: "/payment-success",
-    meta: { requiresAuth: true },
-    name: ROUTES.checkoutSuccess,
-    component: () => import("@/pages/checkout/PaymentSuccessPage.vue"),
   },
   {
     path: "/conversations/:id?",

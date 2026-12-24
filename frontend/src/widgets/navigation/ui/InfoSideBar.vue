@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted } from "vue";
+import {onMounted, watch} from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { infoRouteClass, infoSelectRouteClass, baseInfoRouteClass, useSideBarStore, useNavBar } from "@/widgets/navigation";
@@ -13,6 +13,8 @@ const { t } = useI18n();
 const cart = useCartStore();
 const store = useSideBarStore();
 const { INFO_LINKS } = useNavBar(route);
+
+watch(() => route.name, () => store.closeInfoSideBar());
 
 onMounted(cart.reset);
 </script>

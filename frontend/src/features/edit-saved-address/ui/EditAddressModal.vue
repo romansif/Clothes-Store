@@ -14,7 +14,7 @@ const addressModal = useAddressEditStore();
     panel-class="flex h-full w-full flex-col bg-white p-5 lg:h-fit lg:w-225 lg:rounded-xl"
     @close="addressModal.closeEditAddress()"
   >
-    <UiButton :name="t('common.exit')" variant="exitClose" @click="addressModal.closeEditAddress()" />
+    <UiButton :name="t('common.exit')" @click="addressModal.closeEditAddress()" tone="gold" class="w-fit h-fit ml-auto px-10 py-2 font-medium text-xs text-start" />
     <div class="flex flex-col gap-2 border-b py-4">
       <h1 class="text-2xl font-bold">{{ t("profile.modal.editAddress") }}</h1>
       <div class="flex">

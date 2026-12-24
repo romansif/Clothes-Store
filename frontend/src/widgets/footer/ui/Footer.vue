@@ -58,7 +58,7 @@ const LINKS = [
             <span class="cursor-default text-[88px] font-black text-white transition-all duration-500 hover:translate-x-4 lg:text-[110px]">
               XIV
             </span>
-            <UiButton v-if="user?.role !== 'Seller'" :name="t('footer.nfc')" variant="nearField" @click="modal.openNfc()" />
+            <UiButton v-if="user?.role !== 'Seller'" :name="t('footer.nfc')" @click="modal.openNfc()" tone="info" class="px-8 py-4" />
           </div>
           <span
             class="cursor-default text-[88px] font-black text-transparent transition-all duration-500 [-webkit-text-stroke:2px_rgba(255,255,255,0.3)] hover:translate-x-4 hover:text-white lg:text-[110px]"

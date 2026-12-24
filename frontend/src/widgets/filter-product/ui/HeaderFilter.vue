@@ -68,7 +68,7 @@ const { toggleFilter, isActive } = filterProduct();
           {{ t(filterLabelKey(categoryName)) }}
         </button>
       </div>
-      <button type="button" class="flex items-center gap-5 min-[1440px]:hidden" @click="filter.toggleFilterAside()">
+      <button type="button" class="flex items-center gap-5 min-[1440px]:hidden" @click="filter.openFilterAside()">
         <span class="font-bold">{{ t("nav.filter") }}</span>
         <img :src="right_arrow" alt="" class="w-5" loading="eager" />
       </button>

@@ -98,6 +98,6 @@ const { userAddress } = useSavedAddressData();
         />
       </div>
     </div>
-    <UiButton type="submit" :name="t('checkout.editAddress.edit')" variant="editAddress&Card" />
+    <UiButton type="submit" :name="t('checkout.editAddress.edit')" tone="wine" class="w-56 py-4 sm:ml-auto" />
   </form>
 </template>

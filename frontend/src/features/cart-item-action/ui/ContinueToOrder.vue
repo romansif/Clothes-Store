@@ -32,6 +32,6 @@ watch(
         {{ store.errors.agree }}
       </span>
     </div>
-    <UiButton class="w-full" @click="continueToOrder()" :name="t('cart.continue')" variant="addToOrder" />
+    <UiButton @click="continueToOrder()" :name="t('cart.continue')" tone="wine" class="w-full py-4 mt-8" />
   </div>
 </template>

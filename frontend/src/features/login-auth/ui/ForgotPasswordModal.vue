@@ -25,7 +25,7 @@ const store = useLoginAuthStore();
       <ResetPasswordForm v-else-if="store.forgotPasswordStep === 'resetPassword'" />
     </Transition>
     <div class="flex justify-center">
-      <UiButton :name="t('auth.forgotPasswordForm.backToLogin')" variant="backToSignIn" @click="store.closeForgotPassword()" />
+      <UiButton :name="t('auth.forgotPasswordForm.backToLogin')" @click="store.closeForgotPassword()" tone="plain" class="rounded-none w-fit text-sm font-normal text-[#7f8696] border-b-2 border-[#7f8696]" />
     </div>
   </BaseModal>
 </template>

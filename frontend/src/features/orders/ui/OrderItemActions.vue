@@ -25,16 +25,16 @@ const { hasReviewed } = useReviewButton(() => props.item.productId);
       <UiButton
         v-if="!hasReviewed"
         :name="t('orders.writeReview')"
-        variant="useItemOrder"
         @click="reviewActions.openReviewModal(props.item.productId)"
+        tone="wineOutline" class="h-fit sm:w-auto sm:flex-1 px-4 py-3 font-medium text-sm text-center whitespace-nowrap"
       />
       <UiButton
         v-if="hasReplace(props.item.status).value"
         :name="t('orders.cancelItem')"
-        variant="useItemOrder"
         @click="orderActions.openReplaceItem(props.item.orderId, props.item.id)"
+        tone="wineOutline" class="h-fit sm:w-auto sm:flex-1 px-4 py-3 font-medium text-sm text-center whitespace-nowrap"
       />
     </div>
-    <UiButton :name="t('conversation.sendMessage')" variant="useSendMessage" @click="startConversation(props.item.productId)" />
+    <UiButton :name="t('conversation.sendMessage')" @click="startConversation(props.item.productId)" tone="wineOutline" class="h-fit px-4 py-3 font-medium text-sm text-center whitespace-nowrap" />
   </div>
 </template>

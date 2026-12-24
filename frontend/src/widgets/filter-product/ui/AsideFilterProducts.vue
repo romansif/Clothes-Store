@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 
@@ -27,16 +28,19 @@ const store = useSizesStore();
 const filter = useFilterStore();
 const { products } = useProductsData();
 const { priceLabel, toggleFilter, getStackCount, toggleSize, isActive } = filterProduct();
+
+watch(() => route.name, () => filter.closeFilterAside(),
+    { immediate: true });
 </script>
 
 <template>
   <aside class="fixed inset-0 z-50">
     <div class="flex h-screen flex-col overflow-y-auto bg-white px-6 py-6 font-montserrat sm:w-76.25 md:w-82.5">
-      <button type="button" class="flex items-center gap-5" @click="filter.toggleFilterAside()">
+      <button type="button" class="flex items-center gap-5" @click="filter.closeFilterAside()">
         <span class="cursor-pointer text-xl font-bold">
           {{ t("filters.title") }}
         </span>
-        <img :src="right_arrow" alt="" loading="lazy" class="arrow w-5" :class="{ rotated: filter.filterAside }" />
+        <img :src="right_arrow" alt="" loading="lazy" class="ml-auto arrow w-5" :class="{ rotated: filter.filterAside }" />
       </button>
       <div class="mt-6 flex flex-col sm:mt-7.5">
         <span class="font-medium">

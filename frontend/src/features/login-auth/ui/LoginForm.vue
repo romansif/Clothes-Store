@@ -29,7 +29,7 @@ clearErrorsOnChange(login.form, login.errors);
     <div class="flex w-full flex-col gap-3">
       <div class="flex" @click.stop>
         <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.password") }}</label>
-        <UiButton type="button" :name="t('auth.forgotPassword')" variant="forgotPassword" @click.prevent="store.openForgotPassword()" />
+        <UiButton type="button" :name="t('auth.forgotPassword')" @click.prevent="store.openForgotPassword()" tone="plain" class="ml-auto text-xs font-normal text-[#6B6B6B] hover:text-gray-700" />
       </div>
       <div class="relative">
         <UiInput

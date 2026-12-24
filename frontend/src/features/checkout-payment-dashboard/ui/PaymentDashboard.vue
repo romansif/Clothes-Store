@@ -47,14 +47,14 @@ clearErrorsOnChange(store.form, store.errors);
             @close-card-form="payment.closeCardForm"
           />
           <div class="relative mt-5 w-full transition duration-400 hover:scale-110 sm:ml-auto md:w-fit">
-            <UiButton v-if="!payment.isSavedPayment" type="submit" :name="t('checkout.pay')" variant="checkOut" />
+            <UiButton v-if="!payment.isSavedPayment" type="submit" :name="t('checkout.pay')" tone="wine" class="text-start px-3 py-2 text-sm md:w-[365px] lg:w-[246px]" />
             <img :src="arrow" alt="" loading="lazy" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
           </div>
         </form>
       </div>
     </div>
     <div v-if="payment.isSavedPayment" class="relative mt-5 w-full transition duration-400 hover:scale-110 sm:ml-auto md:w-fit">
-      <UiButton :name="t('checkout.pay')" variant="checkOut" @click="placeOrder({ useSaved: false })" />
+      <UiButton :name="t('checkout.pay')" tone="wine" class="text-start px-3 py-2 text-sm md:w-91.25 lg:w-61.5" @click="placeOrder({ useSaved: false })" />
       <img :src="arrow" alt="" loading="lazy" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
     </div>
   </div>

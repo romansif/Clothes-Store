@@ -14,6 +14,6 @@ const { register, isPending } = signUp();
   <Loading v-if="isPending" />
   <form action="" class="mt-5 sm:mt-10" @submit.prevent="register(store.currentRole)">
     <RegisterForm />
-    <UiButton type="submit" variant="register" :name="t('auth.signUpBuyer')" />
+    <UiButton type="submit" :name="t('auth.signUpBuyer')" tone="ink" class="px-6 py-3.5 mt-6 font-semibold text-start" />
   </form>
 </template>

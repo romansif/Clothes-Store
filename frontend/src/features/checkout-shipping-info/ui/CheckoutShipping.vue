@@ -35,7 +35,7 @@ onMounted(() => {
           <ShippingMethod v-model="store.form.delivery" :method="'standard'" :error-message="store.errors.delivery" />
           <ShippingMethod v-model="store.form.delivery" :method="'express'" :error-message="store.errors.delivery" />
           <div class="relative mt-5 ml-auto w-full transition duration-400 hover:scale-110 md:w-fit">
-            <UiButton type="submit" :name="t('checkout.toPayment')" variant="checkOut" />
+            <UiButton type="submit" :name="t('checkout.toPayment')" tone="wine" class="text-start px-3 py-2 text-sm md:w-91.25 lg:w-61.5" />
             <img :src="arrow" alt="" loading="lazy" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
           </div>
         </form>

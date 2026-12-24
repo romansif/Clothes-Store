@@ -45,7 +45,7 @@ const CHERISH = [
     </ul>
     <div class="flex flex-col gap-15 pb-15 md:flex-row md:items-center md:justify-between">
       <h2 class="text-4xl font-extrabold">{{ t("info.about.remainQuestion") }}</h2>
-      <UiButton v-if="user?.role !== 'Seller'" :name="t('footer.nfc')" variant="nearField" @click="modal.openNfc()" />
+      <UiButton v-if="user?.role !== 'Seller'" :name="t('footer.nfc')" @click="modal.openNfc()" tone="info" class="px-8 py-4" />
     </div>
   </div>
 </template>

@@ -21,7 +21,7 @@ clearErrorsOnChange(store.form, store.errors);
       {{ t(store.errors.cancelChoice) }}
     </span>
     <div class="ml-auto flex">
-      <UiButton type="submit" :name="t('orders.confirmCancel')" variant="replaceAndReview" />
+      <UiButton type="submit" :name="t('orders.confirmCancel')" tone="wine" class="text-center py-4 px-6" />
     </div>
   </form>
 </template>

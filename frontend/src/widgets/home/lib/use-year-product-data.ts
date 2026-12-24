@@ -1,4 +1,4 @@
-import { computed, toValue, watch, type MaybeRefOrGetter } from "vue";
+import { computed, toValue, watch } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
@@ -12,7 +12,7 @@ export const getYearProducts = async (type: string, filter: string) => {
   });
 };
 
-export const useYearProductData = (type: MaybeRefOrGetter<string>, filter: MaybeRefOrGetter<string>) => {
+export const useYearProductData = (type: string, filter: string) => {
   const pagination = usePaginationStore();
 
   watch(
@@ -22,7 +22,7 @@ export const useYearProductData = (type: MaybeRefOrGetter<string>, filter: Maybe
   );
 
   const { data, isLoading, isFetching, isError, refetch } = useQuery({
-    queryKey: computed(() => ["yearProducts", type, filter, pagination.page]),
+    queryKey: computed(() => ["yearProducts", toValue(type), toValue(filter), pagination.page]),
     queryFn: () => getYearProducts(toValue(type), toValue(filter)),
   });
 

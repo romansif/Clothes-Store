@@ -17,7 +17,7 @@ const { createProduct, isPending } = useCreateProduct();
     <ProductBaseInfo />
     <CreateVariants />
     <div class="mt-4 mb-6 flex w-full justify-center">
-      <UiButton type="submit" :name="t('product.createTitle')" variant="useProduct" />
+      <UiButton type="submit" :name="t('product.createTitle')" tone="wine" class="px-10 py-5 text-center uppercase tracking-wider text-sm shadow-md" />
     </div>
   </form>
 </template>

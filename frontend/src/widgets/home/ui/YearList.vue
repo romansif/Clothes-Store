@@ -6,11 +6,12 @@ import { vHorizontalScroll } from "@/shared/lib";
 import { ProductCard } from "@/shared/ui/product-card";
 import { EmptyState, ErrorState } from "@/shared/ui/state";
 import { GridSkeleton } from "@/shared/ui/grid-skeleton";
-import type { User } from "@/shared/model";
+import { useActiveFilterStore, type User } from "@/shared/model";
 
+const store = useActiveFilterStore()
 const { favorite } = useFavoriteData();
 const { toggleFavorite } = useToggleFavorite();
-const { yearProducts, isLoading, isFetching, isError, refetch } = useYearProductData("ALL", "ALL");
+const { yearProducts, isLoading, isFetching, isError, refetch } = useYearProductData(store.activeFilter.type, store.activeFilter.value);
 
 const props = defineProps<{
   user: User | undefined;

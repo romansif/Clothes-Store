@@ -16,8 +16,8 @@ const { confirm, cancel } = useConfirmDelete();
         {{ t(DELETE_MODAL_MESSAGES[baseDelete.state.type]) }}
       </h1>
       <div class="flex gap-4">
-        <UiButton :name="t('common.cancel')" variant="cancel" @click="cancel" />
-        <UiButton :name="t('common.confirm')" variant="confirm" @click="confirm" />
+        <UiButton :name="t('common.cancel')" @click="cancel" tone="danger" />
+        <UiButton :name="t('common.confirm')" @click="confirm" tone="success" />
       </div>
     </div>
   </BaseModal>

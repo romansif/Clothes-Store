@@ -9,8 +9,12 @@ export const useFilterStore = defineStore("filter", () => {
   const showCategory = ref(false);
   const showPrice = ref(false);
 
-  const toggleFilterAside = () => {
-    filterAside.value = !filterAside.value;
+  const openFilterAside = () => {
+    filterAside.value = true;
+  };
+
+  const closeFilterAside = () => {
+    filterAside.value = false;
   };
 
   const toggleAvailabilityFilter = () => {
@@ -40,7 +44,8 @@ export const useFilterStore = defineStore("filter", () => {
     showGender,
     showColor,
     showPrice,
-    toggleFilterAside,
+    openFilterAside,
+    closeFilterAside,
     toggleAvailabilityFilter,
     toggleCategoryFilter,
     toggleColorFilter,

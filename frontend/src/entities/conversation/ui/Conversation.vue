@@ -16,9 +16,13 @@ const { t } = useI18n();
 const { user } = useUserData();
 const { avatar } = userAvatar(() => props.conversation.interlocutor?.avatarUrl);
 
-const isReadOrYour = computed(() => props.conversation?.id === conversationId.value || props.conversation?.lastSenderId === user.value?.id);
+const isReadOrYour = computed(
+    () => props.conversation?.id === conversationId.value || props.conversation?.lastSenderId === user.value?.id
+);
 
-const isYour = computed(() => props.conversation?.lastSenderId === user.value?.id);
+const isYour = computed(
+    () => props.conversation?.lastSenderId === user.value?.id
+);
 
 const isMessageOrPhotos = computed(() =>
   props.conversation.lastMessageBody.length ? props.conversation.lastMessageBody : t("conversation.photo"),

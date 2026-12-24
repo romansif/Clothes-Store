@@ -16,7 +16,6 @@ const store = useSizesStore();
 const filter = useFilterStore();
 
 const { products } = useProductsData();
-
 const { priceLabel, toggleFilter, getStackCount, toggleSize, isActive } = filterProduct();
 </script>
 
