@@ -10,7 +10,8 @@ import router from "@/app/router";
 import { queryClient } from "@/shared/api";
 import { setUnauthorizedHandler } from "@/shared/api/http";
 import { i18n } from "@/shared/i18n";
-import { useAuthStore, useCheckoutSessionStore, useOrderStore } from "@/shared/model";
+import { useAuthStore, useCheckoutSessionStore } from "@/shared/model";
+import { useOrderStore } from "@/entities/order";
 
 setUnauthorizedHandler(async () => {
   useAuthStore().clear();

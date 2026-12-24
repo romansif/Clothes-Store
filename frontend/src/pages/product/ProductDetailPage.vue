@@ -2,7 +2,9 @@
 import { useRoute } from "vue-router";
 import { useProductData } from "@/features/product-info";
 import { ProductReviews, useReviewDashboardStore } from "@/features/review-dashboard";
-import { useCartData, useFavoriteData, useUserData } from "@/shared/lib";
+import { useUserData } from "@/shared/lib";
+import { useCartData } from "@/entities/cart-item";
+import { useFavoriteData } from "@/entities/favorite-item";
 import { ProductInfo } from "@/features/product-info";
 import { ErrorState } from "@/shared/ui/state";
 import { AsideFilterReviews } from "@/features/review-dashboard";

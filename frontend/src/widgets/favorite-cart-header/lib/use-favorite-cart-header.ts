@@ -1,7 +1,8 @@
 import { computed } from "vue";
 import type { RouteLocationNormalizedLoaded } from "vue-router";
 
-import { useCartData, useFavoriteData } from "@/shared/lib";
+import { useCartData } from "@/entities/cart-item";
+import { useFavoriteData } from "@/entities/favorite-item";
 
 export const useFavoriteCartHeader = (route: RouteLocationNormalizedLoaded) => {
   const { cart } = useCartData();

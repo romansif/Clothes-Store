@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { useCartData, useUserData } from "@/shared/lib";
+import { useUserData } from "@/shared/lib";
+import { useCartData } from "@/entities/cart-item";
 import { FavoriteCartHeader } from "@/widgets/favorite-cart-header";
 import { CartList } from "@/widgets/cart-list";
 import { CartInfo } from "@/features/cart-item-action";

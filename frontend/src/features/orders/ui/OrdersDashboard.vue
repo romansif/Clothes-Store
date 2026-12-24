@@ -4,7 +4,7 @@ import { UiButton } from "@/shared/ui/button";
 import { Clipboard } from "@/entities/order";
 import { OrderList } from "@/features/orders";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
-import { type OrderProps, useOrderStore } from "@/shared/model";
+import { type OrderProps, useOrderStore } from "@/entities/order";
 import { ReplacementOrder, ReplacementOrderItem } from "@/features/orders";
 import { useOrderModalStore } from "@/features/orders";
 import { BaseModal } from "@/shared/ui/base-modal";
