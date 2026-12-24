@@ -4,6 +4,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { rateLimit } from 'express-rate-limit';
+import compression from 'compression';
 import express, { type NextFunction, type Request, type Response } from 'express';
 
 import authRoutes from '#routes/auth.routes.ts';
@@ -27,13 +28,20 @@ app.disable('x-powered-by');
 const PORT = process.env.PORT || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
 
-process.on('uncaughtException', (err) =>
-    console.error('UNCAUGHT EXCEPTION:', err)
-);
+process.on('uncaughtException', (err) => {
+    console.error('UNCAUGHT EXCEPTION:', err);
+    process.exit(1);
+});
 
 process.on('unhandledRejection', (err) =>
     console.error('UNHANDLED REJECTION:', err)
 );
+
+app.get('/health', (_req, res) => {
+    res.set('Cache-Control', 'no-store').json({ ok: true });
+});
+
+app.use(compression());
 
 // ───────────── Заголовки безопасности ─────────────
 app.use(helmet({
@@ -198,7 +206,17 @@ app.use((
     });
 });
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
     console.log(`✓ Сервер запущен на порту ${PORT}`);
     console.log(`API: http://localhost:${PORT}/api`);
 });
+
+// Render шлёт SIGTERM при деплое: даём текущим запросам завершиться, а не обрываем их
+const shutdown = (signal: string) => {
+    console.log(`${signal} received, closing the server`);
+    server.close(() => process.exit(0));
+    setTimeout(() => process.exit(1), 10_000).unref();
+};
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));

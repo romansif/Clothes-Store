@@ -15,7 +15,7 @@ import {
     type Row, HttpError, handle, clientKey, rateLimit, assertNotLimited, recordHit, clearHits,
     cleanText, isPlainObject, normalizeEmail, stripUserSecrets,
 } from '#middleware/security';
-import { createResetCode, tooMany, verifyResetCode } from "#services/reset-code.service";
+import { createResetCode, verifyResetCode } from "#services/reset-code.service";
 import { sendMail } from "#services/mail.service";
 
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
@@ -214,13 +214,9 @@ export const authController = {
         if (!email || !name) {
             throw new HttpError(400, 'Name and email are required.');
         }
-
-        if (tooMany(`send:${email}`, 20, 15 * 60 * 1000)) {
-            throw new HttpError(429, 'Too many requests. Try again later.');
-        }
+        rateLimit(`reset:${email}`, 10, 15 * 60 * 1000);
 
         const user = await findUsersByEmailName(email, name);
-        console.log('[reset] user found:', !!user, email);
 
         if (user) {
             const code = createResetCode(user);
@@ -318,9 +314,7 @@ export const authController = {
         if (!email || !name || !code) {
             throw new HttpError(400, 'Name, email and code are required.');
         }
-        if (tooMany(`reset:${email}`, 10, 15 * 60 * 1000)) {
-            throw new HttpError(429, 'Too many attempts. Request a new code later.');
-        }
+        rateLimit(`reset:${email}`, 10, 15 * 60 * 1000);
 
         const user = await findUsersByEmailName(email, name);
 
@@ -344,9 +338,7 @@ export const authController = {
         if (newPassword.length < MIN_PASSWORD_LENGTH || newPassword.length > MAX_PASSWORD_LENGTH) {
             throw new HttpError(400, `Password must be ${MIN_PASSWORD_LENGTH}-${MAX_PASSWORD_LENGTH} characters.`);
         }
-        if (tooMany(`reset:${email}`, 10, 15 * 60 * 1000)) {
-            throw new HttpError(429, 'Too many attempts. Request a new code later.');
-        }
+        rateLimit(`reset:${email}`, 10, 15 * 60 * 1000);
 
         const user = await findUsersByEmailName(email, name);
 

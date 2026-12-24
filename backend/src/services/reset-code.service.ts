@@ -1,18 +1,12 @@
 import crypto from 'node:crypto';
 import type { Row } from "#middleware/security";
 
-const SECRET = process.env.RESET_CODE_SECRET ?? '';
+const KEY = process.env.RESET_CODE_SECRET ?? '';
 
-if (SECRET.length < 32) {
+if (KEY.length < 32) {
     throw new Error('RESET_CODE_SECRET must be at least 32 characters');
 }
-const KEY = SECRET || 'dev-only-reset-secret';
 const STEP_MS = 10 * 60 * 1000;
-
-const hits = new Map<string, {
-    count: number;
-    resetAt: number
-}>();
 
 const make = (user: Row, bucket: number): string => {
     const digest = crypto.createHmac('sha256', KEY)
@@ -32,15 +26,4 @@ export const verifyResetCode = (user: Row, code: string): boolean => {
         const given = Buffer.from(code);
         return crypto.timingSafeEqual(expected, given);
     });
-};
-
-export const tooMany = (key: string, max: number, windowMs: number): boolean => {
-    const now = Date.now();
-    const entry = hits.get(key);
-    if (!entry || entry.resetAt < now) {
-        hits.set(key, { count: 1, resetAt: now + windowMs });
-        return false;
-    }
-    entry.count += 1;
-    return entry.count > max;
 };

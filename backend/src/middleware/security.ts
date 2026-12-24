@@ -1,9 +1,10 @@
-import fs from 'node:fs';
 import crypto from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import { supabase } from '#db/supabase';
 import { type NextFunction, type Request, type Response } from 'express';
 import { ACCESS_SECRET, CARD_FINGERPRINT_KEY } from '#config/auth.config';
+
+const BUCKET = 'uploads';
 
 export type Row = Record<string, any>;
 
@@ -46,13 +47,15 @@ export interface AuthUser {
     email?: string;
 }
 
-const extractToken = (req: Request): string | null => {
+export const extractToken = (req: Request): string | null => {
+    const cookie = req.cookies?.accessToken;
+    if (typeof cookie === 'string' && cookie) return cookie;
+
     const header = req.headers.authorization;
     if (typeof header === 'string' && header.startsWith('Bearer ')) {
         return header.slice(7).trim() || null;
     }
-    const cookie = req.cookies?.accessToken;
-    return typeof cookie === 'string' && cookie ? cookie : null;
+    return null;
 };
 
 export const getAuthUser = (req: Request): AuthUser | null => {
@@ -281,22 +284,8 @@ const IMAGE_SIGNATURES: Array<(head: Buffer) => boolean> = [
     (b) => ascii(b, 4, 8) === 'ftyp' && ascii(b, 8, 12) === 'avif',                          // AVIF
 ];
 
-const readHead = (file: UploadedFile): Buffer | null => {
-    if (file.buffer) return file.buffer.subarray(0, 16);
-    if (!file.path) return null;
-
-    let fd: number | null = null;
-    try {
-        fd = fs.openSync(file.path, 'r');
-        const head = Buffer.alloc(16);
-        fs.readSync(fd, head, 0, 16, 0);
-        return head;
-    } catch {
-        return null;
-    } finally {
-        if (fd !== null) fs.closeSync(fd);
-    }
-};
+const readHead = (file: UploadedFile): Buffer | null =>
+    file.buffer ? file.buffer.subarray(0, 16) : null;
 
 
 export const isImageFile = (file: UploadedFile): boolean => {
@@ -304,15 +293,22 @@ export const isImageFile = (file: UploadedFile): boolean => {
     return head !== null && IMAGE_SIGNATURES.some((matches) => matches(head));
 };
 
-export const removeUploadedFiles = (files: UploadedFile[]): void => {
-    for (const file of files) {
-        if (!file.path) continue;
-        try {
-            fs.unlinkSync(file.path);
-        } catch {
+const uploadedKeys = new WeakMap<UploadedFile, string[]>();
 
-        }
-    }
+export const trackUpload = (file: UploadedFile, keys: string[]): void => {
+    uploadedKeys.set(file, keys);
+};
+
+export const removeStorageKeys = (keys: string[]): void => {
+    if (!keys.length) return;
+    void supabase.storage.from(BUCKET).remove(keys).then(
+        ({ error }) => { if (error) console.error('[storage] cleanup failed:', error.message); },
+        (err) => console.error('[storage] cleanup failed:', err),
+    );
+};
+
+export const removeUploadedFiles = (files: UploadedFile[]): void => {
+    removeStorageKeys(files.flatMap((file) => uploadedKeys.get(file) ?? []));
 };
 
 export const assertImages = (files: UploadedFile[]): void => {
@@ -321,10 +317,17 @@ export const assertImages = (files: UploadedFile[]): void => {
     }
 };
 
+export const RESIZED_WIDTHS = [400, 800] as const;
+
+export const storageKeysOf = (relativePath: string): string[] => {
+    const key = relativePath.slice(`${BUCKET}/`.length); // 'products/x-r.webp'
+    const resized = /-r\.webp$/.test(key)
+        ? RESIZED_WIDTHS.map((width) => key.replace(/-r\.webp$/, `-r-${width}.webp`))
+        : [];
+    return [key, ...resized];
+};
 
 export const deleteUploadedFile = (relativePath: unknown): void => {
-    if (typeof relativePath !== 'string' || !relativePath.startsWith('uploads/')) return;
-
-    const key = relativePath.slice('uploads/'.length); // 'products/xxx.png'
-    void supabase.storage.from('uploads').remove([key]).catch(() => {});
+    if (typeof relativePath !== 'string' || !relativePath.startsWith(`${BUCKET}/`) || relativePath.includes('..')) return;
+    removeStorageKeys(storageKeysOf(relativePath));
 };

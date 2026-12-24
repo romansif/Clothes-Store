@@ -5,7 +5,6 @@ import {
     pickKeys, isPlainObject, cardFingerprint, isValidCardNumber,
     maskCard, toPublicPayment, cleanText,
 } from '#middleware/security';
-import type { Request } from "express";
 
 const PAYMENT_TABLE = 'payments';
 
@@ -54,12 +53,6 @@ const withProtectedCard = (data: Row): Row => {
         cardFingerprint: cardFingerprint(data.cardNumber),
         cardNumber: maskCard(data.cardNumber),
     };
-};
-
-const requireUserId = (req: Request): string => {
-    const userId = (req as Request & { user?: { userId?: string } }).user?.userId;
-    if (!isUuid(userId)) throw new HttpError(401, 'Unauthorized');
-    return userId;
 };
 
 export const paymentsController = {
@@ -129,8 +122,8 @@ export const paymentsController = {
     }),
 
     updatePayment: handle('Failed to update the payment method', async (req, res) => {
-        const userId = requireUserId(req);
-        const { id } = req.params;
+        const { id: userId } = requireUser(req);
+        const id = param(req, 'id');
         if (!isUuid(id)) throw new HttpError(400, 'Invalid payment id.');
 
         const existing = unwrap(

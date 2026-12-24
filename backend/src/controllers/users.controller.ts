@@ -25,6 +25,8 @@ const TEXT_LIMITS: Record<string, number> = {
 
 const USER_UPDATABLE = [...Object.keys(TEXT_LIMITS), 'email'] as const;
 
+const PUBLIC_COLUMNS = 'id, role, name, surName, avatarUrl, created_at';
+
 const emailTaken = () => new HttpError(400, 'This email is already in use.', { email: 'This email is already in use.' });
 
 const viewOf = (user: Row, viewerId: string | undefined): Row =>
@@ -42,22 +44,15 @@ const validateTextFields = (changes: Row): void => {
     }
 };
 
-const findUser = async (id: string): Promise<Row | null> =>
-    isUuid(id) ? unwrap(await supabase.from('users').select('*').eq('id', id).maybeSingle()) : null;
+const findUser = async (id: string, columns = '*'): Promise<Row | null> =>
+    isUuid(id) ? unwrap(await supabase.from('users').select(columns).eq('id', id).maybeSingle()) : null;
 
 export const usersController = {
-    getUsers: handle('Failed to get the users', async (req, res) => {
-        const viewer = getAuthUser(req);
-        const users: Row[] = unwrap(await supabase.from('users').select('*'));
-
-        res.json(users.map(user => viewOf(user, viewer?.id)));
-    }),
-
     getUserById: handle('Failed to get the user', async (req, res) => {
         const id = param(req, 'id');
         const viewer = getAuthUser(req);
 
-        const user = await findUser(id);
+        const user = await findUser(id, sameId(viewer?.id, id) ? '*' : PUBLIC_COLUMNS);
 
         if (!user) throw new HttpError(404, 'User not found');
 

@@ -3,7 +3,6 @@ import { unwrap, unwrapOrConflict, isUuid, deleteOwned } from '#db/query.ts';
 import {
     type Row, HttpError, handle, param, requireUser, requireSelf, pickKeys, cleanText, normalizeEmail, isPlainObject,
 } from '#middleware/security';
-import { type Request } from 'express';
 
 const ADDRESS_TABLE = 'addresses';
 
@@ -11,11 +10,6 @@ const ADDRESS_FIELDS = [
     'addressName', 'email', 'phone', 'firstName', 'lastName',
     'country', 'stateRegion', 'address', 'city', 'postalCode',
 ] as const;
-
-const ADDRESS_TEXT_FIELDS = {
-    addressName: 100, firstName: 100, lastName: 100,
-    country: 100, stateRegion: 100, address: 200, city: 100, phone: 32,
-} as const;
 
 const TEXT_LIMITS: Record<string, number> = {
     addressName: 100,
@@ -58,13 +52,6 @@ const duplicateAddress = () =>
     new HttpError(400, 'This address already exists on your account.', {
         address: 'You already have this address saved.',
     });
-
-
-const requireUserId = (req: Request): string => {
-    const userId = (req as Request & { user?: { userId?: string } }).user?.userId;
-    if (!isUuid(userId)) throw new HttpError(401, 'Unauthorized');
-    return userId;
-};
 
 export const addressesController = {
     getAddresses: handle('Failed to get user addresses', async (req, res) => {
@@ -119,14 +106,14 @@ export const addressesController = {
     }),
 
     updateAddress: handle('Failed to update the address', async (req, res) => {
-        const userId = requireUserId(req);
-        const { id } = req.params;
+        const { id: userId } = requireUser(req);
+        const id = param(req, 'id');
         if (!isUuid(id)) throw new HttpError(400, 'Invalid address id.');
 
         const body = isPlainObject(req.body) ? req.body : {};
         const patch: Row = {};
 
-        for (const [field, max] of Object.entries(ADDRESS_TEXT_FIELDS)) {
+        for (const [field, max] of Object.entries(TEXT_LIMITS)) {
             if (body[field] === undefined) continue;
             const value = cleanText(body[field], max);
             if (!value) throw new HttpError(400, `Invalid ${field}.`, { [field]: `${field} is invalid.` });

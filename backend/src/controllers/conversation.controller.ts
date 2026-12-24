@@ -13,7 +13,7 @@ const PAGE_MAX = 50;
 const MESSAGE_IMAGES_DIR = 'uploads/messages/';
 const UNIQUE_VIOLATION = '23505';
 
-const PUBLIC_USER_FIELDS = 'id, name, surName, companyName, avatarUrl, role, email';
+const PUBLIC_USER_FIELDS = 'id, name, surName, companyName, avatarUrl, role';
 
 type AuthUser = ReturnType<typeof requireUser>;
 

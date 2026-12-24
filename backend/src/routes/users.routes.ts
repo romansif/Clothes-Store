@@ -6,8 +6,6 @@ import { avatarUpload } from "#middleware/multer.uploads.ts";
 
 const router = express.Router();
 
-router.get('/users', usersController.getUsers);
-
 router.get('/users/:id', usersController.getUserById);
 
 router.get('/checkout', authMiddleware, usersController.getAllCheckout);

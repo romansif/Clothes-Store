@@ -9,7 +9,7 @@ const MAX = {
     title: 200,
     text: 5000,
     password: 72,
-    message: 100
+    message: 3000
 };
 
 const PHONE_CHARS = /^[+\d\s\-().]+$/;
