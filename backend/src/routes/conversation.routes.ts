@@ -6,7 +6,6 @@ import { conversationController } from "#controllers/conversation.controller.ts"
 const router = express.Router();
 
 router.get('/conversations', authMiddleware, conversationController.getConversations);
-
 // строго выше '/conversations/:id', иначе "unread-count" примется за id
 router.get('/conversations/unread-count', authMiddleware, conversationController.getUnreadCount);
 

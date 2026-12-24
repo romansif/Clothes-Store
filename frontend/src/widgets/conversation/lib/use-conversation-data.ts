@@ -1,9 +1,23 @@
-import { computed } from "vue";
+import { computed, type MaybeRefOrGetter, toValue } from "vue";
+import { handler } from "@/shared/api";
 import { useQuery } from "@tanstack/vue-query";
+import type { ConversationType } from "@/entities/conversation";
 
-import { getConversations } from "@/widgets/conversation";
+export const getConversations = async () => {
+  return await handler<ConversationType[]>("/conversations", {
+    method: "GET",
+  });
+};
 
-export const useConversationsData = () => {
+export const getSearchedConversation = async (search: string) => {
+  return await handler<ConversationType[]>(`/conversations?search=${encodeURIComponent(search)}`, {
+    method: 'GET'
+  })
+}
+
+export const useConversationsData = (search: MaybeRefOrGetter<string> = "",) => {
+  const term = computed(() => toValue(search).trim());
+
   const {
     data: conversations,
     isLoading,
@@ -11,9 +25,9 @@ export const useConversationsData = () => {
     isError,
     refetch,
   } = useQuery({
-    queryKey: ["conversations"],
+    queryKey: ["conversations", term.value],
 
-    queryFn: () => getConversations(),
+    queryFn: () => (term.value ? getSearchedConversation(term.value) : getConversations()),
   });
 
   return {
@@ -24,3 +38,5 @@ export const useConversationsData = () => {
     refetch,
   };
 };
+
+
