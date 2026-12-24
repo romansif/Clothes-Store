@@ -1,6 +1,8 @@
 import { useQueryClient } from "@tanstack/vue-query";
+
+import { useOrderStore } from "@/entities/order";
 import { useResetCartSelection } from "@/shared/api";
-import { useCheckoutSessionStore, useOrderStore } from "@/shared/model";
+import { useCheckoutSessionStore } from "@/shared/model";
 
 export const useCloseSuccess = () => {
   const checkout = useCheckoutSessionStore();

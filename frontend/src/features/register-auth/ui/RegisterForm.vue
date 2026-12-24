@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useAuthStore } from "@/shared/model";
-import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/shared/ui/auth-form";
+import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/entities/auth-form";
 import { clearErrorsOnChange } from "@/shared/lib";
 import { useRegisterFormStore, registerPhoneInputVariants, registerSelectPhoneCode } from "@/features/register-auth";
 import { UiInput } from "@/shared/ui/input";

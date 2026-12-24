@@ -2,14 +2,14 @@
 import { productHelper } from "@/shared/lib";
 import { sizeClass, sizeUrl } from "@/entities/cart-item";
 import { AddToOrder, DeleteCartItemButton, UpdateQuantityItem } from "@/features/cart-item-action";
-import type { CartItem } from "@/shared/model";
+import type { CartItem } from "@/entities/cart-item";
 
 const props = defineProps<{
   product: CartItem;
   cart: CartItem[];
 }>();
 
-const { pureColors } = productHelper();
+const { firstColor } = productHelper();
 </script>
 
 <template>
@@ -22,7 +22,7 @@ const { pureColors } = productHelper();
       <img :src="sizeUrl(props.product.sizes)" alt="" loading="lazy" :class="[sizeClass(props.product.sizes)]" />
       <div
         class="h-6 w-6 md:h-7.5 md:w-7.5"
-        :title="pureColors(props.product.id, props.cart)?.hex"
+        :title="firstColor(props.product.id, props.cart)?.hex"
         :style="{ background: props.product.color.hex || 'transparent' }"
       ></div>
       <UpdateQuantityItem :product="props.product" :cart="props.cart" />

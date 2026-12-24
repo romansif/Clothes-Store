@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { userAvatar } from "@/shared/lib";
+import { ROUTES } from "@/shared/routes";
 import { useProfileModalStore } from "@/shared/model";
-import { OpenProfileModals } from "@/widgets/profile";
 import { ProfileModals } from "@/widgets/profile";
 import { ProfileMenu } from "@/features/profile-menu";
+import { ProfileTab } from "@/entities/profile-tab";
 import type { User } from "@/shared/model";
 
 import profile from "@/assets/icons/nav/default-avatar.webp";
@@ -64,7 +65,34 @@ const { avatar } = userAvatar();
       </div>
     </div>
     <div class="flex flex-col border-t border-gray-300 font-medium">
-      <OpenProfileModals :user="props.user" />
+      <div v-if="props.user.role === 'Buyer'">
+        <router-link :to="{ name: ROUTES.sellerProducts, params: { id: props.user.id } }" :aria-label="t('profile.menu.allMyProducts')">
+          <ProfileTab :name="t('profile.menu.allMyProducts')" />
+        </router-link>
+        <router-link :to="{ name: ROUTES.sellerOrders, params: { id: props.user.id } }" :aria-label="t('profile.menu.sellerOrders')">
+          <ProfileTab :name="t('profile.menu.sellerOrders')" />
+        </router-link>
+        <button type="button" @click="store.toggleSavedPaymentCard()" :aria-label="t('profile.menu.savedCards')">
+          <ProfileTab :name="t('profile.menu.savedCards')" />
+        </button>
+        <button type="button" @click="store.toggleSavedAddresses()" :aria-label="t('profile.menu.savedAddresses')">
+          <ProfileTab :name="t('profile.menu.savedAddresses')" />
+        </button>
+      </div>
+      <div v-else>
+        <router-link :to="{ name: ROUTES.sellerProducts, params: { id: props.user.id } }" :aria-label="t('profile.menu.allMyProducts')">
+          <ProfileTab :name="t('profile.menu.allMyProducts')" />
+        </router-link>
+        <router-link :to="{ name: ROUTES.sellerOrders, params: { id: props.user.id } }" :aria-label="t('profile.menu.sellerOrders')">
+          <ProfileTab :name="t('profile.menu.sellerOrders')" />
+        </router-link>
+        <router-link :to="{ name: ROUTES.productCreate }" :aria-label="t('profile.menu.createProductCover')">
+          <ProfileTab :name="t('profile.menu.createProductCover')" />
+        </router-link>
+      </div>
+      <button type="button" @click="store.toggleConfidentialityData()" :aria-label="t('profile.menu.confidentialData')">
+        <ProfileTab :name="t('profile.menu.confidentialData')" />
+      </button>
     </div>
   </div>
   <ProfileModals />

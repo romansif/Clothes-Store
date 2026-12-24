@@ -2,7 +2,7 @@ import { ref } from "vue";
 import { defineStore } from "pinia";
 
 import { useCancelOrderFormStore } from "@/features/orders";
-import { useOrderStore } from "@/shared/model";
+import { useOrderStore } from "@/entities/order";
 
 export const useOrderModalStore = defineStore("orderModal", () => {
   const store = useCancelOrderFormStore();

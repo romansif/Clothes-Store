@@ -1,4 +1,5 @@
-import type { CartItem, NewOrderPosition } from "@/shared/model";
+import type { CartItem } from "@/entities/cart-item";
+import type { NewOrderPosition } from "@/entities/order";
 
 export const toOrderItem = (c: CartItem): NewOrderPosition => ({
   id: c.id,

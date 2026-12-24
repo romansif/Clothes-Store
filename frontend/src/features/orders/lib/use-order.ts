@@ -1,7 +1,8 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { useOrderStore, type OrderPosition, type Product, type SellerOrderProps } from "@/shared/model";
+import { useOrderStore, type OrderPosition, type SellerOrderProps } from "@/entities/order";
+import type { Product } from "@/shared/model";
 
 const COMMISSION_RATE = 0.08;
 const round2 = (n: number) => Math.round(n * 100) / 100;

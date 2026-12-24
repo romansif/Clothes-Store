@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useNfcModalStore } from "@/shared/ui/nfc-modal";
+import { useNfcModalStore } from "@/entities/nfc-modal";
 import { useUserData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 
@@ -29,7 +29,8 @@ const SOCIAL_MEDIA = [{ name: "info.contacts.telegram" }, { name: "info.contacts
           :name="t('footer.nfc')"
           variant="nearField"
           @click="modal.openNfc()"
-          tone="info" class="px-8 py-4 hidden lg:flex"
+          tone="info"
+          class="hidden px-8 py-4 lg:flex"
         />
       </div>
     </div>
@@ -51,7 +52,7 @@ const SOCIAL_MEDIA = [{ name: "info.contacts.telegram" }, { name: "info.contacts
       <p class="w-60 text-xl font-medium text-[#6B6B6B] md:w-176">{{ t("info.contacts.socialMedia") }}</p>
       <ul class="flex flex-wrap items-center gap-5">
         <li v-for="item in SOCIAL_MEDIA" :key="item.name">
-          <UiButton :name="t(item.name)" tone="info" class="px-6 py-3 font-medium"/>
+          <UiButton :name="t(item.name)" tone="info" class="px-6 py-3 font-medium" />
         </li>
       </ul>
     </div>

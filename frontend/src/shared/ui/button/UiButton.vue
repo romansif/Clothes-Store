@@ -7,9 +7,10 @@ import type { ButtonTone } from "@/shared/ui/button";
 defineOptions({ inheritAttrs: false });
 
 const props = defineProps<{
-  tone: ButtonTone
-  name: string
-}>()
+  tone: ButtonTone;
+  name: string;
+  type?: "button" | "submit" | "reset" | undefined;
+}>();
 
 const attrs = useAttrs();
 
@@ -19,16 +20,12 @@ const restAttrs = computed(() => {
 });
 
 const classes = computed(() => {
-  return cn(
-    BUTTON_BASE,
-    BUTTON_TONE_CLASSES[props.tone],
-    attrs.class as string,
-  );
+  return cn(BUTTON_BASE, BUTTON_TONE_CLASSES[props.tone], attrs.class as string);
 });
 </script>
 
 <template>
-  <button :class="classes" v-bind="restAttrs">
+  <button :class="classes" v-bind="restAttrs" :type="props.type">
     <slot>{{ props.name }}</slot>
   </button>
 </template>

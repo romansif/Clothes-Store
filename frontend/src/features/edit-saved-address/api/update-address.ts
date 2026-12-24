@@ -6,8 +6,6 @@ import { handler } from "@/shared/api";
 import { useAddressEditStore } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { openNotify } = useBaseModals();
-
 const buildPatch = () => {
   const store = useInformationFormStore();
 
@@ -20,6 +18,7 @@ const buildPatch = () => {
 };
 
 export const useUpdateAddress = () => {
+  const { openNotify } = useBaseModals();
   const queryClient = useQueryClient();
   const addressModal = useAddressEditStore();
 

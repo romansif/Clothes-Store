@@ -29,8 +29,11 @@ const filter = useFilterStore();
 const { products } = useProductsData();
 const { priceLabel, toggleFilter, getStackCount, toggleSize, isActive } = filterProduct();
 
-watch(() => route.name, () => filter.closeFilterAside(),
-    { immediate: true });
+watch(
+  () => route.name,
+  () => filter.closeFilterAside(),
+  { immediate: true },
+);
 </script>
 
 <template>
@@ -40,7 +43,7 @@ watch(() => route.name, () => filter.closeFilterAside(),
         <span class="cursor-pointer text-xl font-bold">
           {{ t("filters.title") }}
         </span>
-        <img :src="right_arrow" alt="" loading="lazy" class="ml-auto arrow w-5" :class="{ rotated: filter.filterAside }" />
+        <img :src="right_arrow" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.filterAside }" />
       </button>
       <div class="mt-6 flex flex-col sm:mt-7.5">
         <span class="font-medium">

@@ -1,7 +1,8 @@
 import { createRouter, createWebHistory } from "vue-router";
-import { useQueryClient } from "@tanstack/vue-query";
 
-import { getCheckoutItems, readMigratedCookie } from "@/shared/lib";
+import { getCheckoutItems } from "@/entities/order";
+import { queryClient } from "@/shared/api";
+import { readMigratedCookie } from "@/shared/lib";
 import { useCheckoutSessionStore } from "@/shared/model";
 import { routes } from "@/shared/routes";
 
@@ -21,7 +22,6 @@ const isLoggedIn = () => Boolean(readMigratedCookie("userId"));
 
 router.beforeEach((to, from) => {
   const store = useCheckoutSessionStore();
-  const queryClient = useQueryClient();
 
   if (to.meta.requiresAuth && !isLoggedIn()) {
     return {

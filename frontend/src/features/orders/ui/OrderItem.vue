@@ -5,7 +5,7 @@ import { useOrder, orderStatusVariants } from "@/features/orders";
 import { useReviewFormModalStore } from "@/features/orders";
 import { OrderItemActions, CreateReview } from "@/features/orders";
 import { OrderStatus } from "@/entities/order";
-import type { OrderProps, OrderPosition } from "@/shared/model";
+import type { OrderProps, OrderPosition } from "@/entities/order";
 
 import copy_btn from "@/assets/icons/squares/copy.svg";
 

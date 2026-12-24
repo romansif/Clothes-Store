@@ -40,7 +40,7 @@ clearErrorsOnChange(store.sendCodeForm, store.sendCodeErrors);
       />
     </div>
     <div class="relative cursor-pointer duration-400 hover:scale-105">
-      <UiButton :name="t('auth.forgotPasswordForm.sendCode')" type="submit" tone="inkBase" class="p-4 font-medium text-start" />
+      <UiButton :name="t('auth.forgotPasswordForm.sendCode')" type="submit" tone="inkBase" class="p-4 text-start font-medium" />
       <img :src="maki_arrow" alt="" loading="lazy" class="absolute top-4.5 left-58 w-6.25 sm:left-120" />
     </div>
   </form>

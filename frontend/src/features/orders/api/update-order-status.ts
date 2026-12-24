@@ -1,10 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
+import type { SellerOrderProps } from "@/entities/order";
 import { handler } from "@/shared/api";
-import type { SellerOrderProps } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
-
-const { openNotify } = useBaseModals();
 
 const NEXT_STATUS: Record<string, string> = {
   Convene: "Congregate",
@@ -14,6 +12,7 @@ const NEXT_STATUS: Record<string, string> = {
 };
 
 export const useUpdateOrderStatus = () => {
+  const { openNotify } = useBaseModals();
   const queryClient = useQueryClient();
 
   const {

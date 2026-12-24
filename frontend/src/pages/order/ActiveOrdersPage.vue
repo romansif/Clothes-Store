@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useActiveOrderData } from "@/shared/lib";
+import { useActiveOrderData } from "@/entities/order";
 import { OrdersDashboard } from "@/features/orders";
 
 const { activeOrders, isLoading, isFetching, isError, refetch } = useActiveOrderData();

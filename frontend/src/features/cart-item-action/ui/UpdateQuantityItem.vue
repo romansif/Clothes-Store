@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useUpdateCartItem } from "@/shared/api";
-import type { CartItem } from "@/shared/model";
+import type { CartItem } from "@/entities/cart-item";
 
 const props = defineProps<{
   product: CartItem;

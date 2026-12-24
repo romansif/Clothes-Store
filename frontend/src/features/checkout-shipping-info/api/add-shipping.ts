@@ -5,9 +5,8 @@ import { applyZodErrors } from "@/shared/lib";
 import { useCheckoutSessionStore, type DeliveryMethod } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { openNotify } = useBaseModals();
-
 export const useSelectShipping = () => {
+  const { openNotify } = useBaseModals();
   const store = useShippingFormStore();
   const checkoutStore = useCheckoutSessionStore();
 

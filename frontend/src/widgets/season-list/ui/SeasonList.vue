@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { vHorizontalScroll } from "@/shared/lib";
-import { useFavoriteData } from "@/shared/lib";
+import { useFavoriteData } from "@/entities/favorite-item";
 import { useToggleFavorite } from "@/shared/api";
-import { ProductCard } from "@/shared/ui/product-card";
-import type { ProductCardVariant } from "@/shared/ui/product-card";
+import { ProductCard } from "@/entities/product-card";
+import type { ProductCardVariant } from "@/entities/product-card";
 import type { Product } from "@/shared/model";
 import type { User } from "@/shared/model";
 

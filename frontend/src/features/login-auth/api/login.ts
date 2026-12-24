@@ -7,9 +7,8 @@ import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useAuthStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { openNotify } = useBaseModals();
-
 export const signIn = () => {
+  const { openNotify } = useBaseModals();
   const store = useLoginFormStore();
   const auth = useAuthStore();
   const router = useRouter();

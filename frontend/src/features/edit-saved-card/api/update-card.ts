@@ -6,8 +6,6 @@ import { handler } from "@/shared/api";
 import { usePaymentEditStore } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { openNotify } = useBaseModals();
-
 const buildPatch = () => {
   const store = usePaymentFormStore();
 
@@ -20,6 +18,7 @@ const buildPatch = () => {
 };
 
 export const useUpdateCard = () => {
+  const { openNotify } = useBaseModals();
   const queryClient = useQueryClient();
   const paymentModal = usePaymentEditStore();
 

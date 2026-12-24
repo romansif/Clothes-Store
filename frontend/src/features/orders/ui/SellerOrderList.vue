@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useUpdateOrderStatus } from "@/features/orders";
 import { SellerOrderItem } from "@/features/orders";
-import type { SellerOrderProps } from "@/shared/model";
+import type { SellerOrderProps } from "@/entities/order";
 
 const props = defineProps<{
   sellerItems: SellerOrderProps[];

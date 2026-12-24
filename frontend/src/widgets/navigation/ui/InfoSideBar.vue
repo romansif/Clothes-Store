@@ -1,20 +1,23 @@
 <script setup lang="ts">
-import {onMounted, watch} from "vue";
+import { onMounted, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { infoRouteClass, infoSelectRouteClass, baseInfoRouteClass, useSideBarStore, useNavBar } from "@/widgets/navigation";
-import { useCartStore } from "@/shared/model";
+import { useUnreadCountCartStore } from "@/entities/cart-item";
 
 import right_arrow from "@/assets/icons/arrows/arrow-right-white.svg";
 
 const route = useRoute();
 
 const { t } = useI18n();
-const cart = useCartStore();
+const cart = useUnreadCountCartStore();
 const store = useSideBarStore();
 const { INFO_LINKS } = useNavBar(route);
 
-watch(() => route.name, () => store.closeInfoSideBar());
+watch(
+  () => route.name,
+  () => store.closeInfoSideBar(),
+);
 
 onMounted(cart.reset);
 </script>

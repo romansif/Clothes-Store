@@ -16,7 +16,7 @@ const { editProductColors } = useEditProductColors();
 const { editProductQuantity } = useEditProductQuantity();
 const { toggleAllVariants, variantCount } = productFormHelper();
 const { indicatorStyle } = useProductForm(() => store.countMode);
-const { pureInfoColors, pureColorsName, pureSizesName, isAvailableSizes, uniqueSizes, uniqueColors } = productHelper();
+const { colorsOf, colorNamesOf, sizeNamesOf, isAvailableSizes, uniqueSizes, uniqueColors } = productHelper();
 
 const onCountInput = (color: ReturnType<typeof uniqueColors>[number], size: string, event: Event) => {
   editProductQuantity({
@@ -139,7 +139,7 @@ const onCountInput = (color: ReturnType<typeof uniqueColors>[number], size: stri
         <span class="flex gap-1 text-xs font-semibold tracking-wider">
           {{ t("productForm.sizesLabel") }}
           <span>/</span>
-          <span class="text-black uppercase">{{ pureSizesName(props.product) }}</span>
+          <span class="text-black uppercase">{{ sizeNamesOf(props.product) }}</span>
         </span>
         <span class="ml-auto text-xs font-medium text-[#6B6B6B]">
           {{ t("productForm.sizesCount", uniqueSizes(props.product).length) }}
@@ -164,7 +164,7 @@ const onCountInput = (color: ReturnType<typeof uniqueColors>[number], size: stri
         <label class="flex gap-1 text-xs font-semibold tracking-wider">
           {{ t("productForm.colorsLabel") }}
           <span> / </span>
-          <span class="text-black uppercase">{{ pureColorsName(props.product) }}</span>
+          <span class="text-black uppercase">{{ colorNamesOf(props.product) }}</span>
         </label>
         <span class="ml-auto text-xs font-medium text-[#6B6B6B]">
           {{ t("productForm.colorsCount", uniqueColors(props.product).length) }}
@@ -172,7 +172,7 @@ const onCountInput = (color: ReturnType<typeof uniqueColors>[number], size: stri
       </div>
       <div class="flex flex-wrap gap-6">
         <label
-          v-for="(color, index) in pureInfoColors(props.product)"
+          v-for="(color, index) in colorsOf(props.product)"
           :key="color.hex"
           :title="color.hex"
           :style="{ background: color.hex }"

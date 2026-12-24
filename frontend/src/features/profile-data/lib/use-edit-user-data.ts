@@ -21,12 +21,11 @@ const FIELDS = [
 ] as const;
 
 export const useEditUser = () => {
+  const { openNotify } = useBaseModals();
   const queryClient = useQueryClient();
   const store = useUpdateUserFormStore();
   const form = useUpdateUserFormStore();
   const auth = useAuthStore();
-
-  const { openNotify } = useBaseModals();
 
   const {
     mutate: editUser,
@@ -85,12 +84,12 @@ export const useEditUser = () => {
 };
 
 export const useEditUserPassword = () => {
+  const { openNotify } = useBaseModals();
   const queryClient = useQueryClient();
   const store = useUpdateUserFormStore();
   const form = useUpdateUserFormStore();
   const auth = useAuthStore();
 
-  const { openNotify } = useBaseModals();
   const userId = auth.userId;
 
   const {
@@ -126,7 +125,7 @@ export const useEditUserPassword = () => {
     onError: (err) => {
       applyErrors(err, store.errors);
 
-      console.error(`Failed to the change password:`, err);
+      throw new Error(`Failed to the change password:`, err);
     },
   });
 

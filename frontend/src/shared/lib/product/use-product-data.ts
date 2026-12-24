@@ -39,7 +39,11 @@ export const getProducts = () => {
 export const useProductsData = () => {
   const { getAllProducts } = getProducts();
 
-  const { data: products, isLoading, isError } = useQuery({
+  const {
+    data: products,
+    isLoading,
+    isError,
+  } = useQuery({
     queryKey: ["products"],
     queryFn: () => getAllProducts(),
     placeholderData: keepPreviousData,

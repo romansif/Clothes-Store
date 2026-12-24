@@ -6,13 +6,13 @@ import type { EditColorsPayload, EditImagesPayload, EditQuantityPayload } from "
 import { handler } from "@/shared/api";
 import { useAuthStore, useProductFormStore, useProductStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
+import { ROUTES } from "@/shared/routes";
 import { useBaseModals } from "@/shared/ui/notification";
 
 export const useEditProductImages = () => {
+  const { openNotify } = useBaseModals();
   const queryClient = useQueryClient();
   const store = useProductStore();
-
-  const { openNotify } = useBaseModals();
 
   const {
     mutate: editProductImages,
@@ -61,12 +61,12 @@ export const useEditProductImages = () => {
 };
 
 export const useEditProductInfo = () => {
+  const { openNotify } = useBaseModals();
   const form = useProductFormStore();
   const auth = useAuthStore();
 
   const router = useRouter();
   const userId = auth.userId;
-  const { openNotify } = useBaseModals();
 
   const {
     mutate: editProductInfo,
@@ -96,7 +96,7 @@ export const useEditProductInfo = () => {
     onSuccess: async () => {
       await openNotify({ variant: "edit-product", state: "success" });
 
-      await router.push({ path: `/seller/products/${userId}` });
+      await router.push({ name: ROUTES.sellerProducts, params: { userId } });
     },
 
     onError: async (err) => {
@@ -114,8 +114,8 @@ export const useEditProductInfo = () => {
 };
 
 export const useEditProductQuantity = () => {
-  const queryClient = useQueryClient();
   const { openNotify } = useBaseModals();
+  const queryClient = useQueryClient();
 
   const {
     mutate: editProductQuantity,
@@ -125,13 +125,13 @@ export const useEditProductQuantity = () => {
     mutationKey: ["editProductQuantity"],
     mutationFn: async ({ product, color, size, count }: EditQuantityPayload) => {
       if (!product || !color || !size || count === "" || count === null) {
-        console.log("Вы не добавили никаких значений дл изменения");
+        await openNotify({ variant: "edit-product", state: "error" });
         return;
       }
 
       const variant = product?.variants.find((v) => v.hex === color.hex && v.size === size);
       if (!variant) {
-        console.log("Variant not found");
+        await openNotify({ variant: "edit-product", state: "error" });
         return;
       }
 
@@ -177,8 +177,7 @@ export const useEditProductColors = () => {
     mutationKey: ["editProductColors"],
     mutationFn: async ({ product, index, eventOrColor }: EditColorsPayload) => {
       if (!product) {
-        console.log("Такого продукта не существует");
-        return;
+        return null;
       }
 
       if (typeof eventOrColor === "object" && eventOrColor !== null && "target" in eventOrColor) {

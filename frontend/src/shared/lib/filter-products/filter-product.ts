@@ -1,4 +1,5 @@
 import { useI18n } from "vue-i18n";
+
 import { useActiveFilterStore, useSearchProductStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 

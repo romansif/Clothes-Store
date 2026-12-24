@@ -17,7 +17,7 @@ const emit = defineEmits<{
 
 const { t } = useI18n();
 const store = useCartFormStore();
-const { pureInfoColors, isAvailableSizes } = productHelper();
+const { colorsOf, isAvailableSizes } = productHelper();
 const { selectedColorClass, selectedSizesClass } = addToCartVariants();
 </script>
 
@@ -28,7 +28,7 @@ const { selectedColorClass, selectedSizesClass } = addToCartVariants();
       <div class="flex flex-wrap items-center gap-3 sm:gap-5">
         <button
           type="button"
-          v-for="color in pureInfoColors(props.product)"
+          v-for="color in colorsOf(props.product)"
           :key="color.hex"
           :style="{ background: color.hex }"
           :title="color.hex"

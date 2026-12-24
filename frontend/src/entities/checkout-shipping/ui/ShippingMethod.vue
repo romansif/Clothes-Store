@@ -1,0 +1,42 @@
+<script setup lang="ts">
+import { useI18n } from "vue-i18n";
+import { useShippingMethod, type ShippingInputProps } from "@/entities/checkout-shipping";
+import { SHIPPING_METHOD_VARIANTS } from "@/entities/checkout-shipping";
+
+const props = defineProps<ShippingInputProps>();
+
+const model = defineModel<string | number>();
+
+const { t } = useI18n();
+const { methods } = useShippingMethod(props);
+</script>
+
+<template>
+  <div class="flex flex-col gap-3">
+    <div
+      :class="[
+        SHIPPING_METHOD_VARIANTS.default,
+        model === methods.method ? SHIPPING_METHOD_VARIANTS.checked : '',
+        props.errorMessage ? SHIPPING_METHOD_VARIANTS.error : '',
+      ]"
+    >
+      <label class="flex items-center gap-3">
+        <input v-model="model" :value="methods.method" type="radio" class="h-4 w-4 accent-black" name="shipping-method" />
+        <div class="flex flex-col gap-1">
+          <span class="font-semibold">
+            {{ t(methods.title) }}
+          </span>
+          <span class="text-xs text-gray-500">
+            {{ t(methods.text) }}
+          </span>
+        </div>
+      </label>
+      <span class="text-sm">
+        {{ t(methods.price) }}
+      </span>
+    </div>
+    <span v-if="errorMessage" class="text-xs text-red-500">
+      {{ t(props.errorMessage) }}
+    </span>
+  </div>
+</template>

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { previewHelper } from "@/shared/ui/product-card";
 import { useToggleFavorite } from "@/shared/api";
-import { useSoldItem } from "@/shared/lib";
+import { productHelper, useSoldItem } from "@/shared/lib";
 import { useMyProductItemStore } from "@/entities/seller-item";
 import { UiButton } from "@/shared/ui/button";
-import { ProductPreview } from "@/shared/ui/product-card";
-import type { FavoriteItem, Product, User } from "@/shared/model";
+import { ProductPreview } from "@/entities/product-card";
+import type { Product, User } from "@/shared/model";
+import type { FavoriteItem } from "@/entities/favorite-item";
 
 import pencil from "@/assets/icons/my-products/pencil.svg";
 
@@ -20,7 +20,7 @@ const props = defineProps<{
 
 const { t } = useI18n();
 const store = useMyProductItemStore();
-const { getProductId } = previewHelper();
+const { getProductId } = productHelper();
 const { toggleFavorite } = useToggleFavorite();
 const { soldItemQuantity, soldItemTotalPrice, inOrdersItemQuantity } = useSoldItem(props.product.id);
 </script>
@@ -109,7 +109,12 @@ const { soldItemQuantity, soldItemTotalPrice, inOrdersItemQuantity } = useSoldIt
           <span class="font-montserrat text-2xl font-bold text-gray-900 sm:text-4xl">$ {{ props.product.price }}</span>
           <span class="text-sm font-medium text-[#6B6B6B]">{{ t("myProduct.perItem") }}</span>
         </div>
-        <UiButton name="Stack Info" @click="store.openStackInfo(product)" tone="gold" class="w-fit h-fit ml-auto px-18.5 py-2 font-medium text-start sm:px-14.5 md:px-20 md:py-4" />
+        <UiButton
+          name="Stack Info"
+          @click="store.openStackInfo(product)"
+          tone="gold"
+          class="ml-auto h-fit w-fit px-18.5 py-2 text-start font-medium sm:px-14.5 md:px-20 md:py-4"
+        />
       </div>
     </div>
   </li>

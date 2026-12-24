@@ -4,7 +4,7 @@ import { useRoute } from "vue-router";
 import { useProductData } from "@/features/product-info";
 import { useEditProductInfo } from "@/features/product-form";
 import { UiButton } from "@/shared/ui/button";
-import { ProductBaseInfo } from "@/shared/ui/product-form";
+import { ProductBaseInfo } from "@/entities/product-form";
 import { EditImageUpload, EditVariants } from "@/features/product-form";
 import { Loading } from "@/shared/ui/state";
 
@@ -24,7 +24,12 @@ const { editProductInfo, isPending } = useEditProductInfo();
       <EditVariants :product="product" />
     </template>
     <div class="mt-4 mb-6 flex w-full justify-center">
-      <UiButton type="submit" :name="t('product.editTitle')" tone="wine" class="px-10 py-5 text-center uppercase tracking-wider text-sm shadow-md" />
+      <UiButton
+        type="submit"
+        :name="t('product.editTitle')"
+        tone="wine"
+        class="px-10 py-5 text-center text-sm tracking-wider uppercase shadow-md"
+      />
     </div>
   </form>
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useOrderData } from "@/shared/lib";
+import { useOrderData } from "@/entities/order";
 import { OrdersDashboard } from "@/features/orders";
 
 const { orders, isLoading, isFetching, isError, refetch } = useOrderData();

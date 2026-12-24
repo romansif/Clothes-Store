@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { useToggleFavorite } from "@/shared/api";
 import { useYearProductData } from "@/widgets/home";
-import { useFavoriteData } from "@/shared/lib";
+import { useFavoriteData } from "@/entities/favorite-item";
 import { vHorizontalScroll } from "@/shared/lib";
-import { ProductCard } from "@/shared/ui/product-card";
+import { ProductCard } from "@/entities/product-card";
 import { EmptyState, ErrorState } from "@/shared/ui/state";
-import { GridSkeleton } from "@/shared/ui/grid-skeleton";
+import { GridSkeleton } from "@/entities/grid-skeleton";
 import { useActiveFilterStore, type User } from "@/shared/model";
 
-const store = useActiveFilterStore()
+const store = useActiveFilterStore();
 const { favorite } = useFavoriteData();
 const { toggleFavorite } = useToggleFavorite();
 const { yearProducts, isLoading, isFetching, isError, refetch } = useYearProductData(store.activeFilter.type, store.activeFilter.value);

@@ -11,7 +11,7 @@ const { isActive, toggleFilter } = filterProduct();
   <div class="flex gap-5 border-b border-gray-300 py-3 text-sm sm:text-lg">
     <button
       type="button"
-      :class="[isActive('ALL', 'ALL')  ? selectedFilterGenderClass : filterGenderClass]"
+      :class="[isActive('ALL', 'ALL') ? selectedFilterGenderClass : filterGenderClass]"
       @click="toggleFilter('ALL', 'ALL')"
     >
       {{ t("home.gender.all") }}

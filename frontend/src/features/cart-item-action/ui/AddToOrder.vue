@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useAddToOrder } from "@/features/cart-item-action";
-import { useOrderStore } from "@/shared/model";
-import type { CartItem } from "@/shared/model";
+import { useOrderStore } from "@/entities/order";
+import type { CartItem } from "@/entities/cart-item";
 
 import check_square from "@/assets/icons/squares/check-square.webp";
 import square from "@/assets/icons/squares/square.webp";

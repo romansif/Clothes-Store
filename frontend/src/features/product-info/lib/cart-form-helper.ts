@@ -1,4 +1,5 @@
-import type { CartItem, Product } from "@/shared/model";
+import type { CartItem } from "@/entities/cart-item";
+import type { Product } from "@/shared/model";
 
 export const isInStock = (product: Product) => {
   if (!product?.id || !product.variants) return;

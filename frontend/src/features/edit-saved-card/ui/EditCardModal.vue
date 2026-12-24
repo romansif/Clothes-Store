@@ -11,7 +11,12 @@ const paymentModal = usePaymentEditStore();
 
 <template>
   <BaseModal panel-class="flex h-full w-full flex-col bg-white p-5 lg:h-fit lg:w-150 lg:rounded-xl" @close="paymentModal.closeEditCard()">
-    <UiButton :name="t('common.exit')" @click="paymentModal.closeEditCard()" tone="gold" class="w-fit h-fit ml-auto px-10 py-2 font-medium text-xs text-start" />
+    <UiButton
+      :name="t('common.exit')"
+      @click="paymentModal.closeEditCard()"
+      tone="gold"
+      class="ml-auto h-fit w-fit px-10 py-2 text-start text-xs font-medium"
+    />
     <div class="flex flex-col gap-2 border-b py-4">
       <h1 class="text-2xl font-bold">{{ t("profile.modal.editCard") }}</h1>
       <div class="flex">

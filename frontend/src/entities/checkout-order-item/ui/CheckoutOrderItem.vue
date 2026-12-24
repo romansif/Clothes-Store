@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useCheckoutOrder } from "@/entities/checkout-order-item";
-import { previewHelper } from "@/shared/ui/product-card";
-import type { CartItem } from "@/shared/model";
+import { productHelper } from "@/shared/lib";
+import type { CartItem } from "@/entities/cart-item";
 
 const props = defineProps<{
   product: CartItem;
@@ -10,7 +10,7 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
-const { getProductId } = previewHelper();
+const { getProductId } = productHelper();
 const { item, preview, linePrice } = useCheckoutOrder(props.product, props.checkoutItems);
 </script>
 

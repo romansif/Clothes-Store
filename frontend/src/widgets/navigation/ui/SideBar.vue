@@ -4,7 +4,7 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { useUserData } from "@/shared/lib";
 import { useNavBar, sideRouteClass, sideSelectRouteClass, useSideBarStore } from "@/widgets/navigation";
-import { useCartStore } from "@/shared/model";
+import { useUnreadCountCartStore } from "@/entities/cart-item";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 
 import liked from "@/assets/icons/nav/favorite.webp";
@@ -14,12 +14,15 @@ import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
 const route = useRoute();
 
 const { t } = useI18n();
-const cart = useCartStore();
+const cart = useUnreadCountCartStore();
 const store = useSideBarStore();
 const { user } = useUserData();
 const { isNotCart, isFavorite, MAIN_LINKS } = useNavBar(route);
 
-watch(() => route.name, () => store.closeSideBar());
+watch(
+  () => route.name,
+  () => store.closeSideBar(),
+);
 
 onMounted(cart.reset);
 </script>

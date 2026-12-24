@@ -45,4 +45,3 @@ export const BUTTON_TONE_CLASSES: Record<ButtonTone, string> = {
   success: status.success,
   plain: "",
 };
-

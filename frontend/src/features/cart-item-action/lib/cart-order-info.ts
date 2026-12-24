@@ -3,8 +3,8 @@ import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 
 import { useAgreeFormStore } from "@/features/cart-item-action";
-import { useCartData } from "@/shared/lib";
-import type { CartItem } from "@/shared/model";
+import { useCartData } from "@/entities/cart-item";
+import type { CartItem } from "@/entities/cart-item";
 
 const COMMISSION_RATE = 0.08;
 const round2 = (n: number) => Math.round(n * 100) / 100;

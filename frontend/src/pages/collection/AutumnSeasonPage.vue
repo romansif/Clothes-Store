@@ -4,7 +4,7 @@ import { useSeasonProductData } from "@/widgets/season-list";
 import { SeasonsHeader } from "@/widgets/navigation";
 import { SeasonList } from "@/widgets/season-list";
 import { EmptyState, ErrorState } from "@/shared/ui/state";
-import { GridSkeleton } from "@/shared/ui/grid-skeleton";
+import { GridSkeleton } from "@/entities/grid-skeleton";
 import { Pagination } from "@/shared/ui/pagination";
 
 const { user } = useUserData();

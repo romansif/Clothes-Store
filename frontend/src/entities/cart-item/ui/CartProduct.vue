@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ProductPreview } from "@/shared/ui/product-card";
-import type { FavoriteItem, Product, User } from "@/shared/model";
+import { ProductPreview } from "@/entities/product-card";
+import type { Product, User } from "@/shared/model";
+import type { FavoriteItem } from "@/entities/favorite-item";
 
 const props = defineProps<{
   user: User | undefined;

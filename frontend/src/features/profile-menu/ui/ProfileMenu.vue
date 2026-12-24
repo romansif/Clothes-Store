@@ -34,12 +34,22 @@ const { askDelete } = useConfirmDelete();
       <MenuItems class="absolute right-0 z-10 mt-2 w-46 origin-top-right divide-y rounded-xl border border-gray-300 bg-white">
         <div class="py-1">
           <MenuItem>
-            <UiButton :name="t('profile.exitAccount')" @click="askDelete('EXIT', logout)" tone="inkLink" class="block px-4 py-2 text-sm font-normal" />
+            <UiButton
+              :name="t('profile.exitAccount')"
+              @click="askDelete('EXIT', logout)"
+              tone="inkLink"
+              class="block px-4 py-2 text-sm font-normal"
+            />
           </MenuItem>
         </div>
         <div class="py-1">
           <MenuItem>
-            <UiButton :name="t('profile.deleteAccount')" @click="askDelete('DELETE_ACCOUNT', deleteAccount)" tone="inkLink" class="block px-4 py-2 text-sm font-normal" />
+            <UiButton
+              :name="t('profile.deleteAccount')"
+              @click="askDelete('DELETE_ACCOUNT', deleteAccount)"
+              tone="inkLink"
+              class="block px-4 py-2 text-sm font-normal"
+            />
           </MenuItem>
         </div>
         <div class="py-1">

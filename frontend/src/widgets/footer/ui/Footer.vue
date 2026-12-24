@@ -1,7 +1,7 @@
 <script setup>
 import { useI18n } from "vue-i18n";
 import { useUserData } from "@/shared/lib";
-import { useNfcModalStore } from "@/shared/ui/nfc-modal";
+import { useNfcModalStore } from "@/entities/nfc-modal";
 import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 import { UiButton } from "@/shared/ui/button";
 

@@ -21,7 +21,12 @@ const { message, image, closeNotify } = useBaseModals();
           </p>
         </div>
       </div>
-      <UiButton name="" @click="closeNotify" tone="plain" class="absolute top-3 right-3 flex h-7 w-7 items-center justify-center text-white/60">
+      <UiButton
+        name=""
+        @click="closeNotify"
+        tone="plain"
+        class="absolute top-3 right-3 flex h-7 w-7 items-center justify-center text-white/60"
+      >
         <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path d="M6 6l12 12M18 6L6 18" />
         </svg>

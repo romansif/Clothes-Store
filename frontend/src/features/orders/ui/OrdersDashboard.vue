@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { UiButton } from "@/shared/ui/button";
-import { Clipboard } from "@/shared/ui/clipboard";
+import { Clipboard } from "@/entities/order";
 import { OrderList } from "@/features/orders";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
 import { type OrderProps, useOrderStore } from "@/shared/model";
@@ -28,7 +28,7 @@ const actions = useOrderModalStore();
 <template>
   <BaseModal panel-class="flex h-full w-full flex-col bg-white p-4 sm:p-5">
     <router-link :to="{ name: 'profile' }" :aria-label="t('aria.close')" class="ml-auto">
-      <UiButton :name="t('common.exit')" tone="gold" class="w-fit h-fit ml-auto px-10 py-2 font-medium text-xs text-start" />
+      <UiButton :name="t('common.exit')" tone="gold" class="ml-auto h-fit w-fit px-10 py-2 text-start text-xs font-medium" />
     </router-link>
     <header class="mb-4 flex flex-col gap-3 border-b py-4">
       <h1 class="text-xl font-bold sm:text-2xl">{{ t("profile.modal.allOrders") }}</h1>

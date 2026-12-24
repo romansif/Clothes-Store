@@ -6,9 +6,8 @@ import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { openNotify } = useBaseModals();
-
 export const useSendCode = () => {
+  const { openNotify } = useBaseModals();
   const store = useResetPasswordFormStore();
   const login = useLoginAuthStore();
 
@@ -60,6 +59,7 @@ export const useSendCode = () => {
 };
 
 export const useVerifyCode = () => {
+  const { openNotify } = useBaseModals();
   const store = useResetPasswordFormStore();
   const login = useLoginAuthStore();
 
@@ -105,6 +105,7 @@ export const useVerifyCode = () => {
 };
 
 export const useResetPassword = () => {
+  const { openNotify } = useBaseModals();
   const store = useResetPasswordFormStore();
   const login = useLoginAuthStore();
 

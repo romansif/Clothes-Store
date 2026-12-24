@@ -5,9 +5,8 @@ import { handler } from "@/shared/api";
 import { useAuthStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { openNotify } = useBaseModals();
-
 export const useDeleteAccount = () => {
+  const { openNotify } = useBaseModals();
   const queryClient = useQueryClient();
   const auth = useAuthStore();
 
@@ -46,6 +45,7 @@ export const useDeleteAccount = () => {
 };
 
 export const useLogout = () => {
+  const { openNotify } = useBaseModals();
   const queryClient = useQueryClient();
   const auth = useAuthStore();
 

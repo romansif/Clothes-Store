@@ -14,7 +14,7 @@ const { login, isPending } = signIn();
   <Loading v-if="isPending" />
   <form action="" class="mt-4 sm:mt-8" @submit.prevent="login()">
     <LoginForm v-if="!store.signInSection" />
-    <UiButton type="submit" :name="t('auth.signIn')" tone="ink" class="px-6 py-3.5 mt-6 font-semibold text-start" />
+    <UiButton type="submit" :name="t('auth.signIn')" tone="ink" class="mt-6 px-6 py-3.5 text-start font-semibold" />
   </form>
   <div class="flex items-center justify-center gap-4 sm:flex-col sm:justify-start sm:gap-0">
     <div class="mt-2 flex items-center justify-center gap-2 sm:mt-4 sm:gap-4">

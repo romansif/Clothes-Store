@@ -3,14 +3,14 @@ import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
 
 import { addPaymentSchema, usePaymentFormStore } from "@/entities/checkout-payment";
+import { orderPriceInfo } from "@/entities/order";
 import { handler } from "@/shared/api";
-import { applyErrors, applyZodErrors, orderPriceInfo } from "@/shared/lib";
+import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useCheckoutSessionStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { openNotify } = useBaseModals();
-
 export const usePlaceOrder = () => {
+  const { openNotify } = useBaseModals();
   const store = usePaymentFormStore();
   const checkoutStore = useCheckoutSessionStore();
 

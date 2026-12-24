@@ -32,7 +32,13 @@ clearErrorsOnChange(store.form, store.errors);
     @close="actions.closeReviewModal()"
   >
     <form class="flex flex-col gap-2" @submit.prevent="createReview(user)">
-      <UiButton :name="t('common.exit')" type="button" @click="actions.closeReviewModal()" tone="gold" class="w-fit h-fit ml-auto px-10 py-2 font-medium text-xs text-start" />
+      <UiButton
+        :name="t('common.exit')"
+        type="button"
+        @click="actions.closeReviewModal()"
+        tone="gold"
+        class="ml-auto h-fit w-fit px-10 py-2 text-start text-xs font-medium"
+      />
 
       <div class="flex flex-col gap-2 border-b pb-4">
         <h1 class="text-2xl font-bold">{{ t("reviews.create") }}</h1>
@@ -46,7 +52,7 @@ clearErrorsOnChange(store.form, store.errors);
       </div>
 
       <div class="mt-4 flex justify-end">
-        <UiButton type="submit" :name="t('reviews.create')" tone="wine" class="text-center py-4 px-6" />
+        <UiButton type="submit" :name="t('reviews.create')" tone="wine" class="px-6 py-4 text-center" />
       </div>
     </form>
   </BaseModal>

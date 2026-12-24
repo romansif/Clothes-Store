@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { addColor, addSize, useProductDescriptionStore } from "@/features/product-info";
-import { previewHelper } from "@/shared/ui/product-card";
 import { useToggleFavorite } from "@/shared/api";
 import { clearErrorsOnChange, productHelper } from "@/shared/lib";
 import { ProductPhotos, ProductSpecific, useCartFormStore } from "@/entities/product-info";
 import { ProductToCart } from "@/features/product-info";
-import type { CartItem, FavoriteItem, Product, User } from "@/shared/model";
+import type { Product, User } from "@/shared/model";
+import type { FavoriteItem } from "@/entities/favorite-item";
+import type { CartItem } from "@/entities/cart-item";
 
 import like from "@/assets/icons/nav/like.webp";
 import liked from "@/assets/icons/nav/liked.webp";
@@ -21,8 +22,7 @@ const props = defineProps<{
 const { t } = useI18n();
 const store = useCartFormStore();
 const description = useProductDescriptionStore();
-const { isFavorite } = previewHelper();
-const { variantsInfo } = productHelper();
+const { variantsInfo, isFavorite } = productHelper();
 const { toggleFavorite } = useToggleFavorite();
 
 clearErrorsOnChange(store.form, store.errors);

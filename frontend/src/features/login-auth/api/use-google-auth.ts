@@ -6,9 +6,8 @@ import { handler } from "@/shared/api";
 import { useAuthStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { openNotify } = useBaseModals();
-
 export const signGoogleAuth = () => {
+  const { openNotify } = useBaseModals();
   const store = useLoginFormStore();
   const auth = useAuthStore();
 

@@ -2,8 +2,8 @@
 import { useSideBarStore } from "@/widgets/navigation";
 import { InfoNavBar, InfoSideBar } from "@/widgets/navigation";
 import { InfoFooter } from "@/widgets/footer";
-import { NfcModal } from "@/shared/ui/nfc-modal";
-import { useNfcModalStore } from "@/shared/ui/nfc-modal";
+import { NfcModal } from "@/entities/nfc-modal";
+import { useNfcModalStore } from "@/entities/nfc-modal";
 
 const store = useSideBarStore();
 const modal = useNfcModalStore();

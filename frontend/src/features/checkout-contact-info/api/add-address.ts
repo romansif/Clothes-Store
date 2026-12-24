@@ -7,9 +7,8 @@ import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useCheckoutSessionStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { openNotify } = useBaseModals();
-
 export const useConfirmInformation = () => {
+  const { openNotify } = useBaseModals();
   const store = useInformationFormStore();
   const checkoutStore = useCheckoutSessionStore();
 
@@ -32,6 +31,7 @@ export const useConfirmInformation = () => {
 };
 
 export const useCreateInformation = () => {
+  const { openNotify } = useBaseModals();
   const store = useInformationFormStore();
   const checkoutStore = useCheckoutSessionStore();
 

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { useOrder, orderStatusVariants, useOrderModalStore } from "@/features/orders";
-import { useOrderItemsData } from "@/shared/lib";
+import { useOrderItemsData } from "@/entities/order";
 import { OrderStatus } from "@/entities/order";
 import { OrderItemList } from "@/features/orders";
 import { UiButton } from "@/shared/ui/button";
-import type { OrderProps } from "@/shared/model";
+import type { OrderProps } from "@/entities/order";
 
 const props = defineProps<{
   order: OrderProps;
@@ -71,7 +71,8 @@ const { orderItemsPrice, orderCommission, hasReplace } = useOrder();
           v-if="hasReplace(props.order.status).value"
           :name="t('orders.cancelOrder')"
           @click="actions.openReplaceOrder(props.order.id)"
-          tone="wine" class="w-fit h-fit px-15 py-5 font-medium text-sm text-start"
+          tone="wine"
+          class="h-fit w-fit px-15 py-5 text-start text-sm font-medium"
         />
       </div>
     </div>

@@ -2,8 +2,23 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { handler, useDeleteCartItem } from "@/shared/api";
 import { useProductsData } from "@/shared/lib";
-import type { UpdateCartItemPayload } from "@/shared/model";
+import type { ColorItem } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
+
+type UpdateCartItemPayload = {
+  type: "add" | "remove";
+  cartItem: {
+    id: string;
+    userId: string;
+    productId: string;
+    quantity: number;
+    checked: boolean;
+    created_at: string;
+    color: ColorItem;
+    size: string;
+    sellerId: string;
+  };
+};
 
 export const useUpdateCartItem = () => {
   const queryClient = useQueryClient();
@@ -57,7 +72,7 @@ export const useUpdateCartItem = () => {
     },
 
     onError: (err) => {
-      console.error("Ошибка при изменении количества товара в корзине:", err);
+      throw new Error("Ошибка при изменении количества товара в корзине:", err);
     },
   });
 

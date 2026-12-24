@@ -4,10 +4,30 @@ import { useI18n } from "vue-i18n";
 import { useProductStore, useSizesStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 
+type FavoriteItem = {
+  id: string;
+  userId: string;
+  productId: string;
+  created_at: string;
+  sellerId: string;
+};
+
 export const productHelper = () => {
   const store = useProductStore();
   const sizes = useSizesStore();
   const { t } = useI18n();
+
+  const getProductId = (product: Product): string => {
+    return product.productId ?? product.id ?? "";
+  };
+
+  const isFavorite = (favorite: FavoriteItem[], product: Product, userId: string | undefined) => {
+    const productId = getProductId(product);
+
+    if (!favorite) return;
+
+    return favorite.some((item) => item.productId === productId && item.userId === userId) ?? false;
+  };
 
   const onFilesSelected = (event?: Event) => {
     const target = event?.target as HTMLInputElement;
@@ -77,7 +97,7 @@ export const productHelper = () => {
     return [];
   };
 
-  const pureQuantity = (id: string, array: Product[]) => {
+  const firstVariant = (id: string, array: Product[]) => {
     if (!array) {
       throw new Error("Product not found");
     }
@@ -89,7 +109,7 @@ export const productHelper = () => {
     return;
   };
 
-  const pureColors = (id: string, array: Product[]) => {
+  const firstColor = (id: string, array: Product[]) => {
     if (!array) {
       throw new Error("Product not found");
     }
@@ -101,7 +121,7 @@ export const productHelper = () => {
     return;
   };
 
-  const pureInfoColors = (product: Product) => {
+  const colorsOf = (product: Product) => {
     if (!product) {
       throw new Error("Product not found");
     }
@@ -112,7 +132,7 @@ export const productHelper = () => {
     return [];
   };
 
-  const pureColorsName = (product: Product): string => {
+  const colorNamesOf = (product: Product): string => {
     if (!product) {
       throw new Error("Product not found");
     }
@@ -123,7 +143,7 @@ export const productHelper = () => {
     return "";
   };
 
-  const pureSizesName = (product: Product): string => {
+  const sizeNamesOf = (product: Product): string => {
     if (!product) {
       throw new Error("Product not found");
     }
@@ -185,6 +205,8 @@ export const productHelper = () => {
   };
 
   return {
+    getProductId,
+    isFavorite,
     onFilesSelected,
 
     productInfoPreview,
@@ -193,11 +215,11 @@ export const productHelper = () => {
     changeImg,
 
     pureCards,
-    pureQuantity,
-    pureColors,
-    pureInfoColors,
-    pureColorsName,
-    pureSizesName,
+    firstVariant,
+    firstColor,
+    colorsOf,
+    colorNamesOf,
+    sizeNamesOf,
 
     isAvailableSizes,
     variantsInfo,

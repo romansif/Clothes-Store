@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Order } from "@/features/orders";
-import type { OrderProps } from "@/shared/model";
+import type { OrderProps } from "@/entities/order";
 
 const props = defineProps<{
   orders: OrderProps[];

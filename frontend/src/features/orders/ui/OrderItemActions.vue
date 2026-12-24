@@ -4,7 +4,7 @@ import { useOrder } from "@/features/orders";
 import { useReviewFormModalStore, useOrderModalStore, useReviewButton } from "@/features/orders";
 import { useStartConversation } from "@/shared/api";
 import { UiButton } from "@/shared/ui/button";
-import type { OrderPosition, OrderProps } from "@/shared/model";
+import type { OrderPosition, OrderProps } from "@/entities/order";
 
 const props = defineProps<{
   order: OrderProps;
@@ -26,15 +26,22 @@ const { hasReviewed } = useReviewButton(() => props.item.productId);
         v-if="!hasReviewed"
         :name="t('orders.writeReview')"
         @click="reviewActions.openReviewModal(props.item.productId)"
-        tone="wineOutline" class="h-fit sm:w-auto sm:flex-1 px-4 py-3 font-medium text-sm text-center whitespace-nowrap"
+        tone="wineOutline"
+        class="h-fit px-4 py-3 text-center text-sm font-medium whitespace-nowrap sm:w-auto sm:flex-1"
       />
       <UiButton
         v-if="hasReplace(props.item.status).value"
         :name="t('orders.cancelItem')"
         @click="orderActions.openReplaceItem(props.item.orderId, props.item.id)"
-        tone="wineOutline" class="h-fit sm:w-auto sm:flex-1 px-4 py-3 font-medium text-sm text-center whitespace-nowrap"
+        tone="wineOutline"
+        class="h-fit px-4 py-3 text-center text-sm font-medium whitespace-nowrap sm:w-auto sm:flex-1"
       />
     </div>
-    <UiButton :name="t('conversation.sendMessage')" @click="startConversation(props.item.productId)" tone="wineOutline" class="h-fit px-4 py-3 font-medium text-sm text-center whitespace-nowrap" />
+    <UiButton
+      :name="t('conversation.sendMessage')"
+      @click="startConversation(props.item.productId)"
+      tone="wineOutline"
+      class="h-fit px-4 py-3 text-center text-sm font-medium whitespace-nowrap"
+    />
   </div>
 </template>

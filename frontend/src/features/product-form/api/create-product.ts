@@ -4,18 +4,18 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { createProductSchema, moreCreateItemsSchema, useAuthStore, useProductFormStore, useProductStore } from "@/shared/model";
+import { ROUTES } from "@/shared/routes";
 import { useBaseModals } from "@/shared/ui/notification";
 
 export const useCreateProduct = () => {
+  const { openNotify } = useBaseModals();
   const queryClient = useQueryClient();
   const store = useProductStore();
   const form = useProductFormStore();
   const auth = useAuthStore();
 
   const router = useRouter();
-
   const userId = auth.userId;
-  const { openNotify } = useBaseModals();
 
   const {
     mutate: createProduct,
@@ -61,7 +61,7 @@ export const useCreateProduct = () => {
         if (file) {
           formData.append("images", file);
         } else {
-          console.log("Фото товара не добавлено");
+          openNotify({ variant: "create-product", state: "error" });
         }
       });
 
@@ -73,7 +73,7 @@ export const useCreateProduct = () => {
 
     onSuccess: async () => {
       await openNotify({ variant: "create-product", state: "success" });
-      await router.push({ path: `/seller/products/${userId}` });
+      await router.push({ name: ROUTES.sellerProducts, params: { userId } });
 
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["products"] }),

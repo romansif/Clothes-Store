@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { MainNavBar, SideBar, useSideBarStore } from "@/widgets/navigation";
 import { Footer } from "@/widgets/footer";
-import { NfcModal } from "@/shared/ui/nfc-modal";
-import { useNfcModalStore } from "@/shared/ui/nfc-modal";
+import { NfcModal } from "@/entities/nfc-modal";
+import { useNfcModalStore } from "@/entities/nfc-modal";
 
 const store = useSideBarStore();
 const modal = useNfcModalStore();

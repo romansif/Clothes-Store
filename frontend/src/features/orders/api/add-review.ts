@@ -7,9 +7,8 @@ import { useProductStore, useReviewStore } from "@/shared/model";
 import type { User } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { openNotify } = useBaseModals();
-
 export const useCreateReview = () => {
+  const { openNotify } = useBaseModals();
   const product = useProductStore();
   const review = useReviewStore();
   const store = useReviewFormStore();

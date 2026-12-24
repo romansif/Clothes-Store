@@ -19,10 +19,20 @@ const { avatar } = userAvatar();
 <template>
   <BaseModal panel-class="no-scrollbar flex h-full w-full flex-col overflow-y-auto bg-white p-5" @close="store.toggleConfidentialityData()">
     <div class="flex flex-col gap-2 border-b pb-4">
-      <UiButton :name="t('common.exit')" @click="store.toggleConfidentialityData()" tone="gold" class="w-fit h-fit ml-auto px-10 py-2 font-medium text-xs text-start flex sm:hidden" />
+      <UiButton
+        :name="t('common.exit')"
+        @click="store.toggleConfidentialityData()"
+        tone="gold"
+        class="ml-auto flex h-fit w-fit px-10 py-2 text-start text-xs font-medium sm:hidden"
+      />
       <div class="flex items-center">
         <h1 class="text-2xl font-bold">{{ t("profile.modal.confidentiality") }}</h1>
-        <UiButton :name="t('common.exit')" @click="store.toggleConfidentialityData()" tone="gold" class="w-fit h-fit ml-auto px-10 py-2 font-medium text-xs text-start flex sm:hidden" />
+        <UiButton
+          :name="t('common.exit')"
+          @click="store.toggleConfidentialityData()"
+          tone="gold"
+          class="ml-auto flex h-fit w-fit px-10 py-2 text-start text-xs font-medium sm:hidden"
+        />
       </div>
       <span class="text-sm text-[#6B6B6B]">{{ t("profile.modal.confidentialityHint") }}</span>
     </div>

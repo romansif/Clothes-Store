@@ -5,8 +5,8 @@ import { clearErrorsOnChange } from "@/shared/lib";
 import { useLoginFormStore } from "@/entities/login";
 import { useLoginAuthStore } from "@/features/login-auth";
 import { UiInput } from "@/shared/ui/input";
-import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/shared/ui/auth-form";
-import { LoginRoleInput } from "@/shared/ui/auth-form";
+import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/entities/auth-form";
+import { LoginRoleInput } from "@/entities/auth-form";
 
 import closed from "@/assets/icons/password/closed.webp";
 import opened from "@/assets/icons/password/opened.webp";
@@ -29,7 +29,13 @@ clearErrorsOnChange(login.form, login.errors);
     <div class="flex w-full flex-col gap-3">
       <div class="flex" @click.stop>
         <label class="text-xs font-semibold tracking-wider text-gray-700 uppercase">{{ t("auth.password") }}</label>
-        <UiButton type="button" :name="t('auth.forgotPassword')" @click.prevent="store.openForgotPassword()" tone="plain" class="ml-auto text-xs font-normal text-[#6B6B6B] hover:text-gray-700" />
+        <UiButton
+          type="button"
+          :name="t('auth.forgotPassword')"
+          @click.prevent="store.openForgotPassword()"
+          tone="plain"
+          class="ml-auto text-xs font-normal text-[#6B6B6B] hover:text-gray-700"
+        />
       </div>
       <div class="relative">
         <UiInput

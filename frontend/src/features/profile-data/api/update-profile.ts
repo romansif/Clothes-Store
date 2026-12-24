@@ -6,9 +6,8 @@ import { applyErrors } from "@/shared/lib";
 import { useAuthStore, useUpdateUserFormStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 
-const { openNotify } = useBaseModals();
-
 export const useBaseEditUser = () => {
+  const { openNotify } = useBaseModals();
   const queryClient = useQueryClient();
   const store = useUpdateUserFormStore();
   const auth = useAuthStore();

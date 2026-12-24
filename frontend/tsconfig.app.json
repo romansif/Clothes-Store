@@ -8,12 +8,6 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@/app/*": ["./src/app/*"],
-      "@/assets/*": ["./src/assets/*"],
-      "@/features/*": ["./src/features/*"],
-      "@/pages/*": ["./src/pages/*"],
-      "@/shared/*": ["./src/shared/*"],
-      "@/widgets/*": ["./src/widgets/*"]
     },
 
     /* Linting */

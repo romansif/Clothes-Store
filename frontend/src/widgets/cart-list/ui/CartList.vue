@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { useCartData } from "@/shared/lib";
+import { useCartData } from "@/entities/cart-item";
 import { useToggleFavorite } from "@/shared/api";
-import { useFavoriteData } from "@/shared/lib";
+import { useFavoriteData } from "@/entities/favorite-item";
 import { CartProduct } from "@/entities/cart-item";
 import { UseCartItemActions } from "@/features/cart-item-action";
 import { EmptyState, ErrorState } from "@/shared/ui/state";
-import { GridSkeleton } from "@/shared/ui/grid-skeleton";
+import { GridSkeleton } from "@/entities/grid-skeleton";
 import type { User } from "@/shared/model";
 
 const { favorite } = useFavoriteData();

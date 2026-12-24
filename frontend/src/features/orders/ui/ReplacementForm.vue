@@ -2,7 +2,7 @@
 import { useI18n } from "vue-i18n";
 import { clearErrorsOnChange } from "@/shared/lib";
 import { useCancelOrderFormStore } from "@/features/orders";
-import { ReplacementInput } from "@/shared/ui/replacement-input";
+import { ReplacementInput } from "@/entities/order";
 import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();
@@ -21,7 +21,7 @@ clearErrorsOnChange(store.form, store.errors);
       {{ t(store.errors.cancelChoice) }}
     </span>
     <div class="ml-auto flex">
-      <UiButton type="submit" :name="t('orders.confirmCancel')" tone="wine" class="text-center py-4 px-6" />
+      <UiButton type="submit" :name="t('orders.confirmCancel')" tone="wine" class="px-6 py-4 text-center" />
     </div>
   </form>
 </template>
