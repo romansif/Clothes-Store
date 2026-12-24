@@ -37,6 +37,16 @@ export const reviewsController = {
         res.json(await toApiReviews(reviews));
     }),
 
+    getMyReviewedProducts: handle('Failed to get my reviews', async (req, res) => {
+        const user = requireUser(req);
+
+        const rows: Row[] = unwrap(
+            await supabase.from('reviews').select('productId').eq('userId', user.id),
+        );
+
+        res.json({ productIds: [...new Set(rows.map(row => row.productId))] });
+    }),
+
     getFilteredReviews: handle('Failed to get the filtered review list', async (req, res) => {
         const productId = param(req, 'productId');
         const filter = param(req, 'filter');
