@@ -1,8 +1,9 @@
 import { createRouter, createWebHistory } from "vue-router";
+import { useQueryClient } from "@tanstack/vue-query";
+
 import { getCheckoutItems, readMigratedCookie } from "@/shared/lib";
 import { useCheckoutSessionStore } from "@/shared/model";
 import { routes } from "@/shared/routes";
-import { useQueryClient } from "@tanstack/vue-query";
 
 declare module "vue-router" {
   interface RouteMeta {

@@ -33,7 +33,7 @@ const onPickImage = () => {
       >
         <img :src="paperclip" alt="" loading="lazy" class="h-9 w-9 sm:h-10 sm:w-10" />
       </button>
-      <label class="flex flex-col w-full">
+      <label class="flex w-full flex-col">
         <ImageUploads ref="uploader" @change="onSelected" />
         <textarea
           v-model="store.form.body"

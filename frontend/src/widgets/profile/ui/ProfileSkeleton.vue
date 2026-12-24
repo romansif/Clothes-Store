@@ -1,6 +1,4 @@
-<script setup lang="ts">
-
-</script>
+<script setup lang="ts"></script>
 
 <template>
   <div class="flex w-full animate-pulse flex-col md:w-175" aria-busy="true">
@@ -17,7 +15,7 @@
       </div>
     </div>
     <div class="flex flex-col border-t border-gray-300">
-      <div v-for="i in 5" :key="i" class="flex items-center justify-between py-6 border-b border-gray-300">
+      <div v-for="i in 5" :key="i" class="flex items-center justify-between border-b border-gray-300 py-6">
         <div class="h-6 w-48 rounded bg-gray-200"></div>
         <div class="h-6 w-6 rounded bg-gray-200"></div>
       </div>

@@ -1,5 +1,6 @@
 import { computed, ref } from "vue";
 import { defineStore } from "pinia";
+
 import { readMigratedCookie, writeCookie } from "@/shared/lib";
 
 export const useAuthStore = defineStore("auth", () => {

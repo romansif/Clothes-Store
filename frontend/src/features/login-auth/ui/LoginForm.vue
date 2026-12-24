@@ -38,13 +38,13 @@ clearErrorsOnChange(login.form, login.errors);
           placeholder="••••••••"
           :error-message="store.useLoginErrorMessage"
         />
-        <button
-          type="button"
-          :aria-label="t('aria.showPassword')"
-          @click="auth.togglePassword()"
-        >
-          <img :src="auth.password ? opened : closed" alt="" loading="lazy"
-               :class="[SHOW_PASSWORD_CLASS.login, login.errors.password ? SHOW_PASSWORD_ERROR_CLASS : '']" />
+        <button type="button" :aria-label="t('aria.showPassword')" @click="auth.togglePassword()">
+          <img
+            :src="auth.password ? opened : closed"
+            alt=""
+            loading="lazy"
+            :class="[SHOW_PASSWORD_CLASS.login, login.errors.password ? SHOW_PASSWORD_ERROR_CLASS : '']"
+          />
         </button>
       </div>
     </div>

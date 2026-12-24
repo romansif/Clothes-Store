@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { filterLabelKey, filterProduct } from "@/shared/lib";
+import { CATEGORIES, filterLabelKey, filterProduct } from "@/shared/lib";
 import { categoryAndCollectionClass, selectedCategoryAndCollectionClass } from "@/widgets/filter-product";
 import { useFilterStore } from "@/widgets/filter-product";
 import { useSearchProductStore } from "@/shared/model";
@@ -12,7 +12,7 @@ import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
 const { t } = useI18n();
 const filter = useFilterStore();
 const searchForm = useSearchProductStore();
-const { toggleFilter, categories, category } = filterProduct();
+const { toggleFilter, isActive } = filterProduct();
 </script>
 
 <template>
@@ -52,18 +52,17 @@ const { toggleFilter, categories, category } = filterProduct();
       <div class="hidden gap-x-5 gap-y-2 font-medium sm:grid sm:grid-cols-4 xl:mt-16">
         <button
           type="button"
-          v-for="(isActive, categoryName) in category"
-          :key="categoryName"
-          :class="[categoryAndCollectionClass, isActive ? selectedCategoryAndCollectionClass : '']"
-          @click="toggleFilter('ALL', categoryName)"
+          :class="[categoryAndCollectionClass, isActive('ALL', 'ALL') ? selectedCategoryAndCollectionClass : '']"
+          @click="toggleFilter('ALL', 'ALL')"
         >
           {{ t("common.all") }}
         </button>
+
         <button
           type="button"
-          v-for="(isActive, categoryName) in categories"
+          v-for="categoryName in CATEGORIES"
           :key="categoryName"
-          :class="[categoryAndCollectionClass, isActive ? selectedCategoryAndCollectionClass : '']"
+          :class="[categoryAndCollectionClass, isActive('CATEGORY', categoryName) ? selectedCategoryAndCollectionClass : '']"
           @click="toggleFilter('CATEGORY', categoryName)"
         >
           {{ t(filterLabelKey(categoryName)) }}

@@ -9,7 +9,7 @@ export const getProducts = () => {
   const pagination = usePaginationStore();
 
   const getAllProducts = async () => {
-    return await handler<Paged<Product>>(`/products?page=${pagination.page}&limit=${pagination.LIMIT}`, {
+    return await handler<Product[]>(`/products`, {
       method: "GET",
     });
   };
@@ -22,7 +22,7 @@ export const getProducts = () => {
 
   const getSearchedProducts = async (search: string) => {
     return await handler<Paged<Product>>(
-      `/searched?search=${encodeURIComponent(search)}?page=${pagination.page}&limit=${pagination.LIMIT}`,
+      `/searched?search=${encodeURIComponent(search)}&page=${pagination.page}&limit=${pagination.LIMIT}`,
       {
         method: "GET",
       },
@@ -37,19 +37,16 @@ export const getProducts = () => {
 };
 
 export const useProductsData = () => {
-  const pagination = usePaginationStore();
-
   const { getAllProducts } = getProducts();
 
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ["products", pagination.page],
+  const { data: products, isLoading, isError } = useQuery({
+    queryKey: ["products"],
     queryFn: () => getAllProducts(),
     placeholderData: keepPreviousData,
   });
 
   return {
-    products: computed(() => data.value?.items ?? []),
-    totalPages: computed(() => data.value?.totalPages ?? 1),
+    products: computed(() => products?.value ?? []),
     isLoading,
     isError,
   };

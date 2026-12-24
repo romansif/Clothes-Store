@@ -114,6 +114,7 @@ export const useEditProductInfo = () => {
 };
 
 export const useEditProductQuantity = () => {
+  const queryClient = useQueryClient();
   const { openNotify } = useBaseModals();
 
   const {
@@ -123,7 +124,7 @@ export const useEditProductQuantity = () => {
   } = useMutation({
     mutationKey: ["editProductQuantity"],
     mutationFn: async ({ product, color, size, count }: EditQuantityPayload) => {
-      if (!product || !color || !size || !count) {
+      if (!product || !color || !size || count === "" || count === null) {
         console.log("Вы не добавили никаких значений дл изменения");
         return;
       }
@@ -143,6 +144,13 @@ export const useEditProductQuantity = () => {
         }),
       });
     },
+
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["products"] }),
+        queryClient.invalidateQueries({ queryKey: ["myProducts"] }),
+        queryClient.invalidateQueries({ queryKey: ["filteredProducts"] }),
+      ]),
 
     onError: async (err) => {
       await openNotify({ variant: "edit-product", state: "error" });

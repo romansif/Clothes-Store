@@ -23,7 +23,7 @@ const store = useProfileModalStore();
     <button @click="store.toggleSavedPaymentCard()">
       <ProfileTab :name="t('profile.menu.savedCards')" :aria-label="t('profile.menu.savedCards')" />
     </button>
-    <button  @click="store.toggleSavedAddresses()">
+    <button @click="store.toggleSavedAddresses()">
       <ProfileTab :name="t('profile.menu.savedAddresses')" :aria-label="t('profile.menu.savedAddresses')" />
     </button>
   </template>

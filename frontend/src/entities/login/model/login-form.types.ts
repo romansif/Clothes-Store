@@ -11,4 +11,3 @@ export interface LoginFormErrorMessage {
   phone: string;
   role: string;
 }
-

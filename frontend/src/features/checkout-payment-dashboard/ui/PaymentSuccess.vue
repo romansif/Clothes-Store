@@ -10,7 +10,7 @@ import success from "@/assets/icons/checkout/payment/success.svg";
 
 const { t } = useI18n();
 const store = useCheckoutSessionStore();
-const closeSuccessFull = useCloseSuccess()
+const closeSuccessFull = useCloseSuccess();
 const { user } = useUserData();
 const { userAddress } = useSavedAddressData();
 const { userPaymentCard } = useSavedPaymentData();
@@ -57,12 +57,10 @@ const receipt = computed(() => store.session.receipt);
       </div>
     </div>
     <div @click.stop class="mt-2 flex w-full flex-col gap-3 sm:mt-7 sm:flex-row sm:justify-center sm:gap-6">
-      <router-link :to="{ path: `/profile/${user?.id}` }" :aria-label="t('aria.close')" class="block sm:w-auto"
-                   @click="closeSuccessFull()">
+      <router-link :to="{ path: `/profile/${user?.id}` }" :aria-label="t('aria.close')" class="block sm:w-auto" @click="closeSuccessFull()">
         <UiButton :name="t('paymentSuccess.viewOrders')" variant="viewMyOrders" />
       </router-link>
-      <router-link :to="{ name: 'shop' }" class="block sm:w-auto" :aria-label="t('aria.close')"
-                   @click="closeSuccessFull()">
+      <router-link :to="{ name: 'shop' }" class="block sm:w-auto" :aria-label="t('aria.close')" @click="closeSuccessFull()">
         <UiButton :name="t('paymentSuccess.continueShopping')" variant="paymentSuccess" />
       </router-link>
     </div>

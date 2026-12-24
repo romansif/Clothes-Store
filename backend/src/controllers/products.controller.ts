@@ -62,6 +62,14 @@ const applyFilter = (query: ProductsQuery, type: string, filter: string, stock: 
     }
 };
 
+const getAllProducts = async (query: ProductsQuery) => {
+    const result = await query
+        .order('created_at', { ascending: true })
+        .order('id', { ascending: true });
+
+    return unwrap(result);
+};
+
 const listProducts = async (query: ProductsQuery, req: Request, ascending = false) => {
     const { page, limit, from } = pageOf(req);
 
@@ -157,8 +165,8 @@ const requireSeller = async (req: Request) => {
 
 
 export const productsController = {
-    getAllProducts: handle('Failed to get the product list', async (req, res) => {
-        res.json(await listProducts(productsQuery(), req, true));
+    getAllProducts: handle('Failed to get the product list', async (_req, res) => {
+        res.json(await getAllProducts(productsQuery()));
     }),
 
     getFilteredProducts: handle('Failed to get the filtered product list', async (req, res) => {

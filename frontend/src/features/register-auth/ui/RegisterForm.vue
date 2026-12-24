@@ -57,13 +57,13 @@ clearErrorsOnChange(store.form, store.errors);
             placeholder="••••••••"
             :error-message="store.errors.password ? store.errors.password : ''"
           />
-          <button
-            type="button"
-            :aria-label="t('aria.showPassword')"
-            @click="auth.togglePassword()"
-          >
-            <img :src="auth.password ? opened : closed" alt="" loading="lazy"
-                 :class="[SHOW_PASSWORD_CLASS.register, store.errors.password ? SHOW_PASSWORD_ERROR_CLASS : '']" />
+          <button type="button" :aria-label="t('aria.showPassword')" @click="auth.togglePassword()">
+            <img
+              :src="auth.password ? opened : closed"
+              alt=""
+              loading="lazy"
+              :class="[SHOW_PASSWORD_CLASS.register, store.errors.password ? SHOW_PASSWORD_ERROR_CLASS : '']"
+            />
           </button>
         </div>
       </div>

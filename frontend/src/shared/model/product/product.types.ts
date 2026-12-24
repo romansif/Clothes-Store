@@ -58,7 +58,6 @@ export interface Gender {
 }
 
 export interface Size {
-  isActive: boolean;
   name: string;
   url: string;
   class: string;

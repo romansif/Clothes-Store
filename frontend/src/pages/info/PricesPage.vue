@@ -5,7 +5,7 @@ import { useUserData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 
 const { t } = useI18n();
-const modal = useNfcModalStore()
+const modal = useNfcModalStore();
 const { user } = useUserData();
 
 const CATALOG = [

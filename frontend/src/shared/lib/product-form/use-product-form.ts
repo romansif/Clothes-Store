@@ -9,7 +9,10 @@ export const useProductForm = (countMode: MaybeRefOrGetter<string>) => {
   const GAP = "0.5rem";
 
   const activeIndex = computed(() =>
-    Math.max(0, MODES.findIndex((m) => m.code === toValue(countMode))),
+    Math.max(
+      0,
+      MODES.findIndex((m) => m.code === toValue(countMode)),
+    ),
   );
 
   const indicatorStyle = computed(() => ({

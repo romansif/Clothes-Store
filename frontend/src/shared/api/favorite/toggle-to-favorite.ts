@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
+
 import { handler } from "@/shared/api";
 import { useAuthStore, type ToggleToFavoritePayload } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";

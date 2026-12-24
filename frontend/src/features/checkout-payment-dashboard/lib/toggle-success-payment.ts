@@ -1,6 +1,6 @@
+import { useQueryClient } from "@tanstack/vue-query";
 import { useResetCartSelection } from "@/shared/api";
 import { useCheckoutSessionStore, useOrderStore } from "@/shared/model";
-import { useQueryClient } from "@tanstack/vue-query";
 
 export const useCloseSuccess = () => {
   const checkout = useCheckoutSessionStore();
@@ -11,7 +11,6 @@ export const useCloseSuccess = () => {
   return async () => {
     checkout.reset();
     order.orderItems = [];
-    sessionStorage.clear();
 
     await Promise.all([
       resetSelection(),
@@ -21,5 +20,5 @@ export const useCloseSuccess = () => {
       queryClient.invalidateQueries({ queryKey: ["orders"] }),
       queryClient.invalidateQueries({ queryKey: ["activeOrders"] }),
     ]);
-  }
+  };
 };

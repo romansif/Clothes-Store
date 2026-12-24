@@ -24,7 +24,7 @@ export const useReplaceOrder = () => {
       const result = replaceOrderSchema.safeParse(store.form);
       if (!result.success) {
         applyZodErrors(result.error, store.errors);
-        return;
+        return null;
       }
 
       const date = new Date();
