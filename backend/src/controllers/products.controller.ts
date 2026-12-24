@@ -185,13 +185,13 @@ export const productsController = {
         res.json(await listProducts(applyFilter(query, type, filter, false), req));
     }),
 
-    getYearProducts: handle('Failed to get the year product list', async (req, res) => {
-        const type = param(req, 'type');
-        const filter = param(req, 'filter');
+    getYearProducts: handle("Failed to get the year product list", async (req, res) => {
+        const type = param(req, "type");
+        const filter = param(req, "filter");
 
-        const query = productsQuery().gte('created_at', daysAgo(365).toISOString());
+        const query = productsQuery().gte("created_at", daysAgo(365).toISOString());
 
-        res.json(await listProducts(applyFilter(query, type, filter, false), req));
+        res.json(await listProducts(applyFilter(query, type, filter, false), req))
     }),
 
     getCollections: handle('Failed to get the collection product list', async (req, res) => {

@@ -16,7 +16,7 @@ export const useYearProductData = (type: MaybeRefOrGetter<string>, filter: Maybe
   const pagination = usePaginationStore();
 
   watch(
-    () => [type, filter],
+    () => [toValue(type), toValue(filter)],
     () => pagination.reset(),
     { flush: "sync" },
   );
