@@ -183,16 +183,39 @@ export const conversationController = {
     getConversations: handle('Failed to get the conversations', async (req, res) => {
         const user = requireUser(req);
 
+        const search = String(req.query.search ?? '')
+            .slice(0, 100)
+            .replace(/[^\p{L}\p{N}\s.-]/gu, '')
+            .trim()
+            .toLowerCase();
+
         const conversations: Row[] = unwrap(
             await supabase.from('conversations').select('*')
                 .or(`buyerId.eq.${user.id},sellerId.eq.${user.id}`)
                 .order('lastMessageAt', { ascending: false }),
         );
 
-        const [rows, unread] = await Promise.all([
-            withParties(conversations, user.id),
-            unreadCounts(conversations.map((c) => c.id), user.id),
-        ]);
+        let rows: Row[] = await withParties(conversations, user.id);
+
+        if (search) {
+            rows = rows.filter((c) => {
+                const who = c.interlocutor ?? {};
+                const haystack = [
+                    who.name,
+                    who.surName,
+                    who.companyName,
+                    c.product?.title,
+                    c.lastMessageBody,
+                ]
+                    .filter(Boolean)
+                    .join(' ')
+                    .toLowerCase();
+
+                return haystack.includes(search);
+            });
+        }
+
+        const unread = await unreadCounts(rows.map((c) => c.id), user.id);
 
         res.json(rows.map((c) => ({ ...c, unreadCount: unread.get(c.id) ?? 0 })));
     }),

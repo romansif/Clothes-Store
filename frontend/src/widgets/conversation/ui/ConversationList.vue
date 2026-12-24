@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { Conversation } from "@/entities/conversation";
+import { useSearchConversationStore } from "@/widgets/conversation";
 import { useConversationsData } from "@/widgets/conversation/lib/use-conversation-data";
 
-const { conversations } = useConversationsData();
+const store = useSearchConversationStore()
+const { conversations } = useConversationsData(store.search);
 </script>
 
 <template>
