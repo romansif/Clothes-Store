@@ -42,7 +42,7 @@ const onPickImage = () => {
           class="no-scrollbar field-sizing-content max-h-30 min-h-11 min-w-0 flex-1 resize-none rounded-xl border border-[#A3A3A3] bg-[#FAF9F7] px-4 py-2.5 text-base outline-none sm:px-5"
         />
       </label>
-      <UiButton type="submit" :name="t('conversation.send')" tone="ink" :loading="isPending" class="shrink-0 rounded-xl px-4 py-2.5 sm:px-5" />
+      <UiButton type="submit" :name="t('conversation.send')" tone="ink" :loading="isPending" class="w-fit shrink-0 rounded-xl px-4 py-2.5 sm:px-5" />
     </div>
   </form>
 </template>

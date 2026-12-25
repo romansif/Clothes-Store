@@ -59,7 +59,7 @@ const { avatar } = userAvatar(conversation?.value?.interlocutor.avatarUrl);
         </div>
         <div class="ml-auto flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-5 sm:px-5 sm:py-2.5">
           <span class="text-lg font-medium sm:text-xl">$ {{ conversation.product.price }}</span>
-          <router-link :to="{ name: ROUTES.conversations, params: { id: conversation.product.id } }" class="border-b border-black text-sm">
+          <router-link :to="{ name: ROUTES.productDetails, params: { id: conversation.product.id } }" class="border-b border-black text-sm">
             {{ t("conversation.openItem") }}
           </router-link>
         </div>
