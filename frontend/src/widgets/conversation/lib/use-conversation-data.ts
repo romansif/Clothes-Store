@@ -1,22 +1,28 @@
-import { computed, type MaybeRefOrGetter, toValue } from "vue";
-import { handler } from "@/shared/api";
-import { useQuery } from "@tanstack/vue-query";
-import type { ConversationType } from "@/entities/conversation";
+import { computed, toValue, type MaybeRefOrGetter } from "vue";
+import { keepPreviousData, useQuery } from "@tanstack/vue-query";
 
-export const getConversations = async () => {
-  return await handler<ConversationType[]>("/conversations", {
+import { useSearchConversationStore } from "@/widgets/conversation";
+import type { ConversationType } from "@/entities/conversation";
+import { handler } from "@/shared/api";
+
+export const getFilteredConversations = async (filter: string) => {
+  return await handler<ConversationType[]>(`/conversation/filtered/${filter}`, {
     method: "GET",
   });
 };
 
-export const getSearchedConversation = async (search: string) => {
-  return await handler<ConversationType[]>(`/conversations?search=${encodeURIComponent(search)}`, {
-    method: 'GET'
-  })
-}
+export const getSearchedConversations = async (search: string) => {
+  return await handler<ConversationType[]>(`/conversation?search=${encodeURIComponent(search)}`, {
+    method: "GET",
+  });
+};
 
-export const useConversationsData = (search: MaybeRefOrGetter<string> = "",) => {
+export const useConversationsSearch = (
+    search: MaybeRefOrGetter<string>,
+    filter: MaybeRefOrGetter<string>
+) => {
   const term = computed(() => toValue(search).trim());
+  const activeFilter = computed(() => toValue(filter));
 
   const {
     data: conversations,
@@ -25,9 +31,9 @@ export const useConversationsData = (search: MaybeRefOrGetter<string> = "",) => 
     isError,
     refetch,
   } = useQuery({
-    queryKey: ["conversations", term.value],
-
-    queryFn: () => (term.value ? getSearchedConversation(term.value) : getConversations()),
+    queryKey: computed(() => ["conversations", term.value ? "search" : activeFilter.value, term.value]),
+    queryFn: () => (term.value ? getSearchedConversations(term.value) : getFilteredConversations(toValue(filter))),
+    placeholderData: keepPreviousData,
   });
 
   return {
@@ -39,4 +45,11 @@ export const useConversationsData = (search: MaybeRefOrGetter<string> = "",) => 
   };
 };
 
+export const useConversationsData = () => {
+  const store = useSearchConversationStore();
 
+  return useConversationsSearch(
+      () => store.activeSearch,
+      () => store.filter
+  );
+};

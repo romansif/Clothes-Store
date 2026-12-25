@@ -7,11 +7,11 @@ import { createPinia } from "pinia";
 
 import App from "@/app/App.vue";
 import router from "@/app/router";
+import { useOrderStore } from "@/entities/order";
 import { queryClient } from "@/shared/api";
 import { setUnauthorizedHandler } from "@/shared/api/http";
 import { i18n } from "@/shared/i18n";
 import { useAuthStore, useCheckoutSessionStore } from "@/shared/model";
-import { useOrderStore } from "@/entities/order";
 
 setUnauthorizedHandler(async () => {
   useAuthStore().clear();

@@ -65,7 +65,7 @@ const { avatar } = userAvatar();
       </div>
     </div>
     <div class="flex flex-col border-t border-gray-300 font-medium">
-      <div v-if="props.user.role === 'Buyer'">
+      <template v-if="props.user.role === 'Buyer'">
         <router-link :to="{ name: ROUTES.sellerProducts, params: { id: props.user.id } }" :aria-label="t('profile.menu.allMyProducts')">
           <ProfileTab :name="t('profile.menu.allMyProducts')" />
         </router-link>
@@ -78,8 +78,8 @@ const { avatar } = userAvatar();
         <button type="button" @click="store.toggleSavedAddresses()" :aria-label="t('profile.menu.savedAddresses')">
           <ProfileTab :name="t('profile.menu.savedAddresses')" />
         </button>
-      </div>
-      <div v-else>
+      </template>
+      <template v-else>
         <router-link :to="{ name: ROUTES.sellerProducts, params: { id: props.user.id } }" :aria-label="t('profile.menu.allMyProducts')">
           <ProfileTab :name="t('profile.menu.allMyProducts')" />
         </router-link>
@@ -89,7 +89,7 @@ const { avatar } = userAvatar();
         <router-link :to="{ name: ROUTES.productCreate }" :aria-label="t('profile.menu.createProductCover')">
           <ProfileTab :name="t('profile.menu.createProductCover')" />
         </router-link>
-      </div>
+      </template>
       <button type="button" @click="store.toggleConfidentialityData()" :aria-label="t('profile.menu.confidentialData')">
         <ProfileTab :name="t('profile.menu.confidentialData')" />
       </button>

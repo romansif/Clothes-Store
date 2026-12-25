@@ -220,6 +220,32 @@ export const conversationController = {
         res.json(rows.map((c) => ({ ...c, unreadCount: unread.get(c.id) ?? 0 })));
     }),
 
+    getFilteredConversations: handle('Failed to get the filtered conversations', async (req, res) => {
+        const user = requireUser(req);
+
+        const filter = param(req, 'filter').toUpperCase();
+        if (!['ALL', 'UNREAD', 'ORDERS'].includes(filter)) {
+            throw new HttpError(400, 'Invalid filter', { filter: 'Invalid filter' });
+        }
+
+        let query = supabase.from('conversations').select('*')
+            .or(`buyerId.eq.${user.id},sellerId.eq.${user.id}`)
+            .order('lastMessageAt', { ascending: false });
+
+        if (filter === 'ORDERS') query = query.not('orderId', 'is', null);
+
+        const conversations: Row[] = unwrap(await query);
+
+        const [rows, unread] = await Promise.all([
+            withParties(conversations, user.id),
+            unreadCounts(conversations.map((c) => c.id), user.id),
+        ]);
+
+        const result = rows.map((c) => ({ ...c, unreadCount: unread.get(c.id) ?? 0 }));
+
+        res.json(filter === 'UNREAD' ? result.filter((c) => c.unreadCount > 0) : result);
+    }),
+
     getUnreadCount: handle('Failed to get the unread count', async (req, res) => {
         const user = requireUser(req);
 
