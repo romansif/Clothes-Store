@@ -6,6 +6,7 @@ import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useAuthStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
+import {ROUTES} from "@/shared/routes";
 
 export const signIn = () => {
   const { openNotify } = useBaseModals();
@@ -45,7 +46,7 @@ export const signIn = () => {
       auth.setUser(data.id);
 
       await openNotify({ variant: "login", state: "success" });
-      await router.push({ path: `/profile/${data.id}` });
+      await router.push({ name: ROUTES.profile, params: { id: data.id } });
     },
 
     onError: async (err) => {

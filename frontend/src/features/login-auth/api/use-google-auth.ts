@@ -5,6 +5,7 @@ import { useLoginFormStore } from "@/entities/login";
 import { handler } from "@/shared/api";
 import { useAuthStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
+import {ROUTES} from "@/shared/routes";
 
 export const signGoogleAuth = () => {
   const { openNotify } = useBaseModals();
@@ -39,7 +40,7 @@ export const signGoogleAuth = () => {
       auth.setUser(data.id);
 
       await openNotify({ variant: "OAuth", state: "success" });
-      await router.push({ path: `/profile/${data.id}` });
+      await router.push({ name: ROUTES.profile, params: { id: data.id } });
     },
 
     onError: async (err) => {

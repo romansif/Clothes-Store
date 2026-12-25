@@ -11,6 +11,7 @@ import cart from "@/assets/icons/nav/cart.webp";
 import liked from "@/assets/icons/nav/favorite.webp";
 import profile from "@/assets/icons/profile/default-avatar.webp";
 import catalog from "@/assets/icons/nav/main-catalog.svg";
+import {ROUTES} from "@/shared/routes";
 
 const props = defineProps<{
   user: User | undefined;
@@ -46,14 +47,14 @@ const { MAIN_LINKS } = useNavBar(route);
         </router-link>
         <router-link
           v-if="props.user?.role === 'Buyer'"
-          :to="{ path: `/shop/my-favorite/${props.user.id}` }"
+          :to="{ name: ROUTES.favorites, params: { id: props.user.id } }"
           :aria-label="t('nav.favorites')"
         >
           <div class="hidden xl:flex">
             <img :src="liked" alt="" loading="eager" class="h-12 w-12 rounded-full transition duration-400 hover:scale-110" />
           </div>
         </router-link>
-        <router-link v-if="props.user?.role === 'Buyer'" :to="{ path: `/shop/my-cart/${props.user.id}` }">
+        <router-link v-if="props.user?.role === 'Buyer'" :to="{ name: ROUTES.cart, params: { id: props.user.id } }">
           <div class="hidden gap-1 transition duration-400 hover:scale-110 xl:flex xl:items-center">
             <span class="hidden items-center rounded-3xl bg-black px-7 py-3 text-white md:flex">
               {{ t("nav.cart") }}
@@ -72,7 +73,7 @@ const { MAIN_LINKS } = useNavBar(route);
       <div class="flex items-center gap-3 justify-self-end md:gap-5 lg:gap-10">
         <router-link
           v-if="props.user"
-          :to="{ path: `/profile/${props.user.id}` }"
+          :to="{ name: ROUTES.profile, params: { id: props.user.id } }"
           class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
         >
           <img :src="avatar()" alt="" loading="eager" class="h-11 w-11 rounded-full bg-white object-cover" />

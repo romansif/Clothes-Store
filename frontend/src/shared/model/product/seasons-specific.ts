@@ -2,7 +2,7 @@ import autumn_catalog from "@/assets/photos/season-catalogs/autumn_catalog.webp"
 import spring_catalog from "@/assets/photos/season-catalogs/spring_catalog.webp";
 import summer_catalog from "@/assets/photos/season-catalogs/summer_catalog.webp";
 import winter_catalog from "@/assets/photos/season-catalogs/winter_catalog.webp";
-
+import { ROUTES } from "@/shared/routes";
 import type { Catalog } from "@/shared/model";
 
 export const SEASONS_CATALOG: Catalog[] = [
@@ -12,7 +12,7 @@ export const SEASONS_CATALOG: Catalog[] = [
     title: "seasons.spring.title",
     text: "seasons.spring.text",
     slogan: "seasons.spring.slogan",
-    route: "seasons.spring",
+    route: ROUTES.spring,
     url: spring_catalog,
   },
   {
@@ -21,7 +21,7 @@ export const SEASONS_CATALOG: Catalog[] = [
     title: "seasons.summer.title",
     text: "seasons.summer.text",
     slogan: "seasons.summer.slogan",
-    route: "seasons.summer",
+    route: ROUTES.summer,
     url: summer_catalog,
   },
   {
@@ -30,7 +30,7 @@ export const SEASONS_CATALOG: Catalog[] = [
     title: "seasons.autumn.title",
     text: "seasons.autumn.text",
     slogan: "seasons.autumn.slogan",
-    route: "seasons.autumn",
+    route: ROUTES.autumn,
     url: autumn_catalog,
   },
   {
@@ -39,7 +39,7 @@ export const SEASONS_CATALOG: Catalog[] = [
     title: "seasons.winter.title",
     text: "seasons.winter.text",
     slogan: "seasons.winter.slogan",
-    route: "seasons.winter",
+    route: ROUTES.winter,
     url: winter_catalog,
   },
 ];

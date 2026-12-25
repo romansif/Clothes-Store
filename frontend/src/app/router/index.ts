@@ -19,10 +19,11 @@ const router = createRouter({
   scrollBehavior: (to, from, saved) => saved ?? (to.path === from.path ? false : { top: 0 }),
 });
 
-const isLoggedIn = () => Boolean(readMigratedCookie("userId"));
+const userId = () => readMigratedCookie("userId") ?? "";
+
+const isLoggedIn = () => Boolean(userId());
 
 const CHECKOUT_STEPS: string[] = [ROUTES.checkoutInformation, ROUTES.checkoutShipping, ROUTES.checkoutPayment];
-
 
 router.beforeEach((to, from) => {
   const store = useCheckoutSessionStore();
@@ -35,18 +36,15 @@ router.beforeEach((to, from) => {
   }
 
   if (to.meta.guestOnly && isLoggedIn()) {
-    return {
-      name: ROUTES.home,
-    };
+    return { name: ROUTES.home };
   }
 
-  if (CHECKOUT_STEPS) {
-    const items = getCheckoutItems(queryClient);
-    if (!items.length)
-      return {
-        name: ROUTES.cart,
-        query: { reset: "1" },
-      };
+  if (CHECKOUT_STEPS.includes(String(to.name)) && !getCheckoutItems(queryClient).length) {
+    return {
+      name: ROUTES.cart,
+      params: { id: userId() },
+      query: { reset: "1" },
+    };
   }
 
   if (to.name === ROUTES.cart && from.path.startsWith("/checkout") && !to.query.reset) {

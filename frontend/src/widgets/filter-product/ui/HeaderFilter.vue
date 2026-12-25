@@ -8,6 +8,7 @@ import { useSearchProductStore } from "@/shared/model";
 import del from "@/assets/icons/delete-close/clean_search.svg";
 import search from "@/assets/icons/nav/search.webp";
 import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
+import {ROUTES} from "@/shared/routes";
 
 const { t } = useI18n();
 const filter = useFilterStore();
@@ -21,7 +22,7 @@ const { toggleFilter, isActive } = filterProduct();
       <div class="flex flex-col">
         <div class="flex flex-col items-center gap-2 xl:items-start">
           <div class="flex gap-2 font-semibold">
-            <router-link :to="{ name: 'home' }" class="text-[#6B6B6B]">
+            <router-link :to="{ name: ROUTES.home }" class="text-[#6B6B6B]">
               {{ t("nav.home") }}
             </router-link>
             <span>/</span>

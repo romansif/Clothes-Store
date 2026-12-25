@@ -3,12 +3,13 @@ import { useI18n } from "vue-i18n";
 import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { AuthHeader } from "@/widgets/auth-header";
+import { ROUTES } from "@/shared/routes";
 
 const route = useRoute();
 
 const { t } = useI18n();
 
-const isLogin = computed(() => route.name === "auth.sign-in");
+const isLogin = computed(() => route.name === ROUTES.signIn);
 </script>
 
 <template>

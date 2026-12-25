@@ -14,6 +14,7 @@ import bag from "@/assets/icons/nav/cart.webp";
 import liked from "@/assets/icons/nav/favorite.webp";
 import catalog from "@/assets/icons/nav/main-catalog.svg";
 import profile from "@/assets/icons/profile/default-avatar.webp";
+import {ROUTES} from "@/shared/routes";
 
 const route = useRoute();
 
@@ -49,14 +50,14 @@ onMounted(cart.reset);
         </router-link>
         <router-link
           v-if="user?.role === 'Buyer' && isNotFavorite"
-          :to="{ path: `/shop/my-favorite/${user.id}` }"
+          :to="{ name: ROUTES.favorites, params: { id: user.id } }"
           :aria-label="t('nav.favorites')"
         >
           <div class="hidden xl:flex">
             <img :src="liked" alt="" loading="eager" class="h-12 w-12 rounded-full transition duration-400 hover:scale-110" />
           </div>
         </router-link>
-        <router-link v-if="user?.role === 'Buyer' && isNotCart" :to="{ path: `/shop/my-cart/${user.id}` }">
+        <router-link v-if="user?.role === 'Buyer' && isNotCart" :to="{ name: ROUTES.cart, params: { id: user.id } }">
           <div class="hidden gap-1 transition duration-400 hover:scale-110 xl:flex xl:items-center">
             <span class="hidden items-center rounded-3xl bg-black px-7 py-3 text-white md:flex">
               {{ t("nav.cart") }}
@@ -83,7 +84,7 @@ onMounted(cart.reset);
         </div>
         <router-link
           v-if="isNotProfile && user"
-          :to="{ path: `/profile/${user.id}` }"
+          :to="{ name: ROUTES.profile, params: { id: user.id } }"
           class="group flex items-center gap-2.5 transition duration-400 hover:scale-110"
         >
           <img :src="avatar()" alt="" loading="eager" class="h-11 w-11 rounded-full bg-white object-cover" />

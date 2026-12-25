@@ -2,6 +2,7 @@ import { computed, toValue, type MaybeRefOrGetter } from "vue";
 import type { RouteLocationNormalizedLoaded } from "vue-router";
 
 import type { ProductVariants } from "@/shared/model";
+import {ROUTES} from "@/shared/routes";
 
 export const MODES: { code: ProductVariants }[] = [{ code: "SAME" }, { code: "DIFFERENT" }];
 
@@ -27,5 +28,5 @@ export const useProductForm = (countMode: MaybeRefOrGetter<string>) => {
 };
 
 export const isCreate = (route: RouteLocationNormalizedLoaded) => {
-  return computed(() => route.name === "product.create");
+  return computed(() => route.name === ROUTES.productCreate);
 };

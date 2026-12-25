@@ -4,6 +4,7 @@ import { useRoute, useRouter } from "vue-router";
 import { useCheckoutHeader } from "@/widgets/checkout-header";
 
 import right_long_arrow from "@/assets/icons/arrows/right-long-arrow.webp";
+import {ROUTES} from "@/shared/routes";
 
 const route = useRoute();
 const router = useRouter();
@@ -20,13 +21,13 @@ const { goBack, isInfo, isShipping, isPayment } = useCheckoutHeader(route, route
     <div class="mt-8 flex flex-col items-center lg:items-start">
       <h1 class="text-xl font-extrabold md:text-2xl lg:text-3xl xl:text-4xl">{{ t("checkout.title") }}</h1>
       <div class="mt-4 flex gap-7 text-xs font-medium md:text-sm lg:mt-8 xl:text-lg">
-        <router-link :to="{ name: 'checkout.information' }">
+        <router-link :to="{ name: ROUTES.checkoutInformation }">
           <span :class="isInfo ? 'text-black' : 'text-gray-400'">{{ t("checkout.stepInformation") }}</span>
         </router-link>
-        <router-link :to="{ name: 'checkout.shipping' }">
+        <router-link :to="{ name: ROUTES.checkoutShipping }">
           <span :class="isShipping ? 'text-black' : 'text-gray-400'">{{ t("checkout.stepShipping") }}</span>
         </router-link>
-        <router-link :to="{ name: 'checkout.payment' }">
+        <router-link :to="{ name: ROUTES.checkoutPayment }">
           <span :class="isPayment ? 'text-black' : 'text-gray-400'">{{ t("checkout.stepPayment") }}</span>
         </router-link>
       </div>

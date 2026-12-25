@@ -6,6 +6,7 @@ import { OrderStatus } from "@/entities/order";
 import type { SellerOrderProps } from "@/entities/order";
 
 import success from "@/assets/icons/checkout/payment/success.svg";
+import {ROUTES} from "@/shared/routes";
 
 const props = defineProps<{
   sellerItem: SellerOrderProps;
@@ -101,7 +102,7 @@ const { orderPreview, orderSetStatus } = useOrder();
           class="rounded-xl py-2.5 text-lg font-normal"
         />
       </div>
-      <router-link :to="{ name: 'seller.products' }" :aria-label="t('orders.details')" class="flex shrink-0">
+      <router-link :to="{ name: ROUTES.sellerProducts }" :aria-label="t('orders.details')" class="flex shrink-0">
         <UiButton :name="t('orders.details')" tone="inkOutline" class="w-38 rounded-xl py-2.5 text-lg font-normal" />
       </router-link>
     </div>
@@ -111,7 +112,7 @@ const { orderPreview, orderSetStatus } = useOrder();
         <span class="break-after-all text-base sm:text-lg">{{ sellerItem.cause_replace }}</span>
         <OrderStatus :item="sellerItem" />
       </div>
-      <router-link :to="{ name: 'seller.products' }" :aria-label="t('orders.details')" class="flex">
+      <router-link :to="{ name: ROUTES.sellerProducts }" :aria-label="t('orders.details')" class="flex">
         <UiButton :name="t('orders.details')" tone="inkOutline" class="w-38 rounded-xl py-2.5 text-lg font-normal" />
       </router-link>
     </div>

@@ -20,6 +20,7 @@ import square from "@/assets/icons/squares/square.webp";
 import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
 import checked from "@/assets/icons/squares/check-square.webp";
 import arrow_down from "@/assets/icons/arrows/arrow-down.svg";
+import {ROUTES} from "@/shared/routes";
 
 const route = useRoute();
 
@@ -177,7 +178,7 @@ watch(
         </button>
         <div class="filter-body" :class="{ open: filter.showCategory }">
           <div class="filter-inner">
-            <div v-if="route.name !== 'home'" class="grid grid-cols-2 gap-x-6 gap-y-2 font-medium">
+            <div v-if="route.name !== ROUTES.home" class="grid grid-cols-2 gap-x-6 gap-y-2 font-medium">
               <button
                 type="button"
                 :class="[sidebarCategoryClass, isActive('ALL', 'ALL') ? selectedCategoryAndCollectionClass : '']"

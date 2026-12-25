@@ -4,6 +4,7 @@ import { addShippingSchema, useShippingFormStore } from "@/entities/checkout-shi
 import { applyZodErrors } from "@/shared/lib";
 import { useCheckoutSessionStore, type DeliveryMethod } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
+import {ROUTES} from "@/shared/routes";
 
 export const useSelectShipping = () => {
   const { openNotify } = useBaseModals();
@@ -23,7 +24,7 @@ export const useSelectShipping = () => {
 
     await openNotify({ variant: "shipping", state: "success" });
 
-    await router.push({ name: "checkout.payment" });
+    await router.push({ name: ROUTES.checkoutPayment });
   };
 
   return {

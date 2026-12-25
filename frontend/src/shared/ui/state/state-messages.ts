@@ -2,18 +2,19 @@ import empty_state from "@/assets/icons/list-state/empty-state.svg";
 import error_state from "@/assets/icons/list-state/error-state.svg";
 
 import type { EmptyStateMessageProps, StateVariant } from "@/shared/ui/state";
+import {ROUTES} from "@/shared/routes";
 
 export const errorImage = error_state;
 export const emptyImage = empty_state;
 
 export const stateLink: Partial<Record<StateVariant, { name: string; label: string }>> = {
-  "seller-products": { name: "product.create", label: "state.route.myProducts" },
-  "season-list": { name: "shop", label: "state.route.seasonList" },
-  "week-list": { name: "shop", label: "state.route.weekList" },
-  "year-list": { name: "shop", label: "state.route.yearList" },
-  cart: { name: "shop", label: "state.route.cart" },
-  favorite: { name: "shop", label: "state.route.favorite" },
-  orders: { name: "shop", label: "state.route.orders" },
+  "seller-products": { name: ROUTES.productCreate, label: "state.route.myProducts" },
+  "season-list": { name:ROUTES.shop, label: "state.route.seasonList" },
+  "week-list": { name:ROUTES.shop, label: "state.route.weekList" },
+  "year-list": { name:ROUTES.shop, label: "state.route.yearList" },
+  cart: { name:ROUTES.shop, label: "state.route.cart" },
+  favorite: { name:ROUTES.shop, label: "state.route.favorite" },
+  orders: { name:ROUTES.shop, label: "state.route.orders" },
 };
 
 export const errorStateMessage: Record<StateVariant, EmptyStateMessageProps> = {

@@ -10,6 +10,7 @@ import { LanguageSwitcher } from "@/shared/ui/language-switcher";
 import liked from "@/assets/icons/nav/favorite.webp";
 import bag from "@/assets/icons/nav/cart.webp";
 import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
+import {ROUTES} from "@/shared/routes";
 
 const route = useRoute();
 
@@ -45,11 +46,11 @@ onMounted(cart.reset);
         </div>
         <div class="flex w-full items-start">
           <div class="flex flex-col gap-10">
-            <router-link v-if="user?.role === 'Buyer'" :to="{ path: `/shop/my-favorite/${user.id}` }" class="flex items-center gap-2">
+            <router-link v-if="user?.role === 'Buyer'" :to="{ name: ROUTES.favorites, params: { id: user.id } }" class="flex items-center gap-2">
               <img :src="liked" alt="" loading="lazy" class="h-12 w-12 rounded-full transition duration-400 hover:scale-110" />
               <span :class="isFavorite ? sideSelectRouteClass : sideRouteClass">{{ t("nav.favorites") }}</span>
             </router-link>
-            <router-link v-if="user?.role === 'Buyer'" :to="{ path: `/shop/my-cart/${user.id}` }">
+            <router-link v-if="user?.role === 'Buyer'" :to="{ name: ROUTES.cart, params: { id: user.id } }">
               <div class="flex items-center gap-1 transition duration-400 hover:scale-110">
                 <span class="rounded-3xl bg-black px-7 py-3 text-white">
                   {{ t("nav.cart") }}

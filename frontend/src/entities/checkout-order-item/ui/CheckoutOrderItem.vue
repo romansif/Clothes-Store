@@ -3,6 +3,7 @@ import { useI18n } from "vue-i18n";
 import { useCheckoutOrder } from "@/entities/checkout-order-item";
 import { productHelper } from "@/shared/lib";
 import type { CartItem } from "@/entities/cart-item";
+import {ROUTES} from "@/shared/routes";
 
 const props = defineProps<{
   product: CartItem;
@@ -17,7 +18,7 @@ const { item, preview, linePrice } = useCheckoutOrder(props.product, props.check
 <template>
   <li class="flex w-full gap-3 text-xs font-medium">
     <router-link
-      :to="{ name: 'product.details', params: { id: getProductId(props.product) } }"
+      :to="{ name: ROUTES.productDetails, params: { id: getProductId(props.product) } }"
       :aria-label="t('aria.openProduct')"
       class="shrink-0"
     >

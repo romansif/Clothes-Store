@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
 import { useConversationId } from "@/shared/lib";
+import { ROUTES } from "@/shared/routes";
 
 export const useStartConversation = () => {
   const router = useRouter();
@@ -25,7 +26,7 @@ export const useStartConversation = () => {
     },
 
     onSuccess: async () => {
-      await router.push(`/conversations/${conversationId.value}`);
+      await router.push({ name: ROUTES.conversations, params: { id: conversationId.value } });
     },
 
     onError: async () => {},

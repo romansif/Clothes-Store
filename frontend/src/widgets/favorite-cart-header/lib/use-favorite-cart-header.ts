@@ -3,6 +3,7 @@ import type { RouteLocationNormalizedLoaded } from "vue-router";
 
 import { useCartData } from "@/entities/cart-item";
 import { useFavoriteData } from "@/entities/favorite-item";
+import {ROUTES} from "@/shared/routes";
 
 export const useFavoriteCartHeader = (route: RouteLocationNormalizedLoaded) => {
   const { cart } = useCartData();
@@ -16,8 +17,8 @@ export const useFavoriteCartHeader = (route: RouteLocationNormalizedLoaded) => {
     return favorite.value.length;
   });
 
-  const isCart = computed(() => route.name === "cart");
-  const isFavorite = computed(() => route.name === "favorites");
+  const isCart = computed(() => route.name === ROUTES.cart);
+  const isFavorite = computed(() => route.name === ROUTES.favorites);
 
   return {
     isCart,

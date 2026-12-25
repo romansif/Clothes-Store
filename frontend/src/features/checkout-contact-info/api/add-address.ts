@@ -6,6 +6,7 @@ import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useCheckoutSessionStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
+import {ROUTES} from "@/shared/routes";
 
 export const useConfirmInformation = () => {
   const { openNotify } = useBaseModals();
@@ -22,7 +23,7 @@ export const useConfirmInformation = () => {
     store.reset();
 
     await openNotify({ variant: "information", state: "success" });
-    await router.push({ name: "checkout.shipping" });
+    await router.push({ name: ROUTES.checkoutShipping });
   };
 
   return {
@@ -59,7 +60,7 @@ export const useCreateInformation = () => {
       store.reset();
 
       await openNotify({ variant: "information", state: "success" });
-      await router.push({ name: "checkout.shipping" });
+      await router.push({ name: ROUTES.checkoutShipping });
     },
 
     onError: (err) => {

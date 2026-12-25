@@ -3,6 +3,7 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 
 import { MainSlideBar } from "@/widgets/navigation";
+import {ROUTES} from "@/shared/routes";
 
 const route = useRoute();
 
@@ -13,7 +14,7 @@ const { t } = useI18n();
   <header class="flex flex-col items-center gap-6 font-montserrat xl:flex-row xl:items-start xl:justify-between xl:gap-10">
     <div class="flex flex-col items-center gap-2 text-center xl:items-start xl:text-left">
       <div class="flex gap-2 font-semibold">
-        <router-link :to="{ name: 'shop' }" class="text-[#6B6B6B]">
+        <router-link :to="{ name: ROUTES.shop }" class="text-[#6B6B6B]">
           {{ t("nav.shop") }}
         </router-link>
         <span>/</span>

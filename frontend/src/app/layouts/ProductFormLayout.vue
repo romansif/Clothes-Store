@@ -2,6 +2,7 @@
 import { useI18n } from "vue-i18n";
 import { useUserData } from "@/shared/lib";
 import { useProductFormStore } from "@/shared/model";
+import { ROUTES } from "@/shared/routes";
 
 const { t } = useI18n();
 const store = useProductFormStore();
@@ -13,7 +14,7 @@ const { user } = useUserData();
     <div class="flex">
       <router-link
         @click="store.reset()"
-        :to="{ path: `/seller/products/${user?.id}` }"
+        :to="{ name: ROUTES.sellerProducts, params: { id: user?.id } }"
         class="fixed top-2 right-2 h-fit w-fit transform cursor-pointer rounded-md bg-[#3B3C36] px-10 py-2 text-start text-xs font-medium text-white transition duration-300 hover:scale-108 hover:bg-[#1d1e1b] md:top-4 md:right-4"
       >
         {{ t("common.exit") }}

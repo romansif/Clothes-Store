@@ -11,6 +11,7 @@ import type { FavoriteItem } from "@/entities/favorite-item";
 import liked from "@/assets/icons/nav/liked.webp";
 import like from "@/assets/icons/nav/like.webp";
 import { productHelper } from "@/shared/lib";
+import {ROUTES} from "@/shared/routes";
 
 const props = defineProps<{
   user: User | undefined;
@@ -32,7 +33,7 @@ const { isOutOfStack, productPreview, hoverSrc } = previewHelper();
 <template>
   <template v-if="product">
     <div class="relative">
-      <router-link :to="{ name: 'product.details', params: { id: getProductId(props.product) } }" class="group grid overflow-hidden">
+      <router-link :to="{ name: ROUTES.productDetails, params: { id: getProductId(props.product) } }" class="group grid overflow-hidden">
         <img
           :src="productPreview(product)"
           alt=""

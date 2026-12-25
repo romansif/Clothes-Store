@@ -12,6 +12,7 @@ import { queryClient } from "@/shared/api";
 import { setUnauthorizedHandler } from "@/shared/api/http";
 import { i18n } from "@/shared/i18n";
 import { useAuthStore, useCheckoutSessionStore } from "@/shared/model";
+import { ROUTES } from "@/shared/routes";
 
 setUnauthorizedHandler(async () => {
   useAuthStore().clear();
@@ -19,8 +20,8 @@ setUnauthorizedHandler(async () => {
   useCheckoutSessionStore().reset();
 
   const current = router.currentRoute.value;
-  if (current.name !== "auth.sign-in") {
-    await router.replace({ name: "auth.sign-in", query: { redirect: current.fullPath } });
+  if (current.name !== ROUTES.signIn) {
+    await router.replace({ name: ROUTES.signIn, query: { redirect: current.fullPath } });
   }
 });
 

@@ -5,6 +5,7 @@ import { handler } from "@/shared/api";
 import { useAuthStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
 import { computed } from "vue";
+import {ROUTES} from "@/shared/routes";
 
 export const useDeleteAccount = () => {
   const { openNotify } = useBaseModals();
@@ -30,7 +31,7 @@ export const useDeleteAccount = () => {
       queryClient.clear();
 
       await openNotify({ variant: "delete-user", state: "success" });
-      await router.push({ name: "auth.sign-in" });
+      await router.push({ name: ROUTES.signIn });
     },
 
     onError: async () => {
@@ -70,7 +71,7 @@ export const useLogout = () => {
       queryClient.clear();
 
       await openNotify({ variant: "logout", state: "success" });
-      await router.push({ name: "auth.sign-in" });
+      await router.push({ name: ROUTES.signIn });
     },
 
     onError: async () => {

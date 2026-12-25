@@ -10,6 +10,7 @@ import type { CartItem } from "@/entities/cart-item";
 
 import plus from "@/assets/icons/cart/plus.svg";
 import minus from "@/assets/icons/cart/minus.svg";
+import {ROUTES} from "@/shared/routes";
 
 const props = defineProps<{
   user: User;
@@ -43,7 +44,7 @@ const { updateCartItemQuantity } = useUpdateCartItem();
     </div>
     <router-link
       v-if="!props.user.id"
-      :to="{ name: 'auth.sign-in' }"
+      :to="{ name: ROUTES.signIn }"
       class="block w-full bg-black py-4 text-center font-montserrat text-sm font-semibold text-white"
     >
       {{ t("product.addToCart") }}

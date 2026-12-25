@@ -8,6 +8,7 @@ import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useCheckoutSessionStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
+import {ROUTES} from "@/shared/routes";
 
 export const usePlaceOrder = () => {
   const { openNotify } = useBaseModals();
@@ -83,7 +84,7 @@ export const usePlaceOrder = () => {
       store.reset();
 
       await openNotify({ variant: "payment", state: "success" });
-      await router.push({ name: "checkout.success" });
+      await router.push({ name: ROUTES.checkoutSuccess });
     },
 
     onError: async (err) => {

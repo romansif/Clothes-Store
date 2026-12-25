@@ -5,6 +5,7 @@ import { userAvatar, useUserData } from "@/shared/lib";
 import { useConversationId } from "@/shared/lib";
 import { useConversation } from "@/entities/conversation";
 import type { ConversationType } from "@/entities/conversation";
+import {ROUTES} from "@/shared/routes";
 
 const props = defineProps<{
   conversation: ConversationType;
@@ -27,7 +28,7 @@ const isMessageOrPhotos = computed(() =>
 
 <template>
   <li :class="useConversation(props.conversation).value">
-    <router-link :to="{ path: `/conversations/${props.conversation.id}` }" class="block">
+    <router-link :to="{ name: ROUTES.conversations, params: { id: props.conversation.id } }" class="block">
       <div class="flex gap-3 sm:gap-5">
         <img :src="avatar()" alt="" loading="eager" class="h-12 w-12 shrink-0 rounded-full sm:h-15 sm:w-15" />
         <div class="flex min-w-0 flex-1 flex-col gap-1.5">

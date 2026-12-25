@@ -7,6 +7,7 @@ import { useUserData, useSavedAddressData, useSavedPaymentData } from "@/shared/
 import { UiButton } from "@/shared/ui/button";
 
 import success from "@/assets/icons/checkout/payment/success.svg";
+import {ROUTES} from "@/shared/routes";
 
 const { t } = useI18n();
 const store = useCheckoutSessionStore();
@@ -57,10 +58,10 @@ const receipt = computed(() => store.session.receipt);
       </div>
     </div>
     <div @click.stop class="mt-2 flex w-full flex-col gap-3 sm:mt-7 sm:flex-row sm:justify-center sm:gap-6">
-      <router-link :to="{ path: `/profile/${user?.id}` }" :aria-label="t('aria.close')" class="block sm:w-auto" @click="closeSuccessFull()">
+      <router-link :to="{ name: ROUTES.profile, params: { id: user?.id } }" :aria-label="t('aria.close')" class="block sm:w-auto" @click="closeSuccessFull()">
         <UiButton :name="t('paymentSuccess.viewOrders')" tone="wine" class="py-3 font-medium sm:w-87" />
       </router-link>
-      <router-link :to="{ name: 'shop' }" class="block sm:w-auto" :aria-label="t('aria.close')" @click="closeSuccessFull()">
+      <router-link :to="{ name: ROUTES.shop }" class="block sm:w-auto" :aria-label="t('aria.close')" @click="closeSuccessFull()">
         <UiButton :name="t('paymentSuccess.continueShopping')" tone="wineOutline" class="py-3 font-medium sm:w-87" />
       </router-link>
     </div>

@@ -8,6 +8,7 @@ import { type OrderProps, useOrderStore } from "@/entities/order";
 import { ReplacementOrder, ReplacementOrderItem } from "@/features/orders";
 import { useOrderModalStore } from "@/features/orders";
 import { BaseModal } from "@/shared/ui/base-modal";
+import {ROUTES} from "@/shared/routes";
 
 const props = defineProps<{
   orders: OrderProps[];
@@ -27,7 +28,7 @@ const actions = useOrderModalStore();
 
 <template>
   <BaseModal panel-class="flex h-full w-full flex-col bg-white p-4 sm:p-5">
-    <router-link :to="{ name: 'profile' }" :aria-label="t('aria.close')" class="ml-auto">
+    <router-link :to="{ name: ROUTES.profile }" :aria-label="t('aria.close')" class="ml-auto">
       <UiButton :name="t('common.exit')" tone="gold" class="ml-auto h-fit w-fit px-10 py-2 text-start text-xs font-medium" />
     </router-link>
     <header class="mb-4 flex flex-col gap-3 border-b py-4">
