@@ -8,10 +8,11 @@ import {
   updateUserPhoneSchema,
   updateUserSurNameSchema,
 } from "@/features/profile-data";
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useAuthStore, useUpdateUserFormStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
+import { computed } from "vue";
 
 const FIELDS = [
   { key: "name", type: "name", schema: updateUserNameSchema },
@@ -34,7 +35,7 @@ export const useEditUser = () => {
   } = useMutation({
     mutationKey: ["editUser"],
     mutationFn: async () => {
-      const userId = auth.userId;
+      const userId = computed(() => auth.userId)
       const form = store.form;
 
       const filled = FIELDS.filter(({ key }) => String(form[key] ?? "").trim());
@@ -51,7 +52,7 @@ export const useEditUser = () => {
 
       await Promise.all(
         filled.map(({ key, type }) =>
-          handler(`/${type}/${userId}`, {
+          handler(`/${type}/${userId.value}`, {
             method: "PATCH",
             body: JSON.stringify({ [key]: form[key] }),
           }),
@@ -66,7 +67,7 @@ export const useEditUser = () => {
 
       form.reset();
 
-      await queryClient.invalidateQueries({ queryKey: ["user"] });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.user });
 
       await openNotify({ variant: "profile", state: "success" });
     },
@@ -90,7 +91,7 @@ export const useEditUserPassword = () => {
   const form = useUpdateUserFormStore();
   const auth = useAuthStore();
 
-  const userId = auth.userId;
+  const userId = computed(() => auth.userId)
 
   const {
     mutate: editUserPassword,
@@ -105,7 +106,7 @@ export const useEditUserPassword = () => {
         throw result.error;
       }
 
-      return await handler(`/password/${userId}`, {
+      return await handler(`/password/${userId.value}`, {
         method: "POST",
         body: JSON.stringify({
           oldPassword: store.form.oldPassword,
@@ -117,7 +118,7 @@ export const useEditUserPassword = () => {
     onSuccess: async () => {
       form.resetPassword();
 
-      await queryClient.invalidateQueries({ queryKey: ["user"] });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.user });
 
       await openNotify({ variant: "password", state: "success" });
     },

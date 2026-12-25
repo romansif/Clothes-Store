@@ -17,8 +17,8 @@ export const useCheckoutItems = () => {
 
 export const getCheckoutItems = (queryClient: QueryClient): CartItem[] => {
   const auth = useAuthStore();
-  const userId = auth.userId;
+  const userId = computed(() => auth.userId)
 
-  const cart = queryClient.getQueryData<CartItem[]>(["cart", userId]) ?? [];
+  const cart = queryClient.getQueryData<CartItem[]>(["cart", userId.value]) ?? [];
   return cart.filter((item) => item.checked);
 };

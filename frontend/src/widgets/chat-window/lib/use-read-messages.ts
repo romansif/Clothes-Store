@@ -1,7 +1,7 @@
 import type { ComputedRef } from "vue";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 
 export const useReadMessages = (conversationId: ComputedRef<string | null>) => {
   const queryClient = useQueryClient();
@@ -19,7 +19,7 @@ export const useReadMessages = (conversationId: ComputedRef<string | null>) => {
     },
 
     onSuccess: async () => {
-      await Promise.all([queryClient.invalidateQueries({ queryKey: ["conversations"] })]);
+      await Promise.all([queryClient.invalidateQueries({ queryKey: queryKeys.conversations })]);
     },
 
     onError: async () => {},

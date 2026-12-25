@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { EDITABLE_CARD } from "@/features/edit-saved-card";
 import { usePaymentFormStore } from "@/entities/checkout-payment";
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { usePaymentEditStore } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 
@@ -48,8 +48,8 @@ export const useUpdateCard = () => {
       await openNotify({ variant: "edit-payment", state: "success" });
 
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["userPaymentCards"] }),
-        queryClient.invalidateQueries({ queryKey: ["userPaymentCard"] }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.userPaymentCards }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.userPaymentCard }),
       ]);
 
       paymentModal.closeEditCard();

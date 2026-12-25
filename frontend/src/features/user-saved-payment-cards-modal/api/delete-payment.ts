@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { useBaseModals } from "@/shared/ui/notification";
 
 export const useDeletePayment = () => {
@@ -22,7 +22,7 @@ export const useDeletePayment = () => {
     onSuccess: async () => {
       await openNotify({ variant: "delete-payment", state: "success" });
 
-      await queryClient.invalidateQueries({ queryKey: ["userPaymentCards"] });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.userPaymentCards });
     },
 
     onError: async () => {

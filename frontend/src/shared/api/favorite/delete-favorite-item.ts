@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 
 export const useDeleteFavoriteProduct = () => {
   const queryClient = useQueryClient();
@@ -17,7 +17,7 @@ export const useDeleteFavoriteProduct = () => {
     },
 
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["favorite"] });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.favorite });
     },
 
     onError: (err) => {

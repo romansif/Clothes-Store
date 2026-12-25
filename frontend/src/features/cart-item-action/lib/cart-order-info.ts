@@ -56,7 +56,7 @@ export const useCartOrderInfo = () => {
         await router.push({ name: "checkout.information" });
       }
     } catch (err) {
-      console.error(`Failed to go the create order:`, err);
+      throw new Error(`Failed to go the create order:`);
     }
   };
 

@@ -1,20 +1,21 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { useOrderStore } from "@/entities/order";
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { useAuthStore } from "@/shared/model";
+import { computed } from "vue";
 
 export const useUnCheckCartItem = () => {
   const queryClient = useQueryClient();
   const store = useOrderStore();
   const auth = useAuthStore();
 
-  const userId = auth.userId;
+  const userId = computed(() => auth.userId)
 
   const { mutate: unCheckCartItem, isPending } = useMutation({
     mutationKey: ["unCheckCartItem"],
     mutationFn: async () => {
-      const allCartItems = await handler(`/cart/${userId}`, {
+      const allCartItems = await handler(`/cart/${userId.value}`, {
         method: "GET",
       });
       for (const item of allCartItems) {
@@ -30,7 +31,7 @@ export const useUnCheckCartItem = () => {
     onSuccess: async () => {
       store.orderItems = [];
 
-      await queryClient.invalidateQueries({ queryKey: ["cart"] });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.cart });
     },
 
     onError: (err) => {

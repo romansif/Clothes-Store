@@ -1,7 +1,7 @@
 import { computed, toValue, watch, type MaybeRefOrGetter } from "vue";
 import { keepPreviousData, useQuery } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { useActiveFilterStore, usePaginationStore, useSearchProductStore, type Paged } from "@/shared/model";
 import type { Product } from "@/shared/model";
 
@@ -44,7 +44,7 @@ export const useProductsData = () => {
     isLoading,
     isError,
   } = useQuery({
-    queryKey: ["products"],
+    queryKey: queryKeys.products,
     queryFn: () => getAllProducts(),
     placeholderData: keepPreviousData,
   });
@@ -74,7 +74,7 @@ export const useFilteredProductData = (
   );
 
   const { data, isLoading, isFetching, isError, refetch } = useQuery({
-    queryKey: computed(() => ["filteredProducts", toValue(type), toValue(filter), term.value, pagination.page]),
+    queryKey: computed(() => [...queryKeys.filteredProducts, toValue(type), toValue(filter), term.value, pagination.page]),
     queryFn: () => (term.value ? getSearchedProducts(term.value) : getFilteredProducts(toValue(type), toValue(filter))),
     enabled: computed(() => Boolean(term.value) || (Boolean(toValue(type)) && toValue(type) !== "COLLECTION")),
     placeholderData: keepPreviousData,

@@ -2,7 +2,7 @@ import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
 import type { OrderPosition, OrderProps } from "@/entities/order";
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { useAuthStore } from "@/shared/model";
 
 const getAllOrder = () => {
@@ -11,13 +11,13 @@ const getAllOrder = () => {
   });
 };
 
-const getOrders = async (userId: string) => {
+const getOrders = async (userId: string | null) => {
   return await handler<OrderProps[]>(`/orders/${userId}`, {
     method: "GET",
   });
 };
 
-const getActiveOrders = async (userId: string) => {
+const getActiveOrders = async (userId: string | null) => {
   return await handler<OrderProps[]>(`/orders/active/${userId}`, {
     method: "GET",
   });
@@ -42,7 +42,7 @@ export const useAllOrdersData = () => {
 
 export const useOrderData = () => {
   const auth = useAuthStore();
-  const userId = auth.userId;
+  const userId = computed(() => auth.userId)
 
   const {
     data: orders,
@@ -51,17 +51,17 @@ export const useOrderData = () => {
     isError,
     refetch,
   } = useQuery({
-    queryKey: computed(() => ["orders", userId]),
+    queryKey: computed(() => [...queryKeys.orders, userId.value]),
 
     queryFn: () => {
       if (!userId) {
         throw new Error("Пользователь не зарегистрирован");
       }
 
-      return getOrders(userId);
+      return getOrders(userId.value);
     },
 
-    enabled: computed(() => Boolean(userId)),
+    enabled: computed(() => Boolean(userId.value)),
   });
 
   return {
@@ -75,7 +75,7 @@ export const useOrderData = () => {
 
 export const useActiveOrderData = () => {
   const auth = useAuthStore();
-  const userId = auth.userId;
+  const userId = computed(() => auth.userId)
 
   const {
     data: activeOrders,
@@ -84,17 +84,17 @@ export const useActiveOrderData = () => {
     isError,
     refetch,
   } = useQuery({
-    queryKey: computed(() => ["activeOrders", userId]),
+    queryKey: computed(() => [...queryKeys.activeOrders, userId.value]),
 
     queryFn: () => {
       if (!userId) {
         throw new Error("Пользователь не зарегистрирован");
       }
 
-      return getActiveOrders(userId);
+      return getActiveOrders(userId.value);
     },
 
-    enabled: computed(() => Boolean(userId)),
+    enabled: computed(() => Boolean(userId.value)),
   });
 
   return {
@@ -114,7 +114,7 @@ export const useOrderItemsData = (orderId: string) => {
     isError,
     refetch,
   } = useQuery({
-    queryKey: computed(() => ["orderItems", orderId]),
+    queryKey: computed(() => [...queryKeys.orderItems, orderId]),
 
     queryFn: () => {
       if (!orderId) {

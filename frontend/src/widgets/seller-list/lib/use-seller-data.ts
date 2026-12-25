@@ -1,10 +1,10 @@
 import { computed, watch } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { useAuthStore, usePaginationStore, type Paged, type Product } from "@/shared/model";
 
-export const getMyProducts = async (userId: string) => {
+export const getMyProducts = async (userId: string | null) => {
   const pagination = usePaginationStore();
 
   return await handler<Paged<Product>>(`/my/products/${userId}?page=${pagination.page}&limit=${pagination.LIMIT}`, {
@@ -14,7 +14,7 @@ export const getMyProducts = async (userId: string) => {
 
 export const useSellerData = () => {
   const auth = useAuthStore();
-  const userId = auth.userId;
+  const userId = computed(() => auth.userId)
   const pagination = usePaginationStore();
 
   watch(
@@ -24,17 +24,17 @@ export const useSellerData = () => {
   );
 
   const { data, isLoading, isFetching, isError, refetch } = useQuery({
-    queryKey: computed(() => ["myProducts", userId, pagination.page]),
+    queryKey: computed(() => [...queryKeys.myProducts, userId.value, pagination.page]),
 
     queryFn: () => {
       if (!userId) {
         throw new Error("Пользователь не зарегистрирован");
       }
 
-      return getMyProducts(userId);
+      return getMyProducts(userId.value);
     },
 
-    enabled: computed(() => Boolean(userId)),
+    enabled: computed(() => Boolean(userId.value)),
   });
 
   return {

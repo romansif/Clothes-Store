@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 
 export const useDeleteCartItem = () => {
   const queryClient = useQueryClient();
@@ -17,7 +17,7 @@ export const useDeleteCartItem = () => {
     },
 
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["cart"] });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.cart });
     },
   });
 

@@ -1,9 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { productHelper } from "@/shared/lib";
 import { useAuthStore, type Product } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
+import { computed } from "vue";
 
 type ToggleToFavoritePayload = {
   favorite: {
@@ -20,7 +21,7 @@ export const useToggleFavorite = () => {
   const queryClient = useQueryClient();
   const auth = useAuthStore();
   const { isFavorite, getProductId } = productHelper();
-  const userId = auth.userId;
+  const userId = computed(() => auth.userId)
 
   const {
     mutate: toggleFavorite,
@@ -39,7 +40,7 @@ export const useToggleFavorite = () => {
         throw new Error("Пользователь не зарегистрирован");
       }
 
-      if (!isFavorite(favorite, product, userId)) {
+      if (!isFavorite(favorite, product, userId.value)) {
         await handler("/favorites", {
           method: "POST",
           body: JSON.stringify({
@@ -48,16 +49,16 @@ export const useToggleFavorite = () => {
           }),
         });
 
-        await queryClient.invalidateQueries({ queryKey: ["favorite"] });
+        await queryClient.invalidateQueries({ queryKey: queryKeys.favorite });
 
         await openNotify({ variant: "add-to-favorite", state: "success" });
       } else {
-        const favoriteItem = favorite.find((item) => item.productId === productId && item.userId === userId);
+        const favoriteItem = favorite.find((item) => item.productId === productId && item.userId === userId.value);
         await handler(`/favorites/${favoriteItem?.id}`, {
           method: "DELETE",
         });
 
-        await queryClient.invalidateQueries({ queryKey: ["favorite"] });
+        await queryClient.invalidateQueries({ queryKey: queryKeys.favorite });
       }
     },
 

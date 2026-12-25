@@ -46,6 +46,10 @@ const groups = {
                 selector: `VElement[name='img'] > VStartTag${noAttr("loading")}`,
                 message: '<img> без loading. Добавь loading="lazy" (или "eager" для первого экрана).',
             },
+            {
+                selector: `VElement[name='img'] > VStartTag${noAttr("alt")}`,
+                message: '<img> без alt. Для декоративной картинки поставь alt="".',
+            },
         ],
     },
 
@@ -64,10 +68,6 @@ const groups = {
             {
                 selector: `VElement[name=/^(input|textarea|select)$/]:not(VElement[name='label'] VElement) > VStartTag${noLabel}${noAttr("id")}:not(:has(VAttribute[key.name='type'] > VLiteral[value=/^(hidden|submit|button)$/]))`,
                 message: "Поле без подписи. Оберни в <label>, свяжи <label for> с id или добавь aria-label.",
-            },
-            {
-                selector: `VElement[name='img'] > VStartTag${noAttr("alt")}`,
-                message: '<img> без alt. Для декоративной картинки поставь alt="".',
             },
             {
                 selector: `VElement[name='img'] > VStartTag${hasClick}`,

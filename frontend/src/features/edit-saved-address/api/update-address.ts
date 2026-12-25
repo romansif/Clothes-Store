@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { EDITABLE_ADDRESS } from "@/features/edit-saved-address";
 import { useInformationFormStore } from "@/entities/checkout-information";
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { useAddressEditStore } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 
@@ -48,8 +48,8 @@ export const useUpdateAddress = () => {
       await openNotify({ variant: "edit-address", state: "error" });
 
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["userAddresses"] }),
-        queryClient.invalidateQueries({ queryKey: ["userAddress"] }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.userAddresses }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.userAddress }),
       ]);
 
       addressModal.closeEditAddress();

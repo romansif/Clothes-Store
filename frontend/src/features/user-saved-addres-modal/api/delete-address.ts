@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { useBaseModals } from "@/shared/ui/notification";
 
 export const useDeleteAddress = () => {
@@ -22,7 +22,7 @@ export const useDeleteAddress = () => {
     onSuccess: async () => {
       await openNotify({ variant: "delete-address", state: "success" });
 
-      await queryClient.invalidateQueries({ queryKey: ["userAddresses"] });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.userAddresses });
     },
 
     onError: async () => {

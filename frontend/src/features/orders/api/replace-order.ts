@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { replaceOrderSchema, useCancelOrderFormStore, useOrderModalStore } from "@/features/orders";
 import { useOrderStore } from "@/entities/order";
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 
@@ -23,7 +23,7 @@ export const useReplaceOrder = () => {
       const result = replaceOrderSchema.safeParse(store.form);
       if (!result.success) {
         applyZodErrors(result.error, store.errors);
-        return null;
+        throw result.error;
       }
 
       const date = new Date();
@@ -49,8 +49,8 @@ export const useReplaceOrder = () => {
       store.reset();
 
       await Promise.all([
-        await queryClient.invalidateQueries({ queryKey: ["orders"] }),
-        await queryClient.invalidateQueries({ queryKey: ["activeOrders"] }),
+        await queryClient.invalidateQueries({ queryKey: queryKeys.orders }),
+        await queryClient.invalidateQueries({ queryKey: queryKeys.activeOrders }),
       ]);
 
       await openNotify({ variant: "replace-order", state: "success" });
@@ -87,7 +87,7 @@ export const useDeleteOrder = () => {
     onSuccess: async () => {
       await openNotify({ variant: "replace-order", state: "success" });
 
-      await queryClient.invalidateQueries({ queryKey: ["orders"] });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.orders });
     },
 
     onError: async () => {
@@ -144,8 +144,8 @@ export const useReplaceOrderItem = () => {
       store.reset();
 
       await Promise.all([
-        await queryClient.invalidateQueries({ queryKey: ["orders"] }),
-        await queryClient.invalidateQueries({ queryKey: ["activeOrders"] }),
+        await queryClient.invalidateQueries({ queryKey: queryKeys.orders }),
+        await queryClient.invalidateQueries({ queryKey: queryKeys.activeOrders }),
       ]);
 
       await openNotify({ variant: "replace-order", state: "success" });

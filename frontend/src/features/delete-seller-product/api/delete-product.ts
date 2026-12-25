@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { useBaseModals } from "@/shared/ui/notification";
 
 export const useDeleteProduct = () => {
@@ -23,11 +23,11 @@ export const useDeleteProduct = () => {
       await openNotify({ variant: "delete-product", state: "success" });
 
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["filteredProducts"] }),
-        queryClient.invalidateQueries({ queryKey: ["myProducts"] }),
-        queryClient.invalidateQueries({ queryKey: ["yearProducts"] }),
-        queryClient.invalidateQueries({ queryKey: ["weekProducts"] }),
-        queryClient.invalidateQueries({ queryKey: ["seasonCatalog"] }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.filteredProducts }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.myProducts }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.yearProducts }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.weekProducts }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.seasonCatalog }),
       ]);
     },
 

@@ -1,13 +1,14 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { useAuthStore } from "@/shared/model";
+import { computed } from "vue";
 
 export const useChangeAvatar = () => {
   const queryClient = useQueryClient();
   const auth = useAuthStore();
 
-  const userId = auth.userId;
+  const userId = computed(() => auth.userId)
 
   const {
     mutate: changeAvatar,
@@ -23,14 +24,14 @@ export const useChangeAvatar = () => {
       const formData = new FormData();
       formData.append("avatar", selectedFile);
 
-      return await handler(`/avatar/${userId}`, {
+      return await handler(`/avatar/${userId.value}`, {
         method: "PATCH",
         body: formData,
       });
     },
 
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["user"] });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.user });
     },
 
     onError: (err) => {

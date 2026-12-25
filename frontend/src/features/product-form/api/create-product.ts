@@ -1,11 +1,12 @@
 import { useRouter } from "vue-router";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { createProductSchema, moreCreateItemsSchema, useAuthStore, useProductFormStore, useProductStore } from "@/shared/model";
 import { ROUTES } from "@/shared/routes";
 import { useBaseModals } from "@/shared/ui/notification";
+import { computed } from "vue";
 
 export const useCreateProduct = () => {
   const { openNotify } = useBaseModals();
@@ -15,7 +16,7 @@ export const useCreateProduct = () => {
   const auth = useAuthStore();
 
   const router = useRouter();
-  const userId = auth.userId;
+  const userId = computed(() => auth.userId)
 
   const {
     mutate: createProduct,
@@ -40,7 +41,7 @@ export const useCreateProduct = () => {
       const formData = new FormData();
 
       const productData = {
-        userId: userId,
+        userId: userId.value,
         title: form.productForm.title,
         collection: form.productForm.collections,
         category: form.productForm.category,
@@ -73,12 +74,13 @@ export const useCreateProduct = () => {
 
     onSuccess: async () => {
       await openNotify({ variant: "create-product", state: "success" });
-      await router.push({ name: ROUTES.sellerProducts, params: { userId } });
+      const id = userId.value
+      await router.push({ name: ROUTES.sellerProducts, params: { id } });
 
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["products"] }),
-        queryClient.invalidateQueries({ queryKey: ["myProducts"] }),
-        queryClient.invalidateQueries({ queryKey: ["filteredProducts"] }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.products }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.myProducts }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.filteredProducts }),
       ]);
 
       form.reset();

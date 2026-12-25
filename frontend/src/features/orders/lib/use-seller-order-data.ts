@@ -2,7 +2,7 @@ import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
 import type { SellerOrderProps } from "@/entities/order";
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { usePaginationStore, type Paged } from "@/shared/model";
 
 export const getSellerOrders = async () => {
@@ -19,7 +19,7 @@ export const useSellerOrderData = () => {
   pagination.reset();
 
   const { data, isLoading, isFetching, isError, refetch } = useQuery({
-    queryKey: ["sellerItems", pagination.page],
+    queryKey: computed(() => [...queryKeys.sellerItems, pagination.page]),
 
     queryFn: () => {
       return getSellerOrders();

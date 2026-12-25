@@ -701,6 +701,7 @@
     "photoHint": "JPG, PNG, WebP до 5 МБ",
     "orderCreated": "Заказ № {id} оформлен",
     "chooseConversation": "Выберите, кому хотели бы написать",
+    "notFound": "Диалогов пока нет",
     "you": "Вы:"
   },
   "confirm": {

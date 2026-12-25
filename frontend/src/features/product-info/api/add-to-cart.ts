@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { useUnreadCountCartStore } from "@/entities/cart-item";
 import { addToCartSchema, useCartFormStore } from "@/entities/product-info";
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import type { Product } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
@@ -53,7 +53,7 @@ export const useAddToCart = () => {
 
       await openNotify({ variant: "add-to-cart", state: "success" });
 
-      await queryClient.invalidateQueries({ queryKey: ["cart"] });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.cart });
     },
 
     onError: async (err) => {

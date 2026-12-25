@@ -3,11 +3,12 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 import namer from "color-namer";
 
 import type { EditColorsPayload, EditImagesPayload, EditQuantityPayload } from "@/features/product-form";
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { useAuthStore, useProductFormStore, useProductStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 import { ROUTES } from "@/shared/routes";
 import { useBaseModals } from "@/shared/ui/notification";
+import { computed } from "vue";
 
 export const useEditProductImages = () => {
   const { openNotify } = useBaseModals();
@@ -42,9 +43,9 @@ export const useEditProductImages = () => {
 
     onSuccess: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["products"] }),
-        queryClient.invalidateQueries({ queryKey: ["myProducts"] }),
-        queryClient.invalidateQueries({ queryKey: ["filteredProducts"] }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.products }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.myProducts }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.filteredProducts }),
       ]);
     },
 
@@ -66,7 +67,7 @@ export const useEditProductInfo = () => {
   const auth = useAuthStore();
 
   const router = useRouter();
-  const userId = auth.userId;
+  const userId = computed(() => auth.userId)
 
   const {
     mutate: editProductInfo,
@@ -95,8 +96,8 @@ export const useEditProductInfo = () => {
 
     onSuccess: async () => {
       await openNotify({ variant: "edit-product", state: "success" });
-
-      await router.push({ name: ROUTES.sellerProducts, params: { userId } });
+      const id = userId.value
+      await router.push({ name: ROUTES.sellerProducts, params: { id } });
     },
 
     onError: async (err) => {
@@ -147,9 +148,9 @@ export const useEditProductQuantity = () => {
 
     onSuccess: () =>
       Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["products"] }),
-        queryClient.invalidateQueries({ queryKey: ["myProducts"] }),
-        queryClient.invalidateQueries({ queryKey: ["filteredProducts"] }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.products }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.myProducts }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.filteredProducts }),
       ]),
 
     onError: async (err) => {

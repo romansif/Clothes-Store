@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import type { SellerOrderProps } from "@/entities/order";
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const NEXT_STATUS: Record<string, string> = {
@@ -39,9 +39,9 @@ export const useUpdateOrderStatus = () => {
       await openNotify({ variant: "update-order-status", state: "success" });
 
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["orders"] }),
-        queryClient.invalidateQueries({ queryKey: ["orderItems"] }),
-        queryClient.invalidateQueries({ queryKey: ["sellerItems"] }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.orders }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.orderItems }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.sellerItems }),
       ]);
     },
 

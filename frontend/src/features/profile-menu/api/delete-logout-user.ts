@@ -4,13 +4,14 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 import { handler } from "@/shared/api";
 import { useAuthStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
+import { computed } from "vue";
 
 export const useDeleteAccount = () => {
   const { openNotify } = useBaseModals();
   const queryClient = useQueryClient();
   const auth = useAuthStore();
 
-  const userId = auth.userId;
+  const userId = computed(() => auth.userId)
   const router = useRouter();
 
   const {
@@ -20,7 +21,7 @@ export const useDeleteAccount = () => {
   } = useMutation({
     mutationKey: ["deleteAccount"],
     mutationFn: async () => {
-      return await handler(`/users/${userId}`, {
+      return await handler(`/users/${userId.value}`, {
         method: "DELETE",
       });
     },

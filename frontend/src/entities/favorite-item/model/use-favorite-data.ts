@@ -2,10 +2,10 @@ import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
 import type { FavoriteItem } from "@/entities/favorite-item";
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { useAuthStore } from "@/shared/model";
 
-const getFavoriteProducts = async (userId: string) => {
+const getFavoriteProducts = async (userId: string | null) => {
   return await handler<FavoriteItem[]>(`/favorites/${userId}`, {
     method: "GET",
   });
@@ -13,7 +13,7 @@ const getFavoriteProducts = async (userId: string) => {
 
 export const useFavoriteData = () => {
   const auth = useAuthStore();
-  const userId = auth.userId;
+  const userId = computed(() => auth.userId)
 
   const {
     data: favorite,
@@ -22,17 +22,17 @@ export const useFavoriteData = () => {
     isError,
     refetch,
   } = useQuery({
-    queryKey: computed(() => ["favorite", userId]),
+    queryKey: computed(() => [...queryKeys.favorite, userId.value]),
 
     queryFn: () => {
       if (!userId) {
         throw new Error("Пользователь не зарегистрирован");
       }
 
-      return getFavoriteProducts(userId);
+      return getFavoriteProducts(userId.value);
     },
 
-    enabled: computed(() => Boolean(userId)),
+    enabled: computed(() => Boolean(userId.value)),
   });
 
   return {

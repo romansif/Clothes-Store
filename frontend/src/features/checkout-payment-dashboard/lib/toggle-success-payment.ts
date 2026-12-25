@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/vue-query";
 
 import { useOrderStore } from "@/entities/order";
-import { useResetCartSelection } from "@/shared/api";
+import {queryKeys, useResetCartSelection} from "@/shared/api";
 import { useCheckoutSessionStore } from "@/shared/model";
 
 export const useCloseSuccess = () => {
@@ -17,10 +17,10 @@ export const useCloseSuccess = () => {
     await Promise.all([
       resetSelection(),
 
-      queryClient.invalidateQueries({ queryKey: ["cart"] }),
-      queryClient.invalidateQueries({ queryKey: ["products"] }),
-      queryClient.invalidateQueries({ queryKey: ["orders"] }),
-      queryClient.invalidateQueries({ queryKey: ["activeOrders"] }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.cart }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.products }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.orders }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.activeOrders }),
     ]);
   };
 };

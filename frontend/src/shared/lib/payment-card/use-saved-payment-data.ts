@@ -1,12 +1,12 @@
 import { computed, toValue } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { usePaymentEditStore } from "@/shared/lib";
 import { useAuthStore, useCheckoutSessionStore } from "@/shared/model";
 import type { UserPayment } from "@/shared/model";
 
-const getPayments = async (userId: string) => {
+const getPayments = async (userId: string | null) => {
   return await handler<UserPayment[]>(`/payment/${userId}`, {
     method: "GET",
   });
@@ -20,7 +20,7 @@ const getPayment = async (paymentId: string) => {
 
 export const useSavedPaymentsData = () => {
   const auth = useAuthStore();
-  const userId = auth.userId;
+  const userId = computed(() => auth.userId)
 
   const {
     data: userPaymentCards,
@@ -29,17 +29,17 @@ export const useSavedPaymentsData = () => {
     isError,
     refetch,
   } = useQuery({
-    queryKey: computed(() => ["userPaymentCards", userId]),
+    queryKey: computed(() => [...queryKeys.userPaymentCards, userId.value]),
 
     queryFn: () => {
       if (!userId) {
         throw new Error("Пользователь не зарегистрирован");
       }
 
-      return getPayments(userId);
+      return getPayments(userId.value);
     },
 
-    enabled: computed(() => Boolean(userId)),
+    enabled: computed(() => Boolean(userId.value)),
   });
 
   return {
@@ -64,7 +64,7 @@ export const useSavedPaymentData = () => {
     isError,
     refetch,
   } = useQuery({
-    queryKey: computed(() => ["userPaymentCard", id.value]),
+    queryKey: computed(() => [...queryKeys.userPaymentCard, id.value]),
 
     queryFn: () => {
       if (!id.value) {

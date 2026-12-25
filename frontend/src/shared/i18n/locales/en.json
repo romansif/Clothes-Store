@@ -701,6 +701,7 @@
     "photoHint": "JPG, PNG, WebP up to 5 MB",
     "orderCreated": "Order № {id} placed",
     "chooseConversation": "Choose, who you'd like to message",
+    "notFound": "No conversations yet",
     "you": "You:"
   },
   "confirm": {

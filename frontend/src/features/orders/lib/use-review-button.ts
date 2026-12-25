@@ -1,11 +1,11 @@
 import { computed, toValue, type MaybeRefOrGetter } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 
 export const useReviewButton = (productId: MaybeRefOrGetter<string | null | undefined>) => {
   const { data } = useQuery({
-    queryKey: ["reviews", "mine"],
+    queryKey: queryKeys.myReviews,
     queryFn: () => {
       return handler<{ productIds: string[] }>("/reviews/mine", {
         method: "GET",

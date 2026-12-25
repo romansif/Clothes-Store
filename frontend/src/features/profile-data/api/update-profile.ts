@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import type { EditUserPayload } from "@/features/profile-data";
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { applyErrors } from "@/shared/lib";
 import { useAuthStore, useUpdateUserFormStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
@@ -28,7 +28,7 @@ export const useBaseEditUser = () => {
     },
 
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["user"] });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.user });
 
       await openNotify({ variant: "profile", state: "success" });
     },

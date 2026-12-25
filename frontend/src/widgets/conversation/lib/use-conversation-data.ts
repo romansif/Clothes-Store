@@ -3,7 +3,7 @@ import { keepPreviousData, useQuery } from "@tanstack/vue-query";
 
 import { useSearchConversationStore } from "@/widgets/conversation";
 import type { ConversationType } from "@/entities/conversation";
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 
 export const getFilteredConversations = async (filter: string) => {
   return await handler<ConversationType[]>(`/conversation/filtered/${filter}`, {
@@ -31,7 +31,7 @@ export const useConversationsSearch = (
     isError,
     refetch,
   } = useQuery({
-    queryKey: computed(() => ["conversations", term.value ? "search" : activeFilter.value, term.value]),
+    queryKey: computed(() => [...queryKeys.conversations, term.value ? "search" : activeFilter.value, term.value]),
     queryFn: () => (term.value ? getSearchedConversations(term.value) : getFilteredConversations(toValue(filter))),
     placeholderData: keepPreviousData,
   });

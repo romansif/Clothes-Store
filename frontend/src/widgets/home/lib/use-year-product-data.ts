@@ -1,7 +1,7 @@
 import { computed, toValue, watch } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { usePaginationStore, type Paged, type Product } from "@/shared/model";
 
 export const getYearProducts = async (type: string, filter: string) => {
@@ -22,7 +22,7 @@ export const useYearProductData = (type: string, filter: string) => {
   );
 
   const { data, isLoading, isFetching, isError, refetch } = useQuery({
-    queryKey: computed(() => ["yearProducts", toValue(type), toValue(filter), pagination.page]),
+    queryKey: computed(() => [...queryKeys.yearProducts, toValue(type), toValue(filter), pagination.page]),
     queryFn: () => getYearProducts(toValue(type), toValue(filter)),
   });
 

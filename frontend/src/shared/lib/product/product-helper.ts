@@ -21,7 +21,7 @@ export const productHelper = () => {
     return product.productId ?? product.id ?? "";
   };
 
-  const isFavorite = (favorite: FavoriteItem[], product: Product, userId: string | undefined) => {
+  const isFavorite = (favorite: FavoriteItem[], product: Product, userId: string | null) => {
     const productId = getProductId(product);
 
     if (!favorite) return;

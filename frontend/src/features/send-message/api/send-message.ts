@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { useAttachments, useSendMessageFormStore } from "@/features/send-message";
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { useConversationId } from "@/shared/lib";
 
 export const useSendMessage = () => {
@@ -31,8 +31,8 @@ export const useSendMessage = () => {
 
     onSuccess: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["messages", conversationId.value] }),
-        queryClient.invalidateQueries({ queryKey: ["conversations"] }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.messages(conversationId.value) }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.conversations }),
       ]);
 
       store.form.body = "";

@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/vue-query";
 import { getMessages } from "@/widgets/chat-window";
 import { useReadMessages } from "@/widgets/chat-window/lib/use-read-messages";
 import { useConversationId, useUserData } from "@/shared/lib";
+import { queryKeys } from "@/shared/api";
 
 export const useMessageData = () => {
   const conversationId = useConversationId();
@@ -11,7 +12,7 @@ export const useMessageData = () => {
   const { user } = useUserData();
 
   const { data, isPending, isError, refetch } = useQuery({
-    queryKey: computed(() => ["messages", conversationId.value]),
+    queryKey: computed(() => [...queryKeys.orders, conversationId.value]),
 
     queryFn: () => {
       if (!conversationId.value) {

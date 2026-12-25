@@ -4,7 +4,7 @@ import { getCheckoutItems } from "@/entities/order";
 import { queryClient } from "@/shared/api";
 import { readMigratedCookie } from "@/shared/lib";
 import { useCheckoutSessionStore } from "@/shared/model";
-import { routes } from "@/shared/routes";
+import { ROUTES, routes } from "@/shared/routes";
 
 declare module "vue-router" {
   interface RouteMeta {
@@ -16,49 +16,51 @@ declare module "vue-router" {
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
+  scrollBehavior: (to, from, saved) => saved ?? (to.path === from.path ? false : { top: 0 }),
 });
 
 const isLoggedIn = () => Boolean(readMigratedCookie("userId"));
+
+const CHECKOUT_STEPS: string[] = [ROUTES.checkoutInformation, ROUTES.checkoutShipping, ROUTES.checkoutPayment];
+
 
 router.beforeEach((to, from) => {
   const store = useCheckoutSessionStore();
 
   if (to.meta.requiresAuth && !isLoggedIn()) {
     return {
-      name: "auth.sign-in",
+      name: ROUTES.signIn,
       query: { redirect: to.fullPath },
     };
   }
 
   if (to.meta.guestOnly && isLoggedIn()) {
     return {
-      name: "home",
+      name: ROUTES.home,
     };
   }
 
-  const isCheckoutStep = ["checkout.information", "checkout.shipping", "checkout.payment"].includes(String(to.name));
-
-  if (isCheckoutStep) {
+  if (CHECKOUT_STEPS) {
     const items = getCheckoutItems(queryClient);
     if (!items.length)
       return {
-        name: "cart",
+        name: ROUTES.cart,
         query: { reset: "1" },
       };
   }
 
-  if (to.name === "cart" && from.path.startsWith("/checkout") && !to.query.reset) {
+  if (to.name === ROUTES.cart && from.path.startsWith("/checkout") && !to.query.reset) {
     return { ...to, query: { ...to.query, reset: "1" } };
   }
 
-  if (to.name === "checkout.shipping" || to.name === "checkout.payment") {
+  if (to.name === ROUTES.checkoutShipping || to.name === ROUTES.checkoutPayment) {
     if (!store.session.contactId || !store.session.addressId) {
-      return { name: "checkout.information" };
+      return { name: ROUTES.checkoutInformation };
     }
   }
 
-  if (to.name === "checkout.payment" && !store.session.delivery) {
-    return { name: "checkout.shipping" };
+  if (to.name === ROUTES.checkoutPayment && !store.session.delivery) {
+    return { name: ROUTES.checkoutShipping };
   }
 });
 

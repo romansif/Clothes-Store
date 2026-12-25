@@ -1,10 +1,10 @@
 import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
-import { handler } from "@/shared/api";
+import {handler, queryKeys} from "@/shared/api";
 import { useAuthStore, type User } from "@/shared/model";
 
-const getUser = async (userId: string) => {
+const getUser = async (userId: string | null) => {
   return await handler<User>(`/users/${userId}`, {
     method: "GET",
   });
@@ -12,7 +12,7 @@ const getUser = async (userId: string) => {
 
 export const useUserData = () => {
   const auth = useAuthStore();
-  const userId = auth.userId;
+  const userId = computed(() => auth.userId)
 
   const {
     data: user,
@@ -21,17 +21,17 @@ export const useUserData = () => {
     isError,
     refetch,
   } = useQuery({
-    queryKey: computed(() => ["user", userId]),
+    queryKey: computed(() => [...queryKeys.user, userId.value]),
 
     queryFn: () => {
       if (!userId) {
         throw new Error("Пользователь не зарегистрирован");
       }
 
-      return getUser(userId);
+      return getUser(userId.value);
     },
 
-    enabled: computed(() => Boolean(userId)),
+    enabled: computed(() => Boolean(userId.value)),
   });
 
   return {

@@ -139,9 +139,6 @@ importers:
       tailwind-merge:
         specifier: ^3.7.3
         version: 3.7.3
-      uuid:
-        specifier: ^14.0.1
-        version: 14.0.2
       vue:
         specifier: ^3.5.34
         version: 3.5.41(typescript@6.0.3)

@@ -4,6 +4,7 @@ import { defineStore } from "pinia";
 
 import { useReviewFormStore } from "@/features/orders";
 import { useReviewStore } from "@/shared/model";
+import {queryKeys} from "@/shared/api";
 
 export const useReviewFormModalStore = defineStore("reviewsFormModal", () => {
   const queryClient = useQueryClient();
@@ -29,8 +30,8 @@ export const useReviewFormModalStore = defineStore("reviewsFormModal", () => {
     review.productId = "";
 
     await Promise.all([
-      queryClient.invalidateQueries({ queryKey: ["reviews"] }),
-      queryClient.invalidateQueries({ queryKey: ["filteredReviews"] }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.reviews }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.filteredReviews }),
     ]);
   };
 
