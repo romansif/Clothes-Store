@@ -2,12 +2,10 @@ import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
 
 import { handler } from "@/shared/api";
-import { useConversationId } from "@/shared/lib";
 import { ROUTES } from "@/shared/routes";
 
 export const useStartConversation = () => {
   const router = useRouter();
-  const conversationId = useConversationId();
 
   const {
     mutate: startConversation,
@@ -25,8 +23,8 @@ export const useStartConversation = () => {
       });
     },
 
-    onSuccess: async () => {
-      await router.push({ name: ROUTES.conversations, params: { id: conversationId.value } });
+    onSuccess: async (data) => {
+      await router.push({ name: ROUTES.conversations, params: { id: data.id } });
     },
 
     onError: async () => {},

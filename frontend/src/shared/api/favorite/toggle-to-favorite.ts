@@ -44,7 +44,7 @@ export const useToggleFavorite = () => {
         await handler("/favorites", {
           method: "POST",
           body: JSON.stringify({
-            userId: userId,
+            userId: userId.value,
             productId,
           }),
         });

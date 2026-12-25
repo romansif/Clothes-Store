@@ -33,7 +33,6 @@ const { priceLabel, toggleFilter, getStackCount, toggleSize, isActive } = filter
 watch(
   () => route.name,
   () => filter.closeFilterAside(),
-  { immediate: true },
 );
 </script>
 

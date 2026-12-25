@@ -354,7 +354,7 @@
     "continueShopping": "Продолжить покупки"
   },
   "orders": {
-    "copyTracking": "Скопировать номер отслеживания",
+    "copyTracking": "Скопировать номер",
     "trackingCopied": "Номер отслеживания скопирован",
     "total": "Итог:",
     "price": "Цена:",
