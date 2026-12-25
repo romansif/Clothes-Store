@@ -34,7 +34,7 @@ clearErrorsOnChange(login.form, login.errors);
           :name="t('auth.forgotPassword')"
           @click.prevent="store.openForgotPassword()"
           tone="plain"
-          class="ml-auto text-xs font-normal text-[#6B6B6B] hover:text-gray-700"
+          class="ml-auto w-fit text-xs font-normal text-[#6B6B6B] hover:text-gray-700"
         />
       </div>
       <div class="relative">

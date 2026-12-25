@@ -11,7 +11,7 @@ import { BaseModal } from "@/shared/ui/base-modal";
 const { t } = useI18n();
 const store = useNfcFormStore();
 const modal = useNfcModalStore();
-const { sendMailMessage } = useNfcMailMessage();
+const { sendMailMessage, isPending } = useNfcMailMessage();
 
 clearErrorsOnChange(store.form, store.errors);
 </script>
@@ -52,8 +52,8 @@ clearErrorsOnChange(store.form, store.errors);
         />
       </div>
       <div class="flex items-center justify-between md:justify-start md:gap-5">
-        <UiButton :name="t('nfc.sendMessage')" type="submit" tone="inkBase" class="px-8 py-4 text-base" />
-        <UiButton :name="t('common.cancel')" @click="modal.closeNfc()" tone="inkBase" class="px-8 py-4 text-base" />
+        <UiButton :name="t('nfc.sendMessage')" type="submit" tone="inkBase" :loading="isPending" class="px-8 py-4 text-base" />
+        <UiButton :name="t('common.cancel')" :disabled="isPending" @click.prevent="modal.closeNfc()" tone="ink" class="px-8 py-4 text-base" />
       </div>
     </form>
   </BaseModal>

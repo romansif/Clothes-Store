@@ -31,7 +31,7 @@ const { avatar } = userAvatar();
           :name="t('common.exit')"
           @click="store.toggleConfidentialityData()"
           tone="gold"
-          class="ml-auto flex h-fit w-fit px-10 py-2 text-start text-xs font-medium sm:hidden"
+          class="ml-auto hidden h-fit w-fit px-10 py-2 text-start text-xs font-medium sm:flex"
         />
       </div>
       <span class="text-sm text-[#6B6B6B]">{{ t("profile.modal.confidentialityHint") }}</span>

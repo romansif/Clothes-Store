@@ -66,11 +66,11 @@ const { avatar } = userAvatar();
     </div>
     <div class="flex flex-col border-t border-gray-300 font-medium">
       <template v-if="props.user.role === 'Buyer'">
-        <router-link :to="{ name: ROUTES.sellerProducts, params: { id: props.user.id } }" :aria-label="t('profile.menu.allMyProducts')">
-          <ProfileTab :name="t('profile.menu.allMyProducts')" />
+        <router-link :to="{ name: ROUTES.orders, params: { id: props.user.id } }" :aria-label="t('profile.menu.allOrders')">
+          <ProfileTab :name="t('profile.menu.allOrders')" />
         </router-link>
-        <router-link :to="{ name: ROUTES.sellerOrders, params: { id: props.user.id } }" :aria-label="t('profile.menu.sellerOrders')">
-          <ProfileTab :name="t('profile.menu.sellerOrders')" />
+        <router-link :to="{ name: ROUTES.activeOrders, params: { id: props.user.id } }" :aria-label="t('profile.menu.activeOrders')">
+          <ProfileTab :name="t('profile.menu.activeOrders')" />
         </router-link>
         <button type="button" @click="store.toggleSavedPaymentCard()" :aria-label="t('profile.menu.savedCards')">
           <ProfileTab :name="t('profile.menu.savedCards')" />
