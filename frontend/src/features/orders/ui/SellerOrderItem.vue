@@ -3,13 +3,14 @@ import { useI18n } from "vue-i18n";
 import { useOrder, orderStatusVariants } from "@/features/orders";
 import { UiButton } from "@/shared/ui/button";
 import { OrderStatus } from "@/entities/order";
+import { ROUTES } from "@/shared/routes";
 import type { SellerOrderProps } from "@/entities/order";
 
 import success from "@/assets/icons/checkout/payment/success.svg";
-import {ROUTES} from "@/shared/routes";
 
 const props = defineProps<{
   sellerItem: SellerOrderProps;
+  isPending: boolean
 }>();
 
 const emit = defineEmits<{
@@ -99,6 +100,7 @@ const { orderPreview, orderSetStatus } = useOrder();
           :name="t(orderSetStatus(sellerItem))"
           @click="emit('updateOrderStatus', sellerItem)"
           tone="ink"
+          :loading="isPending"
           class="rounded-xl py-2.5 text-lg font-normal"
         />
       </div>

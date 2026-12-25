@@ -3,7 +3,7 @@ import { PaymentSuccess } from "@/features/checkout-payment-dashboard";
 </script>
 
 <template>
-  <div class="flex min-h-screen w-full items-center justify-center bg-[#F0F0F0] font-montserrat">
+  <div class="flex w-full font-montserrat">
     <PaymentSuccess />
   </div>
 </template>

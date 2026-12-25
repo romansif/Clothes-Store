@@ -11,7 +11,7 @@ import { cardNumberMask, expiryDateMask } from "@/entities/checkout-payment";
 
 const { t } = useI18n();
 const store = usePaymentFormStore();
-const { updateCard } = useUpdateCard();
+const { updateCard, isPending } = useUpdateCard();
 const { userPaymentCard } = useSavedPaymentData();
 </script>
 
@@ -53,6 +53,6 @@ const { userPaymentCard } = useSavedPaymentData();
         />
       </div>
     </div>
-    <UiButton type="submit" :name="t('checkout.editAddress.edit')" tone="wine" class="w-56 py-4 sm:ml-auto" />
+    <UiButton type="submit" :name="t('checkout.editAddress.edit')" tone="wine" :loading="isPending" class="w-56 py-4 sm:ml-auto" />
   </form>
 </template>

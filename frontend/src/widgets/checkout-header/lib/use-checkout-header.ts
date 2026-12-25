@@ -18,11 +18,13 @@ export const useCheckoutHeader = (route: RouteLocationNormalizedLoaded, router: 
   const isInfo = computed(() => route.name === ROUTES.checkoutInformation);
   const isShipping = computed(() => route.name === ROUTES.checkoutShipping);
   const isPayment = computed(() => route.name === ROUTES.checkoutPayment);
+  const isPaymentSuccess = computed(() => route.name === ROUTES.checkoutSuccess);
 
   return {
     goBack,
     isInfo,
     isShipping,
     isPayment,
+    isPaymentSuccess
   };
 };

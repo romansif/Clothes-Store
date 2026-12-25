@@ -5,12 +5,12 @@ import { useAddToCart, isInStock, isInCart, useSizeGuideStore } from "@/features
 import { useStartConversation, useUpdateCartItem } from "@/shared/api";
 import { SizeGuideModal } from "@/features/product-info";
 import { UiButton } from "@/shared/ui/button";
+import { ROUTES } from "@/shared/routes";
 import type { Product, User } from "@/shared/model";
 import type { CartItem } from "@/entities/cart-item";
 
 import plus from "@/assets/icons/cart/plus.svg";
 import minus from "@/assets/icons/cart/minus.svg";
-import {ROUTES} from "@/shared/routes";
 
 const props = defineProps<{
   user: User;
@@ -22,7 +22,7 @@ const cartItem = computed(() => isInCart(props.cart, props.product));
 
 const { t } = useI18n();
 const store = useSizeGuideStore();
-const { addToCart } = useAddToCart();
+const { addToCart, isPending } = useAddToCart();
 const { startConversation } = useStartConversation();
 const { updateCartItemQuantity } = useUpdateCartItem();
 </script>
@@ -56,6 +56,7 @@ const { updateCartItemQuantity } = useUpdateCartItem();
       @click="addToCart(props.product)"
       tone="wine"
       class="py-5 text-sm lg:block"
+      :loading="isPending"
     />
     <UiButton v-if="isInStock(props.product) === 0 && props.user.id" :name="t('product.outOfStock')" tone="inkDisabled" class="py-4" />
     <div v-if="user.id && isInCart(props.cart, props.product)" class="flex items-center gap-3 sm:gap-6">

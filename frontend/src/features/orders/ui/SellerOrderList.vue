@@ -7,7 +7,7 @@ const props = defineProps<{
   sellerItems: SellerOrderProps[];
 }>();
 
-const { updateOrderStatus } = useUpdateOrderStatus();
+const { updateOrderStatus, isPending } = useUpdateOrderStatus();
 </script>
 
 <template>
@@ -20,6 +20,7 @@ const { updateOrderStatus } = useUpdateOrderStatus();
       v-for="sellerItem in sellerItems"
       :key="sellerItem.id"
       :seller-item="sellerItem"
+      :isPending="isPending"
       @update-order-status="updateOrderStatus"
     />
   </TransitionGroup>

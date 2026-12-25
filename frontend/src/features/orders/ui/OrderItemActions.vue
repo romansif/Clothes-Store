@@ -15,7 +15,7 @@ const { t } = useI18n();
 const reviewActions = useReviewFormModalStore();
 const orderActions = useOrderModalStore();
 const { hasReplace } = useOrder();
-const { startConversation } = useStartConversation();
+const { startConversation, isPending } = useStartConversation();
 const { hasReviewed } = useReviewButton(() => props.item.productId);
 </script>
 
@@ -41,6 +41,7 @@ const { hasReviewed } = useReviewButton(() => props.item.productId);
       :name="t('conversation.sendMessage')"
       @click="startConversation(props.item.productId)"
       tone="wineOutline"
+      :loading="isPending"
       class="h-fit px-4 py-3 text-center text-sm font-medium whitespace-nowrap"
     />
   </div>

@@ -8,7 +8,7 @@ import { UiInput } from "@/shared/ui/input";
 
 const { t } = useI18n();
 const store = useInformationFormStore();
-const { updateAddress } = useUpdateAddress();
+const { updateAddress, isPending } = useUpdateAddress();
 const { userAddress } = useSavedAddressData();
 </script>
 
@@ -98,6 +98,6 @@ const { userAddress } = useSavedAddressData();
         />
       </div>
     </div>
-    <UiButton type="submit" :name="t('checkout.editAddress.edit')" tone="wine" class="w-56 py-4 sm:ml-auto" />
+    <UiButton type="submit" :name="t('checkout.editAddress.edit')" tone="wine" :loading="isPending" class="w-56 py-4 sm:ml-auto" />
   </form>
 </template>

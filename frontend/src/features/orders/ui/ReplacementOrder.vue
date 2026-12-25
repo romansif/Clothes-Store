@@ -7,7 +7,7 @@ import { BaseModal } from "@/shared/ui/base-modal";
 
 const { t } = useI18n();
 const actions = useOrderModalStore();
-const { replaceOrder } = useReplaceOrder();
+const { replaceOrder, isPending } = useReplaceOrder();
 </script>
 
 <template>
@@ -27,6 +27,6 @@ const { replaceOrder } = useReplaceOrder();
         {{ t("profile.modal.replacementHint") }}
       </span>
     </div>
-    <ReplacementForm @submit.prevent="replaceOrder" />
+    <ReplacementForm @submit.prevent="replaceOrder" :isPending="isPending" />
   </BaseModal>
 </template>

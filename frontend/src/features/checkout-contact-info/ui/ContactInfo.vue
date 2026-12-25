@@ -12,7 +12,7 @@ import arrow from "@/assets/icons/arrows/right-shop.svg";
 const { t } = useI18n();
 const { userAddresses } = useSavedAddressesData();
 const { confirmInformation } = useConfirmInformation();
-const { createInformation } = useCreateInformation();
+const { createInformation, isPending } = useCreateInformation();
 
 const store = useInformationFormStore();
 const info = useInformationItemStore();
@@ -37,8 +37,9 @@ clearErrorsOnChange(store.form, store.errors);
           v-if="!info.isSavedAddress"
           type="submit"
           :name="t('checkout.shipping')"
+          :loading="isPending"
           tone="wine"
-          class="px-3 py-2 text-start text-sm md:w-[365px] lg:w-[246px]"
+          class="px-3 py-2 text-start text-sm md:w-91.25 lg:w-61.5"
         />
         <img :src="arrow" alt="" loading="lazy" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
       </div>

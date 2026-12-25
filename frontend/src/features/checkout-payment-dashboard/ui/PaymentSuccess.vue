@@ -19,7 +19,7 @@ const receipt = computed(() => store.session.receipt);
 </script>
 
 <template>
-  <div class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-6 sm:gap-7 sm:py-10">
+  <div class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-6 sm:gap-7 sm:py-3">
     <img :src="success" alt="" loading="lazy" class="w-20 sm:w-28" />
     <h1 class="text-center text-2xl font-semibold sm:text-4xl lg:text-5xl">
       {{ t("paymentSuccess.title") }}

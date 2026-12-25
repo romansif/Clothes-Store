@@ -10,11 +10,11 @@ const route = useRoute();
 const router = useRouter();
 
 const { t } = useI18n();
-const { goBack, isInfo, isShipping, isPayment } = useCheckoutHeader(route, router);
+const { goBack, isInfo, isShipping, isPayment, isPaymentSuccess } = useCheckoutHeader(route, router);
 </script>
 
 <template>
-  <header class="flex flex-col">
+  <header v-if="!isPaymentSuccess" class="flex flex-col">
     <button type="button" :aria-label="t('aria.back')" @click="goBack">
       <img :src="right_long_arrow" alt="" loading="lazy" class="rotate-180" />
     </button>

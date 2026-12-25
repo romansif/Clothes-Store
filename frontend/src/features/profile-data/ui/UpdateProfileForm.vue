@@ -19,7 +19,7 @@ import closed from "@/assets/icons/password/closed.webp";
 const { t } = useI18n();
 const store = useUpdateUserFormStore();
 const changePassword = useChangePasswordStore();
-const { editUser } = useEditUser();
+const { editUser, isPending } = useEditUser();
 const { editUserPassword } = useEditUserPassword();
 
 clearErrorsOnChange(store.form, store.errors);
@@ -63,7 +63,7 @@ clearErrorsOnChange(store.form, store.errors);
         :error-message="store.errors.phone"
       />
     </div>
-    <UiButton type="submit" :name="t('profile.form.saveChanges')" tone="ink" class="w-57.5 px-6 py-3.5 text-start" />
+    <UiButton type="submit" :name="t('profile.form.saveChanges')" tone="ink" :loading="isPending" class="w-57.5 px-6 py-3.5 text-start" />
   </form>
   <form @click.stop class="flex flex-col items-center gap-5 sm:items-start" @submit.prevent="editUserPassword()">
     <div class="flex w-full flex-col gap-10 sm:flex-row">

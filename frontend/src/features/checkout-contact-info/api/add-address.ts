@@ -38,7 +38,7 @@ export const useCreateInformation = () => {
 
   const router = useRouter();
 
-  const { mutate: createInformation } = useMutation({
+  const { mutate: createInformation, isPending, isError, isSuccess } = useMutation({
     mutationKey: ["createInformation"],
     mutationFn: async () => {
       const result = addContactInfoSchema.safeParse(store.form);
@@ -70,5 +70,8 @@ export const useCreateInformation = () => {
 
   return {
     createInformation,
+    isPending,
+    isError,
+    isSuccess
   };
 };

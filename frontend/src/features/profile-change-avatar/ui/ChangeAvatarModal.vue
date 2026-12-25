@@ -11,7 +11,7 @@ import { BaseModal } from "@/shared/ui/base-modal";
 const { t } = useI18n();
 const profileModal = useProfileModalStore();
 const { avatar } = userAvatar();
-const { changeAvatar } = useChangeAvatar();
+const { changeAvatar, isPending } = useChangeAvatar();
 
 const uploader = useTemplateRef("uploader");
 const onPickImage = () => {
@@ -34,7 +34,7 @@ const onPickImage = () => {
       >
         <img :src="avatar()" alt="" loading="eager" />
       </button>
-      <UiButton :name="t('common.confirm')" @click="profileModal.toggleAvatar()" tone="ink" class="px-8 py-3.5 text-start" />
+      <UiButton :name="t('common.confirm')" tone="ink" :loading="isPending" class="px-8 py-3.5 text-start" @click="profileModal.toggleAvatar()" />
       <ImageUploads ref="uploader" @change="(e) => changeAvatar(e)" />
     </div>
   </BaseModal>

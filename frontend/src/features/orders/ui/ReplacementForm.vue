@@ -5,6 +5,10 @@ import { useCancelOrderFormStore } from "@/features/orders";
 import { ReplacementInput } from "@/entities/order";
 import { UiButton } from "@/shared/ui/button";
 
+const props = defineProps<{
+  isPending: boolean
+}>();
+
 const { t } = useI18n();
 const store = useCancelOrderFormStore();
 clearErrorsOnChange(store.form, store.errors);
@@ -21,7 +25,7 @@ clearErrorsOnChange(store.form, store.errors);
       {{ t(store.errors.cancelChoice) }}
     </span>
     <div class="ml-auto flex">
-      <UiButton type="submit" :name="t('orders.confirmCancel')" tone="wine" class="px-6 py-4 text-center" />
+      <UiButton type="submit" :name="t('orders.confirmCancel')" tone="wine" :loading="props.isPending" class="px-6 py-4 text-center" />
     </div>
   </form>
 </template>
