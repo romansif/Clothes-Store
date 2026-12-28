@@ -396,11 +396,11 @@ export const ordersController = {
 
     // DELETE /orders/user/:userId — скрывает от покупателя все его завершённые заказы
     deleteAllOrders: handle('Failed to delete the orders', async (req, res) => {
-        const user = requireSelf(req, param(req, 'userId'));
+        const user = requireSelf(req, param(req, 'id'));
 
         const deleted: Row[] = unwrap(
             await supabase.from('orders').update({ deleted_at: new Date().toISOString() })
-                .eq('userId', user.id)
+                .eq('id', user.id)
                 .is('deleted_at', null)
                 .in('status', FINISHED_STATUSES)
                 .select('id'),

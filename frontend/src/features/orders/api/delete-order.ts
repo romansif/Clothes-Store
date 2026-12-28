@@ -1,11 +1,12 @@
-import { handler } from "@/shared/api";
-import { useMutation } from "@tanstack/vue-query";
+import {handler, queryKeys} from "@/shared/api";
+import {useMutation, useQueryClient} from "@tanstack/vue-query";
 import {useAuthStore} from "@/shared/model";
 import {computed} from "vue";
 import {useBaseModals} from "@/shared/ui/notification";
 
 export const useDeleteOrder = () => {
     const { openNotify } = useBaseModals()
+    const queryClient = useQueryClient()
 
     const {
         mutate: deleteOrder,
@@ -20,6 +21,8 @@ export const useDeleteOrder = () => {
         },
 
         onSuccess: async () => {
+            await queryClient.invalidateQueries({ queryKey: queryKeys.orders })
+
             await openNotify({ variant: "delete-order", state: "success" })
         },
 
@@ -39,6 +42,7 @@ export const useDeleteOrder = () => {
 export const useDeleteOrders = () => {
     const auth = useAuthStore()
     const { openNotify } = useBaseModals()
+    const queryClient = useQueryClient()
 
     const {
         mutate: deleteOrders,
@@ -55,6 +59,8 @@ export const useDeleteOrders = () => {
         },
 
         onSuccess: async () => {
+            await queryClient.invalidateQueries({ queryKey: queryKeys.activeOrders })
+
             await openNotify({ variant: "delete-orders", state: "success" })
         },
 
