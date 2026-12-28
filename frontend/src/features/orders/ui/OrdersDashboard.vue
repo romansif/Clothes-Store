@@ -2,13 +2,14 @@
 import { useI18n } from "vue-i18n";
 import { UiButton } from "@/shared/ui/button";
 import { Clipboard } from "@/entities/order";
-import { OrderList } from "@/features/orders";
+import { DeleteOrderMenu, OrderList } from "@/features/orders";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
 import { type OrderProps, useOrderStore } from "@/entities/order";
 import { ReplacementOrder, ReplacementOrderItem } from "@/features/orders";
 import { useOrderModalStore } from "@/features/orders";
 import { BaseModal } from "@/shared/ui/base-modal";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
+import { DeleteModal, useBaseDeleteStore } from "@/shared/ui/base-delete";
 
 const props = defineProps<{
   orders: OrderProps[];
@@ -22,6 +23,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
+const baseDelete = useBaseDeleteStore()
 const store = useOrderStore();
 const actions = useOrderModalStore();
 </script>
@@ -35,9 +37,12 @@ const actions = useOrderModalStore();
       <h1 class="text-xl font-bold sm:text-2xl">{{ t("profile.modal.allOrders") }}</h1>
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <span class="text-sm text-[#6B6B6B]">{{ t("profile.modal.ordersHint") }}</span>
-        <div class="flex w-fit items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm">
-          <span class="text-[#6B6B6B]">{{ t("orders.ordersItem") }}</span>
-          <span class="font-montserrat font-bold text-black">{{ props.orders.length }}</span>
+        <div class="flex items-center gap-2.5">
+          <div class="flex w-fit items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm">
+            <span class="text-[#6B6B6B]">{{ t("orders.ordersItem") }}</span>
+            <span class="font-montserrat font-bold text-black">{{ props.orders.length }}</span>
+          </div>
+          <DeleteOrderMenu class="w-fit ml-auto" />
         </div>
       </div>
     </header>
@@ -57,6 +62,9 @@ const actions = useOrderModalStore();
     </Transition>
     <Transition name="modal">
       <ReplacementOrderItem v-if="actions.replaceItem" />
+    </Transition>
+    <Transition name="modal">
+      <DeleteModal v-if="baseDelete.state.open" />
     </Transition>
   </BaseModal>
 </template>

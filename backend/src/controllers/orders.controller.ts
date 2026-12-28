@@ -54,8 +54,8 @@ const loadOrder = async (user: AuthUser, id: string): Promise<Row> => {
             .maybeSingle(),
     ) as Row | null;
 
-    // Чужой заказ не раскрываем: для не-админа он выглядит как несуществующий
-    if (!order || (!isAdmin(user) && order.userId !== user.id)) {
+    // Чужой или удалённый покупателем заказ для не-админа выглядит как несуществующий
+    if (!order || (!isAdmin(user) && (order.userId !== user.id || order.deleted_at))) {
         throw new HttpError(404, 'Order not found');
     }
     return order;
@@ -135,6 +135,7 @@ export const ordersController = {
         const orders = unwrap(
             await supabase.from('orders').select(ORDER_SELECT)
                 .eq('userId', user.id)
+                .is('deleted_at', null)
                 .order('created_at', { ascending: false })
                 .order('created_at', { referencedTable: 'order_items', ascending: true }),
         );
@@ -148,6 +149,7 @@ export const ordersController = {
         const orders = unwrap(
             await supabase.from('orders').select(ORDER_SELECT)
                 .eq('userId', user.id)
+                .is('deleted_at', null)
                 .not('status', 'in', FINISHED_FILTER)
                 .order('created_at', { ascending: false })
                 .order('created_at', { referencedTable: 'order_items', ascending: true }),
@@ -366,7 +368,7 @@ export const ordersController = {
         });
     }),
 
-    // Удаление завершённого заказа (бывший deleteOrderItems — он удаляет заказ, а не позиции)
+    // Скрывает завершённый заказ от покупателя. В базе он остаётся: его видят админ и продавец
     deleteOrder: handle('Failed to delete the order', async (req, res) => {
         const user = requireUser(req);
         const id = param(req, 'id');
@@ -374,20 +376,36 @@ export const ordersController = {
         if (!isUuid(id)) throw new HttpError(404, 'Order not found');
 
         const deleted = unwrap(
-            await supabase.from('orders').delete()
+            await supabase.from('orders').update({ deleted_at: new Date().toISOString() })
                 .eq('id', id).eq('userId', user.id)
+                .is('deleted_at', null)
                 .in('status', FINISHED_STATUSES)
                 .select().maybeSingle(),
         );
 
         if (!deleted) {
             const exists = unwrap(
-                await supabase.from('orders').select('id').eq('id', id).eq('userId', user.id).maybeSingle(),
+                await supabase.from('orders').select('id').eq('id', id).eq('userId', user.id).is('deleted_at', null).maybeSingle(),
             );
             if (!exists) throw new HttpError(404, 'Order not found');
             throw new HttpError(409, 'Only delivered or cancelled orders can be deleted');
         }
 
         res.json(deleted);
+    }),
+
+    // DELETE /orders/user/:userId — скрывает от покупателя все его завершённые заказы
+    deleteAllOrders: handle('Failed to delete the orders', async (req, res) => {
+        const user = requireSelf(req, param(req, 'userId'));
+
+        const deleted: Row[] = unwrap(
+            await supabase.from('orders').update({ deleted_at: new Date().toISOString() })
+                .eq('userId', user.id)
+                .is('deleted_at', null)
+                .in('status', FINISHED_STATUSES)
+                .select('id'),
+        );
+
+        res.json({ deleted: deleted.length });
     }),
 };

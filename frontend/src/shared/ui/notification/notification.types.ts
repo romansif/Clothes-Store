@@ -20,6 +20,8 @@ export type NotificationVariants =
   | "add-review"
   | "replace-order"
   | "update-order-status"
+  | "delete-order"
+  | "delete-orders"
   | "edit-address"
   | "delete-address"
   | "edit-payment"

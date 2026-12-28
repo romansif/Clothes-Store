@@ -76,7 +76,7 @@ const unreadCounts = async (conversationIds: string[], userId: string): Promise<
         await supabase.from('messages').select('conversationId')
             .in('conversationId', conversationIds)
             .neq('senderId', userId)
-            .is('readAt', null),
+            .is('read_at', null),
     );
 
     for (const message of unread) {
@@ -96,7 +96,7 @@ const notifyNewMessage = async (conversation: Row, sender: AuthUser, text: strin
         await supabase.from('messages').select('id')
             .eq('conversationId', conversation.id)
             .eq('senderId', sender.id)
-            .is('readAt', null),
+            .is('read_at', null),
     ) as Row[];
     if (unreadFromSender.length > 1) return; // уже предупреждали
 
@@ -192,7 +192,7 @@ export const conversationController = {
         const conversations: Row[] = unwrap(
             await supabase.from('conversations').select('*')
                 .or(`buyerId.eq.${user.id},sellerId.eq.${user.id}`)
-                .order('lastMessageAt', { ascending: false }),
+                .order('last_message_at', { ascending: false }),
         );
 
         let rows: Row[] = await withParties(conversations, user.id);
@@ -230,7 +230,7 @@ export const conversationController = {
 
         let query = supabase.from('conversations').select('*')
             .or(`buyerId.eq.${user.id},sellerId.eq.${user.id}`)
-            .order('lastMessageAt', { ascending: false });
+            .order('last_message_at', { ascending: false });
 
         if (filter === 'ORDERS') query = query.not('orderId', 'is', null);
 
@@ -401,7 +401,7 @@ export const conversationController = {
                 await supabase.from('conversations').update({
                     lastMessageBody: text,
                     lastSenderId: user.id,
-                    lastMessageAt: message.created_at,
+                    last_message_at: message.created_at,
                     date_last_message_at: formatOrderDate(now),
                     time_last_message_at: formatOrderTime(now),
                 }).eq('id', conversation.id),
@@ -424,10 +424,10 @@ export const conversationController = {
 
         unwrap(
             await supabase.from('messages')
-                .update({ readAt: new Date().toISOString() })
+                .update({ read_at: new Date().toISOString() })
                 .eq('conversationId', conversation.id)
                 .neq('senderId', user.id)
-                .is('readAt', null),
+                .is('read_at', null),
         );
 
         res.json({ ok: true });
