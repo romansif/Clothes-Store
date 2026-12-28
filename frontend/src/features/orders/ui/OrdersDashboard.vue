@@ -29,7 +29,7 @@ const { t } = useI18n();
 const baseDelete = useBaseDeleteStore()
 const store = useOrderStore();
 const actions = useOrderModalStore();
-const { isOrders, isActiveOrders } = useOrderPages(route)
+const { isOrders, isActiveOrders, haveReplacedOrDelivered } = useOrderPages(route)
 </script>
 
 <template>
@@ -47,7 +47,7 @@ const { isOrders, isActiveOrders } = useOrderPages(route)
             <span class="text-[#6B6B6B]">{{ t("orders.ordersItem") }}</span>
             <span class="font-montserrat font-bold text-black">{{ props.orders.length }}</span>
           </div>
-          <DeleteOrderMenu v-if="isOrders" class="w-fit ml-auto" />
+          <DeleteOrderMenu v-if="isOrders && haveReplacedOrDelivered(props.orders).value" class="w-fit ml-auto" />
         </div>
       </div>
     </header>
