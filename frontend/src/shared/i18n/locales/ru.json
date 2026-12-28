@@ -389,9 +389,9 @@
     "totalCount": "Всего заказов: {count}",
     "totalItems": "Всего товаров: {count}",
     "number": "№ {id}",
-    "delivery": "Доставка",
-    "orderItems": "Товары",
-    "ordersItem": "Заказы",
+    "delivery": "Доставка:",
+    "orderItems": "Товары:",
+    "ordersItem": "Заказы:",
     "order": "Заказ",
     "commission": "Комиссия",
     "causeReplace": "Причина отмены:",
@@ -426,7 +426,9 @@
       "betterProduct": "Я нашёл товар лучше"
     },
     "details": "Подробности",
-    "qty": "Кол-во:"
+    "qty": "Кол-во:",
+    "deleteOrder": "Отчистить заказ",
+    "deleteOrders": "Отчистить историю"
   },
   "reviews": {
     "title": "Отзывы",
@@ -731,7 +733,7 @@
     "deleteAddress": "Вы уверены, что хотите удалить этот сохранённый адрес?",
     "deleteCard": "Вы уверены, что хотите удалить эту сохранённую карту?",
     "deleteFavoriteItem": "Вы уверены, что хотите удалить этот товар из избранного?",
-    "deleteOrder": "Вы уверены, что хотите удалить этот заказ?"
+    "deleteOrders": "Вы уверены, что хотите отчистить историю заказов?"
   },
   "errors": {
     "selectItemsAndAgree": "Выберите товары для заказа и согласитесь с Условиями использования",
@@ -861,6 +863,14 @@
         "title": "Статус обновлён",
         "text": "Заказ перешёл на следующий этап"
       },
+      "deleteOrder": {
+        "title": "You have successfully deleted the order",
+        "text": "The order has been removed from your order history"
+      },
+      "deleteOrders": {
+        "title": "You have successfully deleted the orders",
+        "text": "The selected orders have been removed from your order history"
+      },
       "editAddress": {
         "title": "Адрес успешно обновлён",
         "text": "Изменения сохранены"
@@ -970,6 +980,14 @@
       "updateOrderStatus": {
         "title": "Ошибка",
         "text": "Не удалось обновить статус. Попробуйте ещё раз"
+      },
+      "deleteOrder": {
+        "title": "Unable to delete the order",
+        "text": "Please try again later"
+      },
+      "deleteOrders": {
+        "title": "Unable to delete the orders",
+        "text": "Some orders could not be deleted. Please try again"
       },
       "editAddress": {
         "title": "Не удалось обновить адрес",

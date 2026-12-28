@@ -13,7 +13,7 @@ import { useOtpPaymentStore } from "@/features/checkout-payment-dashboard";
 
 export const usePlaceOrder = () => {
   const { openNotify } = useBaseModals();
-    const otpStore = useOtpPaymentStore();
+  const otpStore = useOtpPaymentStore();
   const store = usePaymentFormStore();
   const checkoutStore = useCheckoutSessionStore();
   const { price, commissionPrice, totalPrice } = orderPriceInfo();

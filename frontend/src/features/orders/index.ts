@@ -14,6 +14,7 @@ export { default as SellerOrderItem } from "../orders/ui/SellerOrderItem.vue";
 export { default as ReplacementOrder } from "../orders/ui/ReplacementOrder.vue";
 export { default as ReplacementOrderItem } from "../orders/ui/ReplacementOrderItem.vue";
 export { default as OrderItemList } from "@/features/orders/ui/OrderItemList.vue";
+export { default as DeleteOrderMenu } from "./ui/DeleteOrderMenu.vue"
 
 export type * from "./model/order-form.types";
 export type * from "./model/review-form.types";
@@ -34,5 +35,6 @@ export { useReviewButton } from "./lib/use-review-button";
 export { getSellerOrders, useSellerOrderData } from "./lib/use-seller-order-data";
 
 export { useUpdateOrderStatus } from "./api/update-order-status";
-export { useDeleteOrder, useReplaceOrder, useReplaceOrderItem } from "./api/replace-order";
+export { useReplaceOrder, useReplaceOrderItem } from "./api/replace-order";
 export { useCreateReview } from "./api/add-review";
+export { useDeleteOrder, useDeleteOrders } from "./api/delete-order"

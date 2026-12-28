@@ -389,9 +389,9 @@
     "totalCount": "Total orders: {count}",
     "totalItems": "Total items: {count}",
     "number": "No. {id}",
-    "delivery": "Delivery",
-    "orderItems": "Items",
-    "ordersItem": "Orders",
+    "delivery": "Delivery:",
+    "orderItems": "Items:",
+    "ordersItem": "Orders:",
     "order": "Order",
     "commission": "Commission",
     "causeReplace": "Cause replace:",
@@ -426,7 +426,9 @@
       "betterProduct": "I found a better product"
     },
     "details": "Details",
-    "qty": "Qty:"
+    "qty": "Qty:",
+    "deleteOrder": "Remove order",
+    "deleteOrders": "Clear order history"
   },
   "reviews": {
     "title": "Reviews",
@@ -731,7 +733,7 @@
     "deleteAddress": "Are you sure you want to delete this saved address?",
     "deleteCard": "Are you sure you want to delete this saved card?",
     "deleteFavoriteItem": "Are you sure you want to remove this product from favorites?",
-    "deleteOrder": "Are you sure you want to delete this order?"
+    "deleteOrders": "Are you sure you want to clear your order history?"
   },
   "errors": {
     "selectItemsAndAgree": "You must select the items for your order, agree to the Terms and Conditions",

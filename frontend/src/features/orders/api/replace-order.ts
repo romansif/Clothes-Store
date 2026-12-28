@@ -72,35 +72,6 @@ export const useReplaceOrder = () => {
   };
 };
 
-export const useDeleteOrder = () => {
-  const { openNotify } = useBaseModals();
-  const queryClient = useQueryClient();
-
-  const { mutate: deleteOrder, isPending } = useMutation({
-    mutationKey: ["deleteOrder"],
-    mutationFn: async (id: string) => {
-      return await handler(`/orders/${id}`, {
-        method: "DELETE",
-      });
-    },
-
-    onSuccess: async () => {
-      await openNotify({ variant: "replace-order", state: "success" });
-
-      await queryClient.invalidateQueries({ queryKey: queryKeys.orders });
-    },
-
-    onError: async () => {
-      await openNotify({ variant: "replace-order", state: "error" });
-    },
-  });
-
-  return {
-    deleteOrder,
-    isPending,
-  };
-};
-
 export const useReplaceOrderItem = () => {
   const { openNotify } = useBaseModals();
   const queryClient = useQueryClient();

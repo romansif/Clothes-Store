@@ -15,6 +15,7 @@ const closeSuccessFull = useCloseSuccess();
 const { user } = useUserData();
 const { userAddress } = useSavedAddressData();
 const { userPaymentCard } = useSavedPaymentData();
+
 const receipt = computed(() => store.session.receipt);
 </script>
 

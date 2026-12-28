@@ -46,8 +46,8 @@ const toApi = (txn: Row): Row => ({
     created_at: txn.created_at,
     ...(txn.status === 'requires_action' && {
         attemptsLeft: 3 - txn.otpAttempts,
-        expiresAt: txn.otpExpiresAt,
-        resendAt: new Date(new Date(txn.otpSentAt).getTime() + RESEND_MS).toISOString(),
+        expires_at: txn.otp_expires_at,
+        resend_at: new Date(new Date(txn.otp_sent_at).getTime() + RESEND_MS).toISOString(),
     }),
     ...(txn.status === 'pending' && String(txn.method).startsWith('qr_') && {
         qr: `noir-test://${txn.method.slice(3)}/pay?tx=${txn.id}&amount=${txn.amount}`,
@@ -117,8 +117,8 @@ export const checkoutController = {
             unwrap(
                 await supabase.from('payment_transactions').update({
                     status: 'requires_action',
-                    otpSentAt: new Date(now).toISOString(),
-                    otpExpiresAt: new Date(now + OTP_TTL_MS).toISOString(),
+                    otp_sent_at: new Date(now).toISOString(),
+                    otp_expires_at: new Date(now + OTP_TTL_MS).toISOString(),
                     updated_at: new Date(now).toISOString(),
                 }).eq('id', transaction.id).eq('status', 'pending'),
             );
@@ -158,11 +158,11 @@ export const checkoutController = {
 
         const txn = unwrap(
             await supabase.from('payment_transactions').update({
-                otpSentAt: new Date(now).toISOString(),
-                otpExpiresAt: new Date(now + OTP_TTL_MS).toISOString(),
+                otp_sent_at: new Date(now).toISOString(),
+                otp_expires_at: new Date(now + OTP_TTL_MS).toISOString(),
             })
                 .eq('id', id).eq('status', 'requires_action')
-                .lte('otpSentAt', new Date(now - RESEND_MS).toISOString())
+                .lte('otp_sent_at', new Date(now - RESEND_MS).toISOString())
                 .select('*').maybeSingle(),
         ) as Row | null;
         if (!txn) throw new HttpError(429, 'The code cannot be resent yet');
@@ -185,7 +185,7 @@ export const checkoutController = {
         const order = isUuid(orderId)
             ? (unwrap(
                 await supabase.from('orders')
-                    .select('id, orderTotal, delivery, paymentStatus, paidAt, created_at, orderItems:order_items(title, price, quantity, total_price, status)')
+                    .select('id, orderTotal, delivery, paymentStatus, paid_at, created_at, orderItems:order_items(title, price, quantity, total_price, status)')
                     .eq('id', orderId).eq('userId', user.id).maybeSingle(),
             ) as Row | null)
             : null;
