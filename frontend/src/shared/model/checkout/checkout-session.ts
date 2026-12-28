@@ -27,7 +27,6 @@ export const useCheckoutSessionStore = defineStore("checkoutSession", () => {
   };
 
   const save = () => {
-    console.log("save", JSON.stringify(session));
     if (typeof window === "undefined") return;
     try {
       sessionStorage.setItem("checkoutSession", JSON.stringify(session));

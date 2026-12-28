@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import { useRoute } from "vue-router";
 import { UiButton } from "@/shared/ui/button";
 import { Clipboard } from "@/entities/order";
-import { DeleteOrderMenu, OrderList } from "@/features/orders";
+import { DeleteOrderMenu, OrderList, useOrderPages } from "@/features/orders";
 import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
 import { type OrderProps, useOrderStore } from "@/entities/order";
 import { ReplacementOrder, ReplacementOrderItem } from "@/features/orders";
@@ -22,10 +23,13 @@ const emit = defineEmits<{
   refetch: [];
 }>();
 
+const route = useRoute()
+
 const { t } = useI18n();
 const baseDelete = useBaseDeleteStore()
 const store = useOrderStore();
 const actions = useOrderModalStore();
+const { isOrders, isActiveOrders } = useOrderPages(route)
 </script>
 
 <template>
@@ -34,7 +38,8 @@ const actions = useOrderModalStore();
       <UiButton :name="t('common.exit')" tone="gold" class="ml-auto h-fit w-fit px-10 py-2 text-start text-xs font-medium" />
     </router-link>
     <header class="mb-4 flex flex-col gap-3 border-b py-4">
-      <h1 class="text-xl font-bold sm:text-2xl">{{ t("profile.modal.allOrders") }}</h1>
+      <h1 v-if="isOrders" class="text-xl font-bold sm:text-2xl">{{ t("profile.modal.allOrders") }}</h1>
+      <h1 v-if="isActiveOrders" class="text-xl font-bold sm:text-2xl">{{ t("profile.modal.activeOrders") }}</h1>
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <span class="text-sm text-[#6B6B6B]">{{ t("profile.modal.ordersHint") }}</span>
         <div class="flex items-center gap-2.5">
@@ -42,7 +47,7 @@ const actions = useOrderModalStore();
             <span class="text-[#6B6B6B]">{{ t("orders.ordersItem") }}</span>
             <span class="font-montserrat font-bold text-black">{{ props.orders.length }}</span>
           </div>
-          <DeleteOrderMenu class="w-fit ml-auto" />
+          <DeleteOrderMenu v-if="isOrders" class="w-fit ml-auto" />
         </div>
       </div>
     </header>

@@ -32,6 +32,7 @@ export { addRating } from "./lib/add-rating-star";
 export { ratingSrc } from "./lib/show-rating";
 export { useReviewFormModalStore } from "./lib/review-form-modal";
 export { useReviewButton } from "./lib/use-review-button";
+export { useOrderPages } from "./lib/use-order-pages"
 export { getSellerOrders, useSellerOrderData } from "./lib/use-seller-order-data";
 
 export { useUpdateOrderStatus } from "./api/update-order-status";

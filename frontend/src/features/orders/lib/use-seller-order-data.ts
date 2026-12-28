@@ -1,8 +1,7 @@
 import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
-
+import { handler, queryKeys } from "@/shared/api";
 import type { SellerOrderProps } from "@/entities/order";
-import {handler, queryKeys} from "@/shared/api";
 import { usePaginationStore, type Paged } from "@/shared/model";
 
 export const getSellerOrders = async () => {

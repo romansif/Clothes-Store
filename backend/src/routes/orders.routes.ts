@@ -23,9 +23,9 @@ router.post('/orders', authMiddleware, ordersController.addOrder);
 
 router.patch('/orders/:id', authMiddleware, ordersController.updateOrder);                  // отмена / статус заказа
 
-router.delete('/orders/:id', authMiddleware, ordersController.deleteOrder);
+router.delete('/orders/:orderId', authMiddleware, ordersController.deleteOrder);
 
-router.delete('/orders/user/:id', authMiddleware, ordersController.deleteAllOrders);
+router.delete('/orders/user/:userId', authMiddleware, ordersController.deleteAllOrders);
 
 // Позиции заказа
 router.get('/orders/:orderId/items', authMiddleware, ordersController.getOrderItems);
