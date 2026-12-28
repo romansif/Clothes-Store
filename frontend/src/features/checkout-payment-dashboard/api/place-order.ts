@@ -1,27 +1,63 @@
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
-
-import { addPaymentSchema, usePaymentFormStore } from "@/entities/checkout-payment";
+import { addPaymentSchema, type Transaction, usePaymentFormStore } from "@/entities/checkout-payment";
 import { orderPriceInfo } from "@/entities/order";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useCheckoutSessionStore } from "@/shared/model";
+import { ROUTES } from "@/shared/routes";
 import { useBaseModals } from "@/shared/ui/notification";
-import {ROUTES} from "@/shared/routes";
+import { useOtpPaymentStore } from "@/features/checkout-payment-dashboard";
+
 
 export const usePlaceOrder = () => {
   const { openNotify } = useBaseModals();
+    const otpStore = useOtpPaymentStore();
   const store = usePaymentFormStore();
   const checkoutStore = useCheckoutSessionStore();
-
   const { price, commissionPrice, totalPrice } = orderPriceInfo();
-
   const router = useRouter();
 
-  const idempotencyKey = ref(crypto.randomUUID());
+  const orderKey = ref(crypto.randomUUID());
+  const otp = ref<Transaction | null>(null);
 
-  const { mutate, isPending, isError } = useMutation({
+  const success = async (txn: Transaction) => {
+    if (txn.status === "requires_action") {
+      otpStore.errors = otp.value ? "checkout.otp.wrongCode" : "";
+      otp.value = txn;
+      return;
+    }
+
+    otpStore.reset();
+    otp.value = null;
+    if (txn.status === "failed") {
+      await openNotify({ variant: "payment", state: "error" });
+      return;
+    }
+
+    checkoutStore.session.receipt = {
+      price: price.value,
+      commissionPrice: commissionPrice.value,
+      totalPrice: totalPrice.value,
+    };
+    orderKey.value = crypto.randomUUID();
+    store.reset();
+
+    await openNotify({ variant: "payment", state: "success" });
+    await router.push({ name: ROUTES.checkoutSuccess });
+  }
+
+  const error = async (err: unknown) => {
+    applyErrors(err, store.errors);
+    await openNotify({ variant: "payment", state: "error" });
+  }
+
+  const {
+    mutate,
+    isPending,
+    isError
+  } = useMutation({
     mutationKey: ["placeOrder"],
     mutationFn: async ({ useSaved }: { useSaved: boolean }) => {
       const { contactId, addressId, delivery } = checkoutStore.session;
@@ -30,77 +66,104 @@ export const usePlaceOrder = () => {
       }
 
       let paymentId = checkoutStore.session.paymentId;
+      let paymentMethod: string = store.form.paymentMethod;
+      let cardData = {};
 
-      if (useSaved) {
-        if (!checkoutStore.session.paymentId) throw new Error("Please choose a saved payment method.");
-      } else {
+      if(useSaved){
+        if (!paymentId) throw new Error("Please choose a saved payment method.");
+
+        const saved = await handler<{ paymentMethod: string }>(`/payment/item/${paymentId}`, {
+          method: "GET"
+        });
+
+        paymentMethod = saved.paymentMethod;
+        if (paymentMethod === "card") cardData = { savedPaymentId: paymentId, cvv: store.form.cardCvv };
+
+      }else{
         const result = addPaymentSchema.safeParse(store.form);
         if (!result.success) {
           applyZodErrors(result.error, store.errors);
           return null;
         }
 
-        const isCard = store.form.paymentMethod === "card";
+        const isCard = paymentMethod === "card";
         const payment = await handler<{ id: string }>("/payment", {
           method: "POST",
           body: JSON.stringify(
-            isCard
-              ? {
-                  paymentMethod: "card",
-                  cardName: store.form.cardName,
-                  cardNumber: store.form.cardNumber,
-                  expiryDate: store.form.expiryDate,
-                  cardCvv: store.form.cardCvv,
-                }
-              : { paymentMethod: store.form.paymentMethod },
+              isCard
+                  ? {
+                    paymentMethod,
+                    cardName: store.form.cardName,
+                    cardNumber: store.form.cardNumber,
+                    expiryDate: store.form.expiryDate,
+                    cardCvv: store.form.cardCvv,
+                  }
+                  : { paymentMethod },
           ),
         });
         paymentId = payment.id;
         checkoutStore.session.paymentId = payment.id;
+
+        if (isCard) {
+          cardData = {
+            card: { number: store.form.cardNumber, expiry: store.form.expiryDate, cvv: store.form.cardCvv },
+          };
+        }
       }
 
-      return await handler("/orders", {
+      const order = await handler<{ data: { id: string } }>("/orders", {
+        method: "POST",
+        body: JSON.stringify({ addressId, contactId, paymentId, delivery, idempotencyKey: orderKey.value }),
+      });
+
+      return await handler<Transaction>("/checkout/pay", {
         method: "POST",
         body: JSON.stringify({
-          addressId,
-          contactId,
-          paymentId,
-          delivery,
-          idempotencyKey: idempotencyKey.value,
+          orderId: order.data.id,
+          paymentMethod,
+          idempotencyKey: crypto.randomUUID(),
+          ...cardData,
         }),
       });
     },
 
-    onSuccess: async (order) => {
-      if (!order) return;
-
-      checkoutStore.session.receipt = {
-        price: price.value,
-        commissionPrice: commissionPrice.value,
-        totalPrice: totalPrice.value,
-      };
-
-      idempotencyKey.value = crypto.randomUUID();
-      store.reset();
-
-      await openNotify({ variant: "payment", state: "success" });
-      await router.push({ name: ROUTES.checkoutSuccess });
+    onSuccess: async (txn) => {
+      if (txn) await success(txn)
     },
 
-    onError: async (err) => {
-      applyErrors(err, store.errors);
+    onError: async (err) => await error (err),
+  });
 
-      await openNotify({ variant: "payment", state: "error" });
+  const {
+    mutate: confirm,
+    isPending: isConfirming
+  } = useMutation({
+    mutationFn: async (code: string) => {
+        return await handler<Transaction>(`/checkout/transactions/${otp.value!.id}/confirm`, {
+          method: "POST",
+          body: JSON.stringify({ code }),
+        })
     },
+
+    onSuccess: (txn) => success(txn),
+
+    onError: async (err) => await error (err),
   });
 
   const placeOrder = (vars: { useSaved: boolean }) => {
     if (!isPending.value) mutate(vars);
   };
 
+  const confirmOtp = (code: string) => {
+    if (otp.value && !isConfirming.value) confirm(code);
+  };
+
   return {
     placeOrder,
+    confirmOtp,
+    otp,
     isError,
     isPending,
+    isConfirming
   };
 };

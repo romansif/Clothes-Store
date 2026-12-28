@@ -143,12 +143,9 @@ export const paymentsController = {
             patch.cardName = cardName;
         }
 
+        // замаскированный номер (без изменений) пропускаем, новый сохраняем только маской и отпечатком
         if (body.cardNumber !== undefined) {
-            const digits = String(body.cardNumber).replace(/[\s-]/g, '');
-            if (!/^\d{16}$/.test(digits)) {
-                throw new HttpError(400, 'Invalid card number.', { cardNumber: 'Card number must have 16 digits.' });
-            }
-            patch.cardNumber = digits.replace(/(\d{4})(?=\d)/g, '$1-'); // тот же формат, что у фронта
+            Object.assign(patch, withProtectedCard({ cardNumber: body.cardNumber }));
         }
 
         if (body.expiryDate !== undefined) {
@@ -162,7 +159,7 @@ export const paymentsController = {
             patch.expiryDate = body.expiryDate;
         }
 
-        // cardCvv намеренно не принимается и не обновляется (см. ниже)
+        // cardCvv намеренно не принимается и не обновляется
 
         if (!Object.keys(patch).length) throw new HttpError(400, 'Nothing to update.');
 
@@ -171,7 +168,7 @@ export const paymentsController = {
         );
         if (!updated) throw new HttpError(404, 'Payment method not found.');
 
-        res.json(updated);
+        res.json(toApiPayment(updated));
     }),
 
     deletePayment: handle('Failed to delete payment', async (req, res) => {

@@ -12,6 +12,7 @@ import contactRoutes from "#routes/contact.routes";
 import usersRoutes from '#routes/users.routes.ts';
 import addressesRoutes from '#routes/addresses.routes.ts';
 import paymentsRoutes from '#routes/payments.routes.ts';
+import checkoutRoutes from '#routes/checkout.routes.ts';
 
 import productsRoutes from '#routes/products.routes.ts';
 import cartRoutes from '#routes/cart.routes.ts';
@@ -168,6 +169,7 @@ const apiRoutes = [
     usersRoutes,
     addressesRoutes,
     paymentsRoutes,
+    checkoutRoutes,
     productsRoutes,
     cartRoutes,
     favoritesRoutes,

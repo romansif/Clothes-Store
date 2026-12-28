@@ -239,7 +239,7 @@
   },
   "checkout": {
     "title": "ОФОРМЛЕНИЕ ЗАКАЗА",
-    "stepInformation": "#ИНФОРМАЦИЯ",
+    "stepInformation": "ИНФОРМАЦИЯ",
     "stepShipping": "ДОСТАВКА",
     "stepPayment": "ОПЛАТА",
     "yourOrder": "ВАШ ЗАКАЗ",
@@ -308,6 +308,25 @@
       "cardNamePh": "Введите имя на карте",
       "cardNumberPh": "Введите номер карты",
       "expiryPh": "Введите дату окончания"
+    },
+    "otp": {
+      "title": "Подтверждение оплаты",
+      "sentTo": "Код отправлен на {email}",
+      "sent": "Код отправлен на вашу почту",
+      "codeLabel": "Код из письма",
+      "codePh": "введите код из письма",
+      "confirm": "ПОДТВЕРДИТЬ",
+      "cancel": "ОТМЕНИТЬ И ВЫЙТИ",
+      "resend": "Отправить код ещё раз",
+      "attemptsLeft": "Осталось попыток: {count}",
+      "testMode": "Тестовый платёж, деньги не списываются"
+    },
+    "paymentError": {
+      "insufficient_funds": "Недостаточно средств",
+      "card_declined": "Карта отклонена",
+      "otp_expired": "Срок действия кода истёк",
+      "otp_attempts": "Слишком много неверных попыток",
+      "cvvHint": "Введите CVV сохранённой карты"
     }
   },
   "shippingMethod": {

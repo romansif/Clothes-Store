@@ -6,8 +6,6 @@ import { useResetPasswordFormStore } from "@/entities/login";
 import { UiInput } from "@/shared/ui/input";
 import { UiButton } from "@/shared/ui/button";
 
-import maki_arrow from "@/assets/icons/arrows/right-short-arrow.svg";
-
 const { t } = useI18n();
 const store = useResetPasswordFormStore();
 const { sendCode, isPending } = useSendCode();
@@ -16,8 +14,8 @@ clearErrorsOnChange(store.sendCodeForm, store.sendCodeErrors);
 </script>
 
 <template>
-  <form action="" class="flex flex-col gap-5" @submit.prevent="sendCode()">
-    <div class="flex flex-col gap-2.5">
+  <form action="" class="flex flex-col gap-10 sm:gap-5" @submit.prevent="sendCode()">
+    <div class="flex flex-col gap-5 sm:gap-2.5">
       <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">
         {{ t("auth.forgotPasswordForm.name") }}
       </label>
@@ -28,7 +26,7 @@ clearErrorsOnChange(store.sendCodeForm, store.sendCodeErrors);
         :error-message="store.sendCodeErrors.name"
       />
     </div>
-    <div class="flex flex-col gap-2.5">
+    <div class="flex flex-col gap-5 sm:gap-2.5">
       <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">
         {{ t("auth.forgotPasswordForm.emailOrPhone") }}
       </label>
@@ -39,9 +37,6 @@ clearErrorsOnChange(store.sendCodeForm, store.sendCodeErrors);
         :error-message="store.sendCodeErrors.emailOrPhone"
       />
     </div>
-    <div class="relative cursor-pointer duration-400 hover:scale-105">
-      <UiButton :name="t('auth.forgotPasswordForm.sendCode')" type="submit" tone="inkBase" :loading="isPending" class="p-4 text-start font-medium" />
-      <img :src="maki_arrow" alt="" loading="lazy" class="absolute top-4.5 left-58 w-6.25 sm:left-120" />
-    </div>
+    <UiButton :name="t('auth.forgotPasswordForm.sendCode')" type="submit" tone="inkBase" :loading="isPending" class="p-4 text-start font-medium" />
   </form>
 </template>

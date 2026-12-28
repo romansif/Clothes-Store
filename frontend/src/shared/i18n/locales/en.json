@@ -7,7 +7,7 @@
     "all": "All",
     "pcs": "{count} pcs.",
     "optional": "(optional)",
-    "reload": "reloading",
+    "reload": "reload",
     "loading": "Loading, please wait…",
     "pageNotFound": "PAGE NOT FOUND",
     "pageNotFoundHint": "The link may be outdated, or the address may have been entered incorrectly. Go back to the home page or browse the catalog."
@@ -30,7 +30,7 @@
       "email": "EMAIL",
       "companyEmail": "hello{'@'}thenoir.example",
       "hoursWors": "BUSINESS HOURS",
-      "mn-fr&st-sn": "MON-FRI 08:00-22:00 SUT-SUN 10:00-20:00",
+      "mn-fr&st-sn": "MON-FRI 08:00-22:00 SAT-SUN 10:00-20:00",
       "socialMedia": "Prefer no phone calls? Submit a request via “Contactless Contact”, and we’ll message you on your messenger or by email",
       "telegram": "Telegram",
       "whatsApp": "WhatsApp",
@@ -164,7 +164,7 @@
     "login": "Login",
     "registration": "Registration",
     "favorites": "Favorites",
-    "from": "из"
+    "from": "from"
   },
   "profile": {
     "account": "Account",
@@ -308,6 +308,25 @@
       "cardNamePh": "Enter the name on the card",
       "cardNumberPh": "Enter the card number",
       "expiryPh": "Enter the expiry date"
+    },
+    "otp": {
+      "title": "Payment confirmation",
+      "sentTo": "We sent a code to {email}",
+      "sent": "We sent a code to your email",
+      "codeLabel": "Code from the email",
+      "codePh": "enter code from the email",
+      "confirm": "CONFIRM",
+      "cancel": "CANCEL AND EXIT",
+      "resend": "Resend code",
+      "attemptsLeft": "Attempts left: {count}",
+      "testMode": "Test payment, no money is charged"
+    },
+    "paymentError": {
+      "insufficient_funds": "Insufficient funds",
+      "card_declined": "Card declined",
+      "otp_expired": "The code has expired",
+      "otp_attempts": "Too many incorrect attempts",
+      "cvvHint": "Enter the CVV of your saved card"
     }
   },
   "shippingMethod": {
@@ -420,7 +439,7 @@
     "yourRating": "Your rating",
     "tapToRate": "Tap to rate (1-5 star)",
     "yourReview": "Your review",
-    "reviewPh": "Tell us what you like or didnt like about this product",
+    "reviewPh": "Tell us what you like or didn't like about this product",
     "filter": {
       "reviewsFilter": "Reviews filter",
       "all": "All reviews",
@@ -461,7 +480,7 @@
   },
   "sizeGuide": {
     "title": "Size Guide",
-    "intro": "The best way to get the most out of your dress? Make sure they fit right. We're proud to ofer AU, UK, US and EU sizes. Let us help you find your best fit",
+    "intro": "The best way to get the most out of your dress? Make sure they fit right. We're proud to offer AU, UK, US and EU sizes. Let us help you find your best fit",
     "inches": "IN",
     "cm": "CM",
     "size": "Size",

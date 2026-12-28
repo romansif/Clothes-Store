@@ -12,3 +12,10 @@ export interface PaymentMethodProps {
   google: PaymentMethodDescriptionProps;
   paypal: PaymentMethodDescriptionProps;
 }
+
+export type Transaction = {
+  id: string;
+  status: "pending" | "requires_action" | "succeeded" | "failed";
+  failureCode: string | null;
+  sentTo?: string;
+};

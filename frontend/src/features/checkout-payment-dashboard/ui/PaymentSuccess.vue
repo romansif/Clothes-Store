@@ -4,10 +4,10 @@ import { computed } from "vue";
 import { useCheckoutSessionStore } from "@/shared/model";
 import { useCloseSuccess } from "@/features/checkout-payment-dashboard";
 import { useUserData, useSavedAddressData, useSavedPaymentData } from "@/shared/lib";
+import { ROUTES } from "@/shared/routes";
 import { UiButton } from "@/shared/ui/button";
 
 import success from "@/assets/icons/checkout/payment/success.svg";
-import {ROUTES} from "@/shared/routes";
 
 const { t } = useI18n();
 const store = useCheckoutSessionStore();

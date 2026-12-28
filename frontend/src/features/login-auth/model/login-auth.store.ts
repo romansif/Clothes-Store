@@ -28,6 +28,8 @@ export const useLoginAuthStore = defineStore("loginAuth", () => {
   };
 
   const closeForgotPassword = () => {
+    forgotPasswordStep.value = "verifyCode";
+
     resetPassword.reset();
 
     forgotPassword.value = false;
