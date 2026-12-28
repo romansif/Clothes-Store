@@ -1,7 +1,7 @@
 import { supabase } from '#db/supabase.ts';
 import {unwrap, isUuid, pageOf} from '#db/query.ts';
 import {
-    HttpError, handle, param, requireUser, requireSelf, pickKeys, isPlainObject, cleanText, type Row,
+    HttpError, handle, param, requireUser, requireSelf, pickKeys, isPlainObject, cleanText, type Row, sameId,
 } from '#middleware/security';
 import { notifyOrderCreated, notifyOrderStatus } from "#services/order-mail.service";
 import { formatOrderDate, formatOrderTime } from "#db/dates";
@@ -396,11 +396,15 @@ export const ordersController = {
 
     // DELETE /orders/user/:userId — скрывает от покупателя все его завершённые заказы
     deleteAllOrders: handle('Failed to delete the orders', async (req, res) => {
-        const user = requireSelf(req, param(req, 'userId'));
+        const id = param(req, 'id');
+        const current = requireUser(req);
+        if (!sameId(current.id, id)) {
+            throw new HttpError(403, 'You can only clear your orders');
+        }
 
         const deleted: Row[] = unwrap(
             await supabase.from('orders').update({ deleted_at: new Date().toISOString() })
-                .eq('userId', user.id)
+                .eq('userId', current.id)
                 .is('deleted_at', null)
                 .in('status', FINISHED_STATUSES)
                 .select('id'),
