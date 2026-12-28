@@ -25,6 +25,8 @@ router.patch('/orders/:id', authMiddleware, ordersController.updateOrder);      
 
 router.delete('/orders/:id', authMiddleware, ordersController.deleteOrder);
 
+router.delete('/orders/user/:id', authMiddleware, ordersController.deleteAllOrders);
+
 // Позиции заказа
 router.get('/orders/:orderId/items', authMiddleware, ordersController.getOrderItems);
 
