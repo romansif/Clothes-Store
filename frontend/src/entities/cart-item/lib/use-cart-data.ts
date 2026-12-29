@@ -2,7 +2,7 @@ import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
 import type { CartItem } from "@/entities/cart-item";
-import {handler, queryKeys} from "@/shared/api";
+import { handler, queryKeys } from "@/shared/api";
 import { useAuthStore } from "@/shared/model";
 
 const getCartProducts = async (userId: string | null) => {
@@ -13,7 +13,7 @@ const getCartProducts = async (userId: string | null) => {
 
 export const useCartData = () => {
   const auth = useAuthStore();
-  const userId = computed(() => auth.userId)
+  const userId = computed(() => auth.userId);
 
   const {
     data: cart,
@@ -25,7 +25,7 @@ export const useCartData = () => {
     queryKey: computed(() => [...queryKeys.cart, userId.value]),
 
     queryFn: () => {
-      if (!userId) {
+      if (!userId.value) {
         throw new Error("Пользователь не зарегистрирован");
       }
 

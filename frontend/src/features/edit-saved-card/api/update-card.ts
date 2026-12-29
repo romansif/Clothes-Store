@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { EDITABLE_CARD } from "@/features/edit-saved-card";
 import { usePaymentFormStore } from "@/entities/checkout-payment";
-import {handler, queryKeys} from "@/shared/api";
+import { handler, queryKeys } from "@/shared/api";
 import { usePaymentEditStore } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 

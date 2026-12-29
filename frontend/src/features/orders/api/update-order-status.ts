@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import type { SellerOrderProps } from "@/entities/order";
-import {handler, queryKeys} from "@/shared/api";
+import { handler, queryKeys } from "@/shared/api";
 import { useBaseModals } from "@/shared/ui/notification";
 
 const NEXT_STATUS: Record<string, string> = {

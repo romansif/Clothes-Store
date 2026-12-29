@@ -3,7 +3,7 @@ import { keepPreviousData, useQuery } from "@tanstack/vue-query";
 
 import { useSearchConversationStore } from "@/widgets/conversation";
 import type { ConversationType } from "@/entities/conversation";
-import {handler, queryKeys} from "@/shared/api";
+import { handler, queryKeys } from "@/shared/api";
 
 export const getFilteredConversations = async (filter: string) => {
   return await handler<ConversationType[]>(`/conversation/filtered/${filter}`, {
@@ -17,10 +17,7 @@ export const getSearchedConversations = async (search: string) => {
   });
 };
 
-export const useConversationsSearch = (
-    search: MaybeRefOrGetter<string>,
-    filter: MaybeRefOrGetter<string>
-) => {
+export const useConversationsSearch = (search: MaybeRefOrGetter<string>, filter: MaybeRefOrGetter<string>) => {
   const term = computed(() => toValue(search).trim());
   const activeFilter = computed(() => toValue(filter));
 
@@ -49,7 +46,7 @@ export const useConversationsData = () => {
   const store = useSearchConversationStore();
 
   return useConversationsSearch(
-      () => store.activeSearch,
-      () => store.filter
+    () => store.activeSearch,
+    () => store.filter,
   );
 };

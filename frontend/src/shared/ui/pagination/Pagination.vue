@@ -33,7 +33,7 @@ const items = computed(() => usePagination(pagination.page, props.totalPages));
           v-else
           type="button"
           :aria-current="pagination.page === item ? 'page' : undefined"
-          :class="[PAGINATION_NUMBERS ,pagination.page === item ? 'bg-black text-white' : 'cursor-pointer text-black hover:bg-neutral-200']"
+          :class="[PAGINATION_NUMBERS, pagination.page === item ? 'bg-black text-white' : 'cursor-pointer text-black hover:bg-neutral-200']"
           @click="pagination.setPage(item)"
         >
           {{ item }}

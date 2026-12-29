@@ -11,7 +11,7 @@ import cart from "@/assets/icons/nav/cart.webp";
 import liked from "@/assets/icons/nav/favorite.webp";
 import profile from "@/assets/icons/profile/default-avatar.webp";
 import catalog from "@/assets/icons/nav/main-catalog.svg";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 const props = defineProps<{
   user: User | undefined;

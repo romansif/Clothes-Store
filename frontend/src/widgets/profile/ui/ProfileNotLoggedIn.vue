@@ -2,7 +2,7 @@
 import { useI18n } from "vue-i18n";
 
 import not_avatar from "@/assets/icons/nav/default-avatar.webp";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 const { t } = useI18n();
 </script>

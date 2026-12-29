@@ -30,7 +30,7 @@ const SOCIAL_MEDIA = [{ name: "info.contacts.telegram" }, { name: "info.contacts
           variant="nearField"
           @click="modal.openNfc()"
           tone="info"
-          class="w-fit hidden px-8 py-4 lg:flex"
+          class="hidden w-fit px-8 py-4 lg:flex"
         />
       </div>
     </div>

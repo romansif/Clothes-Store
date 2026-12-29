@@ -3,7 +3,7 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 
 import { MainSlideBar } from "@/widgets/navigation";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 const route = useRoute();
 

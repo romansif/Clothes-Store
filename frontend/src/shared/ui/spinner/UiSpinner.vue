@@ -5,17 +5,17 @@ import { spinnerVariants } from "@/shared/ui/spinner";
 import type { SpinnerVariants } from "@/shared/ui/spinner";
 
 const props = withDefaults(
-    defineProps<{
-      icon?: string;
-      size?: SpinnerVariants;
-    }>(),
-    {
-      icon: "svg-spinners:ring-resize",
-      size: "md",
-    }
+  defineProps<{
+    icon?: string;
+    size?: SpinnerVariants;
+  }>(),
+  {
+    icon: "svg-spinners:ring-resize",
+    size: "md",
+  },
 );
 
-const { t } = useI18n()
+const { t } = useI18n();
 </script>
 
 <template>

@@ -2,7 +2,7 @@ import { computed, toValue, type MaybeRefOrGetter } from "vue";
 import type { RouteLocationNormalizedLoaded } from "vue-router";
 
 import type { ProductVariants } from "@/shared/model";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 export const MODES: { code: ProductVariants }[] = [{ code: "SAME" }, { code: "DIFFERENT" }];
 

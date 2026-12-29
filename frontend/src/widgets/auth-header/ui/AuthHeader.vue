@@ -4,7 +4,7 @@ import { useRoute } from "vue-router";
 import { useAuthHeader } from "@/widgets/auth-header";
 import { useLoginFormStore } from "@/entities/login";
 import { useRegisterFormStore } from "@/features/register-auth";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 const route = useRoute();
 

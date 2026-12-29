@@ -1,7 +1,7 @@
 import type { ComputedRef } from "vue";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import {handler, queryKeys} from "@/shared/api";
+import { handler, queryKeys } from "@/shared/api";
 
 export const useReadMessages = (conversationId: ComputedRef<string | null>) => {
   const queryClient = useQueryClient();

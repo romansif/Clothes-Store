@@ -1,7 +1,7 @@
 <script setup>
 import { useI18n } from "vue-i18n";
 import { InfoNavBar } from "@/widgets/navigation";
-import {ROUTES} from "@/shared/routes/index.ts";
+import { ROUTES } from "@/shared/routes/index.ts";
 
 const { t } = useI18n();
 </script>

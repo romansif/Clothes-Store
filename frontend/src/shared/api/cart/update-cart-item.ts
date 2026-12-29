@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import {handler, queryKeys, useDeleteCartItem} from "@/shared/api";
+import { handler, queryKeys, useDeleteCartItem } from "@/shared/api";
 import { useProductsData } from "@/shared/lib";
 import type { ColorItem } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";

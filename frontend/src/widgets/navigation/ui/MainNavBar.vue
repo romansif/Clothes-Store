@@ -14,7 +14,7 @@ import bag from "@/assets/icons/nav/cart.webp";
 import liked from "@/assets/icons/nav/favorite.webp";
 import catalog from "@/assets/icons/nav/main-catalog.svg";
 import profile from "@/assets/icons/profile/default-avatar.webp";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 const route = useRoute();
 

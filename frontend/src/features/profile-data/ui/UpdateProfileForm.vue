@@ -63,8 +63,13 @@ clearErrorsOnChange(store.form, store.errors);
         :error-message="store.errors.phone"
       />
     </div>
-    <UiButton type="submit" :name="t('profile.form.saveChanges')" tone="ink" :loading="isUserPending"
-              class="w-fit px-6 py-3.5 text-start" />
+    <UiButton
+      type="submit"
+      :name="t('profile.form.saveChanges')"
+      tone="ink"
+      :loading="isUserPending"
+      class="w-fit px-6 py-3.5 text-start"
+    />
   </form>
   <form @click.stop class="flex flex-col items-center gap-5 sm:items-start" @submit.prevent="editUserPassword()">
     <div class="flex w-full flex-col gap-10 sm:flex-row">
@@ -113,7 +118,12 @@ clearErrorsOnChange(store.form, store.errors);
         </div>
       </div>
     </div>
-    <UiButton type="submit" :name="t('profile.form.savePassword')" tone="ink" :loading="isPasswordPending"
-              class="w-57.5 px-6 py-3.5 text-start" />
+    <UiButton
+      type="submit"
+      :name="t('profile.form.savePassword')"
+      tone="ink"
+      :loading="isPasswordPending"
+      class="w-57.5 px-6 py-3.5 text-start"
+    />
   </form>
 </template>

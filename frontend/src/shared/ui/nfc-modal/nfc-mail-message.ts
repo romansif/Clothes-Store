@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/vue-query";
 
-import { nfcSchema, useNfcFormStore, useNfcModalStore } from "@/shared/ui/nfc-modal/index";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
+import { nfcSchema, useNfcFormStore, useNfcModalStore } from "@/shared/ui/nfc-modal/index";
 import { useBaseModals } from "@/shared/ui/notification";
 
 export const useNfcMailMessage = () => {

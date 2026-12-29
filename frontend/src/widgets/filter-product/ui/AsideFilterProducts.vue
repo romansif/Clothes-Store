@@ -20,7 +20,7 @@ import square from "@/assets/icons/squares/square.webp";
 import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
 import checked from "@/assets/icons/squares/check-square.webp";
 import arrow_down from "@/assets/icons/arrows/arrow-down.svg";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 const route = useRoute();
 

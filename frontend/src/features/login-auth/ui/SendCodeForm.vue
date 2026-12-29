@@ -37,6 +37,12 @@ clearErrorsOnChange(store.sendCodeForm, store.sendCodeErrors);
         :error-message="store.sendCodeErrors.emailOrPhone"
       />
     </div>
-    <UiButton :name="t('auth.forgotPasswordForm.sendCode')" type="submit" tone="inkBase" :loading="isPending" class="p-4 text-start font-medium rounded-md" />
+    <UiButton
+      :name="t('auth.forgotPasswordForm.sendCode')"
+      type="submit"
+      tone="inkBase"
+      :loading="isPending"
+      class="rounded-md p-4 text-start font-medium"
+    />
   </form>
 </template>

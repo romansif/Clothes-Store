@@ -10,7 +10,7 @@ import success from "@/assets/icons/checkout/payment/success.svg";
 
 const props = defineProps<{
   sellerItem: SellerOrderProps;
-  isPending: boolean
+  isPending: boolean;
 }>();
 
 const emit = defineEmits<{

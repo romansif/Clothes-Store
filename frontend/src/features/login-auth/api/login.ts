@@ -5,8 +5,8 @@ import { loginSchema, useLoginFormStore } from "@/entities/login";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useAuthStore } from "@/shared/model";
-import { useBaseModals } from "@/shared/ui/notification";
 import { ROUTES } from "@/shared/routes";
+import { useBaseModals } from "@/shared/ui/notification";
 
 export const signIn = () => {
   const { openNotify } = useBaseModals();

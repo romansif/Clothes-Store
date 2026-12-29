@@ -4,7 +4,7 @@ import { useRoute, useRouter } from "vue-router";
 import { useCheckoutHeader } from "@/widgets/checkout-header";
 
 import right_long_arrow from "@/assets/icons/arrows/right-long-arrow.webp";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 const route = useRoute();
 const router = useRouter();

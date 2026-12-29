@@ -3,7 +3,7 @@ import { useI18n } from "vue-i18n";
 import { useCheckoutOrder } from "@/entities/checkout-order-item";
 import { productHelper } from "@/shared/lib";
 import type { CartItem } from "@/entities/cart-item";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 const props = defineProps<{
   product: CartItem;

@@ -25,7 +25,7 @@ clearErrorsOnChange(store.form, store.errors);
       <h1 class="text-3xl font-bold text-white">{{ t("nfc.title") }}</h1>
       <span class="text-[#b4bacb]">{{ t("nfc.titleHint") }}</span>
     </div>
-    <form action="" class="flex flex-1 flex-col jusityf-center gap-10" @submit.prevent="sendMailMessage()">
+    <form action="" class="jusityf-center flex flex-1 flex-col gap-10" @submit.prevent="sendMailMessage()">
       <div class="flex flex-col gap-5">
         <div class="flex flex-col gap-2.5">
           <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">{{ t("nfc.name") }}</label>
@@ -52,8 +52,14 @@ clearErrorsOnChange(store.form, store.errors);
         />
       </div>
       <div class="flex items-center justify-between md:justify-start md:gap-5">
-        <UiButton :name="t('nfc.sendMessage')" type="submit" tone="inkBase" :loading="isPending" class="px-8 py-4 text-base rounded-md" />
-        <UiButton :name="t('common.cancel')" :disabled="isPending" @click.prevent="modal.closeNfc()" tone="ink" class="px-8 py-4 text-base rounded-md" />
+        <UiButton :name="t('nfc.sendMessage')" type="submit" tone="inkBase" :loading="isPending" class="rounded-md px-8 py-4 text-base" />
+        <UiButton
+          :name="t('common.cancel')"
+          :disabled="isPending"
+          @click.prevent="modal.closeNfc()"
+          tone="ink"
+          class="rounded-md px-8 py-4 text-base"
+        />
       </div>
     </form>
   </BaseModal>

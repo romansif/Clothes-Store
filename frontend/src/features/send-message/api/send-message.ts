@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { useAttachments, useSendMessageFormStore } from "@/features/send-message";
-import {handler, queryKeys} from "@/shared/api";
+import { handler, queryKeys } from "@/shared/api";
 import { useConversationId } from "@/shared/lib";
 
 export const useSendMessage = () => {

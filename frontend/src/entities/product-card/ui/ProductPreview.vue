@@ -11,7 +11,7 @@ import type { FavoriteItem } from "@/entities/favorite-item";
 import liked from "@/assets/icons/nav/liked.webp";
 import like from "@/assets/icons/nav/like.webp";
 import { productHelper } from "@/shared/lib";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 const props = defineProps<{
   user: User | undefined;

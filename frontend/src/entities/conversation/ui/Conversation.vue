@@ -5,7 +5,7 @@ import { userAvatar, useUserData } from "@/shared/lib";
 import { useConversationId } from "@/shared/lib";
 import { useConversation } from "@/entities/conversation";
 import type { ConversationType } from "@/entities/conversation";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 const props = defineProps<{
   conversation: ConversationType;

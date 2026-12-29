@@ -3,7 +3,7 @@ import type { RouteLocationNormalizedLoaded } from "vue-router";
 import { keepPreviousData, useQuery } from "@tanstack/vue-query";
 
 import { useReviewDashboardStore } from "@/features/review-dashboard";
-import {queryKeys, useGetReviews} from "@/shared/api";
+import { queryKeys, useGetReviews } from "@/shared/api";
 
 const { getReviews, getFilteredReviews } = useGetReviews();
 

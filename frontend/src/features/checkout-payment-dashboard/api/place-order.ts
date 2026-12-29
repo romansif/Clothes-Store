@@ -1,15 +1,15 @@
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
-import { addPaymentSchema, type Transaction, usePaymentFormStore } from "@/entities/checkout-payment";
+
+import { useOtpPaymentStore } from "@/features/checkout-payment-dashboard";
+import { addPaymentSchema, usePaymentFormStore, type Transaction } from "@/entities/checkout-payment";
 import { orderPriceInfo } from "@/entities/order";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useCheckoutSessionStore } from "@/shared/model";
 import { ROUTES } from "@/shared/routes";
 import { useBaseModals } from "@/shared/ui/notification";
-import { useOtpPaymentStore } from "@/features/checkout-payment-dashboard";
-
 
 export const usePlaceOrder = () => {
   const { openNotify } = useBaseModals();
@@ -46,21 +46,16 @@ export const usePlaceOrder = () => {
 
     await openNotify({ variant: "payment", state: "success" });
     await router.push({ name: ROUTES.checkoutSuccess });
-  }
+  };
 
   const error = async (err: unknown) => {
     applyErrors(err, store.errors);
     await openNotify({ variant: "payment", state: "error" });
-  }
+  };
 
-  const {
-    mutate,
-    isPending,
-    isError
-  } = useMutation({
+  const { mutate, isPending, isError } = useMutation({
     mutationKey: ["placeOrder"],
     mutationFn: async ({ useSaved }: { useSaved: boolean }) => {
-      console.log("1 mutationFn start", useSaved);
       const { contactId, addressId, delivery } = checkoutStore.session;
       if (!contactId || !addressId || !delivery) {
         throw new Error("Please complete the contact and shipping steps first");
@@ -70,17 +65,16 @@ export const usePlaceOrder = () => {
       let paymentMethod: string = store.form.paymentMethod;
       let cardData = {};
 
-      if(useSaved){
+      if (useSaved) {
         if (!paymentId) throw new Error("Please choose a saved payment method.");
 
         const saved = await handler<{ paymentMethod: string }>(`/payment/item/${paymentId}`, {
-          method: "GET"
+          method: "GET",
         });
 
         paymentMethod = saved.paymentMethod;
         if (paymentMethod === "card") cardData = { savedPaymentId: paymentId, cvv: store.form.cardCvv };
-
-      }else{
+      } else {
         const result = addPaymentSchema.safeParse(store.form);
         if (!result.success) {
           applyZodErrors(result.error, store.errors);
@@ -91,15 +85,15 @@ export const usePlaceOrder = () => {
         const payment = await handler<{ id: string }>("/payment", {
           method: "POST",
           body: JSON.stringify(
-              isCard
-                  ? {
-                    paymentMethod,
-                    cardName: store.form.cardName,
-                    cardNumber: store.form.cardNumber,
-                    expiryDate: store.form.expiryDate,
-                    cardCvv: store.form.cardCvv,
-                  }
-                  : { paymentMethod },
+            isCard
+              ? {
+                  paymentMethod,
+                  cardName: store.form.cardName,
+                  cardNumber: store.form.cardNumber,
+                  expiryDate: store.form.expiryDate,
+                  cardCvv: store.form.cardCvv,
+                }
+              : { paymentMethod },
           ),
         });
         paymentId = payment.id;
@@ -129,39 +123,29 @@ export const usePlaceOrder = () => {
     },
 
     onSuccess: async (txn) => {
-      console.log("pay response:", txn);
-      if (txn) await success(txn)
+      if (txn) await success(txn);
     },
 
-    onError: async (err, txn) => {
-      console.log("pay response:", txn);
-      await error(err)
+    onError: async (err) => {
+      await error(err);
     },
   });
 
-  const {
-    mutate: confirm,
-    isPending: isConfirming
-  } = useMutation({
+  const { mutate: confirm, isPending: isConfirming } = useMutation({
     mutationFn: async (code: string) => {
-        return await handler<Transaction>(`/checkout/transactions/${otp.value!.id}/confirm`, {
-          method: "POST",
-          body: JSON.stringify({ code }),
-        })
+      return await handler<Transaction>(`/checkout/transactions/${otp.value!.id}/confirm`, {
+        method: "POST",
+        body: JSON.stringify({ code }),
+      });
     },
 
     onSuccess: (txn) => success(txn),
 
     onError: async (err) => await error(err),
-
   });
 
-  const {
-    mutate: resend,
-    isPending: isResending
-  } = useMutation({
-    mutationFn: async () =>
-        await handler<Transaction>(`/checkout/transactions/${otp.value!.id}/resend`, { method: "POST" }),
+  const { mutate: resend, isPending: isResending } = useMutation({
+    mutationFn: async () => await handler<Transaction>(`/checkout/transactions/${otp.value!.id}/resend`, { method: "POST" }),
 
     onSuccess: (txn) => {
       otp.value = txn;
@@ -176,7 +160,6 @@ export const usePlaceOrder = () => {
   };
 
   const placeOrder = (vars: { useSaved: boolean }) => {
-    console.log("0 placeOrder called", vars, "isPending:", isPending.value);
     if (!isPending.value) mutate(vars);
   };
 
@@ -192,6 +175,6 @@ export const usePlaceOrder = () => {
     isError,
     isResending,
     isPending,
-    isConfirming
+    isConfirming,
   };
 };

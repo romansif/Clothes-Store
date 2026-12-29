@@ -1,6 +1,7 @@
 import { computed } from "vue";
 import type { RouteLocationNormalizedLoaded } from "vue-router";
-import {ROUTES} from "@/shared/routes";
+
+import { ROUTES } from "@/shared/routes";
 
 export const useAuthHeader = (route: RouteLocationNormalizedLoaded) => {
   const isLogin = computed(() => route.name === ROUTES.signIn);

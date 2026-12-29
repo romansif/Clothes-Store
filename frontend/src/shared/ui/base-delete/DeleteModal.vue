@@ -4,7 +4,8 @@ import {
   useConfirmDelete,
   DELETE_MODAL_MESSAGES,
   useBaseDeleteStore,
-  BASE_DELETE_CLASS, BASE_DELETE_BLOCK
+  BASE_DELETE_CLASS,
+  BASE_DELETE_BLOCK,
 } from "@/shared/ui/base-delete/index";
 import { UiButton } from "@/shared/ui/button";
 import { BaseModal } from "@/shared/ui/base-modal";

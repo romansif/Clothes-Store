@@ -1,3 +1,4 @@
+import { computed } from "vue";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 import { ZodError } from "zod";
 
@@ -8,11 +9,10 @@ import {
   updateUserPhoneSchema,
   updateUserSurNameSchema,
 } from "@/features/profile-data";
-import {handler, queryKeys} from "@/shared/api";
+import { handler, queryKeys } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useAuthStore, useUpdateUserFormStore } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
-import { computed } from "vue";
 
 const FIELDS = [
   { key: "name", type: "name", schema: updateUserNameSchema },
@@ -35,7 +35,7 @@ export const useEditUser = () => {
   } = useMutation({
     mutationKey: ["editUser"],
     mutationFn: async () => {
-      const userId = computed(() => auth.userId)
+      const userId = computed(() => auth.userId);
       const form = store.form;
 
       const filled = FIELDS.filter(({ key }) => String(form[key] ?? "").trim());
@@ -91,7 +91,7 @@ export const useEditUserPassword = () => {
   const form = useUpdateUserFormStore();
   const auth = useAuthStore();
 
-  const userId = computed(() => auth.userId)
+  const userId = computed(() => auth.userId);
 
   const {
     mutate: editUserPassword,

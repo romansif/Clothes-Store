@@ -1,7 +1,7 @@
 import { computed, toValue } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
-import {handler, queryKeys} from "@/shared/api";
+import { handler, queryKeys } from "@/shared/api";
 import { useAddressEditStore } from "@/shared/lib";
 import { useAuthStore, useCheckoutSessionStore } from "@/shared/model";
 import type { UserContactInfo } from "@/shared/model";
@@ -20,7 +20,7 @@ const getAddress = async (addressId: string) => {
 
 export const useSavedAddressesData = () => {
   const auth = useAuthStore();
-  const userId = computed(() => auth.userId)
+  const userId = computed(() => auth.userId);
 
   const {
     data: userAddresses,
@@ -32,7 +32,7 @@ export const useSavedAddressesData = () => {
     queryKey: computed(() => [...queryKeys.userAddresses, userId.value]),
 
     queryFn: () => {
-      if (!userId) {
+      if (!userId.value) {
         throw new Error("Пользователь не зарегистрирован");
       }
 

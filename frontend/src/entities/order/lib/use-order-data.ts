@@ -2,7 +2,7 @@ import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
 import type { OrderPosition, OrderProps } from "@/entities/order";
-import {handler, queryKeys} from "@/shared/api";
+import { handler, queryKeys } from "@/shared/api";
 import { useAuthStore } from "@/shared/model";
 
 const getAllOrder = () => {
@@ -42,7 +42,7 @@ export const useAllOrdersData = () => {
 
 export const useOrderData = () => {
   const auth = useAuthStore();
-  const userId = computed(() => auth.userId)
+  const userId = computed(() => auth.userId);
 
   const {
     data: orders,
@@ -54,7 +54,7 @@ export const useOrderData = () => {
     queryKey: computed(() => [...queryKeys.orders, userId.value]),
 
     queryFn: () => {
-      if (!userId) {
+      if (!userId.value) {
         throw new Error("Пользователь не зарегистрирован");
       }
 
@@ -75,7 +75,7 @@ export const useOrderData = () => {
 
 export const useActiveOrderData = () => {
   const auth = useAuthStore();
-  const userId = computed(() => auth.userId)
+  const userId = computed(() => auth.userId);
 
   const {
     data: activeOrders,
@@ -87,7 +87,7 @@ export const useActiveOrderData = () => {
     queryKey: computed(() => [...queryKeys.activeOrders, userId.value]),
 
     queryFn: () => {
-      if (!userId) {
+      if (!userId.value) {
         throw new Error("Пользователь не зарегистрирован");
       }
 

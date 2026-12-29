@@ -8,8 +8,8 @@ import { OtpInput } from "@/shared/ui/otp-input";
 import { useUserData } from "@/shared/lib";
 
 const props = defineProps<{
-  resendAt: string | undefined,
-  sentTo: string | undefined,
+  resendAt: string | undefined;
+  sentTo: string | undefined;
   isPending: boolean;
 }>();
 
@@ -19,10 +19,10 @@ const emit = defineEmits<{
   close: [];
 }>();
 
-const { t } = useI18n()
-const store = useOtpPaymentStore()
-const { user } = useUserData()
-const { secondLeft } = useResendTimer(() => props.resendAt)
+const { t } = useI18n();
+const store = useOtpPaymentStore();
+const { user } = useUserData();
+const { secondLeft } = useResendTimer(() => props.resendAt);
 </script>
 
 <template>
@@ -33,40 +33,38 @@ const { secondLeft } = useResendTimer(() => props.resendAt)
       </div>
       <span class="text-[#b4bacb]">{{ t("checkout.otp.sent", { email: user?.email }) }}</span>
     </div>
-    <form class="w-full flex flex-1 flex-col justify-center items-center gap-10 sm:gap-5">
+    <form class="flex w-full flex-1 flex-col items-center justify-center gap-10 sm:gap-5">
       <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">
         {{ t("checkout.otp.codeLabel") }}
       </label>
-      <OtpInput v-model="store.form" :length="6" :disabled="isPending"
-                :error-message="store.errors"
-                :autofocus="store.form.length > 0"
-                @complete="() => emit('confirm', store.form)" />
-      <UiButton
-          :name="t('checkout.otp.confirm')"
-          type="submit"
-          tone="inkBase"
-          :loading="isPending"
-          class="p-4 text-start font-medium rounded-md" />
-      <UiButton
-          v-if="secondLeft > 0"
-          :name="t('checkout.otp.resendIn', { time: secondLeft })"
-          tone="plain"
-          class="w-fit rounded-none border-b-2 border-[#7f8696] text-sm font-normal text-[#7f8696]"
+      <OtpInput
+        v-model="store.form"
+        :length="6"
+        :disabled="isPending"
+        :error-message="store.errors"
+        :autofocus="store.form.length > 0"
+        @complete="() => emit('confirm', store.form)"
       />
       <UiButton
-          v-else
-          :name="t('checkout.otp.resend')"
-          @click.prevent="emit('resend')"
-          tone="plain"
-          class="w-fit rounded-none border-b-2 border-[#7f8696] text-sm font-normal text-[#7f8696]"
+        v-if="secondLeft > 0"
+        :name="t('checkout.otp.resendIn', { time: secondLeft })"
+        tone="plain"
+        class="w-fit rounded-none border-b-2 border-[#7f8696] text-sm font-normal text-[#7f8696]"
+      />
+      <UiButton
+        v-else
+        :name="t('checkout.otp.resend')"
+        @click.prevent="emit('resend')"
+        tone="plain"
+        class="w-fit rounded-none border-b-2 border-[#7f8696] text-sm font-normal text-[#7f8696]"
       />
     </form>
     <div class="flex justify-center">
       <UiButton
-          :name="t('checkout.otp.cancel')"
-          @click="emit('close')"
-          tone="plain"
-          class="w-fit rounded-none border-b-2 border-[#7f8696] text-sm font-normal text-[#7f8696]"
+        :name="t('checkout.otp.cancel')"
+        @click="emit('close')"
+        tone="plain"
+        class="w-fit rounded-none border-b-2 border-[#7f8696] text-sm font-normal text-[#7f8696]"
       />
     </div>
   </BaseModal>

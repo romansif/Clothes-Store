@@ -1,7 +1,7 @@
 import { computed, toValue, watch, type MaybeRefOrGetter } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
-import {handler, queryKeys} from "@/shared/api";
+import { handler, queryKeys } from "@/shared/api";
 import { usePaginationStore, type Paged, type Product } from "@/shared/model";
 
 export const getSeasonal = async (filter: string) => {

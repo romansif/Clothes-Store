@@ -1,5 +1,5 @@
-export { default as UiSpinner } from "./UiSpinner.vue"
+export { default as UiSpinner } from "./UiSpinner.vue";
 
-export type * from "./spinner.types"
+export type * from "./spinner.types";
 
-export { spinnerVariants } from "./spinner.variants"
+export { spinnerVariants } from "./spinner.variants";

@@ -59,7 +59,12 @@ const receipt = computed(() => store.session.receipt);
       </div>
     </div>
     <div @click.stop class="mt-2 flex w-full flex-col gap-3 sm:mt-7 sm:flex-row sm:justify-center sm:gap-6">
-      <router-link :to="{ name: ROUTES.profile, params: { id: user?.id } }" :aria-label="t('aria.close')" class="block sm:w-auto" @click="closeSuccessFull()">
+      <router-link
+        :to="{ name: ROUTES.profile, params: { id: user?.id } }"
+        :aria-label="t('aria.close')"
+        class="block sm:w-auto"
+        @click="closeSuccessFull()"
+      >
         <UiButton :name="t('paymentSuccess.viewOrders')" tone="wine" class="py-3 font-medium sm:w-87" />
       </router-link>
       <router-link :to="{ name: ROUTES.shop }" class="block sm:w-auto" :aria-label="t('aria.close')" @click="closeSuccessFull()">

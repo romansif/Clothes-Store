@@ -23,13 +23,13 @@ const emit = defineEmits<{
   refetch: [];
 }>();
 
-const route = useRoute()
+const route = useRoute();
 
 const { t } = useI18n();
-const baseDelete = useBaseDeleteStore()
+const baseDelete = useBaseDeleteStore();
 const store = useOrderStore();
 const actions = useOrderModalStore();
-const { isOrders, isActiveOrders, haveReplacedOrDelivered } = useOrderPages(route)
+const { isOrders, isActiveOrders, haveReplacedOrDelivered } = useOrderPages(route, props.orders);
 </script>
 
 <template>
@@ -47,7 +47,7 @@ const { isOrders, isActiveOrders, haveReplacedOrDelivered } = useOrderPages(rout
             <span class="text-[#6B6B6B]">{{ t("orders.ordersItem") }}</span>
             <span class="font-montserrat font-bold text-black">{{ props.orders.length }}</span>
           </div>
-          <DeleteOrderMenu v-if="isOrders && haveReplacedOrDelivered(props.orders).value" class="w-fit ml-auto" />
+          <DeleteOrderMenu v-if="isOrders && haveReplacedOrDelivered" class="ml-auto w-fit" />
         </div>
       </div>
     </header>

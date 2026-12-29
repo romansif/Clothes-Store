@@ -26,6 +26,12 @@ clearErrorsOnChange(store.resetPasswordForm, store.resetPasswordErrors);
         :error-message="store.resetPasswordErrors.password"
       />
     </div>
-    <UiButton :name="t('auth.forgotPasswordForm.resetPassword')" type="submit" tone="inkBase" :loading="isPending" class="p-4 text-start font-medium rounded-md" />
+    <UiButton
+      :name="t('auth.forgotPasswordForm.resetPassword')"
+      type="submit"
+      tone="inkBase"
+      :loading="isPending"
+      class="rounded-md p-4 text-start font-medium"
+    />
   </form>
 </template>

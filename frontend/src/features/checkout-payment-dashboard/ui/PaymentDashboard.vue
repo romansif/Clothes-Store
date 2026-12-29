@@ -70,6 +70,14 @@ clearErrorsOnChange(store.form, store.errors);
     </div>
   </div>
   <Transition name="modal" mode="out-in">
-    <OtpPaymentModal v-if="otp" :sent-to="otp.sentTo" :isPending="isConfirming" :resend-at="otp.resend_at" @resend="resendOtp" @confirm="confirmOtp" @close="otp = null" />
+    <OtpPaymentModal
+      v-if="otp"
+      :sent-to="otp.sentTo"
+      :isPending="isConfirming"
+      :resend-at="otp.resend_at"
+      @resend="resendOtp"
+      @confirm="confirmOtp"
+      @close="otp = null"
+    />
   </Transition>
 </template>

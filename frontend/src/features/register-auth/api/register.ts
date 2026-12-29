@@ -5,8 +5,8 @@ import { registerSchema, useRegisterFormStore } from "@/features/register-auth";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useAuthStore } from "@/shared/model";
+import { ROUTES } from "@/shared/routes";
 import { useBaseModals } from "@/shared/ui/notification";
-import {ROUTES} from "@/shared/routes";
 
 export const signUp = () => {
   const { openNotify } = useBaseModals();

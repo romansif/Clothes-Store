@@ -3,8 +3,8 @@ import { useQuery } from "@tanstack/vue-query";
 
 import { getMessages } from "@/widgets/chat-window";
 import { useReadMessages } from "@/widgets/chat-window/lib/use-read-messages";
-import { useConversationId, useUserData } from "@/shared/lib";
 import { queryKeys } from "@/shared/api";
+import { useConversationId, useUserData } from "@/shared/lib";
 
 export const useMessageData = () => {
   const conversationId = useConversationId();

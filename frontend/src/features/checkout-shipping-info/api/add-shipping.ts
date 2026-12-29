@@ -3,8 +3,8 @@ import { useRouter } from "vue-router";
 import { addShippingSchema, useShippingFormStore } from "@/entities/checkout-shipping";
 import { applyZodErrors } from "@/shared/lib";
 import { useCheckoutSessionStore, type DeliveryMethod } from "@/shared/model";
+import { ROUTES } from "@/shared/routes";
 import { useBaseModals } from "@/shared/ui/notification";
-import {ROUTES} from "@/shared/routes";
 
 export const useSelectShipping = () => {
   const { openNotify } = useBaseModals();

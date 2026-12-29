@@ -1,1 +1,1 @@
-export type SpinnerVariants = "sm" | "md" | "lg"
+export type SpinnerVariants = "sm" | "md" | "lg";

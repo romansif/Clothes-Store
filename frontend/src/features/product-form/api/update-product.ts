@@ -1,14 +1,14 @@
+import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 import namer from "color-namer";
 
 import type { EditColorsPayload, EditImagesPayload, EditQuantityPayload } from "@/features/product-form";
-import {handler, queryKeys} from "@/shared/api";
+import { handler, queryKeys } from "@/shared/api";
 import { useAuthStore, useProductFormStore, useProductStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
 import { ROUTES } from "@/shared/routes";
 import { useBaseModals } from "@/shared/ui/notification";
-import { computed } from "vue";
 
 export const useEditProductImages = () => {
   const { openNotify } = useBaseModals();
@@ -67,7 +67,7 @@ export const useEditProductInfo = () => {
   const auth = useAuthStore();
 
   const router = useRouter();
-  const userId = computed(() => auth.userId)
+  const userId = computed(() => auth.userId);
 
   const {
     mutate: editProductInfo,
@@ -96,7 +96,7 @@ export const useEditProductInfo = () => {
 
     onSuccess: async () => {
       await openNotify({ variant: "edit-product", state: "success" });
-      const id = userId.value
+      const id = userId.value;
       await router.push({ name: ROUTES.sellerProducts, params: { id } });
     },
 

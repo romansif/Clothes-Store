@@ -2,7 +2,7 @@ import { computed } from "vue";
 import type { RouteLocationNormalizedLoaded, Router } from "vue-router";
 
 import { useUnCheckCartItem } from "@/widgets/checkout-header";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 export const useCheckoutHeader = (route: RouteLocationNormalizedLoaded, router: Router) => {
   const { unCheckCartItem } = useUnCheckCartItem();
@@ -25,6 +25,6 @@ export const useCheckoutHeader = (route: RouteLocationNormalizedLoaded, router: 
     isInfo,
     isShipping,
     isPayment,
-    isPaymentSuccess
+    isPaymentSuccess,
   };
 };

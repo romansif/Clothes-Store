@@ -5,8 +5,8 @@ import { addContactInfoSchema, useInformationFormStore } from "@/entities/checko
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useCheckoutSessionStore } from "@/shared/model";
+import { ROUTES } from "@/shared/routes";
 import { useBaseModals } from "@/shared/ui/notification";
-import {ROUTES} from "@/shared/routes";
 
 export const useConfirmInformation = () => {
   const { openNotify } = useBaseModals();
@@ -38,7 +38,12 @@ export const useCreateInformation = () => {
 
   const router = useRouter();
 
-  const { mutate: createInformation, isPending, isError, isSuccess } = useMutation({
+  const {
+    mutate: createInformation,
+    isPending,
+    isError,
+    isSuccess,
+  } = useMutation({
     mutationKey: ["createInformation"],
     mutationFn: async () => {
       const result = addContactInfoSchema.safeParse(store.form);
@@ -72,6 +77,6 @@ export const useCreateInformation = () => {
     createInformation,
     isPending,
     isError,
-    isSuccess
+    isSuccess,
   };
 };

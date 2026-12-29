@@ -34,7 +34,13 @@ const onPickImage = () => {
       >
         <img :src="avatar()" alt="" loading="eager" />
       </button>
-      <UiButton :name="t('common.confirm')" tone="ink" :loading="isPending" class="px-8 py-3.5 text-start" @click="profileModal.toggleAvatar()" />
+      <UiButton
+        :name="t('common.confirm')"
+        tone="ink"
+        :loading="isPending"
+        class="px-8 py-3.5 text-start"
+        @click="profileModal.toggleAvatar()"
+      />
       <ImageUploads ref="uploader" @change="(e) => changeAvatar(e)" />
     </div>
   </BaseModal>

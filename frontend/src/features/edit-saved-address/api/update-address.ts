@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
 import { EDITABLE_ADDRESS } from "@/features/edit-saved-address";
 import { useInformationFormStore } from "@/entities/checkout-information";
-import {handler, queryKeys} from "@/shared/api";
+import { handler, queryKeys } from "@/shared/api";
 import { useAddressEditStore } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
 

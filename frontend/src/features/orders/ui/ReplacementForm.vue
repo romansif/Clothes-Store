@@ -6,7 +6,7 @@ import { ReplacementInput } from "@/entities/order";
 import { UiButton } from "@/shared/ui/button";
 
 const props = defineProps<{
-  isPending: boolean
+  isPending: boolean;
 }>();
 
 const { t } = useI18n();

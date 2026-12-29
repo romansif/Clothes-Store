@@ -1,3 +1,3 @@
 export interface BaseModalProps {
-    panelClass?: string;
+  panelClass?: string;
 }

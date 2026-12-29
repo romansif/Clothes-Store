@@ -8,7 +8,7 @@ import { useSearchProductStore } from "@/shared/model";
 import del from "@/assets/icons/delete-close/clean_search.svg";
 import search from "@/assets/icons/nav/search.webp";
 import right_arrow from "@/assets/icons/arrows/arrow-right.svg";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 const { t } = useI18n();
 const filter = useFilterStore();

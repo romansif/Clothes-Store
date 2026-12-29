@@ -1,10 +1,10 @@
+import { computed } from "vue";
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 
-import {handler, queryKeys} from "@/shared/api";
+import { handler, queryKeys } from "@/shared/api";
 import { productHelper } from "@/shared/lib";
 import { useAuthStore, type Product } from "@/shared/model";
 import { useBaseModals } from "@/shared/ui/notification";
-import { computed } from "vue";
 
 type ToggleToFavoritePayload = {
   favorite: {
@@ -21,7 +21,7 @@ export const useToggleFavorite = () => {
   const queryClient = useQueryClient();
   const auth = useAuthStore();
   const { isFavorite, getProductId } = productHelper();
-  const userId = computed(() => auth.userId)
+  const userId = computed(() => auth.userId);
 
   const {
     mutate: toggleFavorite,
@@ -36,7 +36,7 @@ export const useToggleFavorite = () => {
         throw new Error("ID товара не найден");
       }
 
-      if (!userId) {
+      if (!userId.value) {
         throw new Error("Пользователь не зарегистрирован");
       }
 

@@ -7,19 +7,20 @@ import type { ButtonTone } from "@/shared/ui/button";
 
 defineOptions({ inheritAttrs: false });
 
-const props =  withDefaults(defineProps<{
-  tone: ButtonTone;
-  name: string;
-  type?: "button" | "submit" | "reset" | undefined;
-  icon?: string;
-  size?: SpinnerVariants;
-  loading?: boolean
-}>(),
-    {
-      icon: "svg-spinners:ring-resize",
-      size: "md",
-      loading: false
-    }
+const props = withDefaults(
+  defineProps<{
+    tone: ButtonTone;
+    name: string;
+    type?: "button" | "submit" | "reset" | undefined;
+    icon?: string;
+    size?: SpinnerVariants;
+    loading?: boolean;
+  }>(),
+  {
+    icon: "svg-spinners:ring-resize",
+    size: "md",
+    loading: false,
+  },
 );
 
 const attrs = useAttrs();

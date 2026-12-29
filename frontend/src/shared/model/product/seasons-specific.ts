@@ -2,8 +2,9 @@ import autumn_catalog from "@/assets/photos/season-catalogs/autumn_catalog.webp"
 import spring_catalog from "@/assets/photos/season-catalogs/spring_catalog.webp";
 import summer_catalog from "@/assets/photos/season-catalogs/summer_catalog.webp";
 import winter_catalog from "@/assets/photos/season-catalogs/winter_catalog.webp";
-import { ROUTES } from "@/shared/routes";
+
 import type { Catalog } from "@/shared/model";
+import { ROUTES } from "@/shared/routes";
 
 export const SEASONS_CATALOG: Catalog[] = [
   {

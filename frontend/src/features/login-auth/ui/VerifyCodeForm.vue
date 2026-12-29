@@ -7,7 +7,7 @@ import { useVerifyCode } from "@/features/login-auth";
 
 const { t } = useI18n();
 const store = useResetPasswordFormStore();
-const { verifyCode } = useVerifyCode()
+const { verifyCode } = useVerifyCode();
 
 clearErrorsOnChange(store.verifyCodeForm, store.verifyCodeErrors);
 </script>
@@ -17,9 +17,11 @@ clearErrorsOnChange(store.verifyCodeForm, store.verifyCodeErrors);
     <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">
       {{ t("auth.forgotPasswordForm.code") }}
     </label>
-    <OtpInput v-model="store.verifyCodeForm.otpCode"
-              :error-message="store.verifyCodeErrors.otpCode"
-              :autofocus="store.verifyCodeForm.otpCode.length > 0"
-              @complete="() => verifyCode()" />
+    <OtpInput
+      v-model="store.verifyCodeForm.otpCode"
+      :error-message="store.verifyCodeErrors.otpCode"
+      :autofocus="store.verifyCodeForm.otpCode.length > 0"
+      @complete="() => verifyCode()"
+    />
   </form>
 </template>

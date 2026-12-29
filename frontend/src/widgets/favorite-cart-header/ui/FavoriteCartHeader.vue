@@ -4,7 +4,7 @@ import { useRoute } from "vue-router";
 import { useFavoriteCartHeader } from "@/widgets/favorite-cart-header";
 
 import liked from "@/assets/icons/nav/liked.webp";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 const route = useRoute();
 

@@ -3,7 +3,7 @@ import type { RouteLocationNormalizedLoaded } from "vue-router";
 
 import { useCartData } from "@/entities/cart-item";
 import { useFavoriteData } from "@/entities/favorite-item";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 export const useFavoriteCartHeader = (route: RouteLocationNormalizedLoaded) => {
   const { cart } = useCartData();

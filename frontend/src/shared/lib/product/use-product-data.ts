@@ -1,7 +1,7 @@
 import { computed, toValue, watch, type MaybeRefOrGetter } from "vue";
 import { keepPreviousData, useQuery } from "@tanstack/vue-query";
 
-import {handler, queryKeys} from "@/shared/api";
+import { handler, queryKeys } from "@/shared/api";
 import { useActiveFilterStore, usePaginationStore, useSearchProductStore, type Paged } from "@/shared/model";
 import type { Product } from "@/shared/model";
 

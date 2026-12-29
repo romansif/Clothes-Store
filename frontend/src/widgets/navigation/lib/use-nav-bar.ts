@@ -1,5 +1,6 @@
 import { computed } from "vue";
 import type { RouteLocationNormalizedLoaded } from "vue-router";
+
 import { ROUTES } from "@/shared/routes";
 
 export const useNavBar = (route: RouteLocationNormalizedLoaded) => {

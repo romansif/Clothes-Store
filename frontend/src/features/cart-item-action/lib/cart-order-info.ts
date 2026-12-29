@@ -5,7 +5,7 @@ import { useRouter } from "vue-router";
 import { useAgreeFormStore } from "@/features/cart-item-action";
 import { useCartData } from "@/entities/cart-item";
 import type { CartItem } from "@/entities/cart-item";
-import {ROUTES} from "@/shared/routes";
+import { ROUTES } from "@/shared/routes";
 
 const COMMISSION_RATE = 0.08;
 const round2 = (n: number) => Math.round(n * 100) / 100;
