@@ -6,7 +6,7 @@ import { type Row, HttpError } from '#middleware/security';
 import { sendMail } from './mail.service';
 
 // в базе храним только хэш, привязанный к конкретному платежу
-const hashCode = (txnId: string, code: string): string =>
+export const hashCode = (txnId: string, code: string): string =>
     crypto.createHmac('sha256', CARD_FINGERPRINT_KEY).update(`otp:${txnId}:${code}`).digest('hex');
 
 export const isCodeValid = (txn: Row, code: string): boolean => {
@@ -18,7 +18,7 @@ export const isCodeValid = (txn: Row, code: string): boolean => {
     return crypto.timingSafeEqual(storedHash, inputHash);
 };
 
-const escapeHtml = (value: unknown): string =>
+export const escapeHtml = (value: unknown): string =>
     String(value ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -26,7 +26,7 @@ const escapeHtml = (value: unknown): string =>
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 
-const mailLayout = (heading: string, intro: string, body: string): string => `
+export const mailLayout = (heading: string, intro: string, body: string): string => `
   <div style="margin:0;padding:40px 15px;background:#0a0a0a;font-family:Arial,Helvetica,sans-serif;color:#ffffff;">
     <div style="max-width:560px;margin:0 auto;background:#111111;border:1px solid #252525;border-radius:12px;overflow:hidden;">
       <div style="padding:28px 30px;text-align:center;border-bottom:1px solid #252525;">
@@ -45,7 +45,7 @@ const mailLayout = (heading: string, intro: string, body: string): string => `
     </div>
   </div>`;
 
-const paymentCodeBlock = (amount: number, code: string): string => `
+export const paymentCodeBlock = (amount: number, code: string): string => `
   <div style="padding:24px 18px;background:#1a1a1a;border:1px solid #333333;border-radius:8px;text-align:center;">
     <div style="font-size:11px;color:#888888;text-transform:uppercase;letter-spacing:2px;">Ваш код подтверждения</div>
     <div style="margin-top:14px;font-size:32px;font-weight:700;letter-spacing:9px;color:#ffffff;">${escapeHtml(code)}</div>
