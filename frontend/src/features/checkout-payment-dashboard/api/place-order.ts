@@ -60,6 +60,7 @@ export const usePlaceOrder = () => {
   } = useMutation({
     mutationKey: ["placeOrder"],
     mutationFn: async ({ useSaved }: { useSaved: boolean }) => {
+      console.log("1 mutationFn start", useSaved);
       const { contactId, addressId, delivery } = checkoutStore.session;
       if (!contactId || !addressId || !delivery) {
         throw new Error("Please complete the contact and shipping steps first");
@@ -128,10 +129,14 @@ export const usePlaceOrder = () => {
     },
 
     onSuccess: async (txn) => {
+      console.log("pay response:", txn);
       if (txn) await success(txn)
     },
 
-    onError: async (err) => await error (err),
+    onError: async (err, txn) => {
+      console.log("pay response:", txn);
+      await error (err)
+    },
   });
 
   const {
@@ -151,6 +156,7 @@ export const usePlaceOrder = () => {
   });
 
   const placeOrder = (vars: { useSaved: boolean }) => {
+    console.log("0 placeOrder called", vars, "isPending:", isPending.value);
     if (!isPending.value) mutate(vars);
   };
 

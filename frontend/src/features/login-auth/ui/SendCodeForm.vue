@@ -14,7 +14,7 @@ clearErrorsOnChange(store.sendCodeForm, store.sendCodeErrors);
 </script>
 
 <template>
-  <form action="" class="flex flex-col gap-10 sm:gap-5" @submit.prevent="sendCode()">
+  <form action="" class="flex flex-1 flex-col justify-center gap-10" @submit.prevent="sendCode()">
     <div class="flex flex-col gap-5 sm:gap-2.5">
       <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">
         {{ t("auth.forgotPasswordForm.name") }}
@@ -37,6 +37,6 @@ clearErrorsOnChange(store.sendCodeForm, store.sendCodeErrors);
         :error-message="store.sendCodeErrors.emailOrPhone"
       />
     </div>
-    <UiButton :name="t('auth.forgotPasswordForm.sendCode')" type="submit" tone="inkBase" :loading="isPending" class="p-4 text-start font-medium" />
+    <UiButton :name="t('auth.forgotPasswordForm.sendCode')" type="submit" tone="inkBase" :loading="isPending" class="p-4 text-start font-medium rounded-md" />
   </form>
 </template>

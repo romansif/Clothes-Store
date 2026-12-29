@@ -13,7 +13,7 @@ clearErrorsOnChange(store.verifyCodeForm, store.verifyCodeErrors);
 </script>
 
 <template>
-  <form class="flex flex-col items-center gap-5 sm:gap-2.5">
+  <form class="flex flex-1 flex-col items-center justify-center gap-5 sm:gap-2.5">
     <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">
       {{ t("auth.forgotPasswordForm.code") }}
     </label>

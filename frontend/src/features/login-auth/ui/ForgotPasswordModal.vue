@@ -11,7 +11,7 @@ const store = useLoginAuthStore();
 </script>
 
 <template>
-  <BaseModal panel-class="flex w-full h-full flex-col gap-15 bg-[#111111] p-8 sm:gap-5 md:w-150 md:h-fit md:rounded-xl">
+  <BaseModal panel-class="flex w-full h-full flex-col gap-15 bg-[#111111] p-8 sm:gap-10 md:w-150 md:h-fit md:rounded-xl">
     <div class="flex flex-col sm:gap-2.5">
       <div class="flex flex-col text-3xl font-bold">
         <h1 class="text-white">{{ t("auth.forgotPasswordForm.forgot") }}</h1>

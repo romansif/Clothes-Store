@@ -39,7 +39,7 @@ clearErrorsOnChange(store.form, store.errors);
         </button>
       </div>
       <div class="flex gap-3">
-        <form @submit.prevent="placeOrder({ useSaved: true  })" action="" class="flex w-full flex-col gap-4 font-montserrat">
+        <form @submit.prevent="placeOrder({ useSaved: false })" action="" class="flex w-full flex-col gap-4 font-montserrat">
           <PaymentMethodsForm
             :user-payment="userPaymentCard"
             :is-debit-card="payment.isDebitCard"
@@ -64,7 +64,7 @@ clearErrorsOnChange(store.form, store.errors);
         :name="t('checkout.pay')"
         tone="wine"
         class="px-3 py-2 text-start text-sm md:w-91.25 lg:w-61.5"
-        @click="placeOrder({ useSaved: true  })"
+        @click="placeOrder({ useSaved: false })"
       />
       <img :src="arrow" alt="" loading="lazy" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
     </div>

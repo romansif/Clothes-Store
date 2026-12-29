@@ -30,7 +30,7 @@ const SOCIAL_MEDIA = [{ name: "info.contacts.telegram" }, { name: "info.contacts
           variant="nearField"
           @click="modal.openNfc()"
           tone="info"
-          class="hidden px-8 py-4 lg:flex"
+          class="w-fit hidden px-8 py-4 lg:flex"
         />
       </div>
     </div>
@@ -43,7 +43,7 @@ const SOCIAL_MEDIA = [{ name: "info.contacts.telegram" }, { name: "info.contacts
         <span class="text-lg font-semibold text-[#6B6B6B]">
           {{ t(item.name) }}
         </span>
-        <h2 class="w-50 font-montserrat text-xl">
+        <h2 class="w-54 font-montserrat text-xl">
           {{ t(item.text) }}
         </h2>
       </li>

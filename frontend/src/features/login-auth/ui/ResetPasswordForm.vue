@@ -14,7 +14,7 @@ clearErrorsOnChange(store.resetPasswordForm, store.resetPasswordErrors);
 </script>
 
 <template>
-  <form action="" class="flex flex-col gap-10 sm:gap-5" @submit.prevent="resetPassword()">
+  <form action="" class="flex flex-1 flex-col justify-center gap-10" @submit.prevent="resetPassword()">
     <div class="flex flex-col gap-5 sm:gap-2.5">
       <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">
         {{ t("auth.forgotPasswordForm.password") }}
@@ -26,6 +26,6 @@ clearErrorsOnChange(store.resetPasswordForm, store.resetPasswordErrors);
         :error-message="store.resetPasswordErrors.password"
       />
     </div>
-    <UiButton :name="t('auth.forgotPasswordForm.resetPassword')" type="submit" tone="inkBase" :loading="isPending" class="p-4 text-start font-medium" />
+    <UiButton :name="t('auth.forgotPasswordForm.resetPassword')" type="submit" tone="inkBase" :loading="isPending" class="p-4 text-start font-medium rounded-md" />
   </form>
 </template>
