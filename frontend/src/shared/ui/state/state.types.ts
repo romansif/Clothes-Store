@@ -1,5 +1,4 @@
 export type StateVariant =
-  | "product"
   | "user"
   | "season-list"
   | "week-list"
@@ -14,7 +13,7 @@ export type StateVariant =
   | "payments"
   | "seller-orders";
 
-export type LoaderVariant = "orders" | "addresses" | "payments" | "seller-orders";
+export type LoaderVariant = "addresses" | "payments"
 
 export interface EmptyStateMessageProps {
   title: string;
