@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { usePaginationStore } from "@/shared/model";
-import { usePagination } from "@/shared/ui/pagination/index";
+import { PAGINATION_BLOCK, PAGINATION_BUTTON, PAGINATION_NUMBERS, usePagination } from "@/shared/ui/pagination";
 
 import right from "@/assets/icons/arrows/arrow-right.svg";
 import left from "@/assets/icons/arrows/arrow-left.svg";
@@ -17,12 +17,11 @@ const items = computed(() => usePagination(pagination.page, props.totalPages));
 </script>
 
 <template>
-  <nav v-if="props.totalPages > 1" class="grid grid-cols-[1fr_auto_1fr] items-center backdrop-blur">
+  <nav v-if="props.totalPages > 1" :class="PAGINATION_BLOCK">
     <button
       type="button"
       :aria-label="t('aria.prevPage')"
-      class="flex h-10 w-10 items-center justify-center rounded-lg border border-[#dedede] bg-white"
-      :class="pagination.page > 1 ? 'cursor-pointer' : 'invisible'"
+      :class="[PAGINATION_BUTTON, pagination.page > 1 ? 'cursor-pointer' : 'invisible']"
       @click="pagination.prevPage()"
     >
       <img :src="left" alt="" loading="lazy" class="w-5" />
@@ -34,10 +33,7 @@ const items = computed(() => usePagination(pagination.page, props.totalPages));
           v-else
           type="button"
           :aria-current="pagination.page === item ? 'page' : undefined"
-          :class="[
-            'h-10 min-w-10 rounded-lg px-3 font-medium tabular-nums transition duration-300',
-            pagination.page === item ? 'bg-black text-white' : 'cursor-pointer text-black hover:bg-neutral-200',
-          ]"
+          :class="[PAGINATION_NUMBERS ,pagination.page === item ? 'bg-black text-white' : 'cursor-pointer text-black hover:bg-neutral-200']"
           @click="pagination.setPage(item)"
         >
           {{ item }}
@@ -50,8 +46,8 @@ const items = computed(() => usePagination(pagination.page, props.totalPages));
     <button
       type="button"
       :aria-label="t('aria.nextPage')"
-      class="flex h-10 w-10 items-center justify-center justify-self-end rounded-lg border border-[#dedede] bg-white"
-      :class="pagination.page < props.totalPages ? 'cursor-pointer' : 'invisible'"
+      class="PAGINATION_BUTTON"
+      :class="[PAGINATION_BUTTON, pagination.page < props.totalPages ? 'cursor-pointer' : 'invisible']"
       @click="pagination.nextPage()"
     >
       <img :src="right" alt="" loading="lazy" class="w-5" />

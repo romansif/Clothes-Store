@@ -1,3 +1,4 @@
-export { default as Pagination } from "@/shared/ui/pagination/Pagination.vue";
+export { default as Pagination } from "./Pagination.vue";
 
-export { usePagination } from "@/shared/ui/pagination/use-pagination";
+export { PAGINATION_BLOCK, PAGINATION_BUTTON, PAGINATION_NUMBERS} from "./pagination-variants"
+export { usePagination } from "./use-pagination";

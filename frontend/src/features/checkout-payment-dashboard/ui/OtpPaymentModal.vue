@@ -50,7 +50,6 @@ const { secondLeft } = useResendTimer(() => props.resendAt)
       <UiButton
           v-if="secondLeft > 0"
           :name="t('checkout.otp.resendIn', { time: secondLeft })"
-          @click="emit('resend')"
           tone="plain"
           class="w-fit rounded-none border-b-2 border-[#7f8696] text-sm font-normal text-[#7f8696]"
       />

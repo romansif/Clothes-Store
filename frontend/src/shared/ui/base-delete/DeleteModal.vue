@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useConfirmDelete, DELETE_MODAL_MESSAGES, useBaseDeleteStore } from "@/shared/ui/base-delete/index";
+import {
+  useConfirmDelete,
+  DELETE_MODAL_MESSAGES,
+  useBaseDeleteStore,
+  BASE_DELETE_CLASS, BASE_DELETE_BLOCK
+} from "@/shared/ui/base-delete/index";
 import { UiButton } from "@/shared/ui/button";
 import { BaseModal } from "@/shared/ui/base-modal";
 
@@ -10,8 +15,8 @@ const { confirm, cancel } = useConfirmDelete();
 </script>
 
 <template>
-  <BaseModal panel-class="flex h-50 w-100 items-center justify-center rounded-md bg-white py-2 text-lg" @close="cancel()">
-    <div class="flex flex-col items-center gap-8">
+  <BaseModal :panel-class="BASE_DELETE_CLASS" @close="cancel()">
+    <div :class="BASE_DELETE_BLOCK">
       <h1 v-if="baseDelete.state.type" class="w-60 text-center font-medium">
         {{ t(DELETE_MODAL_MESSAGES[baseDelete.state.type]) }}
       </h1>
