@@ -5,7 +5,7 @@ import { ROUTES } from "@/shared/routes";
 import { useProfileModalStore } from "@/shared/model";
 import { ProfileModals } from "@/widgets/profile";
 import { ProfileMenu } from "@/features/profile-menu";
-import { ProfileTab } from "@/entities/profile-tab";
+import { ProfileTab } from "@/entities/profile";
 import type { User } from "@/shared/model";
 
 import profile from "@/assets/icons/nav/default-avatar.webp";

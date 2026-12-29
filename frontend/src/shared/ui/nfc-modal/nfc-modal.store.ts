@@ -1,7 +1,7 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
 
-import { useNfcFormStore } from "@/entities/nfc-modal";
+import { useNfcFormStore } from "@/shared/ui/nfc-modal/index";
 
 export const useNfcModalStore = defineStore("nfcModal", () => {
   const store = useNfcFormStore();

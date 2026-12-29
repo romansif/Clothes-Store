@@ -1,7 +1,7 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
 
-import type { NfcForm, NfcFormErrorMessages } from "@/entities/nfc-modal/model/nfc-form.types";
+import type { NfcForm, NfcFormErrorMessages } from "@/shared/ui/nfc-modal/nfc-form.types";
 
 const emptyForm = (): NfcForm => ({
   name: "",

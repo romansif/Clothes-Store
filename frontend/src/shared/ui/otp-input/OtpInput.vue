@@ -34,7 +34,7 @@ defineExpose({ focus, clear });
 </script>
 
 <template>
-  <div class="flex justify-center gap-2.5 sm:gap-5" @paste.prevent="onPaste">
+  <label class="flex justify-center gap-2.5 sm:gap-5" @paste.prevent="onPaste">
     <input
         v-for="(_, i) in props.length"
         :key="i"
@@ -50,5 +50,5 @@ defineExpose({ focus, clear });
         @keydown="onKeydown(i, $event)"
         @focus="onFocus(i)"
     />
-  </div>
+  </label>
 </template>

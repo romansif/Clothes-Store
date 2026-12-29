@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { useNfcMailMessage } from "@/entities/nfc-modal";
+import { useNfcMailMessage } from "@/shared/ui/nfc-modal/index";
 import { clearErrorsOnChange } from "@/shared/lib";
-import { useNfcFormStore, useNfcModalStore } from "@/entities/nfc-modal";
+import { useNfcFormStore, useNfcModalStore } from "@/shared/ui/nfc-modal/index";
 import { UiButton } from "@/shared/ui/button";
 import { UiInput } from "@/shared/ui/input";
 import { UiProductTextarea } from "@/shared/ui/product-textarea";

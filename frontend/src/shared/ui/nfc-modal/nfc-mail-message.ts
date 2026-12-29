@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/vue-query";
 
-import { nfcSchema, useNfcFormStore, useNfcModalStore } from "@/entities/nfc-modal";
+import { nfcSchema, useNfcFormStore, useNfcModalStore } from "@/shared/ui/nfc-modal/index";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
