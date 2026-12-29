@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { productHelper } from "@/shared/lib";
-import type { Product } from "@/shared/model";
+import { type Product } from "@/shared/model";
 
 const props = defineProps<{
   product: Product;
 }>();
 
 const { t } = useI18n();
-const { changeImg, productInfoPreview, angelCards } = productHelper();
+const { productInfoPreview, angelCards } = productHelper();
 </script>
 
 <template>
@@ -18,12 +18,11 @@ const { changeImg, productInfoPreview, angelCards } = productHelper();
       class="no-scrollbar flex max-w-full gap-3 overflow-x-auto p-1 sm:flex-col sm:gap-4 sm:overflow-visible sm:p-0 lg:flex-row xl:flex-col xl:gap-6"
     >
       <button
-        type="button"
-        v-for="(img, index) in angelCards(props.product)"
+        v-for="img in angelCards(props.product)"
         :key="img"
         :aria-label="t('aria.openPhoto')"
+        type="button"
         class="h-16 w-14 shrink-0 cursor-pointer object-cover opacity-75 transition duration-400 hover:scale-105 hover:opacity-100 sm:h-26 sm:w-24 md:h-26 md:w-24 lg:h-22 lg:w-20"
-        @click="changeImg(props.product, index)"
       >
         <img :src="img" alt="" loading="lazy" />
       </button>

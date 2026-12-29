@@ -1,13 +1,14 @@
 import type { Product } from "@/shared/model";
+import {imageUrl} from "@/shared/lib";
 
 export const previewHelper = () => {
   const productPreview = (product: Product | undefined, index?: number) => {
     if (!product) {
       throw new Error("Product not found");
     } else if (index) {
-      return `${import.meta.env.VITE_SUPABSE_STORAGE}/${product.images[index]}`;
+      return  imageUrl(product.images[index]);
     } else {
-      return `${import.meta.env.VITE_SUPABSE_STORAGE}/${product.images[0]}`;
+      return  imageUrl(product.images[0]);
     }
   };
 

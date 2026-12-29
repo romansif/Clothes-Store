@@ -22,15 +22,15 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@intl-tel-input/vue": "^29.1.2",
+    "@intl-tel-input/vue": "^29.5.13",
     "bcryptjs": "^3.0.3",
-    "concurrently": "^9.2.4"
+    "concurrently": "^9.2.5"
   },
   "devDependencies": {
-    "@types/node": "^24.12.3",
+    "@types/node": "^24.19.5",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
-    "tsx": "^4.23.12",
+    "tsx": "^4.23.16",
     "typescript": "~5.9.3"
   }
 }

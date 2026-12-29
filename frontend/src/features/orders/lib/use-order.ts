@@ -3,6 +3,7 @@ import { useI18n } from "vue-i18n";
 
 import { useOrderStore, type OrderPosition, type SellerOrderProps } from "@/entities/order";
 import type { Product } from "@/shared/model";
+import {imageUrl} from "@/shared/lib";
 
 const COMMISSION_RATE = 0.08;
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -36,7 +37,7 @@ export const useOrder = () => {
   const orderPreview = (item: OrderPosition | SellerOrderProps) => {
     const image = item?.images;
 
-    return computed(() => (image ? `${import.meta.env.VITE_SUPABSE_STORAGE}/${image}` : undefined));
+    return computed(() => (image ?  imageUrl(image) : undefined));
   };
 
   const orderSetStatus = (item: SellerOrderProps) => {

@@ -2,6 +2,7 @@ import star from "@/assets/icons/review/full-star.webp";
 import half_star from "@/assets/icons/review/half-star.webp";
 
 import type { ImageItem, Review } from "@/shared/model";
+import {imageUrl} from "@/shared/lib";
 
 export const ratingHelper = () => {
   const starCountSrc = (index: number, rating: number) => {
@@ -32,7 +33,7 @@ export const ratingHelper = () => {
     }
 
     if (images && images.length > 0) {
-      return images.slice(0).map((img) => `${import.meta.env.VITE_SUPABSE_STORAGE}/${img}`);
+      return images.slice(0).map((img) => imageUrl(img));
     }
     return [];
   };

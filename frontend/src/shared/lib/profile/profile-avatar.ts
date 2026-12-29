@@ -1,6 +1,6 @@
 import { toValue, type MaybeRefOrGetter } from "vue";
 
-import { useUserData } from "@/shared/lib";
+import {imageUrl, useUserData} from "@/shared/lib";
 
 export const userAvatar = (source?: MaybeRefOrGetter<string | null | undefined>) => {
   const { user } = useUserData();
@@ -12,7 +12,7 @@ export const userAvatar = (source?: MaybeRefOrGetter<string | null | undefined>)
 
     if (avatarUrl.startsWith("http://") || avatarUrl.startsWith("https://")) return avatarUrl;
 
-    return `${import.meta.env.VITE_SUPABSE_STORAGE}/${avatarUrl}`;
+    return  imageUrl(avatarUrl);
   };
 
   return { avatar };

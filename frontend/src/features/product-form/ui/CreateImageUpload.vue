@@ -23,7 +23,7 @@ const onPickImage = (index?: number) => {
       </h2>
     </div>
     <div class="grid w-full gap-6 md:flex">
-      <button
+      <div
         type="button"
         class="h-90 w-full cursor-pointer overflow-hidden rounded-lg border border-gray-300 bg-gray-50 transition duration-400 hover:scale-105 hover:bg-gray-100 md:w-90"
         @click="onPickImage(1)"
@@ -38,9 +38,9 @@ const onPickImage = (index?: number) => {
         <div v-else class="p-4 text-mauve-100">
           <span class="rounded-full bg-black px-2 py-1.5 font-bold">{{ t("productForm.mainPhoto") }}</span>
         </div>
-      </button>
+      </div>
       <div class="grid grid-cols-2 gap-x-3 gap-y-3">
-        <button
+        <div
           type="button"
           v-for="index in [2, 3, 4, 5]"
           :key="index"
@@ -56,10 +56,10 @@ const onPickImage = (index?: number) => {
           />
           <div v-else class="p-4 text-mauve-500">
             <span class="rounded-full border border-gray-400 bg-gray-100 px-2 py-1.5 font-bold">
-              {{ t("productForm.photo", index) }}
+              {{ t("productForm.photo", { number: index }) }}
             </span>
           </div>
-        </button>
+        </div>
       </div>
     </div>
     <div class="flex flex-col gap-4">

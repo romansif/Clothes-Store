@@ -501,7 +501,7 @@
     "imageSlots": "Image slots",
     "imageSlotsHint": "5 slots: 1 main photo + 4 additional ones. Click on a slot to select a file",
     "mainPhoto": "Main Photo",
-    "photo": "Photo",
+    "photo": "Photo {number}",
     "firstPhotoHint": "The first photo is used in the catalog",
     "formats": "Formats: JPG · PNG · WEBP Max. size: 5 MB Aspect ratio: 4:5",
     "basicInfo": "Basic information",

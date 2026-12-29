@@ -1,6 +1,7 @@
 import { computed } from "vue";
 
 import { useMessagePhotosStore } from "@/widgets/chat-window";
+import {imageUrl} from "@/shared/lib";
 
 export const changeMessagePhoto = (type: "next" | "prev" | "select", index?: number) => {
   const store = useMessagePhotosStore();
@@ -22,7 +23,7 @@ export const useMessagePhotos = () => {
     }
 
     if (store.messageImages && store.messageImages.length > 0) {
-      return store.messageImages.slice(0).map((img) => `${import.meta.env.VITE_SUPABSE_STORAGE}/${img}`);
+      return store.messageImages.slice(0).map((img) => imageUrl(img));
     }
     return [];
   };

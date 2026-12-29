@@ -1,8 +1,8 @@
-import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { useProductStore, useSizesStore } from "@/shared/model";
 import type { Product } from "@/shared/model";
+import { imageUrl } from "@/shared/lib";
 
 type FavoriteItem = {
   id: string;
@@ -50,49 +50,31 @@ export const productHelper = () => {
     target.value = "";
   };
 
-  const copyProduct = (p: Product): Product => ({ ...p, images: [...p.images] });
+  // const changeImg = (product: Product, index: number) => {
+  //   const images = product.images;
+  //
+  //   const realIndex = index + 1;
+  //
+  //   store.activeProductImg = imageUrl(images[realIndex]);
+  // };
 
-  const changeImg = (product: Product, index: number) => {
-    const galleryProduct = ref<Product>(copyProduct(product));
-    const images = galleryProduct.value.images;
-
-    const realIndex = index + 1;
-
-    const mainPath = images[0];
-
-    images[0] = images[realIndex];
-    images[realIndex] = mainPath;
-
-    store.activeProductImg = `${import.meta.env.VITE_SUPABSE_STORAGE}/${images[0]}`;
-  };
-
-  const productInfoPreview = (product: Product) => {
-    if (!product) {
-      throw new Error("Product not found");
+  const productInfoPreview = (product: Product): string => {
+    if (product) {
+      return imageUrl(product.images[0]);
     }
-    if (product && product.images && product.images[0]) {
-      return `${import.meta.env.VITE_SUPABSE_STORAGE}/${product.images[0]}`;
-    }
+    return ""
   };
 
   const angelCards = (product: Product): string[] => {
-    if (!product?.images?.length) {
-      throw new Error("Product not found");
-    }
-
-    if (product && product.images && product.images.length > 0) {
-      return product.images.slice(1).map((img) => `${import.meta.env.VITE_SUPABSE_STORAGE}/${img}`);
+    if (product) {
+      return product.images.slice(1).map((img) => imageUrl(img));
     }
     return [];
   };
 
   const pureCards = (product: Product): string[] => {
-    if (!product?.images?.length) {
-      throw new Error("Product not found");
-    }
-
-    if (product && product.images && product.images.length > 0) {
-      return product.images.slice(0).map((img) => `${import.meta.env.VITE_SUPABSE_STORAGE}/${img}`);
+    if (product) {
+      return product.images.slice(0).map((img) => imageUrl(img));
     }
     return [];
   };
@@ -212,7 +194,7 @@ export const productHelper = () => {
     productInfoPreview,
     angelCards,
 
-    changeImg,
+    // changeImg,
 
     pureCards,
     firstVariant,
@@ -226,5 +208,5 @@ export const productHelper = () => {
 
     uniqueColors,
     uniqueSizes,
-  };
-};
+  }
+}
