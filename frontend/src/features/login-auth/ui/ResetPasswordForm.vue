@@ -2,7 +2,7 @@
 import { useI18n } from "vue-i18n";
 import { clearErrorsOnChange } from "@/shared/lib";
 import { useResetPassword } from "@/features/login-auth";
-import { useResetPasswordFormStore } from "@/entities/login";
+import { useResetPasswordFormStore } from "@/entities/auth-form";
 import { UiInput } from "@/shared/ui/input";
 import { UiButton } from "@/shared/ui/button";
 

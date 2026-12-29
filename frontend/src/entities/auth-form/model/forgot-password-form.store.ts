@@ -8,7 +8,7 @@ import type {
   SendCodeFormErrorMessages,
   VerifyCodeForm,
   VerifyCodeFormErrorMessage,
-} from "@/entities/login";
+} from "@/entities/auth-form";
 
 const emptySendCodeForm = (): SendCodeForm => ({
   name: "",

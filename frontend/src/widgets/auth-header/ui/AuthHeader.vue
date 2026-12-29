@@ -2,7 +2,7 @@
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { useAuthHeader } from "@/widgets/auth-header";
-import { useLoginFormStore } from "@/entities/login";
+import { useLoginFormStore } from "@/entities/auth-form";
 import { useRegisterFormStore } from "@/features/register-auth";
 import { ROUTES } from "@/shared/routes";
 

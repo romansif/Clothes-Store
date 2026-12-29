@@ -1,7 +1,7 @@
 import { useRouter } from "vue-router";
 import { useMutation } from "@tanstack/vue-query";
 
-import { useLoginFormStore } from "@/entities/login";
+import { useLoginFormStore } from "@/entities/auth-form";
 import { handler } from "@/shared/api";
 import { useAuthStore } from "@/shared/model";
 import { ROUTES } from "@/shared/routes";

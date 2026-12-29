@@ -1,7 +1,7 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
 
-import type { LoginForm, LoginFormErrorMessage } from "@/entities/login";
+import type { LoginForm, LoginFormErrorMessage } from "@/entities/auth-form";
 
 const emptyForm = (): LoginForm => ({
   email: "",

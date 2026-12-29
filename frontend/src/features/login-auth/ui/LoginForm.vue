@@ -2,7 +2,7 @@
 import { useI18n } from "vue-i18n";
 import { useAuthStore } from "@/shared/model";
 import { clearErrorsOnChange } from "@/shared/lib";
-import { useLoginFormStore } from "@/entities/login";
+import { useLoginFormStore } from "@/entities/auth-form";
 import { useLoginAuthStore } from "@/features/login-auth";
 import { UiInput } from "@/shared/ui/input";
 import { SHOW_PASSWORD_CLASS, SHOW_PASSWORD_ERROR_CLASS } from "@/entities/auth-form";

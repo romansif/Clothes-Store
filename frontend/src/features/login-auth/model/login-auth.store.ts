@@ -1,7 +1,7 @@
 import { computed, ref } from "vue";
 import { defineStore } from "pinia";
 
-import { useLoginFormStore, useResetPasswordFormStore } from "@/entities/login";
+import { useLoginFormStore, useResetPasswordFormStore } from "@/entities/auth-form";
 
 export const useLoginAuthStore = defineStore("loginAuth", () => {
   const login = useLoginFormStore();

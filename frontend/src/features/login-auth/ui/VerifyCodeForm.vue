@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { clearErrorsOnChange } from "@/shared/lib";
-import { useResetPasswordFormStore } from "@/entities/login";
+import { useResetPasswordFormStore } from "@/entities/auth-form";
 import { OtpInput } from "@/shared/ui/otp-input";
 import { useVerifyCode } from "@/features/login-auth";
 

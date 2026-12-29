@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/vue-query";
 
 import { useLoginAuthStore } from "@/features/login-auth";
-import { resetPasswordSchema, sendCodeSchema, useResetPasswordFormStore } from "@/entities/login";
+import { resetPasswordSchema, sendCodeSchema, useResetPasswordFormStore } from "@/entities/auth-form";
 import { handler } from "@/shared/api";
 import { applyErrors, applyZodErrors } from "@/shared/lib";
 import { useBaseModals } from "@/shared/ui/notification";
