@@ -317,7 +317,8 @@
       "codePh": "enter code from the email",
       "confirm": "CONFIRM",
       "cancel": "CANCEL AND EXIT",
-      "resend": "Resend code",
+      "resendIn": "Resend code {time}",
+      "resend": "Resend code again",
       "attemptsLeft": "Attempts left: {count}",
       "testMode": "Test payment, no money is charged"
     },

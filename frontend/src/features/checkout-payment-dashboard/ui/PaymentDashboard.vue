@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { havePayments, useSavedPaymentData, useSavedPaymentsData } from "@/shared/lib";
-import {OtpPaymentModal, usePlaceOrder} from "@/features/checkout-payment-dashboard";
+import { OtpPaymentModal, usePlaceOrder } from "@/features/checkout-payment-dashboard";
 import { clearErrorsOnChange } from "@/shared/lib";
 import { usePaymentItemStore } from "@/entities/checkout-payment";
 import { usePaymentFormStore } from "@/entities/checkout-payment";
@@ -15,7 +15,7 @@ import arrow from "@/assets/icons/arrows/right-shop.svg";
 const { t } = useI18n();
 const store = usePaymentFormStore();
 const payment = usePaymentItemStore();
-const { placeOrder, confirmOtp, otp, isPending, isConfirming } = usePlaceOrder();
+const { resendOtp, placeOrder, confirmOtp, otp, isPending, isConfirming } = usePlaceOrder();
 const { userPaymentCard } = useSavedPaymentData();
 const { userPaymentCards } = useSavedPaymentsData();
 
@@ -69,5 +69,7 @@ clearErrorsOnChange(store.form, store.errors);
       <img :src="arrow" alt="" loading="lazy" class="absolute top-1/2 right-5 h-13 -translate-y-1/2 md:left-74 lg:left-44" />
     </div>
   </div>
-  <OtpPaymentModal v-if="otp" :sent-to="otp?.sentTo" :isPending="isConfirming" @confirm="confirmOtp" @close="otp = null" />
+  <Transition name="modal" mode="out-in">
+    <OtpPaymentModal v-if="otp" :sent-to="otp.sentTo" :isPending="isConfirming" :resend-at="otp.resend_at" @resend="resendOtp" @confirm="confirmOtp" @close="otp = null" />
+  </Transition>
 </template>

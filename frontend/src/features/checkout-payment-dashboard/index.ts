@@ -7,4 +7,5 @@ export { default as PaymentSuccess } from "./ui/PaymentSuccess.vue";
 export { useOtpPaymentStore } from "./model/otp-payment.store"
 export { useCloseSuccess } from "./lib/toggle-success-payment";
 export { useSavedCard } from "./lib/use-saved-payment-card";
+export { useResendTimer } from "./lib/resend-timer"
 export { usePlaceOrder } from "./api/place-order";

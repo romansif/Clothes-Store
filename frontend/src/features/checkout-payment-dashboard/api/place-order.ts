@@ -135,7 +135,7 @@ export const usePlaceOrder = () => {
 
     onError: async (err, txn) => {
       console.log("pay response:", txn);
-      await error (err)
+      await error(err)
     },
   });
 
@@ -152,8 +152,28 @@ export const usePlaceOrder = () => {
 
     onSuccess: (txn) => success(txn),
 
-    onError: async (err) => await error (err),
+    onError: async (err) => await error(err),
+
   });
+
+  const {
+    mutate: resend,
+    isPending: isResending
+  } = useMutation({
+    mutationFn: async () =>
+        await handler<Transaction>(`/checkout/transactions/${otp.value!.id}/resend`, { method: "POST" }),
+
+    onSuccess: (txn) => {
+      otp.value = txn;
+      otpStore.reset();
+    },
+
+    onError: (err) => error(err),
+  });
+
+  const resendOtp = () => {
+    if (otp.value && !isResending.value) resend();
+  };
 
   const placeOrder = (vars: { useSaved: boolean }) => {
     console.log("0 placeOrder called", vars, "isPending:", isPending.value);
@@ -165,10 +185,12 @@ export const usePlaceOrder = () => {
   };
 
   return {
+    resendOtp,
     placeOrder,
     confirmOtp,
     otp,
     isError,
+    isResending,
     isPending,
     isConfirming
   };

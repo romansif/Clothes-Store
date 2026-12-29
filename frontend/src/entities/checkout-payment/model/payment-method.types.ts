@@ -1,3 +1,5 @@
+export type TransactionStatus = "pending" | "requires_action" | "succeeded" | "failed";
+
 export type PaymentMethods = "card" | "apple" | "google" | "paypal";
 
 export interface PaymentMethodDescriptionProps {
@@ -15,7 +17,18 @@ export interface PaymentMethodProps {
 
 export type Transaction = {
   id: string;
-  status: "pending" | "requires_action" | "succeeded" | "failed";
+  orderId: string;
+  method: string;
+  brand: string | null;
+  cardLast4: string | null;
+  amount: number;
+  currency: string;
+  status: TransactionStatus;
   failureCode: string | null;
+  created_at: string;
+  attemptsLeft?: number;
+  expires_at?: string;
+  resend_at?: string;
   sentTo?: string;
+  qr?: string;
 };

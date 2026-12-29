@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from "vue-router";
-
 import { getCheckoutItems } from "@/entities/order";
 import { queryClient } from "@/shared/api";
 import { readMigratedCookie } from "@/shared/lib";
