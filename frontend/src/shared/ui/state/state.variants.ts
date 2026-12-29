@@ -6,7 +6,6 @@ export const stateBoxClass = `flex flex-col items-center text-center gap-8 p-8
     font-montserrat bg-white border w-full sm:py-12`;
 
 export const stateBoxVariantClass: Record<StateVariant, string> = {
-  product: "",
   user: `${stateBoxClass} mt-50`,
   "season-list": `${stateBoxClass} mt-10`,
   "week-list": `${stateBoxClass} mt-15`,
@@ -31,7 +30,6 @@ export const stateTextClass = "font-medium";
 export const buttonBoxClass = "flex flex-col items-center gap-6 sm:flex-row";
 
 export const stateRouteClass: Record<StateVariant, string> = {
-  product: "",
   user: `hidden`,
   "season-list": `${buttonBoxClass}`,
   "week-list": `${buttonBoxClass}`,
@@ -52,8 +50,6 @@ export const loaderSectionClass = "flex justify-center item-center w-full";
 export const loaderItemsClass = "flex flex-col items-center text-center gap-8";
 
 export const loaderBoxVariantClass: Record<LoaderVariant, string> = {
-  orders: `mt-65`,
   addresses: `my-33`,
   payments: `my-33`,
-  "seller-orders": `my-65`,
 };

@@ -2,9 +2,9 @@
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { UiButton } from "@/shared/ui/button";
-import { Clipboard } from "@/entities/order";
+import { Clipboard, OrderSkeleton } from "@/entities/order";
 import { DeleteOrderMenu, OrderList, useOrderPages } from "@/features/orders";
-import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
+import { EmptyState, ErrorState } from "@/shared/ui/state";
 import { type OrderProps, useOrderStore } from "@/entities/order";
 import { ReplacementOrder, ReplacementOrderItem } from "@/features/orders";
 import { useOrderModalStore } from "@/features/orders";
@@ -53,7 +53,9 @@ const { isOrders, isActiveOrders, haveReplacedOrDelivered } = useOrderPages(rout
     </header>
     <Transition name="view" mode="out-in">
       <div class="no-scrollbar min-h-0 flex-1 overflow-y-auto">
-        <Loader v-if="props.isLoading" variant="orders" />
+        <ul v-if="props.isLoading" class="flex flex-col gap-4 pb-4 sm:gap-6">
+          <OrderSkeleton />
+        </ul>
         <ErrorState v-else-if="props.isError" variant="orders" :loading="props.isFetching" @reload="emit('refetch')" />
         <OrderList v-else-if="props.orders.length" :orders="props.orders" />
         <EmptyState v-else variant="orders" :loading="props.isFetching" @reload="emit('refetch')" />

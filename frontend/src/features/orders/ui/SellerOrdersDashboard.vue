@@ -3,7 +3,7 @@ import { useSellerOrderData } from "@/features/orders";
 import { SellerOrderList } from "@/features/orders";
 import { EmptyState, ErrorState } from "@/shared/ui/state";
 import { Pagination } from "@/shared/ui/pagination";
-import { SellerOrderSkeleton } from "@/entities/seller-order";
+import { SellerOrderSkeleton } from "@/entities/order";
 
 const { sellerItems, totalPages, isLoading, isError, isFetching, refetch } = useSellerOrderData();
 </script>
