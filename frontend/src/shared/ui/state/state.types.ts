@@ -1,4 +1,5 @@
 export type StateVariant =
+  | "product"
   | "user"
   | "season-list"
   | "week-list"
