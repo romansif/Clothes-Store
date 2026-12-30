@@ -20,7 +20,7 @@ const { userAddress } = useSavedAddressData();
   >
     <div class="grid w-full gap-x-10 gap-y-2.5 font-medium sm:grid-cols-2 sm:gap-y-10 lg:gap-y-2.5">
       <div class="flex flex-col gap-2.5">
-        <div class="flex gap-1.5 font-montserrat">
+        <div class="flex gap-1.5 ">
           <h2>{{ t("checkout.editAddress.addressName") }}</h2>
           <span>-</span>
           <h3>{{ userAddress?.addressName }}</h3>
@@ -33,7 +33,7 @@ const { userAddress } = useSavedAddressData();
         />
       </div>
       <div class="flex flex-col gap-2.5">
-        <div class="flex gap-1.5 font-montserrat">
+        <div class="flex gap-1.5 ">
           <h2>{{ t("checkout.address.country") }}</h2>
           <span>-</span>
           <h3>{{ userAddress?.country }}</h3>
@@ -46,7 +46,7 @@ const { userAddress } = useSavedAddressData();
         />
       </div>
       <div class="flex flex-col gap-2.5">
-        <div class="flex gap-1.5 font-montserrat">
+        <div class="flex gap-1.5 ">
           <h2>{{ t("checkout.address.state") }}</h2>
           <span>-</span>
           <h3>{{ userAddress?.stateRegion }}</h3>
@@ -59,7 +59,7 @@ const { userAddress } = useSavedAddressData();
         />
       </div>
       <div class="flex flex-col gap-2.5">
-        <div class="flex gap-1.5 font-montserrat">
+        <div class="flex gap-1.5 ">
           <h2>{{ t("checkout.address.address") }}</h2>
           <span>-</span>
           <h3>{{ userAddress?.address }}</h3>
@@ -72,7 +72,7 @@ const { userAddress } = useSavedAddressData();
         />
       </div>
       <div class="flex flex-col gap-2.5">
-        <div class="flex gap-1.5 font-montserrat">
+        <div class="flex gap-1.5 ">
           <h2>{{ t("checkout.address.city") }}</h2>
           <span>-</span>
           <h3>{{ userAddress?.city }}</h3>
@@ -85,7 +85,7 @@ const { userAddress } = useSavedAddressData();
         />
       </div>
       <div class="flex flex-col gap-2.5">
-        <div class="flex gap-1.5 font-montserrat">
+        <div class="flex gap-1.5 ">
           <h2>{{ t("checkout.address.postalCode") }}</h2>
           <span>-</span>
           <h3>{{ userAddress?.postalCode }}</h3>

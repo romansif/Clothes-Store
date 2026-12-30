@@ -26,7 +26,7 @@ const { MAIN_LINKS } = useNavBar(route);
 </script>
 
 <template>
-  <nav class="bg-white p-4 font-montserrat md:p-5 lg:p-6">
+  <nav class="bg-white p-4  md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
       <div class="flex items-center gap-5 justify-self-start lg:gap-10">
         <button

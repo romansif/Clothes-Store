@@ -12,7 +12,7 @@ const { reviewsType, toggleFilter } = filterReviews();
 
 <template>
   <aside class="fixed inset-0 z-50">
-    <div class="flex h-screen flex-col overflow-y-auto bg-white px-6 py-6 font-montserrat sm:w-76.25 md:w-82.5">
+    <div class="flex h-screen flex-col overflow-y-auto bg-white px-6 py-6  sm:w-76.25 md:w-82.5">
       <div class="flex items-center gap-5">
         <span class="cursor-pointer text-xl font-bold">{{ t("reviews.filter.reviewsFilter") }}</span>
         <button type="button" :aria-label="t('aria.close')" @click="store.closeFilterReviews()" class="ml-auto">

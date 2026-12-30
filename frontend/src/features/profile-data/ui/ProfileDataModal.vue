@@ -37,7 +37,7 @@ const { avatar } = userAvatar();
       <span class="text-sm text-[#6B6B6B]">{{ t("profile.modal.confidentialityHint") }}</span>
     </div>
     <div class="grid gap-10 py-10 xl:grid-cols-[minmax(22rem,3fr)_6fr]">
-      <div class="flex flex-col gap-10 font-montserrat text-lg font-semibold">
+      <div class="flex flex-col gap-10  text-lg font-semibold">
         <button
           type="button"
           :aria-label="t('aria.changeAvatar')"

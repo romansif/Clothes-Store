@@ -45,7 +45,7 @@ const { isOrders, isActiveOrders, haveReplacedOrDelivered } = useOrderPages(rout
         <div class="flex items-center gap-2.5">
           <div class="flex w-fit items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm">
             <span class="text-[#6B6B6B]">{{ t("orders.ordersItem") }}</span>
-            <span class="font-montserrat font-bold text-black">{{ props.orders.length }}</span>
+            <span class=" font-bold text-black">{{ props.orders.length }}</span>
           </div>
           <DeleteOrderMenu v-if="isOrders && haveReplacedOrDelivered" class="ml-auto w-fit" />
         </div>

@@ -29,7 +29,7 @@ const emit = defineEmits<{
       <span class="mt-2 text-sm text-[#6B6B6B] sm:text-lg"> {{ props.product.material }} {{ props.product.category }} </span>
       <div class="flex items-start justify-between gap-3 text-sm font-medium sm:text-lg">
         <span class="min-w-0">{{ props.product.title }}</span>
-        <span class="shrink-0 font-montserrat whitespace-nowrap">$ {{ props.product.price }}</span>
+        <span class="shrink-0  whitespace-nowrap">$ {{ props.product.price }}</span>
       </div>
     </div>
     <slot />

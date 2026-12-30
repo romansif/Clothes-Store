@@ -40,7 +40,7 @@ const DELIVERY = [
           <h3 class="text-xl font-bold md:text-2xl">
             {{ t(item.name) }}
           </h3>
-          <span class="font-montserrat text-xl text-[#6B6B6B] md:text-2xl">
+          <span class=" text-xl text-[#6B6B6B] md:text-2xl">
             {{ t(item.price) }}
           </span>
         </li>
@@ -57,7 +57,7 @@ const DELIVERY = [
           <span class="text-lg font-semibold text-[#6B6B6B] lg:text-xl">
             {{ t(item.name) }}
           </span>
-          <h2 class="font-montserrat text-2xl lg:text-4xl">
+          <h2 class=" text-2xl lg:text-4xl">
             {{ t(item.price) }}
           </h2>
           <span class="text-lg font-medium text-[#6B6B6B] lg:text-xl">

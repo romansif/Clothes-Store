@@ -17,20 +17,20 @@ const { filteredReviews, isLoading, isFetching, isError, refetch } = useFiltered
 <template>
   <Transition name="view" mode="out-in">
     <div>
-      <div v-if="isLoading" class="mb-5 flex flex-col gap-10 font-montserrat md:gap-20">
+      <div v-if="isLoading" class="mb-5 flex flex-col gap-10  md:gap-20">
         <div class="flex flex-col gap-10 md:gap-15">
           <SkeletonProductRating />
         </div>
         <ReviewSkeleton />
       </div>
       <ErrorState v-else-if="isError" variant="reviews" :loading="isFetching" @reload="refetch()" />
-      <div v-else-if="filteredReviews" class="mb-5 flex flex-col gap-10 p-4 font-montserrat md:gap-20">
+      <div v-else-if="filteredReviews" class="mb-5 flex flex-col gap-10 p-4  md:gap-20">
         <div v-if="filteredReviews.length" class="flex flex-col gap-10 md:gap-15">
           <div class="flex flex-col gap-2">
             <h1 class="text-5xl font-bold">{{ t("reviews.title") }}</h1>
             <h2 class="text-xl text-[#6B6B6B]">
               {{ t("reviews.basedOn") }}
-              <span class="font-montserrat">{{ filteredReviews.length }}</span>
+              <span class="">{{ filteredReviews.length }}</span>
               {{ t("reviews.title") }}
             </h2>
           </div>

@@ -20,7 +20,7 @@ const { priceLabel, toggleFilter, getStackCount, toggleSize, isActive } = filter
 </script>
 
 <template>
-  <aside class="hidden flex-col font-montserrat min-[1440px]:flex">
+  <aside class="hidden flex-col  min-[1440px]:flex">
     <span class="text-xl font-bold">
       {{ t("filters.title") }}
     </span>
@@ -66,7 +66,7 @@ const { priceLabel, toggleFilter, getStackCount, toggleSize, isActive } = filter
 
                 <span>
                   (
-                  <span class="font-montserrat font-medium text-blue-700">
+                  <span class=" font-medium text-blue-700">
                     {{ getStackCount(products, stackName) }}
                   </span>
                   )
@@ -103,7 +103,7 @@ const { priceLabel, toggleFilter, getStackCount, toggleSize, isActive } = filter
 
                 <span>
                   (
-                  <span class="font-montserrat font-medium text-blue-700">
+                  <span class=" font-medium text-blue-700">
                     {{ products.filter((p) => p.gender === genderName).length }}
                   </span>
                   )
@@ -151,7 +151,7 @@ const { priceLabel, toggleFilter, getStackCount, toggleSize, isActive } = filter
         <img :src="arrow_down" alt="" loading="lazy" class="arrow ml-auto w-5" :class="{ rotated: filter.showPrice }" />
       </button>
       <div class="filter-body" :class="{ open: filter.showPrice }">
-        <div class="filter-inner font-montserrat">
+        <div class="filter-inner ">
           <div class="flex flex-col gap-2">
             <div v-for="priceName in PRICE_FILTERS" :key="priceName" class="flex gap-3">
               <button type="button" :aria-label="t('aria.openFilters')" @click="toggleFilter('PRICE', priceName)">
@@ -167,7 +167,7 @@ const { priceLabel, toggleFilter, getStackCount, toggleSize, isActive } = filter
                 <span>{{ priceLabel(priceName) }}</span>
                 <span>
                   (
-                  <span class="font-montserrat font-medium text-blue-700">
+                  <span class=" font-medium text-blue-700">
                     {{ getStackCount(products, priceName) }}
                   </span>
                   )

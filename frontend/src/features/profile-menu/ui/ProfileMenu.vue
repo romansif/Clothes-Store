@@ -18,7 +18,7 @@ const { askDelete } = useConfirmDelete();
 </script>
 
 <template>
-  <Menu v-if="props.user" as="div" class="relative inline-block font-montserrat">
+  <Menu v-if="props.user" as="div" class="relative inline-block ">
     <MenuButton
       class="inline-flex w-full justify-center gap-x-1.5 rounded-xl border border-gray-300 px-3 py-2 text-sm font-semibold inset-ring-1 inset-ring-white/5 transition duration-400 hover:scale-108"
     >

@@ -29,7 +29,7 @@ onMounted(cart.reset);
 </script>
 
 <template>
-  <nav class="bg-white p-4 font-montserrat md:p-5 lg:p-6">
+  <nav class="bg-white p-4  md:p-5 lg:p-6">
     <div class="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
       <div class="flex items-center gap-5 justify-self-start lg:gap-10">
         <button
@@ -65,7 +65,7 @@ onMounted(cart.reset);
             <div class="relative">
               <img :src="bag" alt="" loading="eager" class="h-11.5 w-11.5 rounded-full" />
               <div v-if="cart.unreadCount > 0 && isNotCart" class="absolute bottom-7 left-7 rounded-full bg-black px-3 py-0.5">
-                <span class="font-montserrat text-white">{{ cart.unreadCount }}</span>
+                <span class=" text-white">{{ cart.unreadCount }}</span>
               </div>
             </div>
           </div>

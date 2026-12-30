@@ -32,29 +32,29 @@ const receipt = computed(() => store.session.receipt);
       <div class="flex flex-col gap-4 border-b-2 border-[#ccc] pb-5 sm:gap-7 sm:pb-7">
         <div class="flex items-center justify-between gap-4">
           <h3 class="text-lg font-semibold sm:text-xl">{{ t("paymentSuccess.orderSummary") }}</h3>
-          <span class="shrink-0 font-montserrat text-[#555]">$ {{ receipt.price }}</span>
+          <span class="shrink-0  text-[#555]">$ {{ receipt.price }}</span>
         </div>
         <div class="flex items-start justify-between gap-4 text-sm text-[#555] sm:text-base">
           <span class="shrink-0">{{ t("paymentSuccess.date") }}</span>
-          <span v-if="userPaymentCard" class="min-w-0 text-right font-montserrat">{{ userPaymentCard.created_at }}</span>
+          <span v-if="userPaymentCard" class="min-w-0 text-right ">{{ userPaymentCard.created_at }}</span>
         </div>
         <div class="flex items-start justify-between gap-4 text-sm text-[#555] sm:text-base">
           <span class="shrink-0">{{ t("paymentSuccess.paymentMethod") }}</span>
-          <span v-if="userPaymentCard" class="min-w-0 text-right font-montserrat">{{ userPaymentCard.paymentMethod }}</span>
+          <span v-if="userPaymentCard" class="min-w-0 text-right ">{{ userPaymentCard.paymentMethod }}</span>
         </div>
         <div class="flex items-start justify-between gap-4 text-sm text-[#555] sm:text-base">
           <span class="shrink-0">{{ t("paymentSuccess.deliveryAddress") }}</span>
-          <span v-if="userAddress" class="min-w-0 text-right font-montserrat">{{ userAddress.address }}</span>
+          <span v-if="userAddress" class="min-w-0 text-right ">{{ userAddress.address }}</span>
         </div>
       </div>
       <div class="flex flex-col gap-3.5">
         <div class="flex items-center justify-between gap-3.5 text-sm text-[#555]">
           <span>{{ t("paymentSuccess.commission") }}</span>
-          <span class="font-montserrat">$ {{ receipt.commissionPrice }}</span>
+          <span class="">$ {{ receipt.commissionPrice }}</span>
         </div>
         <div class="flex items-center justify-between gap-4">
           <h2 class="text-lg font-semibold sm:text-xl">{{ t("paymentSuccess.totalPaid") }}</h2>
-          <span class="font-montserrat text-lg font-semibold sm:text-xl">$ {{ receipt.totalPrice }}</span>
+          <span class=" text-lg font-semibold sm:text-xl">$ {{ receipt.totalPrice }}</span>
         </div>
       </div>
     </div>

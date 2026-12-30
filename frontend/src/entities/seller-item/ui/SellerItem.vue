@@ -49,7 +49,7 @@ const { soldItemQuantity, soldItemTotalPrice, inOrdersItemQuantity } = useSoldIt
           <slot />
         </div>
       </div>
-      <span class="font-montserrat text-sm font-medium text-[#6B6B6B] uppercase">
+      <span class=" text-sm font-medium text-[#6B6B6B] uppercase">
         {{ t("myProduct.sku", { sku: props.product.sku }) }}
       </span>
       <div class="flex flex-wrap items-center gap-2.5 text-sm font-medium">
@@ -70,17 +70,17 @@ const { soldItemQuantity, soldItemTotalPrice, inOrdersItemQuantity } = useSoldIt
         <div class="flex min-w-0 flex-col gap-2.5 border-r-2 border-gray-300 px-3 lg:px-5">
           <h4 class="text-sm text-[#6B6B6B] lg:text-base">{{ t("myProduct.sold") }}</h4>
           <div class="flex items-end gap-1">
-            <span class="font-montserrat text-xl font-bold lg:text-3xl">{{ soldItemQuantity }}</span>
+            <span class=" text-xl font-bold lg:text-3xl">{{ soldItemQuantity }}</span>
             <span class="text-sm text-[#6B6B6B]">{{ t("common.pcs") }}</span>
           </div>
         </div>
         <div class="flex min-w-0 flex-col gap-2.5 border-r-2 border-gray-300 px-3 lg:px-5">
           <h4 class="text-sm text-[#6B6B6B] lg:text-base">{{ t("myProduct.revenue") }}</h4>
-          <span class="truncate font-montserrat text-xl font-bold text-[#8C6A3F] lg:text-3xl"> $ {{ soldItemTotalPrice }} </span>
+          <span class="truncate  text-xl font-bold text-[#8C6A3F] lg:text-3xl"> $ {{ soldItemTotalPrice }} </span>
         </div>
         <div class="flex min-w-0 flex-col gap-2.5 px-3 lg:px-5">
           <h4 class="text-sm text-[#6B6B6B] lg:text-base">{{ t("myProduct.inOrders") }}</h4>
-          <span class="font-montserrat text-xl font-bold lg:text-3xl">{{ inOrdersItemQuantity }}</span>
+          <span class=" text-xl font-bold lg:text-3xl">{{ inOrdersItemQuantity }}</span>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-x-10 gap-y-3 font-medium">
@@ -106,7 +106,7 @@ const { soldItemQuantity, soldItemTotalPrice, inOrdersItemQuantity } = useSoldIt
       </div>
       <div class="flex flex-wrap items-end justify-between gap-4 border-t-2 border-gray-300 pt-2.5">
         <div class="flex items-end gap-1">
-          <span class="font-montserrat text-2xl font-bold text-gray-900 sm:text-4xl">$ {{ props.product.price }}</span>
+          <span class=" text-2xl font-bold text-gray-900 sm:text-4xl">$ {{ props.product.price }}</span>
           <span class="text-sm font-medium text-[#6B6B6B]">{{ t("myProduct.perItem") }}</span>
         </div>
         <UiButton

@@ -14,7 +14,7 @@ const { averageRating, percentage, ratingCount, starCountSrc } = ratingHelper();
 </script>
 
 <template>
-  <div class="flex flex-col gap-10 font-montserrat md:gap-15 lg:flex-row lg:gap-20">
+  <div class="flex flex-col gap-10  md:gap-15 lg:flex-row lg:gap-20">
     <div class="flex flex-col">
       <div class="flex items-baseline gap-2.5">
         <span class="text-[95px] leading-none font-semibold md:text-[115px]">{{ averageRating(props.reviews) }}</span>

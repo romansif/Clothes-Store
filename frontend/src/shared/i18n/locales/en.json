@@ -10,7 +10,9 @@
     "reload": "reload",
     "loading": "Loading, please wait…",
     "pageNotFound": "PAGE NOT FOUND",
-    "pageNotFoundHint": "The link may be outdated, or the address may have been entered incorrectly. Go back to the home page or browse the catalog."
+    "pageNotFoundHint": "The link may be outdated, or the address may have been entered incorrectly. Go back to the home page or browse the catalog.",
+    "buyer": "Buyer",
+    "seller": "Seller"
   },
   "brand": {
     "name": "THE NOIR"
@@ -183,14 +185,19 @@
     "email": "Email:",
     "emailNotProvided": "Email not provided",
     "menu": {
-      "allOrders": "ALL ORDERS",
-      "savedCards": "SAVED CARDS",
-      "activeOrders": "ACTIVE ORDERS",
-      "sellerOrders": "CUSTOMER ORDERS",
-      "allMyProducts": "ALL MY PRODUCTS",
-      "savedAddresses": "SAVED ADDRESSES",
-      "confidentialData": "CONFIDENTIALITY DATA",
-      "createProductCover": "CREATE PRODUCT COVER"
+      "orders": "ORDERS",
+      "payment&address": "PAYMENT & DELIVERY",
+      "account": "ACCOUNT",
+      "items": "PRODUCTS",
+      "create": "CREATE",
+      "allOrders": "All orders",
+      "activeOrders": "Active orders",
+      "savedCards": "Saved cards",
+      "allMyProducts": "All my products",
+      "sellerOrders": "Customer orders",
+      "savedAddresses": "Saved addresses",
+      "confidentialData": "Confidential data",
+      "createProductCover": "Create a product listing"
     },
     "modal": {
       "cards": "CARDS",

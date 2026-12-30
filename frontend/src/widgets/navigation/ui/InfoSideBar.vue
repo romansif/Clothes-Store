@@ -24,7 +24,7 @@ onMounted(cart.reset);
 
 <template>
   <aside class="fixed inset-0 z-50">
-    <div class="flex h-screen flex-col items-start overflow-y-auto bg-black px-4 py-6 font-montserrat sm:w-76.25 md:w-82.5">
+    <div class="flex h-screen flex-col items-start overflow-y-auto bg-black px-4 py-6  sm:w-76.25 md:w-82.5">
       <div class="flex w-full flex-col gap-5">
         <div class="flex w-full items-start">
           <ul class="flex flex-col gap-10 font-light">

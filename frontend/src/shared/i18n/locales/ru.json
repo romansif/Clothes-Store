@@ -10,7 +10,9 @@
     "reload": "обновить",
     "loading": "Загрузка, пожалуйста, подождите…",
     "pageNotFound": "СТРАНИЦА НЕ НАЙДЕНА",
-    "pageNotFoundHint": "Возможно, ссылка устарела или адрес введён с ошибкой. Вернитесь на главную или загляните в каталог."
+    "pageNotFoundHint": "Возможно, ссылка устарела или адрес введён с ошибкой. Вернитесь на главную или загляните в каталог.",
+    "buyer": "Покупатель",
+    "seller": "Продавец"
   },
   "brand": {
     "name": "THE NOIR"
@@ -183,14 +185,19 @@
     "email": "Эл. почта:",
     "emailNotProvided": "Эл. почта не указана",
     "menu": {
-      "allOrders": "ВСЕ ЗАКАЗЫ",
-      "activeOrders": "АКТИВНЫЕ ЗАКАЗЫ",
-      "savedCards": "СОХРАНЁННЫЕ КАРТЫ",
-      "allMyProducts": "ВСЕ МОИ ТОВАРЫ",
-      "sellerOrders": "ЗАКАЗЫ КЛИЕНТОВ",
-      "savedAddresses": "СОХРАНЁННЫЕ АДРЕСА",
-      "confidentialData": "КОНФИДЕНЦИАЛЬНЫЕ ДАННЫЕ",
-      "createProductCover": "СОЗДАТЬ КАРТОЧКУ ТОВАРА"
+      "orders": "ЗАКАЗЫ",
+      "payment&address": "ОПЛАТА И ДОСТАВКА",
+      "account": "АККАУНТ",
+      "items": "ТОВАРЫ",
+      "create": "СОЗДАТЬ",
+      "allOrders": "Все заказы",
+      "activeOrders": "Активные заказы",
+      "savedCards": "Сохранённые карты",
+      "allMyProducts": "Все мои товары",
+      "sellerOrders": "Заказы клиентов",
+      "savedAddresses": "Сохранённые адреса",
+      "confidentialData": "Конфиденциальные данные",
+      "createProductCover": "Создать карточку товара"
     },
     "modal": {
       "cards": "КАРТЫ",

@@ -25,7 +25,7 @@ const { myProducts, isLoading, isFetching, isError, refetch } = useSellerData();
       name="page"
       tag="ul"
       v-else-if="myProducts.length"
-      class="flex w-full flex-col items-center gap-12 px-4 font-montserrat sm:gap-16 sm:px-0 lg:gap-20"
+      class="flex w-full flex-col items-center gap-12 px-4  sm:gap-16 sm:px-0 lg:gap-20"
     >
       <SellerItem
         v-for="(product, index) in myProducts"

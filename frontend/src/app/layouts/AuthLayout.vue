@@ -13,8 +13,8 @@ const isLogin = computed(() => route.name === ROUTES.signIn);
 </script>
 
 <template>
-  <div class="min-h-screen bg-white">
-    <main class="fixed inset-0 flex items-center justify-center font-montserrat">
+  <div class="min-h-screen bg-white font-montserrat">
+    <main class="fixed inset-0 flex items-center justify-center ">
       <div :class="['rounded-lg px-4 py-8', isLogin ? 'sm:w-100' : 'sm:w-140']">
         <div class="flex items-center justify-center">
           <div class="w-58.75 sm:w-68.75">

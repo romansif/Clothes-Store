@@ -43,7 +43,7 @@ const chips = computed(() => [
           <div class="flex min-w-0 flex-col gap-2.5">
             <div class="flex flex-col gap-2.5">
               <div class="flex items-center gap-2">
-                <span class="font-montserrat text-base font-semibold sm:text-lg">{{ props.item.id.slice(0, 8) }}</span>
+                <span class=" text-base font-semibold sm:text-lg">{{ props.item.id.slice(0, 8) }}</span>
                 <div class="group relative">
                   <button type="button" :aria-label="t('orders.copyTracking')" @click="copyText(props.order.id)">
                     <img :src="copy_btn" alt="" loading="lazy" class="w-5 cursor-pointer" />
@@ -84,7 +84,7 @@ const chips = computed(() => [
             <OrderStatus v-if="props.item.status !== 'Cancelled'" :item="props.item" />
             <div
               :class="[
-                'flex shrink-0 items-center gap-2.5 font-montserrat',
+                'flex shrink-0 items-center gap-2.5 ',
                 props.item.status === 'Cancelled' ? 'text-sm text-[#6B6B6B] line-through' : 'text-black',
               ]"
             >

@@ -30,13 +30,13 @@ const { item, preview, linePrice } = useCheckoutOrder(props.product, props.check
           <span class="break-after-all">{{ props.product?.title }}</span>
           <span>{{ props.product?.category }}</span>
         </div>
-        <span class="shrink-0 font-montserrat">$ {{ linePrice }}</span>
+        <span class="shrink-0 ">$ {{ linePrice }}</span>
       </div>
 
       <span class="text-gray-400">{{ item?.color?.colorName }} / {{ item?.size }}</span>
       <span class="mt-auto">
         (
-        <span class="font-montserrat font-medium text-blue-700">{{ item.quantity }}</span>
+        <span class=" font-medium text-blue-700">{{ item.quantity }}</span>
         )
       </span>
     </div>

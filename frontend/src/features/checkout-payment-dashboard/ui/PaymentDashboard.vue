@@ -39,7 +39,7 @@ clearErrorsOnChange(store.form, store.errors);
         </button>
       </div>
       <div class="flex gap-3">
-        <form @submit.prevent="placeOrder({ useSaved: false })" action="" class="flex w-full flex-col gap-4 font-montserrat">
+        <form @submit.prevent="placeOrder({ useSaved: false })" action="" class="flex w-full flex-col gap-4 ">
           <PaymentMethodsForm
             :user-payment="userPaymentCard"
             :is-debit-card="payment.isDebitCard"

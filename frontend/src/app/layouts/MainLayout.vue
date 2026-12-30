@@ -10,9 +10,9 @@ const modal = useNfcModalStore();
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#F0F0F0]">
+  <div class="min-h-screen bg-[#F0F0F0] font-montserrat">
     <MainNavBar />
-    <div class="p-4 font-montserrat md:p-5 lg:p-6">
+    <div class="p-4  md:p-5 lg:p-6">
       <router-view />
     </div>
   </div>

@@ -21,78 +21,81 @@ const { avatar } = userAvatar();
 </script>
 
 <template>
-  <div v-if="props.user" class="flex w-full flex-col md:w-175">
-    <div class="flex py-5">
-      <div class="flex items-center gap-5 sm:gap-10">
-        <button
-          type="button"
-          :aria-label="t('aria.changeAvatar')"
-          class="group relative h-15 w-15 overflow-hidden rounded-full sm:h-25 sm:w-25"
-          @click="store.toggleAvatar()"
-        >
-          <img
-            :src="props.user ? avatar() : profile"
-            alt=""
-            loading="eager"
-            class="h-full w-full rounded-full bg-white object-cover transition duration-300 group-hover:scale-110"
-          />
-          <span
-            class="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
-          >
+  <div v-if="props.user" class="flex flex-col gap-8 justify-center items-center w-275">
+    <div class="flex gap-16 bg-white p-6 rounded-xl w-full">
+      <button type="button" :aria-label="t('aria.changeAvatar')"
+              class="group relative h-15 w-15 overflow-hidden rounded-full sm:h-30 sm:w-30" @click="store.toggleAvatar()">
+        <img :src="props.user ? avatar() : profile" alt="" loading="eager"
+             class="h-full w-full rounded-full bg-white object-cover transition duration-300 group-hover:scale-110" />
+        <span class="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0
+              transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
             <img :src="pencil" alt="" loading="lazy" class="h-5 w-5 sm:h-7 sm:w-7" />
-          </span>
-        </button>
-        <div class="flex flex-col gap-4 text-lg font-semibold sm:text-xl">
-          <div class="flex gap-2 font-montserrat">
-            <span>{{ t("profile.name") }}</span>
-            <span>
-              {{ props.user.name }}
-            </span>
-          </div>
-          <div v-if="!props.user.surName" class="flex gap-2">
-            <span class="text-sm font-medium opacity-50">{{ t("profile.surnameNotProvided") }}</span>
-          </div>
-          <div v-else class="flex gap-2 font-montserrat">
-            <span>{{ t("profile.surname") }}</span>
-            <span>
-              {{ props.user.surName }}
-            </span>
-          </div>
-        </div>
+        </span>
+      </button>
+      <div class="flex flex-col gap-2">
+        <h1 class="text-2xl font-semibold">{{ user.name }}</h1>
+        <span v-if="user.surName">{{ user.surName }}</span>
+        <span v-else class="text-lg font-medium text-[#6B6B6B]">{{ t('profile.surnameNotProvided') }}</span>
+        <span v-if="user.role === 'Buyer'" class="bg-[#F0F0F0] text-sm p-0.5 w-30 text-center rounded-full font-medium">{{ t('common.buyer') }}</span>
+        <span v-else class="bg-[#F0F0F0] text-sm p-0.5 w-30 text-center rounded-full font-medium">{{ t('common.seller') }}</span>
       </div>
-      <div class="ml-auto hidden md:flex">
-        <ProfileMenu :user="props.user" />
-      </div>
+      <ProfileMenu :user="user" class="ml-auto"/>
     </div>
-    <div class="flex flex-col border-t border-gray-300 font-medium">
+    <div class="flex flex-col gap-4 bg-white py-4 rounded-xl w-full">
       <template v-if="props.user.role === 'Buyer'">
-        <router-link :to="{ name: ROUTES.orders, params: { id: props.user.id } }" :aria-label="t('profile.menu.allOrders')">
-          <ProfileTab :name="t('profile.menu.allOrders')" />
-        </router-link>
-        <router-link :to="{ name: ROUTES.activeOrders, params: { id: props.user.id } }" :aria-label="t('profile.menu.activeOrders')">
-          <ProfileTab :name="t('profile.menu.activeOrders')" />
-        </router-link>
-        <button type="button" @click="store.toggleSavedPaymentCard()" :aria-label="t('profile.menu.savedCards')">
-          <ProfileTab :name="t('profile.menu.savedCards')" />
-        </button>
-        <button type="button" @click="store.toggleSavedAddresses()" :aria-label="t('profile.menu.savedAddresses')">
-          <ProfileTab :name="t('profile.menu.savedAddresses')" />
-        </button>
+        <div class="flex flex-col">
+          <span class="px-6 text-sm font-semibold text-[#6B6B6B]">{{ t('profile.menu.orders') }}</span>
+          <router-link :to="{ name: ROUTES.orders, params: { id: props.user.id } }"
+                       :aria-label="t('profile.menu.allOrders')" class="px-6 py-4 border-b border-gray-200 transition duration-400 hover:bg-[#fafafa]">
+            <ProfileTab :name="t('profile.menu.allOrders')" icon="order" />
+          </router-link>
+          <router-link :to="{ name: ROUTES.activeOrders, params: { id: props.user.id } }"
+                       :aria-label="t('profile.menu.activeOrders')" class="px-6 py-4 transition duration-400 hover:bg-[#fafafa]">
+            <ProfileTab :name="t('profile.menu.activeOrders')" icon="activeOrder" />
+          </router-link>
+        </div>
+        <div class="flex flex-col">
+          <span class="px-6 text-sm font-semibold text-[#6B6B6B]">{{ t('profile.menu.payment&address') }}</span>
+          <button type="button" @click="store.toggleSavedPaymentCard()"
+                  :aria-label="t('profile.menu.savedCards')" class="px-6 py-4 border-b border-gray-200 transition duration-400 hover:bg-[#fafafa]">
+            <ProfileTab :name="t('profile.menu.savedCards')" icon="savedCard" />
+          </button>
+          <button type="button" @click="store.toggleSavedAddresses()"
+                  :aria-label="t('profile.menu.savedAddresses')" class="px-6 py-4 transition duration-400 hover:bg-[#fafafa]">
+            <ProfileTab :name="t('profile.menu.savedAddresses')" icon="savedAddress" />
+          </button>
+        </div>
       </template>
       <template v-else>
-        <router-link :to="{ name: ROUTES.sellerProducts, params: { id: props.user.id } }" :aria-label="t('profile.menu.allMyProducts')">
-          <ProfileTab :name="t('profile.menu.allMyProducts')" />
-        </router-link>
-        <router-link :to="{ name: ROUTES.sellerOrders, params: { id: props.user.id } }" :aria-label="t('profile.menu.sellerOrders')">
-          <ProfileTab :name="t('profile.menu.sellerOrders')" />
-        </router-link>
-        <router-link :to="{ name: ROUTES.productCreate }" :aria-label="t('profile.menu.createProductCover')">
-          <ProfileTab :name="t('profile.menu.createProductCover')" />
-        </router-link>
+        <div class="flex flex-col">
+          <span class="px-6 text-sm font-semibold text-[#6B6B6B]">{{ t('profile.menu.items') }}</span>
+          <router-link :to="{ name: ROUTES.sellerProducts, params: { id: props.user.id } }"
+                       :aria-label="t('profile.menu.allMyProducts')" class="px-6 py-4 transition duration-400 hover:bg-[#fafafa]">
+            <ProfileTab :name="t('profile.menu.allMyProducts')" icon="sellerProduct" />
+          </router-link>
+        </div>
+        <div class="flex flex-col">
+          <span class="px-6 text-sm font-semibold text-[#6B6B6B]">{{ t('profile.menu.orders') }}</span>
+          <router-link :to="{ name: ROUTES.sellerOrders, params: { id: props.user.id } }"
+                       :aria-label="t('profile.menu.sellerOrders')" class="px-6 py-4 transition duration-400 hover:bg-[#fafafa]">
+            <ProfileTab :name="t('profile.menu.sellerOrders')" icon="sellerOrder" />
+          </router-link>
+        </div>
+        <div class="flex flex-col">
+          <span class="px-6 text-sm font-semibold text-[#6B6B6B]">{{ t('profile.menu.create') }}</span>
+          <router-link :to="{ name: ROUTES.productCreate }"
+                       :aria-label="t('profile.menu.createProductCover')" class="px-6 py-4 transition duration-400 hover:bg-[#fafafa]">
+            <ProfileTab :name="t('profile.menu.createProductCover')" icon="createProduct" />
+          </router-link>
+        </div>
       </template>
-      <button type="button" @click="store.toggleConfidentialityData()" :aria-label="t('profile.menu.confidentialData')">
-        <ProfileTab :name="t('profile.menu.confidentialData')" />
-      </button>
+      <div class="flex flex-col">
+        <span class="px-6 text-sm font-semibold text-[#6B6B6B]">{{ t('profile.menu.account') }}</span>
+        <button type="button" @click="store.toggleConfidentialityData()"
+                :aria-label="t('profile.menu.confidentialData')" class="px-6 py-4 transition duration-400 hover:bg-[#fafafa]">
+          <ProfileTab :name="t('profile.menu.confidentialData')" icon="confidential" />
+        </button>
+      </div>
     </div>
   </div>
   <ProfileModals />

@@ -38,7 +38,7 @@ const CHERISH = [
         <span class="text-base font-semibold text-[#6B6B6B] md:text-lg">
           {{ t(item.name) }}
         </span>
-        <h2 class="break-after-all font-montserrat text-lg md:text-xl">
+        <h2 class="break-after-all  text-lg md:text-xl">
           {{ t(item.text) }}
         </h2>
       </li>

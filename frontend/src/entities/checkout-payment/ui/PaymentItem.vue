@@ -18,17 +18,17 @@ const store = usePaymentItemStore();
       <div class="flex gap-5">
         <span class="text-sm font-semibold">
           {{ t("checkout.card.itemExpiry") }}
-          <span class="font-montserrat font-normal">{{ props.payment.expiryDate }}</span>
+          <span class=" font-normal">{{ props.payment.expiryDate }}</span>
         </span>
         <span class="text-sm font-semibold">
           {{ t("checkout.card.itemCvv") }}
-          <span class="font-montserrat font-normal">{{ props.payment.cardCvv }}</span>
+          <span class=" font-normal">{{ props.payment.cardCvv }}</span>
         </span>
       </div>
       <div class="flex gap-5">
         <span v-if="props.payment.cardName" class="text-sm font-semibold">
           {{ t("checkout.card.itemCardName") }}
-          <span class="font-montserrat font-normal">{{ props.payment.cardName }}</span>
+          <span class=" font-normal">{{ props.payment.cardName }}</span>
         </span>
         <span class="text-sm font-semibold">
           {{ t("checkout.card.itemCardName") }}

@@ -12,7 +12,7 @@ const { deleteOrders } = useDeleteOrders();
 </script>
 
 <template>
-  <Menu as="div" class="relative inline-block font-montserrat">
+  <Menu as="div" class="relative inline-block ">
     <MenuButton
       class="inline-flex w-full justify-center gap-x-1.5 text-sm font-semibold inset-ring-1 inset-ring-white/5 transition duration-400"
     >

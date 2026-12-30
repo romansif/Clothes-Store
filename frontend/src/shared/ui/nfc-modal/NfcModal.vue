@@ -45,7 +45,7 @@ clearErrorsOnChange(store.form, store.errors);
         <label class="text-xs font-semibold tracking-wider text-[#b4bacb] uppercase">{{ t("nfc.message") }}</label>
         <UiProductTextarea
           v-model="store.form.message"
-          class="bg-[#1f1f1f] py-5 font-montserrat text-[#6B6B6B] hover:bg-[#262626] focus:bg-[#262626]"
+          class="bg-[#1f1f1f] py-5  text-[#6B6B6B] hover:bg-[#262626] focus:bg-[#262626]"
           :placeholder="t('nfc.messagePh')"
           :error-message="store.errors.message"
           :max-length="100"

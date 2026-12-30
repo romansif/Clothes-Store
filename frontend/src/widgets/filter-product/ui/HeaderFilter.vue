@@ -17,7 +17,7 @@ const { toggleFilter, isActive } = filterProduct();
 </script>
 
 <template>
-  <header class="flex flex-col font-montserrat xl:flex-row xl:justify-between">
+  <header class="flex flex-col  xl:flex-row xl:justify-between">
     <div class="flex flex-col">
       <div class="flex flex-col">
         <div class="flex flex-col items-center gap-2 xl:items-start">
@@ -37,7 +37,7 @@ const { toggleFilter, isActive } = filterProduct();
           v-model="searchForm.form"
           type="text"
           :placeholder="t('nav.searchPlaceholder')"
-          class="h-12.5 w-full border-b-2 border-[#D9D9D9] px-11 font-montserrat transition duration-400 outline-none placeholder:text-right"
+          class="h-12.5 w-full border-b-2 border-[#D9D9D9] px-11  transition duration-400 outline-none placeholder:text-right"
         />
         <button
           type="button"

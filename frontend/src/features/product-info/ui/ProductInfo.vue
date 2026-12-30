@@ -55,7 +55,7 @@ clearErrorsOnChange(store.form, store.errors);
             />
           </button>
         </div>
-        <div class="mt-1 flex items-start gap-4 font-montserrat text-sm font-medium text-[#6B6B6B]">
+        <div class="mt-1 flex items-start gap-4  text-sm font-medium text-[#6B6B6B]">
           <span class="min-w-0">{{ variantsInfo(store.form, props.product) }}</span>
           <span class="ml-auto shrink-0 text-lg whitespace-nowrap text-black md:text-base"> $ {{ props.product.price }} </span>
         </div>

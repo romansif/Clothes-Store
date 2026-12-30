@@ -61,7 +61,7 @@ const sizeGuide = useSizeGuideStore();
           <thead>
             <tr v-if="props.product.category !== 'Shoes'" class="border-b border-neutral-400">
               <th class="px-4 py-4 text-left tracking-wider uppercase">{{ t("sizeGuide.size") }}</th>
-              <th v-for="size in store.SIZES" :key="size.name" class="px-4 py-4 text-center font-montserrat tracking-wider uppercase">
+              <th v-for="size in store.SIZES" :key="size.name" class="px-4 py-4 text-center  tracking-wider uppercase">
                 {{ size.name }}
               </th>
             </tr>
@@ -70,7 +70,7 @@ const sizeGuide = useSizeGuideStore();
               <th
                 v-for="size in shoesSizes(product).value"
                 :key="size.name"
-                class="px-4 py-4 text-center font-montserrat tracking-wider uppercase"
+                class="px-4 py-4 text-center  tracking-wider uppercase"
               >
                 {{ size.name }}
               </th>
@@ -81,7 +81,7 @@ const sizeGuide = useSizeGuideStore();
               <th class="px-4 py-4 text-left font-normal">
                 {{ t(row.name) }}
               </th>
-              <td v-for="(value, i) in row.values" :key="i" class="px-4 py-4 text-center font-montserrat text-neutral-600">
+              <td v-for="(value, i) in row.values" :key="i" class="px-4 py-4 text-center  text-neutral-600">
                 {{ value }}
               </td>
             </tr>

@@ -45,7 +45,7 @@ const { updateCartItemQuantity } = useUpdateCartItem();
     <router-link
       v-if="!props.user.id"
       :to="{ name: ROUTES.signIn }"
-      class="block w-full bg-black py-4 text-center font-montserrat text-sm font-semibold text-white"
+      class="block w-full bg-black py-4 text-center  text-sm font-semibold text-white"
     >
       {{ t("product.addToCart") }}
     </router-link>
@@ -71,7 +71,7 @@ const { updateCartItemQuantity } = useUpdateCartItem();
         >
           <img :src="plus" alt="" loading="lazy" class="w-4" />
         </button>
-        <span class="min-w-5 text-center font-montserrat text-white">{{ cartItem?.quantity }}</span>
+        <span class="min-w-5 text-center  text-white">{{ cartItem?.quantity }}</span>
         <button
           type="button"
           :aria-label="t('aria.editItem')"
@@ -83,7 +83,7 @@ const { updateCartItemQuantity } = useUpdateCartItem();
       </div>
       <router-link
         :to="{ name: 'cart' }"
-        class="block min-w-0 flex-1 rounded-full bg-[#722f37] py-4 text-center font-montserrat text-sm font-semibold text-white transition duration-400 hover:scale-105 hover:bg-[#5a252c] sm:py-5"
+        class="block min-w-0 flex-1 rounded-full bg-[#722f37] py-4 text-center  text-sm font-semibold text-white transition duration-400 hover:scale-105 hover:bg-[#5a252c] sm:py-5"
       >
         {{ t("product.goToCart") }}
       </router-link>

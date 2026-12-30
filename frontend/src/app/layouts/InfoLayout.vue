@@ -10,7 +10,7 @@ const modal = useNfcModalStore();
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col bg-black font-montserrat text-white">
+  <div class="flex min-h-screen flex-col bg-black  text-white font-montserrat">
     <InfoNavBar />
     <main class="flex-1">
       <router-view />

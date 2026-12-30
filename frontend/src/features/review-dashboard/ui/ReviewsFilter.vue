@@ -17,7 +17,7 @@ const { reviewsType, toggleFilter } = filterReviews();
 </script>
 
 <template>
-  <div class="hidden gap-30 font-montserrat xl:flex">
+  <div class="hidden gap-30  xl:flex">
     <div v-for="(isActive, filter) in reviewsType" :key="filter" :class="[REVIEW_FILTER_BLOCK, isActive ? 'font-semibold' : '']">
       <button type="button" :class="[REVIEW_FILTER_NAME_CLASS, isActive ? SELECTED_FILTER_NAME_CLASS : '']" @click="toggleFilter(filter)">
         {{ t(reviewLabelKey(filter)) }}

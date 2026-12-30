@@ -23,7 +23,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="relative w-full max-w-230 overflow-hidden rounded-2xl font-montserrat">
+  <div class="relative w-full max-w-230 overflow-hidden rounded-2xl ">
     <Transition name="slide" mode="out-in">
       <div :key="current.id" class="relative flex min-h-55 bg-black md:h-55 md:justify-between">
         <div

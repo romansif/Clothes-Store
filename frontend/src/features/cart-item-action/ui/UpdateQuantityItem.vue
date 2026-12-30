@@ -19,7 +19,7 @@ const { updateCartItemQuantity } = useUpdateCartItem();
     >
       +
     </button>
-    <span class="border-b text-center font-montserrat text-sm">
+    <span class="border-b text-center  text-sm">
       {{ props.product.quantity }}
     </span>
     <button

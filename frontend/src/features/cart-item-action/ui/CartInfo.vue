@@ -17,18 +17,18 @@ const { price, commissionPrice, totalPrice } = useCartOrderInfo();
       <div class="mt-2 flex flex-col gap-1 sm:gap-2 xl:mt-4">
         <div class="flex justify-between gap-4 text-sm xl:text-lg">
           <span>{{ t("cart.subtotal") }}</span>
-          <span class="font-montserrat whitespace-nowrap">$ {{ price }}</span>
+          <span class=" whitespace-nowrap">$ {{ price }}</span>
         </div>
         <div class="flex justify-between gap-4 text-sm xl:text-lg">
           <span>{{ t("cart.shipping") }}</span>
-          <span class="font-montserrat whitespace-nowrap">$ {{ price }}</span>
+          <span class=" whitespace-nowrap">$ {{ price }}</span>
         </div>
       </div>
     </div>
     <div class="border-b"></div>
     <div class="flex items-end justify-between gap-4 text-lg xl:text-xl">
       <div class="flex min-w-0 flex-col">
-        <span class="font-montserrat text-xs text-[#6B6B6B]">
+        <span class=" text-xs text-[#6B6B6B]">
           {{ t("cart.commission", { price: commissionPrice }) }}
         </span>
         <div class="mt-3 flex flex-wrap items-baseline gap-x-2">
@@ -36,7 +36,7 @@ const { price, commissionPrice, totalPrice } = useCartOrderInfo();
           <span class="text-sm text-[#6B6B6B] xl:text-lg">{{ t("cart.taxIncl") }}</span>
         </div>
       </div>
-      <span class="shrink-0 font-montserrat whitespace-nowrap">$ {{ totalPrice }}</span>
+      <span class="shrink-0  whitespace-nowrap">$ {{ totalPrice }}</span>
     </div>
     <ContinueToOrder />
   </div>

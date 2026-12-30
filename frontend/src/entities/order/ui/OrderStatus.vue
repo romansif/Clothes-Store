@@ -11,7 +11,7 @@ const { t } = useI18n();
 </script>
 
 <template>
-  <div class="flex items-center font-montserrat">
+  <div class="flex items-center ">
     <span v-if="props.item.status === 'Convene'" :class="ORDER_STATUS_CLASS">
       {{ t("orders.timeline.created", { date: props.item.date_created_at, time: props.item.time_created_at }) }}
     </span>
