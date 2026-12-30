@@ -15,7 +15,7 @@ const { INFO_LINKS } = useNavBar(route);
 </script>
 
 <template>
-  <nav class="flex items-center justify-between gap-4 p-4 font-[Montserrat] md:p-5 lg:p-6">
+  <nav class="font-montserrat flex items-center justify-between gap-4 p-4 font-[Montserrat] md:p-5 lg:p-6">
     <span class="hidden text-4xl font-bold whitespace-nowrap lg:flex">{{ t("brand.name") }}</span>
     <button type="button" :aria-label="t('aria.openMenu')" class="flex shrink-0 sm:hidden" @click="store.openInfoSideBar()">
       <img :src="catalog" alt="" loading="eager" class="w-12" />

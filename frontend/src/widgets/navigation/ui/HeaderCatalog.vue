@@ -11,7 +11,7 @@ const { t } = useI18n();
 </script>
 
 <template>
-  <header class="flex flex-col items-center gap-6  xl:flex-row xl:items-start xl:justify-between xl:gap-10">
+  <header class="font-montserrat flex flex-col items-center gap-6  xl:flex-row xl:items-start xl:justify-between xl:gap-10">
     <div class="flex flex-col items-center gap-2 text-center xl:items-start xl:text-left">
       <div class="flex gap-2 font-semibold">
         <router-link :to="{ name: ROUTES.shop }" class="text-[#6B6B6B]">
