@@ -16,7 +16,7 @@ const onDelete = (address_id: string) => {
 </script>
 
 <template>
-  <TransitionGroup name="list" tag="ul" class="no-scrollbar grid h-92.5 overflow-y-auto pb-4 sm:grid-cols-2">
+  <TransitionGroup name="list" tag="ul" class="no-scrollbar grid gap-4 h-92.5 overflow-y-auto pb-4 sm:grid-cols-2">
     <AddressItem
       v-for="address in userAddresses"
       :key="address.id"

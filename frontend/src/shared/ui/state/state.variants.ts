@@ -1,4 +1,4 @@
-import type { LoaderVariant, StateVariant } from "@/shared/ui/state";
+import type { StateVariant } from "@/shared/ui/state";
 
 export const stateSectionClass = "flex justify-center item-center w-full";
 
@@ -45,13 +45,4 @@ export const stateRouteClass: Record<StateVariant, string> = {
   addresses: "hidden",
   payments: "hidden",
   "seller-orders": "hidden",
-};
-
-export const loaderSectionClass = "flex justify-center item-center w-full";
-
-export const loaderItemsClass = "flex flex-col items-center text-center gap-8";
-
-export const loaderBoxVariantClass: Record<LoaderVariant, string> = {
-  addresses: `my-33`,
-  payments: `my-33`,
 };

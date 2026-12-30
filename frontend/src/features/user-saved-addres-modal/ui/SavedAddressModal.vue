@@ -5,8 +5,9 @@ import { useSavedAddressesData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 import { DeleteModal, useBaseDeleteStore } from "@/shared/ui/base-delete";
 import { AddressesList } from "@/features/user-saved-addres-modal";
-import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
+import { EmptyState, ErrorState } from "@/shared/ui/state";
 import { BaseModal } from "@/shared/ui/base-modal";
+import { AddressItemSkeleton } from "@/entities/user-address";
 
 const { t } = useI18n();
 const store = useProfileModalStore();
@@ -32,7 +33,9 @@ const { userAddresses, isLoading, isFetching, isError, refetch } = useSavedAddre
     </div>
     <Transition name="view" mode="out-in">
       <div>
-        <Loader v-if="isLoading" variant="addresses" />
+        <ul v-if="isLoading" class="no-scrollbar grid gap-4 h-92.5 overflow-y-auto pb-4 sm:grid-cols-2">
+          <AddressItemSkeleton v-for="i in 6" :key="i" />
+        </ul>
         <ErrorState v-else-if="isError" variant="addresses" :loading="isFetching" @reload="refetch()" />
         <div v-else-if="userAddresses.length" class="flex w-full flex-col">
           <AddressesList />

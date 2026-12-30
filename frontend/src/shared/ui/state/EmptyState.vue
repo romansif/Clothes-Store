@@ -11,7 +11,7 @@ import {
   stateTitleClass,
 } from "./state.variants";
 import { emptyStateMessage, emptyImage, stateLink } from "./state-messages";
-import type { StateVariant } from "@/shared/ui/state/index";
+import type { StateVariant } from "./state.types";
 import { UiButton } from "@/shared/ui/button";
 
 const props = defineProps<{

@@ -14,8 +14,6 @@ export type StateVariant =
   | "payments"
   | "seller-orders";
 
-export type LoaderVariant = "addresses" | "payments"
-
 export interface EmptyStateMessageProps {
   title: string;
   text: string;

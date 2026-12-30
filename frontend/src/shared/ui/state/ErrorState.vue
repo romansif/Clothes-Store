@@ -9,10 +9,10 @@ import {
   stateSectionClass,
   stateTextClass,
   stateTitleClass,
-} from "@/shared/ui/state/state.variants";
-import { errorImage, errorStateMessage, stateLink } from "@/shared/ui/state/state-messages";
+} from "./state.variants";
+import { errorImage, errorStateMessage, stateLink } from "./state-messages";
 import { UiButton } from "@/shared/ui/button";
-import type { StateVariant } from "@/shared/ui/state";
+import type { StateVariant } from "./state.types";
 
 const props = defineProps<{
   variant: StateVariant;
@@ -45,7 +45,7 @@ const link = computed(() => stateLink[props.variant]);
           <span :class="{ 'animate-[spin_0.5s_linear_infinite]': props.loading }">↻</span>
           <span>{{ t("common.reload") }}</span>
         </UiButton>
-        <router-link v-if="link" :to="{ name: link.name }" aria-label="t('nav.shop')" :class="stateRouteClass[props.variant]">
+        <router-link v-if="link" :to="{ name: link.name }" :aria-label="t('nav.shop')" :class="stateRouteClass[props.variant]">
           <UiButton :name="t(link.label)" tone="inkOutline" class="w-38 py-2 text-xl font-normal" />
         </router-link>
       </div>

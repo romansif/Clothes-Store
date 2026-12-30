@@ -6,8 +6,9 @@ import { useSavedPaymentsData } from "@/shared/lib";
 import { UiButton } from "@/shared/ui/button";
 import { DeleteModal } from "@/shared/ui/base-delete";
 import { PaymentsList } from "@/features/user-saved-payment-cards-modal";
-import { EmptyState, ErrorState, Loader } from "@/shared/ui/state";
+import { EmptyState, ErrorState } from "@/shared/ui/state";
 import { BaseModal } from "@/shared/ui/base-modal";
+import { PaymentItemSkeleton } from "@/entities/user-payment";
 
 const { t } = useI18n();
 const store = useProfileModalStore();
@@ -33,7 +34,9 @@ const { userPaymentCards, isLoading, isFetching, isError, refetch } = useSavedPa
     </div>
     <Transition name="view" mode="out-in">
       <div>
-        <Loader v-if="isLoading" variant="payments" />
+        <ul v-if="isLoading" class="no-scrollbar grid gap-4 h-92.5 overflow-y-auto pb-4 sm:grid-cols-2">
+          <PaymentItemSkeleton v-for="i in 6" :key="i" />
+        </ul>
         <ErrorState v-else-if="isError" variant="payments" :loading="isFetching" @reload="refetch()" />
         <div v-else-if="userPaymentCards.length" class="flex w-full flex-col">
           <PaymentsList />
