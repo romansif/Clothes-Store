@@ -21,10 +21,11 @@ const { avatar } = userAvatar();
 </script>
 
 <template>
-  <div v-if="props.user" class="flex flex-col gap-8 justify-center items-center w-275">
-    <div class="flex gap-16 bg-white p-6 rounded-xl w-full">
+  <div v-if="props.user" class="flex flex-col gap-3 justify-center items-center w-200 sm:gap-6">
+    <div class="flex flex-col items-center gap-2 bg-white p-6 rounded-xl w-full sm:flex-row sm:items-start sm:gap-16">
+      <ProfileMenu :user="user" class="ml-auto sm:hidden" />
       <button type="button" :aria-label="t('aria.changeAvatar')"
-              class="group relative h-15 w-15 overflow-hidden rounded-full sm:h-30 sm:w-30" @click="store.toggleAvatar()">
+              class="group relative h-20 w-20 overflow-hidden rounded-full sm:h-30 sm:w-30" @click="store.toggleAvatar()">
         <img :src="props.user ? avatar() : profile" alt="" loading="eager"
              class="h-full w-full rounded-full bg-white object-cover transition duration-300 group-hover:scale-110" />
         <span class="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0
@@ -32,14 +33,16 @@ const { avatar } = userAvatar();
             <img :src="pencil" alt="" loading="lazy" class="h-5 w-5 sm:h-7 sm:w-7" />
         </span>
       </button>
-      <div class="flex flex-col gap-2">
+      <div class="flex flex-col items-center gap-2 sm:items-start">
         <h1 class="text-2xl font-bold">{{ user.name }}</h1>
         <span v-if="user.surName">{{ user.surName }}</span>
         <span v-else class="text-lg font-medium text-[#6B6B6B]">{{ t('profile.surnameNotProvided') }}</span>
         <span v-if="user.role === 'Buyer'" class="bg-[#F0F0F0] text-sm p-0.5 w-30 text-center rounded-full font-medium">{{ t('common.buyer') }}</span>
         <span v-else class="bg-[#F0F0F0] text-sm p-0.5 w-30 text-center rounded-full font-medium">{{ t('common.seller') }}</span>
       </div>
-      <ProfileMenu :user="user" class="ml-auto"/>
+      <template class="hidden ml-auto sm:flex">
+        <ProfileMenu :user="user"  />
+      </template>
     </div>
     <div class="flex flex-col gap-4 bg-white py-4 rounded-xl w-full">
       <template v-if="props.user.role === 'Buyer'">

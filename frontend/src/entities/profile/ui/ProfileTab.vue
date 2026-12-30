@@ -44,7 +44,7 @@ const IMAGES = {
         <div class="bg-[#F0F0F0] p-2 rounded-xl">
           <img :src="IMAGES[props.icon]" alt="" class="w-7">
         </div>
-        <span class="font-medium">{{ props.name }}</span>
+        <span class="font-medium break-after-all">{{ props.name }}</span>
       </div>
       <img :src="arrow_right" alt="" loading="lazy" class="w-5" />
     </div>
