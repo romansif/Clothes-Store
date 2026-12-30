@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useUserData } from "@/shared/lib";
-import { ProfileSettings, ProfileNotLoggedIn, ProfileSkeleton } from "@/widgets/profile";
+import { ProfileSettings, ProfileNotSignIn, ProfileSkeleton } from "@/widgets/profile";
 import { ErrorState } from "@/shared/ui/state";
 import { useAuthStore } from "@/shared/model";
 
@@ -16,7 +16,7 @@ const { user, isLoading, isFetching, isError, refetch } = useUserData();
       <ProfileSkeleton v-if="isLoading" />
       <ErrorState v-else-if="isError" variant="user" :loading="isFetching" @reload="refetch()" />
       <ProfileSettings v-else-if="user" :user="user" />
-      <ProfileNotLoggedIn v-else-if="!auth.userId" />
+      <ProfileNotSignIn v-else-if="!auth.userId" />
     </div>
   </Transition>
 </template>

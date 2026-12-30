@@ -33,7 +33,7 @@ const { avatar } = userAvatar();
         </span>
       </button>
       <div class="flex flex-col gap-2">
-        <h1 class="text-2xl font-semibold">{{ user.name }}</h1>
+        <h1 class="text-2xl font-bold">{{ user.name }}</h1>
         <span v-if="user.surName">{{ user.surName }}</span>
         <span v-else class="text-lg font-medium text-[#6B6B6B]">{{ t('profile.surnameNotProvided') }}</span>
         <span v-if="user.role === 'Buyer'" class="bg-[#F0F0F0] text-sm p-0.5 w-30 text-center rounded-full font-medium">{{ t('common.buyer') }}</span>

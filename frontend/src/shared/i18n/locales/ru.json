@@ -230,6 +230,12 @@
       "newPasswordPh": "введите новый пароль",
       "saveChanges": "Сохранить изменения",
       "savePassword": "Сохранить пароль"
+    },
+    "profileNotSignIn": {
+      "notSignIn": "Вы не вошли в аккаунт",
+      "notSignInHint": "Войдите что бы видеть заказы сохранённые карты и адреса",
+      "signIn": "Войти",
+      "signUp": "Регистрация"
     }
   },
   "cart": {

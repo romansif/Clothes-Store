@@ -230,6 +230,12 @@
       "newPasswordPh": "New Password",
       "saveChanges": "Save Changes",
       "savePassword": "Save Password"
+    },
+    "profileNotSignIn": {
+      "notSignIn": "You're not signed in",
+      "notSignInHint": "Sign in to see your orders, saved cards and addresses",
+      "signIn": "Sign in",
+      "signUp": "Sign up"
     }
   },
   "cart": {
