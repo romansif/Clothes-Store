@@ -3,7 +3,7 @@ const groups = [2, 2, 1];
 </script>
 
 <template>
-  <div class="flex w-full max-w-275 animate-pulse flex-col items-center justify-center gap-8" aria-busy="true">
+  <div class="flex w-full max-w-200 animate-pulse flex-col items-center justify-center gap-8" aria-busy="true">
     <div class="flex w-full items-center gap-6 rounded-xl bg-white p-6 sm:gap-16">
       <div class="h-15 w-15 shrink-0 rounded-full bg-neutral-200 sm:h-30 sm:w-30"></div>
       <div class="flex flex-col gap-3">

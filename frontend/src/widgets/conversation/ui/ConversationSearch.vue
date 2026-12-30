@@ -33,7 +33,7 @@ const FILTER = [
         <button
           type="button"
           :aria-label="t('aria.openFilters')"
-          class="cusrsor-pointer shrink-0 cursor-pointer rounded-full border border-[#A3A3A3] px-4 py-2 text-center text-sm whitespace-nowrap transition duration-400 hover:bg-black hover:text-white sm:px-6 sm:py-2 sm:text-base"
+          class="cusrsor-pointer shrink-0 cursor-pointer rounded-full border border-[#A3A3A3] px-3.5 py-2 text-center text-sm whitespace-nowrap transition duration-400 hover:bg-black hover:text-white sm:px-4.5 sm:py-2 sm:text-base"
           :class="store.filter === filter.value ? 'bg-black text-white' : ''"
           @click="store.filter = filter.value"
         >
